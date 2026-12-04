@@ -36,8 +36,8 @@ Game state is saved in the browser, so a page refresh does not lose team positio
 
 ## Music fragments
 
-Audio files are copyrighted and are **not committed**. Put them in `public/audio/` (gitignored)
-and reference them from `src/data/questions.ts`:
+Copyrighted music files are **not committed**. Put them in `public/audio/copyright` (gitignored).
+Sound effects in `public/audio/soundeffects` are tracked. Reference music fragments from `src/data/questions.ts`:
 
 ```ts
 audio: { file: 'song.mp3', start: 30, duration: 10 } // seconds
