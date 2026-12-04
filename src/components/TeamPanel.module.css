@@ -1,0 +1,33 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 1rem;
+  border-left: 0.5rem solid var(--team-color);
+  border-radius: var(--radius);
+  background: var(--panel);
+  transition: transform 0.2s;
+}
+
+.active {
+  outline: 0.2rem solid var(--accent);
+  transform: scale(1.03);
+}
+
+.name {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.stats {
+  color: var(--muted);
+}

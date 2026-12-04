@@ -1,0 +1,74 @@
+:root {
+  --bg: #0b1026;
+  --panel: #1a2250;
+  --text: #f5f3ff;
+  --muted: #a7a9c9;
+  --accent: #ffd166;
+  --radius: 1rem;
+
+  /* Scales everything with the screen: 24px on a 1920x1080 TV. */
+  font-size: min(100vw / 80, 100vh / 45);
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at top, #1d2660, var(--bg) 70%);
+  user-select: none;
+}
+
+#root {
+  height: 100vh;
+}
+
+button {
+  font: inherit;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #1b1b2f;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.1s,
+    filter 0.1s;
+}
+
+.btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: scale(1.04);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn.secondary {
+  background: var(--panel);
+  color: var(--text);
+}
+
+.btn.large {
+  padding: 1.25rem 2.5rem;
+  font-size: 2rem;
+}
+
+.muted {
+  margin: 0;
+  color: var(--muted);
+}
