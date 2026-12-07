@@ -1,5 +1,6 @@
+import { Howl } from 'howler'
 import { motion } from 'motion/react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { segmentPath, spinTarget } from '../lib/wheel'
 import styles from './Wheel.module.css'
 
@@ -16,13 +17,29 @@ export function Wheel({ values, disabled = false, onResult }: WheelProps) {
   const [rotation, setRotation] = useState(0)
   const [spinning, setSpinning] = useState(false)
   const pendingIndex = useRef<number | null>(null)
+  const previousRotation = useRef(0)
+  const tickSound = useRef<Howl | null>(null)
   const segment = 360 / values.length
+
+  useEffect(() => {
+    const sound = new Howl({ src: [`${import.meta.env.BASE_URL}audio/soundeffects/wheeltick.mp3`] })
+    tickSound.current = sound
+    return () => {
+      sound.unload()
+    }
+  }, [])
 
   const spin = () => {
     const index = Math.floor(Math.random() * values.length)
     pendingIndex.current = index
+    previousRotation.current = rotation
     setSpinning(true)
     setRotation((current) => spinTarget(current, index, values.length))
+  }
+
+  const playTick = () => {
+    tickSound.current?.stop()
+    tickSound.current?.play()
   }
 
   const handleSpinEnd = () => {
@@ -43,6 +60,13 @@ export function Wheel({ values, disabled = false, onResult }: WheelProps) {
           className={styles.wheel}
           animate={{ rotate: rotation }}
           transition={{ duration: SPIN_SECONDS, ease: [0.12, 0.8, 0.2, 1] }}
+          onUpdate={(latest) => {
+            const currentRotation = Number(latest.rotate)
+            const previousBoundary = Math.floor(previousRotation.current / segment)
+            const currentBoundary = Math.floor(currentRotation / segment)
+            for (let boundary = previousBoundary; boundary < currentBoundary; boundary++) playTick()
+            previousRotation.current = currentRotation
+          }}
           onAnimationComplete={handleSpinEnd}
         >
           <svg viewBox="-100 -100 200 200">
