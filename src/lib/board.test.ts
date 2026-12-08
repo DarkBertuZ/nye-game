@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { gameConfig } from '../config/game.config'
-import type { GameConfig, TileType } from '../config/types'
+import type { GameConfig, TileType, WeightedTileType } from '../config/types'
 import { generateBoard, tileCounts } from './board'
 import { shuffle } from './random'
 
@@ -68,10 +68,12 @@ describe('generateBoard', () => {
     const counts = countTypes(board.map((tile) => tile.type))
     expect(counts.start).toBe(1)
     expect(counts.finish).toBe(1)
-    for (const type of Object.keys(gameConfig.weights.tiles) as TileType[]) {
+    const weighted = (Object.keys(gameConfig.weights.tiles) as WeightedTileType[]).filter(
+      (type) => (gameConfig.weights.tiles[type] ?? 0) > 0,
+    )
+    for (const type of weighted) {
       expect(counts[type]).toBeGreaterThanOrEqual(1)
     }
-    const weighted = Object.keys(gameConfig.weights.tiles) as TileType[]
     expect(weighted.reduce((sum, type) => sum + (counts[type] ?? 0), 0)).toBe(40)
   })
 
