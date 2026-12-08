@@ -1,0 +1,161 @@
+// Sound effects synthesised with the Web Audio API: no audio files, works offline.
+// Without Web Audio (tests) every effect is a no-op.
+
+let context: AudioContext | null = null
+let noiseBuffer: AudioBuffer | null = null
+
+function audio(): AudioContext | null {
+  if (typeof AudioContext === 'undefined') return null
+  context ??= new AudioContext()
+  if (context.state === 'suspended') void context.resume()
+  return context
+}
+
+const midi = (note: number) => 440 * 2 ** ((note - 69) / 12)
+
+interface ToneOptions {
+  at: number
+  duration: number
+  type?: OscillatorType
+  volume?: number
+  // Glide to this frequency over the duration.
+  to?: number
+}
+
+function tone(ctx: AudioContext, freq: number, options: ToneOptions) {
+  const { at, duration, type = 'sine', volume = 0.2, to } = options
+  const start = ctx.currentTime + at
+  const osc = ctx.createOscillator()
+  const gain = ctx.createGain()
+  osc.type = type
+  osc.frequency.setValueAtTime(freq, start)
+  if (to) osc.frequency.exponentialRampToValueAtTime(to, start + duration)
+  gain.gain.setValueAtTime(0.0001, start)
+  gain.gain.exponentialRampToValueAtTime(volume, start + 0.015)
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + duration)
+  osc.connect(gain).connect(ctx.destination)
+  osc.start(start)
+  osc.stop(start + duration + 0.05)
+}
+
+// Brass-like note: two detuned saws through a low-pass filter that opens up.
+function brass(ctx: AudioContext, note: number, at: number, duration: number, volume = 0.1) {
+  const freq = midi(note)
+  const start = ctx.currentTime + at
+  const end = start + duration
+  const filter = ctx.createBiquadFilter()
+  filter.type = 'lowpass'
+  filter.Q.value = 2
+  filter.frequency.setValueAtTime(freq * 1.5, start)
+  filter.frequency.linearRampToValueAtTime(freq * 6, start + 0.08)
+  filter.frequency.linearRampToValueAtTime(freq * 3, end)
+  const gain = ctx.createGain()
+  gain.gain.setValueAtTime(0.0001, start)
+  gain.gain.exponentialRampToValueAtTime(volume, start + 0.03)
+  gain.gain.setValueAtTime(volume * 0.8, Math.max(start + 0.03, end - 0.08))
+  gain.gain.exponentialRampToValueAtTime(0.0001, end)
+  filter.connect(gain).connect(ctx.destination)
+  for (const detune of [-7, 7]) {
+    const osc = ctx.createOscillator()
+    osc.type = 'sawtooth'
+    osc.frequency.value = freq
+    osc.detune.value = detune
+    osc.connect(filter)
+    osc.start(start)
+    osc.stop(end + 0.05)
+  }
+}
+
+// Short burst of band-passed noise (clicks, crunches, drum hits).
+function noise(ctx: AudioContext, at: number, duration: number, freq: number, volume: number) {
+  if (!noiseBuffer) {
+    noiseBuffer = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate)
+    const data = noiseBuffer.getChannelData(0)
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
+  }
+  const start = ctx.currentTime + at
+  const source = ctx.createBufferSource()
+  source.buffer = noiseBuffer
+  const filter = ctx.createBiquadFilter()
+  filter.type = 'bandpass'
+  filter.frequency.value = freq
+  const gain = ctx.createGain()
+  gain.gain.setValueAtTime(volume, start)
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + duration)
+  source.connect(filter).connect(gain).connect(ctx.destination)
+  source.start(start)
+  source.stop(start + duration + 0.05)
+}
+
+function chord(ctx: AudioContext, notes: number[], at: number, duration: number) {
+  for (const note of notes) brass(ctx, note, at, duration, 0.07)
+}
+
+function sparkle(ctx: AudioContext, at: number) {
+  ;[96, 91, 100, 96, 103].forEach((note, i) =>
+    tone(ctx, midi(note), { at: at + i * 0.09, duration: 0.5, volume: 0.05 }),
+  )
+}
+
+export const sfx = {
+  // "Ta-ta-ta-taaa" after the teams are drawn.
+  teamsFanfare() {
+    const ctx = audio()
+    if (!ctx) return
+    ;[0, 0.16, 0.32].forEach((at) => brass(ctx, 67, at, 0.13))
+    chord(ctx, [60, 64, 67, 72], 0.5, 1.1)
+    noise(ctx, 0.5, 0.4, 200, 0.3)
+    sparkle(ctx, 0.6)
+  },
+
+  // Longer fanfare for the winning team.
+  winFanfare() {
+    const ctx = audio()
+    if (!ctx) return
+    ;[60, 64, 67].forEach((note, i) => brass(ctx, note, i * 0.18, 0.16))
+    chord(ctx, [60, 64, 67, 72], 0.54, 0.55)
+    ;[67, 69, 71].forEach((note, i) => brass(ctx, note, 1.15 + i * 0.15, 0.13))
+    chord(ctx, [60, 67, 72, 76, 79], 1.6, 2)
+    for (let i = 0; i < 12; i++) noise(ctx, 1.1 + i * 0.04, 0.08, 150, 0.25)
+    noise(ctx, 1.6, 0.8, 180, 0.5)
+    sparkle(ctx, 1.8)
+    sparkle(ctx, 2.4)
+  },
+
+  // Rattle that slows down over `duration` seconds, like a die coming to rest.
+  dice(duration: number) {
+    const ctx = audio()
+    if (!ctx) return
+    const clicks = 10
+    for (let i = 0; i < clicks; i++) {
+      const at = duration * (i / clicks) ** 1.5
+      noise(ctx, at, 0.035, 2800 + Math.random() * 1200, 0.5 * (1 - i / (clicks + 2)))
+    }
+  },
+
+  // Soft hop; `pitch` > 1 for climbing.
+  step(pitch = 1) {
+    const ctx = audio()
+    if (!ctx) return
+    tone(ctx, 520 * pitch, { at: 0, duration: 0.09, to: 260 * pitch, volume: 0.15 })
+    noise(ctx, 0, 0.05, 1200, 0.08)
+  },
+
+  // Bell when the pawn reaches its destination.
+  land() {
+    const ctx = audio()
+    if (!ctx) return
+    ;[
+      [84, 0.12],
+      [88, 0.06],
+      [91, 0.05],
+    ].forEach(([note, volume]) => tone(ctx, midi(note), { at: 0, duration: 0.9, volume }))
+  },
+
+  // Whistle sliding down a snake.
+  slide(duration: number) {
+    const ctx = audio()
+    if (!ctx) return
+    tone(ctx, 900, { at: 0, duration, to: 160, type: 'triangle', volume: 0.12 })
+  },
+}

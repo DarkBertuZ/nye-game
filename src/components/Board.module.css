@@ -25,6 +25,17 @@
   pointer-events: none;
 }
 
+.glow {
+  opacity: 0.5;
+  animation: glow 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  to {
+    opacity: 0.1;
+  }
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;

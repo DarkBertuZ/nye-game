@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { gameConfig } from '../config/game.config'
 import { useT } from '../i18n/useT'
 import type { Team } from '../store/gameStore'
+import { PawnIcon } from './Pawn'
 import styles from './TeamPanel.module.css'
 
 interface TeamPanelProps {
@@ -20,7 +21,16 @@ export function TeamPanel({ teams, currentTeamId }: TeamPanelProps) {
           style={{ '--team-color': team.color } as CSSProperties}
         >
           <div className={styles.header}>
-            <span className={styles.name}>{team.name}</span>
+            <span className={styles.name}>
+              <PawnIcon
+                className={styles.pawn}
+                pawn={team.pawn}
+                color={team.color}
+                hat={team.equipped.head}
+                label={t(`pawn.${team.pawn}`)}
+              />
+              {team.name}
+            </span>
             <span className={styles.stats}>
               {t('team.stats', {
                 position: team.position,

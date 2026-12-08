@@ -1,10 +1,13 @@
 import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { useT } from '../i18n/useT'
+import { FACE_TRANSFORMS, faceRotation } from '../lib/die'
+import { sfx } from '../lib/sfx'
 import styles from './Die.module.css'
 
-const ROLL_SECONDS = 1.2
-const SHUFFLE_MS = 90
+const ROLL_SECONDS = 1.4
+// Seen a little from above and from the side, so it reads as a cube.
+const TILT = { x: -18, y: 22 }
 
 // Pip cells on a 3x3 grid (0-8, row by row) per die face.
 const PIPS: Record<number, number[]> = {
@@ -25,38 +28,60 @@ interface DieProps {
 
 export function Die({ value, rolling, onRollEnd }: DieProps) {
   const t = useT()
-  const [shown, setShown] = useState<number | undefined>(value)
+  const [rolls, setRolls] = useState(0)
+  const [wasRolling, setWasRolling] = useState(rolling)
+  // Keeps showing the last result when a new turn starts without one.
+  const [face, setFace] = useState(value ?? 1)
+  if (rolling !== wasRolling) {
+    setWasRolling(rolling)
+    if (rolling) setRolls(rolls + 1)
+  }
+  if (value !== undefined && value !== face) setFace(value)
 
-  // While rolling, flick through random faces; the real result shows afterwards.
   useEffect(() => {
-    if (!rolling) return
-    const timer = setInterval(() => setShown(1 + Math.floor(Math.random() * 6)), SHUFFLE_MS)
-    return () => clearInterval(timer)
+    if (rolling) sfx.dice(ROLL_SECONDS)
   }, [rolling])
 
-  const face = rolling ? shown : value
-  const pips = face === undefined ? [] : (PIPS[face] ?? [])
+  const base = faceRotation(face)
 
   return (
-    <motion.div
-      key={rolling ? 'rolling' : 'idle'}
+    <div
       className={styles.die}
       role="img"
-      aria-label={`${t('die.label')} ${face ?? ''}`.trim()}
-      initial={rolling ? { rotate: 0, scale: 1 } : false}
-      animate={rolling ? { rotate: 720, scale: [1, 1.3, 1] } : { rotate: 0, scale: 1 }}
-      transition={{ duration: ROLL_SECONDS, ease: 'easeOut' }}
-      onAnimationComplete={() => {
-        if (rolling) onRollEnd()
-      }}
+      aria-label={`${t('die.label')} ${rolling ? '' : (value ?? '')}`.trim()}
     >
-      {face === undefined ? (
-        <span className={styles.unknown}>?</span>
-      ) : (
-        Array.from({ length: 9 }, (_, cell) => (
-          <span key={cell} className={pips.includes(cell) ? styles.pip : undefined} />
-        ))
-      )}
-    </motion.div>
+      <div className={styles.shadow} />
+      <motion.div
+        className={styles.scene}
+        initial={false}
+        animate={rolling ? { y: [0, -60, 0, -18, 0] } : { y: 0 }}
+        transition={{ duration: ROLL_SECONDS, ease: 'easeOut' }}
+      >
+        <motion.div
+          className={styles.cube}
+          initial={false}
+          animate={{
+            rotateX: base.x + TILT.x + rolls * 720,
+            rotateY: base.y + TILT.y + rolls * 1080,
+          }}
+          transition={{ duration: ROLL_SECONDS, ease: [0.2, 0.7, 0.3, 1] }}
+          onAnimationComplete={() => {
+            if (rolling) onRollEnd()
+          }}
+        >
+          {[1, 2, 3, 4, 5, 6].map((n) => (
+            <div
+              key={n}
+              className={styles.face}
+              style={{ transform: `${FACE_TRANSFORMS[n]} translateZ(4rem)` }}
+            >
+              {Array.from({ length: 9 }, (_, cell) => (
+                <span key={cell} className={PIPS[n].includes(cell) ? styles.pip : undefined} />
+              ))}
+            </div>
+          ))}
+        </motion.div>
+      </motion.div>
+    </div>
   )
 }

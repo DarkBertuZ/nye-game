@@ -46,9 +46,10 @@ Schermvolgorde:
 
 1. **Spelers invoeren** — tekstveld + Enter (toetsenbord), lijst met namen, verwijderknop (muis).
 2. **Aantal teams** — keuze 2–6, standaard voorgesteld op basis van aantal spelers (7 → 3).
-3. **Teams verdelen** — spelers random verdeeld, zo gelijk mogelijk. Knop "Opnieuw husselen". Teams krijgen automatisch een kleur (bestaande presets); de teamnaam is een tekstveld, vooraf ingevuld met de kleurnaam (Rood, Blauw, …).
-4. **Wie begint** — wheel met de teamnamen; winnaar begint, volgorde daarna met de klok mee.
-5. **Start** → bord.
+3. **Teams verdelen** — spelers random verdeeld, zo gelijk mogelijk, en speler voor speler onthuld met een animatie + fanfare (overslaan kan). Knop "Opnieuw husselen". Teams krijgen automatisch een kleur (bestaande presets); de teamnaam is een tekstveld, vooraf ingevuld met de kleurnaam (Rood, Blauw, …).
+4. **Pion kiezen** — teams kiezen om de beurt (teamvolgorde) een pion; gekozen pionnen zijn niet meer beschikbaar (zie [plan-polish.md](plan-polish.md) P5/P6).
+5. **Wie begint** — wheel met de teamnamen; winnaar begint, volgorde daarna met de klok mee.
+6. **Start** → bord.
 
 Taal-dropdown staat op elk scherm in de header.
 
@@ -58,7 +59,7 @@ Taal-dropdown staat op elk scherm in de header.
 - Vakje 0 = start, laatste = finish.
 - **Slangen & ladders**: expliciete lijst `{ from, to }` in de config (vaste posities, getekend als lijnen/curves over het bord).
 - **Overige vakjes**: bij spelstart verdeeld volgens gewichten met een "shuffle bag" (aantallen exact proportioneel aan de gewichten, daarna geschud) zodat elke categorie gegarandeerd voorkomt. De indeling wordt opgeslagen in de state, zodat een refresh hetzelfde bord geeft.
-- Elk vakjestype heeft een eigen kleur + icoon; legenda naast het bord.
+- Elk speelbaar vakjestype heeft een eigen kleur + icoon; legenda naast het bord. Start/finish tonen een woord en delen een kleur; slangen/ladders staan niet in de legenda.
 - Later eventueel (NICE): regels als "niet twee dezelfde naast elkaar", of een vaste seed.
 - Het geheel moet in kerst/winter sfeer gemaakt worden. Denk aan de te gebruiken kleuren, achtergrond, kleine effecten etc...
 
@@ -479,11 +480,11 @@ Elke fase levert een speelbaar geheel op.
 ### Fase 7 — Nice-to-have (op volgorde van waarde/moeite)
 
 1. Host-overridepaneel.
-2. Extra geluidseffecten (dobbel, goed/fout, geld, bankroet, winst).
+2. Extra geluidseffecten (goed/fout, geld, bankroet). Dobbel, stappen, fanfares en winst zijn al gedaan in [plan-polish.md](plan-polish.md).
 3. Bordthema's (shop-item).
 4. Zelf gemaskeerde woordmerk-logo's.
-5. 3D-dobbelsteen.
-6. Winst-animatie / confetti.
+5. ~~3D-dobbelsteen.~~ Gedaan (plan-polish P4).
+6. ~~Winst-animatie / confetti.~~ Gedaan (plan-polish P3).
 7. Bordindeling-regels of vaste seed.
 8. Niet-grid bordvorm.
 

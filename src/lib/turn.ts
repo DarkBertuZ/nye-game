@@ -12,6 +12,13 @@ export function movePosition(position: number, steps: number, lastTile: number):
   return clampPosition(position + steps, lastTile)
 }
 
+// Every tile a pawn steps on when moving `steps`, starting with its current tile.
+export function walkPath(position: number, steps: number, lastTile: number): number[] {
+  const end = movePosition(position, steps, lastTile)
+  const direction = Math.sign(end - position)
+  return Array.from({ length: Math.abs(end - position) + 1 }, (_, i) => position + i * direction)
+}
+
 export function rollDie(die: GameConfig['die'], rng: Rng = Math.random): number {
   return die.min + Math.floor(rng() * (die.max - die.min + 1))
 }
