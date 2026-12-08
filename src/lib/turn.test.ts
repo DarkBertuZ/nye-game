@@ -9,6 +9,7 @@ import {
   resolveLanding,
   rollDie,
   segmentLabel,
+  walkPath,
   wheelEntries,
 } from './turn'
 
@@ -17,6 +18,19 @@ describe('movePosition', () => {
     expect(movePosition(10, 4, 49)).toBe(14)
     expect(movePosition(47, 6, 49)).toBe(49)
     expect(movePosition(2, -5, 49)).toBe(0)
+  })
+})
+
+describe('walkPath', () => {
+  it('lists every tile from the start to the destination', () => {
+    expect(walkPath(10, 4, 49)).toEqual([10, 11, 12, 13, 14])
+    expect(walkPath(10, -3, 49)).toEqual([10, 9, 8, 7])
+  })
+
+  it('stops at the start and the finish', () => {
+    expect(walkPath(47, 6, 49)).toEqual([47, 48, 49])
+    expect(walkPath(1, -3, 49)).toEqual([1, 0])
+    expect(walkPath(0, -1, 49)).toEqual([0])
   })
 })
 

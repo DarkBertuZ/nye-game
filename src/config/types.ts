@@ -24,6 +24,9 @@ export type WeightedTileType = Exclude<TileType, 'start' | 'finish' | 'snake' | 
 export type CosmeticSlot = 'head' | 'face' | 'skin'
 export type CosmeticId =
   'party-hat' | 'top-hat' | 'crown' | 'sunglasses' | 'mustache' | 'golden-pawn'
+export type HatId = Extract<CosmeticId, 'party-hat' | 'top-hat' | 'crown'>
+export type PawnId =
+  'oliebol' | 'champagne' | 'rocket' | 'clock' | 'snowman' | 'bauble' | 'gingerbread' | 'stocking'
 // Candidate functional items (NICE, Phase 6).
 export type ItemId = string
 
@@ -72,6 +75,19 @@ export interface GameConfig<S extends string = string> {
   }
   wheelSegments: Record<S, WheelSegmentDef>
   shop: { cosmetics: CosmeticDef[]; items: ItemDef[] }
+  // Durations in milliseconds.
+  animation: {
+    // One hop of a pawn from tile to tile (also per ladder rung).
+    stepMs: number
+    // Sliding down a snake.
+    slideMs: number
+    // Pause after a pawn arrives, before the tile action starts.
+    landingDelayMs: number
+    // Team draw: first hop of the spotlight over the teams (it slows down from there).
+    drawHopMs: number
+    // Team draw: time for a player card to fly to its team.
+    drawSettleMs: number
+  }
 }
 
 export function defineConfig<S extends string>(config: GameConfig<S>): GameConfig<S> {

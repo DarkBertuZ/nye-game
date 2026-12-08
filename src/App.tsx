@@ -1,5 +1,6 @@
 import styles from './App.module.css'
 import { Board } from './components/Board'
+import { Celebration } from './components/Celebration'
 import { FullscreenButton } from './components/FullscreenButton'
 import { LanguageSelect } from './components/LanguageSelect'
 import { QuestionCard } from './components/QuestionCard'
@@ -23,6 +24,7 @@ export default function App() {
     startGame,
     roll,
     finishRoll,
+    completeMove,
     answer,
     applyWheelSegment,
     endTurn,
@@ -54,7 +56,13 @@ export default function App() {
 
       {phase === 'playing' && currentTeam && (
         <main className={styles.game}>
-          <Board board={board} teams={teams} />
+          <Board
+            board={board}
+            teams={teams}
+            currentTeamId={currentTeam.id}
+            move={turn.step === 'moving' ? turn.move : undefined}
+            onMoveEnd={() => completeMove()}
+          />
           <aside className={styles.sidebar}>
             <TeamPanel teams={teams} currentTeamId={currentTeam.id} />
             <p className={styles.turn} style={{ color: currentTeam.color }}>
@@ -95,6 +103,7 @@ export default function App() {
 
       {phase === 'finished' && (
         <main className={styles.center}>
+          <Celebration />
           <h2 className={styles.headline}>
             {t('app.wins', { name: teams.find((team) => team.position === LAST_TILE)?.name ?? '' })}
           </h2>

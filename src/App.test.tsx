@@ -8,6 +8,7 @@ const teamSetup = (count: number) => ({
   teams: ['Rood', 'Blauw', 'Groen'].slice(0, count).map((name, i) => ({
     name,
     color: ['#e63946', '#4cc9f0', '#80ed99'][i],
+    pawn: (['snowman', 'rocket', 'clock'] as const)[i],
     players: [`Speler ${i + 1}`],
   })),
 })

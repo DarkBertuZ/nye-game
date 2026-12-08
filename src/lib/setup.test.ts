@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import {
+  dealOrder,
   defaultTeamCount,
   distributePlayers,
+  drawTimeline,
+  MAX_TEAMS,
   maxTeamCount,
   rotateToStarter,
-  MAX_TEAMS,
 } from './setup'
 
 const names = (n: number) => Array.from({ length: n }, (_, i) => `P${i + 1}`)
@@ -63,5 +65,43 @@ describe('rotateToStarter', () => {
   it('puts the starter first and keeps the order', () => {
     expect(rotateToStarter(['a', 'b', 'c', 'd'], 2)).toEqual(['c', 'd', 'a', 'b'])
     expect(rotateToStarter(['a', 'b', 'c'], 0)).toEqual(['a', 'b', 'c'])
+  })
+})
+
+describe('dealOrder', () => {
+  it('reveals every player exactly once with their team', () => {
+    const groups = [['Anna', 'Bas'], ['Cor'], ['Dirk', 'Eva']]
+    const order = dealOrder(groups, () => 0.5)
+    expect(order).toHaveLength(5)
+    for (const { player, team } of order) expect(groups[team]).toContain(player)
+    expect(order.map(({ player }) => player).sort()).toEqual(groups.flat().sort())
+  })
+})
+
+describe('drawTimeline', () => {
+  const order = [
+    { player: 'Anna', team: 2 },
+    { player: 'Bas', team: 0 },
+  ]
+  const frames = drawTimeline(order, 3, { hopMs: 50, settleMs: 400 })
+
+  it('runs forward in time and ends with everyone placed and no spotlight', () => {
+    for (let i = 1; i < frames.length; i++) {
+      expect(frames[i].at).toBeGreaterThanOrEqual(frames[i - 1].at)
+    }
+    expect(frames.at(-1)).toMatchObject({ dealt: 2, highlight: null })
+  })
+
+  it('stops the spotlight on the team before placing the player', () => {
+    const placeAnna = frames.findIndex((frame) => frame.dealt === 1)
+    expect(frames[placeAnna - 1]).toMatchObject({ dealt: 0, highlight: 2 })
+    expect(frames[placeAnna].highlight).toBe(2)
+    const placeBas = frames.findIndex((frame) => frame.dealt === 2)
+    expect(frames[placeBas - 1]).toMatchObject({ dealt: 1, highlight: 0 })
+  })
+
+  it('hops over every team at least once per player', () => {
+    const annaHops = frames.filter((frame) => frame.dealt === 0).map((frame) => frame.highlight)
+    expect(new Set(annaHops)).toEqual(new Set([0, 1, 2]))
   })
 })

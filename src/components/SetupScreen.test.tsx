@@ -1,5 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { act, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useGameStore } from '../store/gameStore'
 import { SetupScreen } from './SetupScreen'
 
@@ -29,6 +29,10 @@ const addPlayer = (name: string) => {
 describe('SetupScreen', () => {
   beforeEach(() => {
     useGameStore.getState().setLanguage('nl')
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
   })
 
   it('needs at least two players', () => {
@@ -65,6 +69,11 @@ describe('SetupScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: '3' }))
     fireEvent.click(screen.getByRole('button', { name: 'Volgende' }))
 
+    // The draw runs; it can be skipped.
+    expect(screen.getByRole('textbox', { name: 'Naam van team 1' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Volgende' })).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Overslaan' }))
+
     // Team names are prefilled with the colour names and can be edited.
     expect(screen.getByRole('textbox', { name: 'Naam van team 1' })).toHaveValue('Rood')
     expect(screen.getByRole('textbox', { name: 'Naam van team 3' })).toHaveValue('Groen')
@@ -72,6 +81,21 @@ describe('SetupScreen', () => {
       target: { value: 'De Vrienden' },
     })
     fireEvent.click(screen.getByRole('button', { name: 'Opnieuw husselen' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Overslaan' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Volgende' }))
+
+    // Teams pick a pawn in team order; a taken pawn cannot be picked again.
+    expect(screen.getByText('Team Rood, kies je pion')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Volgende' })).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Oliebol' }))
+    expect(screen.getByRole('button', { name: 'Oliebol' })).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Sneeuwpop' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Ongedaan maken' }))
+    expect(screen.getByText('Team Blauw, kies je pion')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Kerstbal' }))
+    expect(screen.getByText('Team De Vrienden, kies je pion')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Vuurpijl' }))
+    expect(screen.getByText('Iedereen heeft een pion!')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Volgende' }))
 
     expect(screen.getByRole('button', { name: 'Start het spel' })).toBeDisabled()
@@ -92,6 +116,11 @@ describe('SetupScreen', () => {
       '#80ed99',
       '#e63946',
     ])
+    expect(teams.map((team: { pawn: string }) => team.pawn)).toEqual([
+      'bauble',
+      'rocket',
+      'oliebol',
+    ])
     const sizes = teams.map((team: { players: string[] }) => team.players.length)
     expect(sizes.sort()).toEqual([1, 1, 2])
     expect(teams.flatMap((team: { players: string[] }) => team.players).sort()).toEqual([
@@ -100,6 +129,23 @@ describe('SetupScreen', () => {
       'Cor',
       'Dirk',
     ])
+  })
+
+  it('reveals the teams by itself and does not replay the draw when coming back', () => {
+    vi.useFakeTimers()
+    render(<SetupScreen onStart={vi.fn()} />)
+    ;['Anna', 'Bas', 'Cor'].forEach(addPlayer)
+    fireEvent.click(screen.getByRole('button', { name: 'Volgende' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Volgende' }))
+    expect(screen.getByRole('button', { name: 'Overslaan' })).toBeInTheDocument()
+
+    act(() => vi.advanceTimersByTime(60_000))
+    expect(screen.queryByRole('button', { name: 'Overslaan' })).not.toBeInTheDocument()
+    expect(screen.getByRole('textbox', { name: 'Naam van team 1' })).toBeEnabled()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Volgende' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Terug' }))
+    expect(screen.getByRole('button', { name: 'Opnieuw husselen' })).toBeInTheDocument()
   })
 
   it('translates the screen', () => {
