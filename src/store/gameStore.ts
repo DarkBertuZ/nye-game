@@ -7,13 +7,13 @@ import { questions } from '../data/questions'
 import { DEFAULT_LOCALE, type Locale, type MessageKey } from '../i18n'
 import { generateBoard } from '../lib/board'
 import {
-    applyWheelEffect,
-    pickQuestion,
-    resolveLanding,
-    rollDie,
-    walkPath,
-    wheelEntries,
-    type WheelKind,
+  applyWheelEffect,
+  pickQuestion,
+  resolveLanding,
+  rollDie,
+  walkPath,
+  wheelEntries,
+  type WheelKind,
 } from '../lib/turn'
 
 export interface Team {

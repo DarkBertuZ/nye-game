@@ -4,15 +4,15 @@ import type { PawnId } from '../config/types'
 import { PAWN_IDS } from '../data/pawns'
 import { useT } from '../i18n/useT'
 import {
-    MIN_PLAYERS,
-    MIN_TEAMS,
-    TEAM_PRESETS,
-    dealOrder,
-    defaultTeamCount,
-    distributePlayers,
-    maxTeamCount,
-    rotateToStarter,
-    type DealtPlayer,
+  MIN_PLAYERS,
+  MIN_TEAMS,
+  TEAM_PRESETS,
+  dealOrder,
+  defaultTeamCount,
+  distributePlayers,
+  maxTeamCount,
+  rotateToStarter,
+  type DealtPlayer,
 } from '../lib/setup'
 import type { GameSetup } from '../store/gameStore'
 import { PawnIcon } from './Pawn'

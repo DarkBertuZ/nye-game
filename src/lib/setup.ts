@@ -1,5 +1,5 @@
-import type { MessageKey } from '../i18n';
-import { shuffle } from './random';
+import type { MessageKey } from '../i18n'
+import { shuffle } from './random'
 
 export const TEAM_PRESETS: { colorKey: MessageKey; color: string }[] = [
   { colorKey: 'color.red', color: '#e63946' },

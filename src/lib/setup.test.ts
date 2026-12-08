@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import {
-    dealOrder,
-    defaultTeamCount,
-    distributePlayers,
-    drawTimeline,
-    MAX_TEAMS,
-    maxTeamCount,
-    rotateToStarter,
+  dealOrder,
+  defaultTeamCount,
+  distributePlayers,
+  drawTimeline,
+  MAX_TEAMS,
+  maxTeamCount,
+  rotateToStarter,
 } from './setup'
 
 const names = (n: number) => Array.from({ length: n }, (_, i) => `P${i + 1}`)

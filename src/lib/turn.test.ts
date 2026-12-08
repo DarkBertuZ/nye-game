@@ -3,14 +3,14 @@ import { gameConfig } from '../config/game.config'
 import type { Tile } from '../config/types'
 import type { Question } from '../data/questions'
 import {
-    applyWheelEffect,
-    movePosition,
-    pickQuestion,
-    resolveLanding,
-    rollDie,
-    segmentLabel,
-    walkPath,
-    wheelEntries,
+  applyWheelEffect,
+  movePosition,
+  pickQuestion,
+  resolveLanding,
+  rollDie,
+  segmentLabel,
+  walkPath,
+  wheelEntries,
 } from './turn'
 
 describe('movePosition', () => {
