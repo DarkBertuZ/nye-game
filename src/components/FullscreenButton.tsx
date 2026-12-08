@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import { useT } from '../i18n/useT'
 
 export function FullscreenButton() {
+  const t = useT()
   const [isFullscreen, setIsFullscreen] = useState(() => document.fullscreenElement !== null)
 
   useEffect(() => {
@@ -16,7 +18,7 @@ export function FullscreenButton() {
 
   return (
     <button className="btn secondary" onClick={toggle}>
-      {isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+      {isFullscreen ? t('fullscreen.exit') : t('fullscreen.enter')}
     </button>
   )
 }

@@ -60,6 +60,7 @@ Taal-dropdown staat op elk scherm in de header.
 - **Overige vakjes**: bij spelstart verdeeld volgens gewichten met een "shuffle bag" (aantallen exact proportioneel aan de gewichten, daarna geschud) zodat elke categorie gegarandeerd voorkomt. De indeling wordt opgeslagen in de state, zodat een refresh hetzelfde bord geeft.
 - Elk vakjestype heeft een eigen kleur + icoon; legenda naast het bord.
 - Later eventueel (NICE): regels als "niet twee dezelfde naast elkaar", of een vaste seed.
+- Het geheel moet in kerst/winter sfeer gemaakt worden. Denk aan de te gebruiken kleuren, achtergrond, kleine effecten etc...
 
 Vakjestypes:
 

@@ -1,4 +1,6 @@
 import type { CSSProperties } from 'react'
+import { gameConfig } from '../config/game.config'
+import { useT } from '../i18n/useT'
 import type { Team } from '../store/gameStore'
 import styles from './TeamPanel.module.css'
 
@@ -8,6 +10,7 @@ interface TeamPanelProps {
 }
 
 export function TeamPanel({ teams, currentTeamId }: TeamPanelProps) {
+  const t = useT()
   return (
     <ul className={styles.list}>
       {teams.map((team) => (
@@ -16,10 +19,20 @@ export function TeamPanel({ teams, currentTeamId }: TeamPanelProps) {
           className={team.id === currentTeamId ? `${styles.team} ${styles.active}` : styles.team}
           style={{ '--team-color': team.color } as CSSProperties}
         >
-          <span className={styles.name}>{team.name}</span>
-          <span className={styles.stats}>
-            Tile {team.position} · {team.score} pts
-          </span>
+          <div className={styles.header}>
+            <span className={styles.name}>{team.name}</span>
+            <span className={styles.stats}>
+              {t('team.stats', {
+                position: team.position,
+                money: `${gameConfig.economy.currencySymbol}${team.money}`,
+              })}
+            </span>
+          </div>
+          {team.players.length > 0 && (
+            <span className={styles.players}>
+              {t('team.players', { players: team.players.join(', ') })}
+            </span>
+          )}
         </li>
       ))}
     </ul>

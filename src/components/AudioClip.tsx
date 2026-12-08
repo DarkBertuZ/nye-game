@@ -1,5 +1,6 @@
 import { Howl } from 'howler'
 import { useEffect, useRef, useState } from 'react'
+import { useT } from '../i18n/useT'
 
 interface AudioClipProps {
   file: string
@@ -10,6 +11,7 @@ interface AudioClipProps {
 type Status = 'loading' | 'ready' | 'playing' | 'error'
 
 export function AudioClip({ file, start, duration }: AudioClipProps) {
+  const t = useT()
   const [status, setStatus] = useState<Status>('loading')
   const sound = useRef<Howl | null>(null)
 
@@ -30,7 +32,7 @@ export function AudioClip({ file, start, duration }: AudioClipProps) {
   }, [file, start, duration])
 
   if (status === 'error') {
-    return <p className="muted">Audio file "{file}" not found in public/audio/</p>
+    return <p className="muted">{t('audio.notFound', { file })}</p>
   }
 
   const toggle = () => {
@@ -40,7 +42,7 @@ export function AudioClip({ file, start, duration }: AudioClipProps) {
 
   return (
     <button className="btn secondary large" disabled={status === 'loading'} onClick={toggle}>
-      {status === 'playing' ? '■ Stop' : '▶ Play fragment'}
+      {status === 'playing' ? t('audio.stop') : t('audio.play')}
     </button>
   )
 }

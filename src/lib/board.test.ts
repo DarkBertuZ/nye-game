@@ -1,0 +1,99 @@
+import { describe, expect, it } from 'vitest'
+import { gameConfig } from '../config/game.config'
+import type { GameConfig, TileType } from '../config/types'
+import { generateBoard, shuffle, tileCounts } from './board'
+
+// Deterministic rng (mulberry32).
+function seeded(seed: number) {
+  let state = seed
+  return () => {
+    state = (state + 0x6d2b79f5) | 0
+    let t = Math.imul(state ^ (state >>> 15), 1 | state)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+const countTypes = (types: TileType[]) =>
+  types.reduce<Partial<Record<TileType, number>>>((acc, type) => {
+    acc[type] = (acc[type] ?? 0) + 1
+    return acc
+  }, {})
+
+describe('tileCounts', () => {
+  it('adds up to the slots and follows the weights', () => {
+    const counts = Object.fromEntries(tileCounts(gameConfig.weights.tiles, 40))
+    expect(Object.values(counts).reduce((a, b) => a + b, 0)).toBe(40)
+    // 40 slots * weights 2,2,2,2,3,2,1.5 / 14.5
+    expect(counts['trivia-sport']).toBe(6)
+    expect(counts.music).toBe(8)
+    expect(counts.money).toBe(4)
+  })
+
+  it('gives every type with weight > 0 at least one tile and skips weight 0', () => {
+    const counts = Object.fromEntries(tileCounts({ music: 100, logo: 0.1, money: 0 }, 10))
+    expect(counts).toEqual({ music: 9, logo: 1 })
+  })
+})
+
+describe('shuffle', () => {
+  it('keeps the same items without mutating the input', () => {
+    const input = [1, 2, 3, 4, 5]
+    const result = shuffle(input, seeded(1))
+    expect([...result].sort()).toEqual(input)
+    expect(input).toEqual([1, 2, 3, 4, 5])
+  })
+})
+
+describe('generateBoard', () => {
+  const board = generateBoard(gameConfig, seeded(42))
+
+  it('has the configured number of tiles with start and finish at the ends', () => {
+    expect(board).toHaveLength(gameConfig.board.tileCount)
+    expect(board[0].type).toBe('start')
+    expect(board[board.length - 1].type).toBe('finish')
+    expect(board.map((tile) => tile.index)).toEqual(board.map((_, i) => i))
+  })
+
+  it('places snakes and ladders at the configured positions', () => {
+    for (const { from, to } of gameConfig.board.snakesAndLadders) {
+      expect(board[from]).toEqual({ index: from, type: to > from ? 'ladder' : 'snake', target: to })
+    }
+    expect(board.filter((tile) => tile.type === 'ladder')).toHaveLength(4)
+    expect(board.filter((tile) => tile.type === 'snake')).toHaveLength(4)
+  })
+
+  it('distributes the other tiles by weight with every category present', () => {
+    const counts = countTypes(board.map((tile) => tile.type))
+    expect(counts.start).toBe(1)
+    expect(counts.finish).toBe(1)
+    for (const type of Object.keys(gameConfig.weights.tiles) as TileType[]) {
+      expect(counts[type]).toBeGreaterThanOrEqual(1)
+    }
+    const weighted = Object.keys(gameConfig.weights.tiles) as TileType[]
+    expect(weighted.reduce((sum, type) => sum + (counts[type] ?? 0), 0)).toBe(40)
+  })
+
+  it('is deterministic for a seeded rng and differs between seeds', () => {
+    expect(generateBoard(gameConfig, seeded(42))).toEqual(board)
+    expect(generateBoard(gameConfig, seeded(43))).not.toEqual(board)
+  })
+
+  it('respects a custom config', () => {
+    const config: GameConfig = {
+      ...gameConfig,
+      board: { tileCount: 10, columns: 5, rows: 2, snakesAndLadders: [{ from: 3, to: 6 }] },
+      weights: { ...gameConfig.weights, tiles: { music: 1, logo: 1 } },
+    }
+    const small = generateBoard(config, seeded(1))
+    expect(small).toHaveLength(10)
+    expect(small[3]).toEqual({ index: 3, type: 'ladder', target: 6 })
+    expect(countTypes(small.map((tile) => tile.type))).toEqual({
+      start: 1,
+      finish: 1,
+      ladder: 1,
+      music: 4,
+      logo: 3,
+    })
+  })
+})

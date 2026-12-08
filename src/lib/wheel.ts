@@ -2,12 +2,52 @@ const FULL_TURNS = 5
 
 const mod = (n: number, m: number) => ((n % m) + m) % m
 
+export interface Arc {
+  start: number
+  end: number
+}
+
 // Angles are in degrees, clockwise from 12 o'clock where the pointer sits.
-export function spinTarget(currentRotation: number, index: number, count: number): number {
-  const segment = 360 / count
-  const landing = mod(-(index + 0.5) * segment, 360)
+// A segment's arc is proportional to its weight.
+export function segmentArcs(weights: number[]): Arc[] {
+  const total = weights.reduce((sum, weight) => sum + weight, 0)
+  let start = 0
+  return weights.map((weight) => {
+    const end = start + (weight / total) * 360
+    const arc = { start, end }
+    start = end
+    return arc
+  })
+}
+
+// Weighted random pick; segments with weight <= 0 are never picked.
+export function pickSegment(weights: number[], rng: () => number = Math.random): number {
+  const total = weights.reduce((sum, weight) => sum + Math.max(weight, 0), 0)
+  let threshold = rng() * total
+  let last = -1
+  for (let i = 0; i < weights.length; i++) {
+    if (weights[i] <= 0) continue
+    last = i
+    threshold -= weights[i]
+    if (threshold < 0) return i
+  }
+  return last
+}
+
+// Rotation that brings the middle of segment `index` under the pointer.
+export function spinTarget(currentRotation: number, weights: number[], index: number): number {
+  const { start, end } = segmentArcs(weights)[index]
+  const landing = mod(-(start + end) / 2, 360)
   const delta = mod(landing - currentRotation, 360)
   return currentRotation + FULL_TURNS * 360 + delta
+}
+
+// Index of the segment under the pointer for a given wheel rotation.
+export function segmentAt(weights: number[], rotation: number): number {
+  const pointer = mod(-rotation, 360)
+  const arcs = segmentArcs(weights)
+  const index = arcs.findIndex(({ start, end }) => pointer >= start && pointer < end)
+  return index === -1 ? arcs.length - 1 : index
 }
 
 function point(angle: number, radius: number): string {
@@ -15,8 +55,7 @@ function point(angle: number, radius: number): string {
   return `${(radius * Math.sin(rad)).toFixed(3)} ${(-radius * Math.cos(rad)).toFixed(3)}`
 }
 
-export function segmentPath(index: number, count: number, radius: number): string {
-  const segment = 360 / count
-  const largeArc = segment > 180 ? 1 : 0
-  return `M0 0 L${point(index * segment, radius)} A${radius} ${radius} 0 ${largeArc} 1 ${point((index + 1) * segment, radius)} Z`
+export function segmentPath({ start, end }: Arc, radius: number): string {
+  const largeArc = end - start > 180 ? 1 : 0
+  return `M0 0 L${point(start, radius)} A${radius} ${radius} 0 ${largeArc} 1 ${point(end, radius)} Z`
 }

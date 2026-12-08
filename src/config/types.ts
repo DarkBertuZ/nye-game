@@ -1,0 +1,79 @@
+export type TileType =
+  | 'start'
+  | 'finish'
+  | 'trivia-sport'
+  | 'trivia-entertainment'
+  | 'trivia-food'
+  | 'trivia-world'
+  | 'music'
+  | 'logo'
+  | 'money'
+  | 'snake'
+  | 'ladder'
+
+// `target` is the destination of a snake or ladder.
+export interface Tile {
+  index: number
+  type: TileType
+  target?: number
+}
+
+// Tile types that are drawn from the shuffle bag (the others are placed explicitly).
+export type WeightedTileType = Exclude<TileType, 'start' | 'finish' | 'snake' | 'ladder'>
+
+export type CosmeticSlot = 'head' | 'face' | 'skin'
+export type CosmeticId =
+  'party-hat' | 'top-hat' | 'crown' | 'sunglasses' | 'mustache' | 'golden-pawn'
+// Candidate functional items (NICE, Phase 6).
+export type ItemId = string
+
+export type WheelSegmentDef =
+  | { type: 'move'; steps: number }
+  | { type: 'money'; amount: number }
+  | { type: 'bankrupt' }
+  | { type: 'nothing' }
+  | { type: 'steal-player' }
+  | { type: 'lose-player' }
+
+export interface SnakeOrLadder {
+  from: number
+  to: number
+}
+
+export interface CosmeticDef {
+  id: CosmeticId
+  slot: CosmeticSlot
+  price: number
+}
+
+export interface ItemDef {
+  id: ItemId
+  price: number
+}
+
+/**
+ * `S` is the union of wheel segment ids. Every key in the wheel weights must be one
+ * of them (`NoInfer` stops TypeScript from widening `S` to accept unknown keys).
+ */
+export interface GameConfig<S extends string = string> {
+  board: {
+    tileCount: number
+    columns: number
+    rows: number
+    snakesAndLadders: SnakeOrLadder[]
+  }
+  die: { min: number; max: number }
+  economy: { currencySymbol: string; startMoney: number; moneyTileReward: number }
+  // The only place where probabilities live; 0 = off.
+  weights: {
+    tiles: Partial<Record<WeightedTileType, number>>
+    positiveWheel: Partial<Record<NoInfer<S>, number>>
+    negativeWheel: Partial<Record<NoInfer<S>, number>>
+  }
+  wheelSegments: Record<S, WheelSegmentDef>
+  shop: { cosmetics: CosmeticDef[]; items: ItemDef[] }
+}
+
+export function defineConfig<S extends string>(config: GameConfig<S>): GameConfig<S> {
+  return config
+}
