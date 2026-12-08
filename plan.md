@@ -5,38 +5,38 @@
 
 ## 1. Genomen beslissingen
 
-| Onderwerp | Beslissing |
-| --- | --- |
-| Speelduur | ~1 uur |
-| Spelers | 7 spelers: 2 teams van 2 + 1 team van 3 (generiek: N spelers, N teams) |
-| Individuele spelers | Alleen teams tellen; namen zijn puur weergave |
-| Beweging | Dobbelsteen 1–6 voor lopen; wheels alleen voor beloning/straf na een vraag |
-| Bordlengte | 50 vakjes, instelbaar in config |
-| Winnen | Eerste team dat het laatste vakje bereikt of passeert (ook via wheel) |
-| Kettingreacties | Verplaatsingen door wheel/slang/ladder triggeren **geen** nieuw vakje |
-| Vooruit/achteruit-vakjes | Vaste slangen & ladders op het bord (vast doel per vakje) |
-| Vakjesverdeling | Instelbare gewichten in configbestand |
-| Teamgenoot verliezen | Negatief wheel: verlies speler → gaat naar een willekeurig kleiner team. Positief wheel: steel speler van het grootste team |
-| Geld | MUST. Valuta: **gulden** (ƒ). Startkapitaal + geldvakje + wheel. Nooit onder 0 |
-| Shop | MUST, tijdens eigen beurt wanneer geen vraag/wheel/animatie open is. **MVP = cosmetics voor de pion**; consumables/permanente items zijn NICE, keuze in Fase 6 |
-| Items gebruiken | Vóór het dobbelen (uitzonderingen: re-roll, joker, passieve items) — alleen relevant als consumables erin komen |
-| Wheel-segmenten | Instelbaar gewicht per segment (dunne/dikke taartpunten) |
-| Gewichten | Alle gewichten (vakjes + beide wheels) op één plek: `weights` in `game.config.ts` |
-| Timer | Geen |
-| Startspeler | Random via wheel met teamnamen |
-| Invoer | Toetsenbord beschikbaar bij setup, verder zoveel mogelijk muis-only |
-| Taal UI | Dropdown: NL, EN, Dialect. Dialectbestand schrijft de gebruiker later (fallback NL) |
-| Taal vragen | Engels (gratis API's zijn Engelstalig) |
-| Teamnamen | Zelf in te voeren, vooraf ingevuld met kleurnaam |
-| Trivia-moeilijkheid | Start met easy + medium; definitief na bekijken van een preview-sample |
-| Re-roll | Meerdere per beurt toegestaan zolang je ze bezit |
-| PreRoll-items (Wissel) | Strikt alleen vóór het dobbelen |
-| Trivia-bron | [The Trivia API](https://the-trivia-api.com/) (gratis non-commercieel, geen key) |
-| Logo-bron | [Simple Icons](https://simpleicons.org/) als basis (CC0, offline, symbool i.p.v. woordmerk waar mogelijk). Geen open database met weggehaalde merknaam gevonden → woordmerken uitfilteren (zie §2.9) |
-| Muziekbron | Eigen MP3's + script dat automatisch begin/midden/eind 15s knipt (ffmpeg) |
-| Muziekvarianten | Eerste 15s, middelste 15s, laatste 15s → raad artiest + titel. Eén grote pool, geen genres. Per nummer max. één fragment per spel |
-| Host-overridepaneel | NICE |
-| Bordindeling | Eenvoudigste oplossing eerst (zie §2.2) |
+| Onderwerp                | Beslissing                                                                                                                                                                                           |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Speelduur                | ~1 uur                                                                                                                                                                                               |
+| Spelers                  | 7 spelers: 2 teams van 2 + 1 team van 3 (generiek: N spelers, N teams)                                                                                                                               |
+| Individuele spelers      | Alleen teams tellen; namen zijn puur weergave                                                                                                                                                        |
+| Beweging                 | Dobbelsteen 1–6 voor lopen; wheels alleen voor beloning/straf na een vraag                                                                                                                           |
+| Bordlengte               | 50 vakjes, instelbaar in config                                                                                                                                                                      |
+| Winnen                   | Eerste team dat het laatste vakje bereikt of passeert (ook via wheel)                                                                                                                                |
+| Kettingreacties          | Verplaatsingen door wheel/slang/ladder triggeren **geen** nieuw vakje                                                                                                                                |
+| Vooruit/achteruit-vakjes | Vaste slangen & ladders op het bord (vast doel per vakje)                                                                                                                                            |
+| Vakjesverdeling          | Instelbare gewichten in configbestand                                                                                                                                                                |
+| Teamgenoot verliezen     | Negatief wheel: verlies speler → gaat naar een willekeurig kleiner team. Positief wheel: steel speler van het grootste team                                                                          |
+| Geld                     | MUST. Valuta: **gulden** (ƒ). Startkapitaal + geldvakje + wheel. Nooit onder 0                                                                                                                       |
+| Shop                     | MUST, tijdens eigen beurt wanneer geen vraag/wheel/animatie open is. **MVP = cosmetics voor de pion**; consumables/permanente items zijn NICE, keuze in Fase 6                                       |
+| Items gebruiken          | Vóór het dobbelen (uitzonderingen: re-roll, joker, passieve items) — alleen relevant als consumables erin komen                                                                                      |
+| Wheel-segmenten          | Instelbaar gewicht per segment (dunne/dikke taartpunten)                                                                                                                                             |
+| Gewichten                | Alle gewichten (vakjes + beide wheels) op één plek: `weights` in `game.config.ts`                                                                                                                    |
+| Timer                    | Geen                                                                                                                                                                                                 |
+| Startspeler              | Random via wheel met teamnamen                                                                                                                                                                       |
+| Invoer                   | Toetsenbord beschikbaar bij setup, verder zoveel mogelijk muis-only                                                                                                                                  |
+| Taal UI                  | Dropdown: NL, EN, Dialect. Dialectbestand schrijft de gebruiker later (fallback NL)                                                                                                                  |
+| Taal vragen              | Engels (gratis API's zijn Engelstalig)                                                                                                                                                               |
+| Teamnamen                | Zelf in te voeren, vooraf ingevuld met kleurnaam                                                                                                                                                     |
+| Trivia-moeilijkheid      | Start met easy + medium; definitief na bekijken van een preview-sample                                                                                                                               |
+| Re-roll                  | Meerdere per beurt toegestaan zolang je ze bezit                                                                                                                                                     |
+| PreRoll-items (Wissel)   | Strikt alleen vóór het dobbelen                                                                                                                                                                      |
+| Trivia-bron              | [The Trivia API](https://the-trivia-api.com/) (gratis non-commercieel, geen key)                                                                                                                     |
+| Logo-bron                | [Simple Icons](https://simpleicons.org/) als basis (CC0, offline, symbool i.p.v. woordmerk waar mogelijk). Geen open database met weggehaalde merknaam gevonden → woordmerken uitfilteren (zie §2.9) |
+| Muziekbron               | Eigen MP3's + script dat automatisch begin/midden/eind 15s knipt (ffmpeg)                                                                                                                            |
+| Muziekvarianten          | Eerste 15s, middelste 15s, laatste 15s → raad artiest + titel. Eén grote pool, geen genres. Per nummer max. één fragment per spel                                                                    |
+| Host-overridepaneel      | NICE                                                                                                                                                                                                 |
+| Bordindeling             | Eenvoudigste oplossing eerst (zie §2.2)                                                                                                                                                              |
 
 ## 2. Functioneel ontwerp
 
@@ -63,16 +63,16 @@ Taal-dropdown staat op elk scherm in de header.
 
 Vakjestypes:
 
-| Type | Gedrag | Standaardgewicht |
-| --- | --- | --- |
-| `trivia-sport` | Meerkeuzevraag (Sport & leisure) | 2 |
-| `trivia-entertainment` | Meerkeuzevraag (Film & TV) | 2 |
-| `trivia-food` | Meerkeuzevraag (Food & drink) | 2 |
-| `trivia-world` | Meerkeuzevraag (Science + Geography) | 2 |
-| `music` | Muziekfragment, reveal → goed/fout | 3 |
-| `logo` | Logo raden, reveal → goed/fout | 2 |
-| `money` | +ƒ1000, geen vraag | 1,5 |
-| `snake` / `ladder` | Vaste verplaatsing, geen vraag | expliciet (4 + 4) |
+| Type                   | Gedrag                               | Standaardgewicht  |
+| ---------------------- | ------------------------------------ | ----------------- |
+| `trivia-sport`         | Meerkeuzevraag (Sport & leisure)     | 2                 |
+| `trivia-entertainment` | Meerkeuzevraag (Film & TV)           | 2                 |
+| `trivia-food`          | Meerkeuzevraag (Food & drink)        | 2                 |
+| `trivia-world`         | Meerkeuzevraag (Science + Geography) | 2                 |
+| `music`                | Muziekfragment, reveal → goed/fout   | 3                 |
+| `logo`                 | Logo raden, reveal → goed/fout       | 2                 |
+| `money`                | +ƒ1000, geen vraag                   | 1,5               |
+| `snake` / `ladder`     | Vaste verplaatsing, geen vraag       | expliciet (4 + 4) |
 
 Bij 50 vakjes: 2 (start/finish) + 8 slangen/ladders + 40 verdeeld ≈ 22 trivia, 8 muziek, 6 logo, 4 geld.
 
@@ -114,11 +114,11 @@ Regels:
 
 ### 2.4 Vraagtypes (MUST)
 
-| Type | UI | Beoordeling |
-| --- | --- | --- |
-| Trivia | Vraag + 4 knoppen, team kiest | Automatisch; juiste antwoord wordt getoond |
-| Logo | Groot logo (SVG in merkkleur), knop "Toon antwoord" | Host klikt Goed/Fout |
-| Muziek | Autoplay fragment, knop "Herhaal", knop "Toon antwoord" (artiest – titel) | Host klikt Goed/Fout |
+| Type   | UI                                                                        | Beoordeling                                |
+| ------ | ------------------------------------------------------------------------- | ------------------------------------------ |
+| Trivia | Vraag + 4 knoppen, team kiest                                             | Automatisch; juiste antwoord wordt getoond |
+| Logo   | Groot logo (SVG in merkkleur), knop "Toon antwoord"                       | Host klikt Goed/Fout                       |
+| Muziek | Autoplay fragment, knop "Herhaal", knop "Toon antwoord" (artiest – titel) | Host klikt Goed/Fout                       |
 
 Op elke vraag:
 
@@ -132,30 +132,30 @@ Segmenten hebben een gewicht (= grootte van de taartpunt = kans). Segmenten die 
 
 **Positief wheel**
 
-| Segment | Effect | Gewicht |
-| --- | --- | --- |
-| +1 | 1 vooruit | 2 |
-| +2 | 2 vooruit | 2 |
-| +3 | 3 vooruit | 2 |
-| +10 | 10 vooruit | 0,5 |
-| −1 | 1 achteruit | 1 |
-| +ƒ1000 | geld | 1,5 |
-| Niks | — | 1 |
-| Steel teamgenoot | random speler van het grootste team naar jouw team | 1 |
+| Segment          | Effect                                             | Gewicht |
+| ---------------- | -------------------------------------------------- | ------- |
+| +1               | 1 vooruit                                          | 2       |
+| +2               | 2 vooruit                                          | 2       |
+| +3               | 3 vooruit                                          | 2       |
+| +10              | 10 vooruit                                         | 0,5     |
+| −1               | 1 achteruit                                        | 1       |
+| +ƒ1000           | geld                                               | 1,5     |
+| Niks             | —                                                  | 1       |
+| Steel teamgenoot | random speler van het grootste team naar jouw team | 1       |
 
 **Negatief wheel**
 
-| Segment | Effect | Gewicht |
-| --- | --- | --- |
-| −1 | 1 achteruit | 2 |
-| −2 | 2 achteruit | 2 |
-| −3 | 3 achteruit | 1,5 |
-| +1 | 1 vooruit | 1 |
-| +ƒ500 | geld | 1 |
-| −ƒ1000 | geld (min. ƒ0) | 1 |
-| Bankroet | geld → ƒ0 | 0,5 |
-| Niks | — | 1 |
-| Verlies teamgenoot | random speler van jouw team naar een random kleiner team | 1 |
+| Segment            | Effect                                                   | Gewicht |
+| ------------------ | -------------------------------------------------------- | ------- |
+| −1                 | 1 achteruit                                              | 2       |
+| −2                 | 2 achteruit                                              | 2       |
+| −3                 | 3 achteruit                                              | 1,5     |
+| +1                 | 1 vooruit                                                | 1       |
+| +ƒ500              | geld                                                     | 1       |
+| −ƒ1000             | geld (min. ƒ0)                                           | 1       |
+| Bankroet           | geld → ƒ0                                                | 0,5     |
+| Niks               | —                                                        | 1       |
+| Verlies teamgenoot | random speler van jouw team naar een random kleiner team | 1       |
 
 Verwachte netto-verplaatsing per beurt ≈ 3,5 (dobbel) + ~0,4 (wheels bij 60% goed) ≈ 3,9 → ~13 beurten per team om 50 vakjes te halen → met 3 teams ~40 beurten ≈ 1 uur bij ~1,5 min/beurt.
 
@@ -181,14 +181,14 @@ Geschat inkomen per team per spel ≈ ƒ2000–2500 → prijzen hierop afgestemd
 
 **MVP: cosmetics voor de pion (MUST)** — voorlopige lijst, definitief in Fase 6.
 
-| Item | Slot | Prijs |
-| --- | --- | --- |
-| Feesthoed | Hoofd | ƒ300 |
-| Hoge hoed | Hoofd | ƒ500 |
-| Kroon | Hoofd | ƒ1000 |
-| Zonnebril | Gezicht | ƒ300 |
-| Snor | Gezicht | ƒ300 |
-| Gouden pion | Skin | ƒ2000 |
+| Item        | Slot    | Prijs |
+| ----------- | ------- | ----- |
+| Feesthoed   | Hoofd   | ƒ300  |
+| Hoge hoed   | Hoofd   | ƒ500  |
+| Kroon       | Hoofd   | ƒ1000 |
+| Zonnebril   | Gezicht | ƒ300  |
+| Snor        | Gezicht | ƒ300  |
+| Gouden pion | Skin    | ƒ2000 |
 
 - Puur cosmetisch, geen invloed op het spel.
 - Gekocht = in bezit van het team; per slot één actief, wisselbaar in de shop.
@@ -196,16 +196,16 @@ Geschat inkomen per team per spel ≈ ƒ2000–2500 → prijzen hierop afgestemd
 
 **Kandidaat-items (NICE)** — nog niet zeker welke erin komen; keuze, prijzen en implementatie in Fase 6.
 
-| Item | Soort | Wanneer | Effect | Prijs |
-| --- | --- | --- | --- | --- |
-| Re-roll | Consumable | Rolled | Gooi opnieuw na het zien van de worp | ƒ400 |
-| Wissel | Consumable | PreRoll | Wissel positie met een random ander team | ƒ1000 |
-| Schild | Consumable | Passief | Bij fout antwoord wordt het negatieve wheel overgeslagen | ƒ600 |
-| Joker | Consumable | Question | Vraag overslaan, telt als goed → positief wheel | ƒ700 |
-| Slangenverzekering | Consumable | Passief | Volgende slang heeft geen effect | ƒ500 |
-| Dobbel +1 | Permanent, max 1× | Passief | Dobbelsteen wordt 2–7 | ƒ2500 |
-| 50/50-light | Permanent, max 1× | Passief | Bij trivia is 1 fout antwoord vooraf weggestreept | ƒ1500 |
-| Bordthema | Cosmetic | Eigen beurt | Bord in ander kleurenthema tijdens jouw beurt | ƒ500 |
+| Item               | Soort             | Wanneer     | Effect                                                   | Prijs |
+| ------------------ | ----------------- | ----------- | -------------------------------------------------------- | ----- |
+| Re-roll            | Consumable        | Rolled      | Gooi opnieuw na het zien van de worp                     | ƒ400  |
+| Wissel             | Consumable        | PreRoll     | Wissel positie met een random ander team                 | ƒ1000 |
+| Schild             | Consumable        | Passief     | Bij fout antwoord wordt het negatieve wheel overgeslagen | ƒ600  |
+| Joker              | Consumable        | Question    | Vraag overslaan, telt als goed → positief wheel          | ƒ700  |
+| Slangenverzekering | Consumable        | Passief     | Volgende slang heeft geen effect                         | ƒ500  |
+| Dobbel +1          | Permanent, max 1× | Passief     | Dobbelsteen wordt 2–7                                    | ƒ2500 |
+| 50/50-light        | Permanent, max 1× | Passief     | Bij trivia is 1 fout antwoord vooraf weggestreept        | ƒ1500 |
+| Bordthema          | Cosmetic          | Eigen beurt | Bord in ander kleurenthema tijdens jouw beurt            | ƒ500  |
 
 Passieve consumables worden automatisch verbruikt, met een duidelijke melding ("Schild gebruikt!").
 Komen er functionele items bij, dan speelt de vraag uit de spec (kopen spelers dan nog cosmetics?) opnieuw → meenemen in Fase 6.
@@ -232,12 +232,12 @@ Komen er functionele items bij, dan speelt de vraag uit de spec (kopen spelers d
 
 Onderzoek: bestaat er een logo-database waaruit de merknaam al is verwijderd?
 
-| Bron | Naam verwijderd? | Gebruik | Oordeel |
-| --- | --- | --- | --- |
-| Logo-quizgames (Logos Quiz e.d.) | Ja, handmatig bewerkt | Proprietary; geen open dataset. GitHub-repo's met "logo quiz" zijn kleine hobbyprojecten zonder bruikbare set | Niet bruikbaar |
-| Simple Icons | Grotendeels: richtlijn is "isoleer het icoon van tekst"; merken zonder los symbool staan er als woordmerk in | CC0-data, npm, volledig offline, monochroom pad + merkkleur | **Basis** |
-| Brandfetch Brand API | Ja: aparte `symbol`-variant + tags `wordmark` / `symbol` / `combination` | API-key nodig; logo-afbeeldingen moeten gehotlinkt worden (niet opslaan) → internet nodig tijdens het spel | Hooguit hulpmiddel bij cureren |
-| SVGL | Aparte `route` (icoon) en `wordmark` | Gratis API, maar vooral tech/software-merken | Te weinig consumentenmerken |
+| Bron                             | Naam verwijderd?                                                                                             | Gebruik                                                                                                       | Oordeel                        |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Logo-quizgames (Logos Quiz e.d.) | Ja, handmatig bewerkt                                                                                        | Proprietary; geen open dataset. GitHub-repo's met "logo quiz" zijn kleine hobbyprojecten zonder bruikbare set | Niet bruikbaar                 |
+| Simple Icons                     | Grotendeels: richtlijn is "isoleer het icoon van tekst"; merken zonder los symbool staan er als woordmerk in | CC0-data, npm, volledig offline, monochroom pad + merkkleur                                                   | **Basis**                      |
+| Brandfetch Brand API             | Ja: aparte `symbol`-variant + tags `wordmark` / `symbol` / `combination`                                     | API-key nodig; logo-afbeeldingen moeten gehotlinkt worden (niet opslaan) → internet nodig tijdens het spel    | Hooguit hulpmiddel bij cureren |
+| SVGL                             | Aparte `route` (icoon) en `wordmark`                                                                         | Gratis API, maar vooral tech/software-merken                                                                  | Te weinig consumentenmerken    |
 
 Conclusie: er is geen kant-en-klare open set; de logo-quizgames bewerken hun logo's zelf. Aanpak:
 
@@ -351,8 +351,14 @@ Huidige store (teams, score, `moveCurrentTeam`, `nextTurn`) wordt uitgebreid. Sc
 ```ts
 type Phase = 'setup' | 'playing' | 'finished'
 type TurnStep =
-  | 'preRoll' | 'rolling' | 'rolled' | 'moving'
-  | 'question' | 'positiveWheel' | 'negativeWheel' | 'postTile'
+  | 'preRoll'
+  | 'rolling'
+  | 'rolled'
+  | 'moving'
+  | 'question'
+  | 'positiveWheel'
+  | 'negativeWheel'
+  | 'postTile'
 
 interface Team {
   id: string
@@ -360,21 +366,21 @@ interface Team {
   color: string
   players: string[]
   position: number
-  money: number               // gulden
+  money: number // gulden
   inventory: Partial<Record<ItemId, number>>
-  cosmetics: CosmeticId[]     // in bezit
+  cosmetics: CosmeticId[] // in bezit
   equipped: Partial<Record<CosmeticSlot, CosmeticId>>
 }
 
 interface GameState {
   phase: Phase
   language: Locale
-  board: Tile[]               // gegenereerd bij start, persisted
+  board: Tile[] // gegenereerd bij start, persisted
   teams: Team[]
   turnOrder: string[]
   currentTeamIndex: number
   turn: { step: TurnStep; roll?: number; questionId?: string; message?: string }
-  usedQuestionIds: string[]   // muziek als `<songId>:<variant>`
+  usedQuestionIds: string[] // muziek als `<songId>:<variant>`
   // acties: setupTeams, startGame, roll, confirmMove, answer, applyWheel,
   //         buyItem, useItem, endTurn, resetGame
 }
@@ -386,20 +392,20 @@ interface GameState {
 
 ### 3.2 Componenten
 
-| Component | Status | Wijziging |
-| --- | --- | --- |
-| `Board` | Bestaand | 50 vakjes, kleuren per type, slangen/ladders, legenda, cosmetics op pionnen |
-| `Wheel` | Bestaand | Generiek: `segments: { label, color, weight }[]`, gewogen hoeken, returnt segment. Hergebruikt voor positief/negatief/wie-begint |
-| `lib/wheel.ts` | Bestaand | `segmentPath`/`spinTarget` met gewogen segmenten |
-| `QuestionCard` | Bestaand | Opsplitsen: `MultipleChoiceQuestion`, `RevealQuestion` (logo/muziek), gedeelde "Andere vraag"/"Joker"-knoppen |
-| `AudioClip` | Bestaand | Autoplay + herhaal |
-| `TeamPanel` | Bestaand | Spelers, gulden, cosmetics/inventory per team |
-| `Die` | Nieuw | Geanimeerde dobbelsteen (2D, MUST; 3D NICE) |
-| `SetupScreen` | Nieuw | Spelers, teams, husselen, wie-begint-wheel |
-| `TurnControls` | Nieuw | Dobbel / Verplaats / Re-roll / Shop / Beëindig beurt |
-| `Shop` | Nieuw | Modal met cosmetics (kopen + aan/uit per slot); later kandidaat-items |
-| `LanguageSelect` | Nieuw | Dropdown NL/EN/Dialect |
-| `Toast` | Nieuw | Meldingen (teamgenoot wissel, schild gebruikt, …) |
+| Component        | Status   | Wijziging                                                                                                                        |
+| ---------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `Board`          | Bestaand | 50 vakjes, kleuren per type, slangen/ladders, legenda, cosmetics op pionnen                                                      |
+| `Wheel`          | Bestaand | Generiek: `segments: { label, color, weight }[]`, gewogen hoeken, returnt segment. Hergebruikt voor positief/negatief/wie-begint |
+| `lib/wheel.ts`   | Bestaand | `segmentPath`/`spinTarget` met gewogen segmenten                                                                                 |
+| `QuestionCard`   | Bestaand | Opsplitsen: `MultipleChoiceQuestion`, `RevealQuestion` (logo/muziek), gedeelde "Andere vraag"/"Joker"-knoppen                    |
+| `AudioClip`      | Bestaand | Autoplay + herhaal                                                                                                               |
+| `TeamPanel`      | Bestaand | Spelers, gulden, cosmetics/inventory per team                                                                                    |
+| `Die`            | Nieuw    | Geanimeerde dobbelsteen (2D, MUST; 3D NICE)                                                                                      |
+| `SetupScreen`    | Nieuw    | Spelers, teams, husselen, wie-begint-wheel                                                                                       |
+| `TurnControls`   | Nieuw    | Dobbel / Verplaats / Re-roll / Shop / Beëindig beurt                                                                             |
+| `Shop`           | Nieuw    | Modal met cosmetics (kopen + aan/uit per slot); later kandidaat-items                                                            |
+| `LanguageSelect` | Nieuw    | Dropdown NL/EN/Dialect                                                                                                           |
+| `Toast`          | Nieuw    | Meldingen (teamgenoot wissel, schild gebruikt, …)                                                                                |
 
 ### 3.3 Tests
 
@@ -501,16 +507,16 @@ Open (beslissen tijdens het bouwen):
 
 ## 6. Risico's
 
-| Risico | Mitigatie |
-| --- | --- |
-| Spel duurt veel langer dan 1 uur | Bordlengte/gewichten in config; simulatiescript in fase 5, bijstellen in fase 6 |
-| Wifi valt weg op het feest | Alle content lokaal gebundeld (trivia-JSON, logo's in bundle, muziek in `public/`) |
-| Simple Icons-logo verraadt de naam | Curatie via preview-pagina zonder namen, alleen beeldmerken |
-| Foute/verouderde trivia-vragen | Handmatige validatie + blocklist in fase 6; "Andere vraag"-knop als vangnet |
-| Engelse vragen lastig voor sommige spelers | Easy/medium filter; "Andere vraag"-knop |
-| `ffmpeg` niet aanwezig | Script geeft duidelijke foutmelding; installatie-instructie in README |
-| Refresh midden in een beurt | Persist + hervatten vanaf laatste stabiele stap |
-| Item-balans (bv. Dobbel +1 te sterk) | Prijzen in config, keuze en balans in fase 6 |
+| Risico                                     | Mitigatie                                                                          |
+| ------------------------------------------ | ---------------------------------------------------------------------------------- |
+| Spel duurt veel langer dan 1 uur           | Bordlengte/gewichten in config; simulatiescript in fase 5, bijstellen in fase 6    |
+| Wifi valt weg op het feest                 | Alle content lokaal gebundeld (trivia-JSON, logo's in bundle, muziek in `public/`) |
+| Simple Icons-logo verraadt de naam         | Curatie via preview-pagina zonder namen, alleen beeldmerken                        |
+| Foute/verouderde trivia-vragen             | Handmatige validatie + blocklist in fase 6; "Andere vraag"-knop als vangnet        |
+| Engelse vragen lastig voor sommige spelers | Easy/medium filter; "Andere vraag"-knop                                            |
+| `ffmpeg` niet aanwezig                     | Script geeft duidelijke foutmelding; installatie-instructie in README              |
+| Refresh midden in een beurt                | Persist + hervatten vanaf laatste stabiele stap                                    |
+| Item-balans (bv. Dobbel +1 te sterk)       | Prijzen in config, keuze en balans in fase 6                                       |
 
 ## 7. Kandidaat-vakjestypes (later te kiezen)
 
@@ -520,54 +526,54 @@ Moeite: S = klein, M = middel, L = groot.
 
 ### 7.1 Kennis
 
-| Vakje | Inspiratie | Werking | Beoordeling | Moeite |
-| --- | --- | --- | --- | --- |
-| Jaaroverzicht 2026 | Oudejaarsquizzen | Vragen over het afgelopen jaar (nieuws, sport, muziek, memes) | Automatisch (meerkeuze) | S code, M content (eigen vragen; API heeft weinig recents) |
-| Hitster | Hitster | Muziekfragment, raad het jaar van uitkomst (±2 jaar goed) | Host vult jaar in via +/−, automatische check | S (hergebruikt muziekmanifest, jaar uit ID3) |
-| Achterstevoren | Radioquizzen | Muziekfragment achterstevoren afgespeeld | Reveal → goed/fout | S (extra ffmpeg-filter in cut-script) |
-| Vlaggen | Vlaggenquiz | Vlag tonen, raad het land | Reveal → goed/fout | S (`flag-icons`, MIT, offline) |
-| Emoji-raadsel | Emoji-quizzen | Raad film/nummer uit emoji's (🧊🚢💔) | Reveal → goed/fout | S code, S content |
-| Hoger/lager | The Higher Lower Game | Twee dingen: welke is groter (inwoners, jaartal, hoogte)? 3 op rij | Automatisch | M (eigen dataset) |
-| Tijdlijn | Timeline | Zet 4 gebeurtenissen in de juiste volgorde (aanklikken) | Automatisch | M |
+| Vakje              | Inspiratie            | Werking                                                            | Beoordeling                                   | Moeite                                                     |
+| ------------------ | --------------------- | ------------------------------------------------------------------ | --------------------------------------------- | ---------------------------------------------------------- |
+| Jaaroverzicht 2026 | Oudejaarsquizzen      | Vragen over het afgelopen jaar (nieuws, sport, muziek, memes)      | Automatisch (meerkeuze)                       | S code, M content (eigen vragen; API heeft weinig recents) |
+| Hitster            | Hitster               | Muziekfragment, raad het jaar van uitkomst (±2 jaar goed)          | Host vult jaar in via +/−, automatische check | S (hergebruikt muziekmanifest, jaar uit ID3)               |
+| Achterstevoren     | Radioquizzen          | Muziekfragment achterstevoren afgespeeld                           | Reveal → goed/fout                            | S (extra ffmpeg-filter in cut-script)                      |
+| Vlaggen            | Vlaggenquiz           | Vlag tonen, raad het land                                          | Reveal → goed/fout                            | S (`flag-icons`, MIT, offline)                             |
+| Emoji-raadsel      | Emoji-quizzen         | Raad film/nummer uit emoji's (🧊🚢💔)                              | Reveal → goed/fout                            | S code, S content                                          |
+| Hoger/lager        | The Higher Lower Game | Twee dingen: welke is groter (inwoners, jaartal, hoogte)? 3 op rij | Automatisch                                   | M (eigen dataset)                                          |
+| Tijdlijn           | Timeline              | Zet 4 gebeurtenissen in de juiste volgorde (aanklikken)            | Automatisch                                   | M                                                          |
 
 ### 7.2 Minigames (scherm, muis-only, < 30s)
 
-| Vakje | Inspiratie | Werking | Beoordeling | Moeite |
-| --- | --- | --- | --- | --- |
-| Stop de klok | Stopwatch-challenge | Verborgen timer, klik zo dicht mogelijk bij 10,00s; ±0,5s = goed | Automatisch | S |
-| Simon | Simon Says | Herhaal een kleurenreeks van lengte 5–7 | Automatisch | S |
-| Memory | Memory | Vind alle paren in max. N beurten | Automatisch | M |
-| Kaartje hoger/lager | Hoger/lager-kaartspel | Kaarten trekken, gok hoger/lager; elke goede gok = +ƒ in de pot, stop wanneer je wil of verlies de pot | Automatisch; geldeffect i.p.v. wheel | S |
-| Lingo | Lingo (tv) | Raad een woord van 5 letters in 5 pogingen | Automatisch | M (schermtoetsenbord i.v.m. muis-only) |
+| Vakje               | Inspiratie            | Werking                                                                                                | Beoordeling                          | Moeite                                 |
+| ------------------- | --------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------ | -------------------------------------- |
+| Stop de klok        | Stopwatch-challenge   | Verborgen timer, klik zo dicht mogelijk bij 10,00s; ±0,5s = goed                                       | Automatisch                          | S                                      |
+| Simon               | Simon Says            | Herhaal een kleurenreeks van lengte 5–7                                                                | Automatisch                          | S                                      |
+| Memory              | Memory                | Vind alle paren in max. N beurten                                                                      | Automatisch                          | M                                      |
+| Kaartje hoger/lager | Hoger/lager-kaartspel | Kaarten trekken, gok hoger/lager; elke goede gok = +ƒ in de pot, stop wanneer je wil of verlies de pot | Automatisch; geldeffect i.p.v. wheel | S                                      |
+| Lingo               | Lingo (tv)            | Raad een woord van 5 letters in 5 pogingen                                                             | Automatisch                          | M (schermtoetsenbord i.v.m. muis-only) |
 
 ### 7.3 Opdrachten (fysiek/verbaal, host beoordeelt)
 
-| Vakje | Inspiratie | Werking | Beoordeling | Moeite |
-| --- | --- | --- | --- | --- |
-| 30 Seconds | 30 Seconds | Eén speler omschrijft 5 woorden in 30s, team raadt | Host klikt aantal goed; ≥3 = goed (of stappen = aantal) | S |
-| Uitbeelden / Tekenen | Charades / Pictionary | Eén speler beeldt uit of tekent een woord, 60s | Host goed/fout | S |
-| Noem er 5 | Scattergories / "Noem er 3" | "Noem 5 biermerken in 15 seconden" | Host goed/fout | S content |
-| Neuriën | Partyspellen | Neurie een nummer, team raadt | Host goed/fout | S |
+| Vakje                | Inspiratie                  | Werking                                            | Beoordeling                                             | Moeite    |
+| -------------------- | --------------------------- | -------------------------------------------------- | ------------------------------------------------------- | --------- |
+| 30 Seconds           | 30 Seconds                  | Eén speler omschrijft 5 woorden in 30s, team raadt | Host klikt aantal goed; ≥3 = goed (of stappen = aantal) | S         |
+| Uitbeelden / Tekenen | Charades / Pictionary       | Eén speler beeldt uit of tekent een woord, 60s     | Host goed/fout                                          | S         |
+| Noem er 5            | Scattergories / "Noem er 3" | "Noem 5 biermerken in 15 seconden"                 | Host goed/fout                                          | S content |
+| Neuriën              | Partyspellen                | Neurie een nummer, team raadt                      | Host goed/fout                                          | S         |
 
 Geheime woorden op een gedeeld scherm: knop "Rest kijkt weg" die het woord toont en daarna verbergt (simpel), of tonen op telefoon via QR (zwaarder).
 
 ### 7.4 Interactie tussen teams
 
-| Vakje | Inspiratie | Werking | Moeite |
-| --- | --- | --- | --- |
-| Duel | Mario Party | Team kiest een tegenstander; kort duel (Stop de klok of buzzervraag). Winnaar steelt ƒ500 van verliezer | M |
-| Iedereen speelt | Mario Party all-play | Alle teams beantwoorden dezelfde vraag; elk goed team +ƒ300 of +1 stap | M |
-| Schatting | Wits & Wagers | "Hoeveel km naar de maan?" Elk team gokt, host klikt het dichtstbijzijnde team → bonus | S |
-| Weddenschap | Wits & Wagers / Jeopardy | Zet gulden in vóór je de vraag ziet; goed = inzet ×2, fout = inzet kwijt | S |
+| Vakje           | Inspiratie               | Werking                                                                                                 | Moeite |
+| --------------- | ------------------------ | ------------------------------------------------------------------------------------------------------- | ------ |
+| Duel            | Mario Party              | Team kiest een tegenstander; kort duel (Stop de klok of buzzervraag). Winnaar steelt ƒ500 van verliezer | M      |
+| Iedereen speelt | Mario Party all-play     | Alle teams beantwoorden dezelfde vraag; elk goed team +ƒ300 of +1 stap                                  | M      |
+| Schatting       | Wits & Wagers            | "Hoeveel km naar de maan?" Elk team gokt, host klikt het dichtstbijzijnde team → bonus                  | S      |
+| Weddenschap     | Wits & Wagers / Jeopardy | Zet gulden in vóór je de vraag ziet; goed = inzet ×2, fout = inzet kwijt                                | S      |
 
 ### 7.5 Geen vraag (kans & bord)
 
-| Vakje | Inspiratie | Werking | Moeite |
-| --- | --- | --- | --- |
-| Kans | Monopoly-kanskaarten | Random gebeurteniskaart: "alle teams −ƒ200", "wissel met de laatste", "iedereen 2 terug", "steel ƒ300 van de koploper" | S (hergebruikt wheel-effecten; kaarten krijgen gewichten in `weights`) |
-| Ganzenbord-vakjes | Ganzenbord | Herberg = 1 beurt overslaan, Put = vast tot een ander team er komt, Dood = terug naar start | S (vaste posities, net als slangen & ladders) |
-| Teleport | Portalen in bordspellen | Naar een random vakje (voor- of achteruit) | S |
-| Veiling | Veilingspellen | Cosmetic/item naar de hoogste bieder; host verhoogt biedingen met +ƒ100 | M |
+| Vakje             | Inspiratie              | Werking                                                                                                                | Moeite                                                                 |
+| ----------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Kans              | Monopoly-kanskaarten    | Random gebeurteniskaart: "alle teams −ƒ200", "wissel met de laatste", "iedereen 2 terug", "steel ƒ300 van de koploper" | S (hergebruikt wheel-effecten; kaarten krijgen gewichten in `weights`) |
+| Ganzenbord-vakjes | Ganzenbord              | Herberg = 1 beurt overslaan, Put = vast tot een ander team er komt, Dood = terug naar start                            | S (vaste posities, net als slangen & ladders)                          |
+| Teleport          | Portalen in bordspellen | Naar een random vakje (voor- of achteruit)                                                                             | S                                                                      |
+| Veiling           | Veilingspellen          | Cosmetic/item naar de hoogste bieder; host verhoogt biedingen met +ƒ100                                                | M                                                                      |
 
 ### 7.6 Aandachtspunten
 
