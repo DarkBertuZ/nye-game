@@ -1,5 +1,5 @@
 import type { JSX } from 'react'
-import type { HatId, PawnId } from '../config/types'
+import type { FaceId, HatId, PawnId } from '../config/types'
 
 // Pawn art lives in a 40 x 60 box with the object standing on the base at y ~53.
 // Hats are drawn with their bottom centre at (0, 0). Art functions are called, not
@@ -210,6 +210,43 @@ export const PAWNS: Record<PawnId, PawnDef> = {
 }
 
 export const PAWN_IDS = Object.keys(PAWNS) as PawnId[]
+
+export const FACE_ANCHORS: Record<
+  PawnId,
+  { x: number; y: number; scale: number; rotate?: number }
+> = {
+  oliebol: { x: 20, y: 36, scale: 0.95 },
+  champagne: { x: 20, y: 36, scale: 0.62 },
+  rocket: { x: 20, y: 23, scale: 0.65 },
+  clock: { x: 20, y: 30, scale: 0.95 },
+  snowman: { x: 20, y: 19, scale: 0.8 },
+  bauble: { x: 20, y: 30, scale: 1.13 },
+  gingerbread: { x: 20, y: 12, scale: 0.74 },
+  stocking: { x: 21, y: 23, scale: 0.72, rotate: -8 },
+}
+
+function sunglasses() {
+  return (
+    <g>
+      <path d="M-11 -2h22" stroke={OUTLINE} strokeWidth={2} strokeLinecap="round" />
+      <path d="M-10 -4h8v4a4 4 0 0 1 -8 0z M2 -4h8v4a4 4 0 0 1 -8 0z" fill="#14213d" {...line} />
+      <path d="M-8 0l3 -2 M4 0l3 -2" stroke="#9adeff" strokeWidth={1.2} strokeLinecap="round" />
+    </g>
+  )
+}
+
+function mustache() {
+  return (
+    <path
+      d="M0 6 C-4 1 -6 8 -11 4 C-10 11 -4 12 0 8 C4 12 10 11 11 4 C6 8 4 1 0 6Z"
+      fill="#261812"
+      stroke="#fff1ce"
+      strokeWidth={0.9}
+    />
+  )
+}
+
+export const FACES: Record<FaceId, () => JSX.Element> = { sunglasses, mustache }
 
 function partyHat() {
   return (

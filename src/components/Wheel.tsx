@@ -1,8 +1,16 @@
 import { Howl } from 'howler'
-import { motion } from 'motion/react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { motion, MotionGlobalConfig, useReducedMotion } from 'motion/react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useT } from '../i18n/useT'
-import { pickSegment, segmentArcs, segmentAt, segmentPath, spinTarget } from '../lib/wheel'
+import {
+    labelFontSize,
+    pickSegment,
+    radialLabelFits,
+    segmentArcs,
+    segmentAt,
+    segmentPath,
+    spinTarget,
+} from '../lib/wheel'
 import styles from './Wheel.module.css'
 
 const COLORS = ['#e63946', '#f4a261', '#2a9d8f', '#457b9d', '#8338ec', '#ff006e']
@@ -18,26 +26,91 @@ export interface WheelSegment {
 interface WheelProps {
   segments: WheelSegment[]
   disabled?: boolean
+  sidebar?: boolean
+  resolved?: boolean
   onResult: (segment: WheelSegment) => void
 }
 
-export function Wheel({ segments: allSegments, disabled = false, onResult }: WheelProps) {
+export function Wheel({
+  segments: allSegments,
+  disabled = false,
+  sidebar = false,
+  resolved = false,
+  onResult,
+}: WheelProps) {
   const t = useT()
   const [rotation, setRotation] = useState(0)
   const [spinning, setSpinning] = useState(false)
   const pendingIndex = useRef<number | null>(null)
   const previousRotation = useRef(0)
   const tickSound = useRef<Howl | null>(null)
+  const resultTimer = useRef<number | undefined>(undefined)
+  const reducedMotion = useReducedMotion()
+  const area = useRef<HTMLDivElement>(null)
   // Segments with weight 0 are switched off and not shown.
   const segments = useMemo(() => allSegments.filter((s) => s.weight > 0), [allSegments])
   const weights = useMemo(() => segments.map((s) => s.weight), [segments])
   const arcs = useMemo(() => segmentArcs(weights), [weights])
+  const [labels, setLabels] = useState<{ text: string; size: number }[]>([])
+
+  useLayoutEffect(() => {
+    const element = area.current
+    if (!element || typeof ResizeObserver === 'undefined') return
+    const context = document.createElement('canvas').getContext('2d')
+    if (!context) return
+    const fit = () => {
+      const width = element.clientWidth
+      if (!width) return
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
+      const unitsPerRem = (200 * rem) / width
+      context.font = `800 100px ${getComputedStyle(element).fontFamily}`
+      const measure = (text: string) => {
+        const metrics = context.measureText(text)
+        return {
+          width:
+            Math.max(
+              metrics.width,
+              metrics.actualBoundingBoxLeft + metrics.actualBoundingBoxRight,
+            ) / 100,
+          height: (metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent) / 100,
+        }
+      }
+      setLabels(
+        segments.map(({ label }, index) => {
+          const arc = arcs[index]
+          const bounds = measure(label)
+          const size = labelFontSize(
+            arc,
+            bounds.width,
+            bounds.height,
+            1.75 * unitsPerRem,
+            unitsPerRem,
+          )
+          const fits = (metrics: typeof bounds) =>
+            radialLabelFits(arc, metrics.width * size, metrics.height * size)
+          if (fits(bounds)) return { text: label, size }
+          const characters = Array.from(label)
+          while (characters.length) {
+            characters.pop()
+            const text = `${characters.join('').trimEnd()}…`
+            if (fits(measure(text))) return { text, size }
+          }
+          return { text: '', size }
+        }),
+      )
+    }
+    fit()
+    const observer = new ResizeObserver(fit)
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [arcs, segments])
 
   useEffect(() => {
     const sound = new Howl({ src: [`${import.meta.env.BASE_URL}audio/soundeffects/wheeltick.mp3`] })
     tickSound.current = sound
     return () => {
       sound.unload()
+      window.clearTimeout(resultTimer.current)
     }
   }, [])
 
@@ -58,54 +131,82 @@ export function Wheel({ segments: allSegments, disabled = false, onResult }: Whe
     if (pendingIndex.current === null) return
     const segment = segments[pendingIndex.current]
     pendingIndex.current = null
-    setSpinning(false)
-    onResult(segment)
+    const finish = () => {
+      setSpinning(false)
+      onResult(segment)
+    }
+    if (sidebar && !reducedMotion && !MotionGlobalConfig.skipAnimations) {
+      resultTimer.current = window.setTimeout(finish, 1000)
+    } else {
+      finish()
+    }
   }
 
+  if (resolved && !rotation) return null
+
   return (
-    <div className={styles.wrapper}>
-      <div className={styles.wheelArea}>
-        <svg className={styles.pointer} viewBox="0 0 20 20">
-          <polygon points="0,0 20,0 10,18" />
-        </svg>
-        <motion.div
-          className={styles.wheel}
-          animate={{ rotate: rotation }}
-          transition={{ duration: SPIN_SECONDS, ease: [0.12, 0.8, 0.2, 1] }}
-          onUpdate={(latest) => {
-            const currentRotation = Number(latest.rotate)
-            if (
-              segmentAt(weights, previousRotation.current) !== segmentAt(weights, currentRotation)
-            )
-              playTick()
-            previousRotation.current = currentRotation
-          }}
-          onAnimationComplete={handleSpinEnd}
-        >
-          <svg viewBox="-100 -100 200 200">
-            {segments.map((segment, i) => (
-              <g key={segment.id}>
+    <div className={`${styles.wrapper} ${sidebar ? styles.sidebar : ''}`}>
+      <div className={styles.wheelSpace}>
+        <div className={styles.wheelArea} ref={area}>
+          <svg className={styles.pointer} viewBox="0 0 20 20">
+            <polygon points="0,0 20,0 10,18" />
+          </svg>
+          <motion.div
+            className={styles.wheel}
+            animate={{ rotate: rotation }}
+            transition={{ duration: SPIN_SECONDS, ease: [0.12, 0.8, 0.2, 1] }}
+            onUpdate={(latest) => {
+              const currentRotation = Number(latest.rotate)
+              if (
+                segmentAt(weights, previousRotation.current) !== segmentAt(weights, currentRotation)
+              )
+                playTick()
+              previousRotation.current = currentRotation
+            }}
+            onAnimationComplete={handleSpinEnd}
+          >
+            <svg viewBox="-100 -100 200 200">
+              {segments.map((segment, i) => (
                 <path
+                  key={segment.id}
                   d={segmentPath(arcs[i], 95)}
                   fill={segment.color ?? COLORS[i % COLORS.length]}
                   stroke="#fff"
                   strokeWidth={2}
                 />
-                <text
-                  className={styles.label}
-                  transform={`rotate(${(arcs[i].start + arcs[i].end) / 2}) translate(0 -62)`}
-                >
-                  {segment.label}
-                </text>
-              </g>
-            ))}
-            <circle r={12} fill="#fff" />
-          </svg>
-        </motion.div>
+              ))}
+              {segments.map((segment, i) => {
+                const mid = (arcs[i].start + arcs[i].end) / 2
+                const left = mid > 180
+                return (
+                  <g key={segment.id}>
+                    <title>{segment.label}</title>
+                    <text
+                      className={styles.label}
+                      fontSize={labels[i]?.size ?? 22}
+                      textAnchor={left ? 'start' : 'end'}
+                      transform={`rotate(${left ? mid + 90 : mid - 90}) translate(${left ? -90 : 90} 0)`}
+                      aria-hidden="true"
+                    >
+                      {labels[i]?.text ?? segment.label}
+                    </text>
+                  </g>
+                )
+              })}
+              <circle r={12} fill="#fff" />
+            </svg>
+          </motion.div>
+        </div>
       </div>
-      <button className="btn large" disabled={disabled || spinning} onClick={spin}>
-        {t('wheel.spin')}
-      </button>
+      {!resolved && (
+        <button
+          className={sidebar ? 'btn' : 'btn large'}
+          disabled={disabled || spinning}
+          onClick={spin}
+        >
+          {t('wheel.spin')}
+        </button>
+      )}
     </div>
   )
 }

@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
 import { questions } from './data/questions'
@@ -26,7 +26,7 @@ describe('App', () => {
     act(() => useGameStore.getState().startGame(teamSetup(3)))
 
     expect(screen.getByText('Team Rood is aan de beurt')).toBeInTheDocument()
-    expect(screen.getByText('Spelers: Speler 1')).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Spelers: Speler 1' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Dobbel!' })).toBeEnabled()
     expect(screen.getByRole('list', { name: 'Legenda' })).toBeInTheDocument()
   })
@@ -66,6 +66,42 @@ describe('App', () => {
 
     expect(screen.getByText('Team Blauw is aan de beurt')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Dobbel!' })).toBeInTheDocument()
+  })
+
+  it('buys and equips a cosmetic, reports the cost, and removes it for free', () => {
+    const { container } = render(<App />)
+    act(() => useGameStore.getState().startGame(teamSetup(2)))
+    expect(screen.queryByText('+ƒ500')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Shop' }))
+    const shop = within(screen.getByRole('dialog', { name: 'Shop van team Rood' }))
+    expect(shop.getByRole('button', { name: 'Koop ƒ2000: Gouden pion' })).toBeDisabled()
+    fireEvent.click(shop.getByRole('button', { name: 'Koop ƒ300: Zonnebril' }))
+    expect(shop.getByText('ƒ200')).toBeInTheDocument()
+    expect(shop.getByText('−ƒ300')).toBeInTheDocument()
+    expect(container.querySelector('main > div [data-cosmetic="sunglasses"]')).not.toBeNull()
+    fireEvent.click(shop.getByRole('button', { name: 'Afzetten: Zonnebril' }))
+    expect(shop.getByRole('button', { name: 'Aandoen: Zonnebril' })).toBeEnabled()
+    expect(shop.getByText('ƒ200')).toBeInTheDocument()
+    fireEvent.click(shop.getByRole('button', { name: 'Klaar' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.getByText('−ƒ300')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Shop' }))
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' })
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('shows the actual amount lost to Bankcorrupt and no feedback for a zero change', () => {
+    render(<App />)
+    act(() => useGameStore.getState().startGame(teamSetup(2)))
+    act(() => useGameStore.getState().addMoney('team-1', 1000))
+    expect(screen.getByText('+ƒ1000')).toBeInTheDocument()
+    act(() => {
+      useGameStore.setState({ turn: { step: 'negativeWheel' } })
+      useGameStore.getState().applyWheelSegment('bankrupt')
+      useGameStore.getState().addMoney('team-1', -1000)
+    })
+    expect(screen.getByText('−ƒ1500')).toBeInTheDocument()
+    expect(screen.queryByText('−ƒ0')).not.toBeInTheDocument()
   })
 
   it('shows the winner when a team reaches the finish', () => {

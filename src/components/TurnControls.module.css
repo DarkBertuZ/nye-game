@@ -11,3 +11,19 @@
   font-weight: 700;
   text-align: center;
 }
+
+.compact {
+  gap: 0.35rem;
+}
+
+.compact .message {
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
