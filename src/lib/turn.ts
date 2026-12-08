@@ -1,5 +1,5 @@
 import type { GameConfig, Tile, TileType, WheelSegmentDef } from '../config/types'
-import type { Question } from '../data/questions'
+import type { TriviaCategory } from '../data/questions'
 
 type Rng = () => number
 
@@ -20,7 +20,7 @@ export type Landing =
   | { kind: 'finish' }
   | { kind: 'jump'; to: number }
   | { kind: 'money'; amount: number }
-  | { kind: 'question' }
+  | { kind: 'question'; tileType: TileType }
   | { kind: 'none' }
 
 const QUESTION_TILES: TileType[] = [
@@ -39,8 +39,20 @@ export function resolveLanding(tile: Tile, config: GameConfig): Landing {
     return { kind: 'jump', to: tile.target }
   }
   if (tile.type === 'money') return { kind: 'money', amount: config.economy.moneyTileReward }
-  if (QUESTION_TILES.includes(tile.type)) return { kind: 'question' }
+  if (QUESTION_TILES.includes(tile.type)) return { kind: 'question', tileType: tile.type }
   return { kind: 'none' }
+}
+
+export function triviaCategory(tileType: TileType): TriviaCategory | undefined {
+  return tileType.startsWith('trivia-') ? (tileType.slice(7) as TriviaCategory) : undefined
+}
+
+export function questionPool<T extends { category: TriviaCategory }>(
+  tileType: TileType,
+  all: T[],
+): T[] {
+  const category = triviaCategory(tileType)
+  return category ? all.filter((question) => question.category === category) : all
 }
 
 export type WheelKind = 'positive' | 'negative'
@@ -104,15 +116,16 @@ export function segmentColor(def: WheelSegmentDef): string {
   return '#6c757d'
 }
 
-// Random question that was not asked yet; with none left the list starts over.
-// shortcut: Phase 3 replaces this with per-category pools.
-export function pickQuestion(
-  pool: Question[],
+// Random question from `pool` that was not asked yet; with none left only this pool starts over.
+export function pickQuestion<T extends { id: string }>(
+  pool: T[],
   usedIds: string[],
   rng: Rng = Math.random,
-): { question: Question; usedIds: string[] } {
+): { question: T; usedIds: string[] } {
   const unused = pool.filter((question) => !usedIds.includes(question.id))
   const candidates = unused.length > 0 ? unused : pool
   const question = candidates[Math.floor(rng() * candidates.length)]
-  return { question, usedIds: [...(unused.length > 0 ? usedIds : []), question.id] }
+  const kept =
+    unused.length > 0 ? usedIds : usedIds.filter((id) => !pool.some((item) => item.id === id))
+  return { question, usedIds: [...kept, question.id] }
 }

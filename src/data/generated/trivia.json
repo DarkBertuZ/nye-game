@@ -1,0 +1,3252 @@
+[
+  {
+    "id": "trivia:622a1c347cc59eab6f94f8be",
+    "category": "sport",
+    "difficulty": "easy",
+    "text": "With which sport is Roger Federer associated?",
+    "choices": [
+      "Swimming",
+      "Cycling",
+      "Badminton",
+      "Tennis"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:64e6fd5e0b79e5bedd55c87f",
+    "category": "sport",
+    "difficulty": "easy",
+    "text": "What is the trademark name for a plastic concave throwing disk, often used for recreational purposes?",
+    "choices": [
+      "A Frisbee",
+      "A Boomerang",
+      "A Discus",
+      "A Flying Saucer"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:694074b01f8f53a6d4021a22",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Which traditional Swedish lawn game involves knocking over wooden blocks by throwing wooden batons and is sometimes called 'Viking chess'?",
+    "choices": [
+      "Mölkky",
+      "Boules",
+      "Kubb",
+      "Cornhole"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f9500b2",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Which event comes first in the decathlon?",
+    "choices": [
+      "100 meters",
+      "400 meters",
+      "Long jump",
+      "Shot put"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:622a1c347cc59eab6f94f865",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "With which sport is Margaret Smith Court associated?",
+    "choices": [
+      "Snooker",
+      "Volleyball",
+      "Tennis",
+      "Rugby union"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:6b0d141bea2a98719673dbcc",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Which Kenyan runner completed a marathon in under two hours in Vienna in 2019, in a non-record-eligible event?",
+    "choices": [
+      "Eliud Kipchoge",
+      "Haile Gebrselassie",
+      "Mo Farah",
+      "Kenenisa Bekele"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f950046",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Who was the first athlete to long jump more than eight metres, in 1935?",
+    "choices": [
+      "Bruce Jenner",
+      "Bob Beamon",
+      "Jesse Owens",
+      "Carl Lewis"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f950075",
+    "category": "sport",
+    "difficulty": "easy",
+    "text": "Which country hosted the 2004 Summer Olympics?",
+    "choices": [
+      "Australia",
+      "China",
+      "Greece",
+      "Italy"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:64824e287778562fd76a9602",
+    "category": "sport",
+    "difficulty": "easy",
+    "text": "What is the term used when a boxer practices fighting against an imaginary opponent?",
+    "choices": [
+      "Ghostboxing",
+      "Doxing",
+      "Shadowboxing",
+      "Make-believe boxing"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:65056def7a97013de78b522f",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Which game has varieties called Texas hold'em and Omaha?",
+    "choices": [
+      "Roulette",
+      "Poker",
+      "Blackjack",
+      "Baccarat"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f95008e",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "What is a boxer who leads with their right hand and right foot called?",
+    "choices": [
+      "Slugger",
+      "Southpaw",
+      "Orthodox",
+      "Counterpuncher"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:65056e117a97013de78b525e",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Of how many rings does the Olympic Flag consist?",
+    "choices": [
+      "4",
+      "6",
+      "3",
+      "5"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:6ac490e8a19933666c44d9a2",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Which city hosted the 1984 Winter Olympics?",
+    "choices": [
+      "Sapporo",
+      "Sarajevo",
+      "Calgary",
+      "Lake Placid"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:64626286ab138b829b81ea07",
+    "category": "sport",
+    "difficulty": "easy",
+    "text": "Which Olympic sport involves throwing a spear?",
+    "choices": [
+      "Hammer throw",
+      "Discus",
+      "Shot put",
+      "Javelin"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:63f39523989356ef48370c29",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "What is the name of the traditional Japanese martial art of sword fighting?",
+    "choices": [
+      "Judo",
+      "Karate",
+      "Aikido",
+      "Kendo"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c347cc59eab6f94f8b3",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "With which sport is Jesse Owens associated?",
+    "choices": [
+      "Volleyball",
+      "Cricket",
+      "Athletics",
+      "Cycling"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:646339ce01d576cfac3aa3be",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Who holds the record for all-time career earnings on the U.S. PGA circuit?",
+    "choices": [
+      "Arnold Palmer",
+      "Tiger Woods",
+      "Jack Nicklaus",
+      "Phil Mickelson"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:6ae5a18aaadee662775e8e64",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Which Swiss resort hosted the Winter Olympics in both 1928 and 1948?",
+    "choices": [
+      "Davos",
+      "Zermatt",
+      "Verbier",
+      "St. Moritz"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:63b0694a4799123c67712f75",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Which of these is a Korean martial art?",
+    "choices": [
+      "Taekwondo",
+      "Karate",
+      "Judo",
+      "Muay Thai"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:6ae5a190aadee662775e8e66",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Which winter sport grew out of a 1960s toy called the Snurfer?",
+    "choices": [
+      "Ice skating",
+      "Skiing",
+      "Bobsleigh",
+      "Snowboarding"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c357cc59eab6f95001e",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "With which sport is Colin Montgomerie associated?",
+    "choices": [
+      "Tennis",
+      "Snooker",
+      "Rugby",
+      "Golf"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f9500e1",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "What did the letters in ROB (the old NES peripheral) stand for?",
+    "choices": [
+      "Routed Oval Beam",
+      "Realistic Orbital Belt",
+      "Robotic Operating Buddy",
+      "Random Object Builder"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f9500bf",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "How many swimming lanes are used in an Olympic final?",
+    "choices": [
+      "Eight",
+      "Ten",
+      "Four",
+      "Six"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:622a1c347cc59eab6f94f86c",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "With which sport is Andy Murray associated?",
+    "choices": [
+      "Surfing",
+      "Tennis",
+      "Badminton",
+      "Motor racing"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:6aeec07ac08d94fc732de263",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Which French baron founded the modern Olympic Games?",
+    "choices": [
+      "Demetrios Vikelas",
+      "Pierre de Coubertin",
+      "Henri de Baillet-Latour",
+      "Avery Brundage"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:6477bad7550bc819ad646b32",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "What is the name of the poker hand that consists of three cards of one rank and two cards of another rank?",
+    "choices": [
+      "A full house",
+      "A flush",
+      "Three of a kind",
+      "A straight"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f9500c4",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "How many pieces are on the board at the start of a game of English draughts?",
+    "choices": [
+      "24",
+      "40",
+      "32",
+      "12"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:622a1c347cc59eab6f94f88e",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "With which sport is John McEnroe associated?",
+    "choices": [
+      "Cycling",
+      "Snooker",
+      "Tennis",
+      "Hockey"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:6b179f7badafb2d5272e9715",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Which English hospital hosted the 1948 games that led to the Paralympic Games?",
+    "choices": [
+      "Stoke Mandeville",
+      "Addenbrooke's",
+      "Guy's",
+      "Great Ormond Street"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:6b0fb735ea2a98719673dd63",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Which famous American motor race has its winner traditionally drink milk in victory lane?",
+    "choices": [
+      "Le Mans 24 Hours",
+      "Indianapolis 500",
+      "Monaco Grand Prix",
+      "Daytona 500"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:6384b45783dddfb71ee5e373",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Which of these is a Motorsports competition?",
+    "choices": [
+      "The Hopman Cup",
+      "The FIFA World Cup",
+      "The F1 Grand Prix",
+      "The Africa Cup of Nations"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:645bc4634638d58091b1b9d6",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "What word, derived from Latin, refers to a boxer or prizefighter?",
+    "choices": [
+      "Fightman",
+      "Boxerite",
+      "Gladiator",
+      "Pugilist"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:6aa24894ee4e8e02638ed330",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "What was unusual about Abebe Bikila's 1960 Olympic marathon win?",
+    "choices": [
+      "He stopped to help a fallen competitor and still won",
+      "He ran the marathon barefoot",
+      "He won despite having never run a marathon before",
+      "He ran the marathon in traditional sandals"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:65056fa17a97013de78b548c",
+    "category": "sport",
+    "difficulty": "easy",
+    "text": "Which of these medals is NOT awarded at the Olympic games?",
+    "choices": [
+      "Copper",
+      "Gold",
+      "Bronze",
+      "Silver"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f950092",
+    "category": "sport",
+    "difficulty": "easy",
+    "text": "What color is the 8 ball in pool?",
+    "choices": [
+      "Black",
+      "White",
+      "Yellow",
+      "Red"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:622a1c347cc59eab6f94f8b1",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "With which sport is Billie Jean King associated?",
+    "choices": [
+      "Tennis",
+      "Cycling",
+      "Badminton",
+      "Volleyball"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:6384b43883dddfb71ee5e366",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Which sport is played at The Masters?",
+    "choices": [
+      "Soccer",
+      "American Football",
+      "Golf",
+      "Cycling"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c3c7cc59eab6f951999",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "What do the five rings on the Olympic flag represent?",
+    "choices": [
+      "The 5 events of the ancient Olympics",
+      "The 5 city states of ancient Greece",
+      "The 5 founding countries of the modern Olympics",
+      "The 5 Continents"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:63b058654799123c67712f1b",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "What sport is Scotland widely considered to be the home of?",
+    "choices": [
+      "Golf",
+      "Rugby",
+      "Tennis",
+      "Cricket"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:65056e157a97013de78b5263",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Which item is NOT used for rhythmic gymnastics?",
+    "choices": [
+      "Hoop",
+      "Ribbon",
+      "Crowbar",
+      "Rope"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c347cc59eab6f94f88b",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "With which sport is Steffi Graf associated?",
+    "choices": [
+      "Basketball",
+      "Tennis",
+      "Badminton",
+      "Cycling"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f95003a",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Which boxer was the only man to stop Muhammad Ali, in 1980?",
+    "choices": [
+      "George Foreman",
+      "Mike Tyson",
+      "Larry Holmes",
+      "Sugar Ray Robinson"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:63a03992c7d86251f9b65c83",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "What is the name of the classic game where players take turns placing black and white stones in an attempt to capture areas of the board?",
+    "choices": [
+      "Chess",
+      "Clue",
+      "Scrabble",
+      "Go"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f9500d5",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Since 1987, which circuit has hosted the British Grand Prix?",
+    "choices": [
+      "Silverstone",
+      "Snetterton",
+      "Brands Hatch",
+      "Donington Park"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:6463398801d576cfac3aa368",
+    "category": "sport",
+    "difficulty": "easy",
+    "text": "The 100-meter butterfly and 100-meter freestyle are both events in what Olympic sport?",
+    "choices": [
+      "Figure Skating",
+      "Gymnastics",
+      "Swimming",
+      "Track and Field"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c347cc59eab6f94f875",
+    "category": "sport",
+    "difficulty": "easy",
+    "text": "With which sport is Rafael Nadal associated?",
+    "choices": [
+      "Gymnastics",
+      "Cycling",
+      "Swimming",
+      "Tennis"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c347cc59eab6f94f8a0",
+    "category": "sport",
+    "difficulty": "easy",
+    "text": "With which sport is Manny Pacquiao associated?",
+    "choices": [
+      "Rugby Union",
+      "Ice Hockey",
+      "Boxing",
+      "Cricket"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:65056df17a97013de78b5231",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Which of these words is NOT used to describe how a horse moves?",
+    "choices": [
+      "Canter",
+      "Thrush",
+      "Gallop",
+      "Trot"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:647f9df73a4302a719271695",
+    "category": "sport",
+    "difficulty": "easy",
+    "text": "Which chess piece is the most common?",
+    "choices": [
+      "Bishops",
+      "Knights",
+      "Rooks",
+      "Pawns"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:6b067ce7d97460b02c71ae2c",
+    "category": "sport",
+    "difficulty": "medium",
+    "text": "Which wave-riding sport made its Olympic debut at the Tokyo Games in 2021?",
+    "choices": [
+      "Surfing",
+      "Sport climbing",
+      "Skateboarding",
+      "Karate"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:622a1c347cc59eab6f94f8bb",
+    "category": "entertainment",
+    "difficulty": "easy",
+    "text": "Which actor played the role of Indiana Jones in Raiders of the Lost Ark?",
+    "choices": [
+      "Al Pacino",
+      "Samuel L. Jackson",
+      "Harrison Ford",
+      "Marlon Brando"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c377cc59eab6f950792",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Which actor has featured in films including Spider-Man and Milk?",
+    "choices": [
+      "Gary Oldman",
+      "Donald Sutherland",
+      "James Franco",
+      "Sean Connery"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:64e6fca90b79e5bedd55c7fb",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "In which sitcom is the Sunshine Cab Company the main setting?",
+    "choices": [
+      "The Office",
+      "Seinfeld",
+      "Taxi",
+      "Friends"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c347cc59eab6f94fbdb",
+    "category": "entertainment",
+    "difficulty": "easy",
+    "text": "Which of these quotes is from the film 'Pirates of the Caribbean: The Curse of the Black Pearl'?",
+    "choices": [
+      "\"My precious.\"",
+      "\"I'll get you, my pretty, and your little dog, too!\"",
+      "\"Keep your friends close, but your enemies closer.\"",
+      "\"This is the day you will always remember as the day you almost caught Captain Jack Sparrow!\""
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:65056eb27a97013de78b533e",
+    "category": "entertainment",
+    "difficulty": "easy",
+    "text": "Who was the director of the film \"Citizen Kane\"?",
+    "choices": [
+      "Carol Reed",
+      "Orson Welles",
+      "Billy Wilder",
+      "Howard Hawks"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:6af58eb704b1c90efe25b105",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Uma Thurman's yellow tracksuit in Kill Bill is a tribute to which martial arts legend?",
+    "choices": [
+      "Bruce Lee",
+      "Chuck Norris",
+      "Jet Li",
+      "Jackie Chan"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:6af794e4034e45b04e31bcd6",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Which of the Marx Brothers never spoke on screen?",
+    "choices": [
+      "Zeppo",
+      "Harpo",
+      "Groucho",
+      "Chico"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:622a1c3c7cc59eab6f951a46",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "The line \"There're all gonna laugh at you\" is from which 70's film?",
+    "choices": [
+      "Star Wars",
+      "The Godfather",
+      "Jaws",
+      "Carrie"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:6a9a5f30e0b97b1653496bcd",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "On which American game show did Drew Carey succeed Bob Barker as host in 2007?",
+    "choices": [
+      "The Price Is Right",
+      "Wheel of Fortune",
+      "Jeopardy!",
+      "Family Feud"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:63a03992c7d86251f9b65c82",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "What is the name of the snake in the Disney film The Jungle Book?",
+    "choices": [
+      "Shere Khan",
+      "Kaa",
+      "King Louie",
+      "Baloo"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:63d9530f168979b94b2e4f8c",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "What was the name of the iconic '90s film where Julia Roberts plays a prostitute who is hired by a wealthy entrepreneur?",
+    "choices": [
+      "Maid in Manhattan",
+      "My Best Friend's Wedding",
+      "Pretty Woman",
+      "Runaway Bride"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:625fd72fdc0dd3b72da64d29",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "The Big Lebowski was released in which year?",
+    "choices": [
+      "1998",
+      "1995",
+      "2001",
+      "2004"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:625fd74bdc0dd3b72da64d31",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "In which year was Pirates of the Caribbean: The Curse of the Black Pearl first released in the cinema?",
+    "choices": [
+      "2006",
+      "2000",
+      "2003",
+      "2009"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c347cc59eab6f94fbe6",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Which of these quotes is from the film 'Shutter Island'?",
+    "choices": [
+      "\"A martini. Shaken, not stirred.\"",
+      "\"Which would be worse, to live a monster or die as a good man?\"",
+      "\"I want to be alone.\"",
+      "\"Release the Kraken!\""
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:622a1c347cc59eab6f94f910",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Which actor played the role of Jack Torrance in The Shining?",
+    "choices": [
+      "Samuel L. Jackson",
+      "Bruce Willis",
+      "Jack Nicholson",
+      "Peter O'Toole"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c347cc59eab6f94f90b",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Which film contains the character 'Charles Foster Kane'?",
+    "choices": [
+      "Citizen Kane",
+      "Ghost",
+      "It's A Wonderful Life",
+      "National Lampoon's Animal House"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:625740db9da29df7b05f73fd",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Name the movie that matches the following plot summary: 'In order to power the city, beasts have to scare children so that they scream.'",
+    "choices": [
+      "Metropolis",
+      "Monsters, Inc.",
+      "Into the Wild",
+      "The Green Mile"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:625fd752dc0dd3b72da64d33",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Aladdin was released in which year?",
+    "choices": [
+      "2000",
+      "1988",
+      "1996",
+      "1992"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:625740249da29df7b05f73c7",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "What is the plot of the movie Some Like It Hot?",
+    "choices": [
+      "A high school student is sent thirty years into the past in a time-traveling car.",
+      "A freed slave sets out to rescue his wife from a brutal plantation-owner.",
+      "After two male musicians witness a murder, they flee in an all-female band disguised as women.",
+      "A girl with her own sense of justice decides to help those around her and discovers love."
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:625698eb9da29df7b05f72a6",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "The role of Captain Marvel in the Marvel Cinematic Universe is played by which actor?",
+    "choices": [
+      "Brie Larson",
+      "Karen Gillan",
+      "Hayley Atwell",
+      "Zoe Saldana"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:622a1c347cc59eab6f94fac4",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Who won the 2015 Academy Award for Best Leading Actor for playing the role of Hugh Glass in The Revenant?",
+    "choices": [
+      "Matt Damon",
+      "Michael Fassbender",
+      "Leonardo DiCaprio",
+      "Bryan Cranston"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:64824ee77778562fd76a96ba",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Which animated movie gave us the quote \"Dynaguy, snagged on takeoff! Splashdown, sucked into a vortex... no capes!\"?",
+    "choices": [
+      "The Incredibles",
+      "Cars",
+      "Finding Nemo",
+      "Toy Story"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:622a1c3d7cc59eab6f951c96",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Which Oscar-winning actor played Scrooge in 'The Muppet Christmas Carol'?",
+    "choices": [
+      "Patrick Stewart",
+      "Daniel Day-Lewis",
+      "Christopher Lee",
+      "Michael Caine"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c347cc59eab6f94fa88",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Who won the Academy Award for Best Supporting Actor for playing Vito Corleone in The Godfather Part II?",
+    "choices": [
+      "Robert De Niro",
+      "Fred Astaire",
+      "Michael V. Gazzo",
+      "Jeff Bridges"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:6256991c9da29df7b05f72b2",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Chiwetel Ejiofor plays the role of which character in the Marvel Cinematic Universe?",
+    "choices": [
+      "Tony Stark",
+      "Thor",
+      "Odin",
+      "Karl Mordo"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c347cc59eab6f94f8e0",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Which actor played the role of Rick Blaine in Casablanca?",
+    "choices": [
+      "Gregory Peck",
+      "John Travolta",
+      "Humphrey Bogart",
+      "Peter O'Toole"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:648891c14cd3f064f443dc4e",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Leonardo DiCaprio played a South African smuggler in which 2006 movie?",
+    "choices": [
+      "Blood Diamond",
+      "Titanic",
+      "Redemption Stone",
+      "The Departed"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:6477bada550bc819ad646b4d",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Released in 1937, what was the first Disney animated feature?",
+    "choices": [
+      "The Little Mermaid",
+      "Aladdin",
+      "Beauty and the Beast",
+      "Snow White and the Seven Dwarfs"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f9501fe",
+    "category": "entertainment",
+    "difficulty": "easy",
+    "text": "Which director directed Pulp Fiction?",
+    "choices": [
+      "Steven Spielberg",
+      "Quentin Tarantino",
+      "Woody Allen",
+      "Martin Scorsese"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:625740359da29df7b05f73cc",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "What is the plot of the movie A Beautiful Mind?",
+    "choices": [
+      "POWs are forced to build a railway, not knowing that allies are planning to destroy it.",
+      "The son of a former boxer is trained by his father for a mixed martial arts tournament.",
+      "After a mathematician accepts secret work in cryptography, his life takes a turn for the nightmarish.",
+      "The final secretary for Adolf Hitler tells of the Nazi dictator's final days."
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c377cc59eab6f9507c5",
+    "category": "entertainment",
+    "difficulty": "easy",
+    "text": "Which actor has starred in films including Star Wars and Blade Runner?",
+    "choices": [
+      "John Cusack",
+      "Harrison Ford",
+      "Michael Fassbender",
+      "Brad Pitt"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:6256988c9da29df7b05f728e",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Who plays the role of Hawkeye in the Marvel Cinematic Universe?",
+    "choices": [
+      "Benedict Wong",
+      "Chris Hemsworth",
+      "Don Cheadle",
+      "Jeremy Renner"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f9501fd",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Which director directed Inglourious Basterds?",
+    "choices": [
+      "Martin Scorsese",
+      "Woody Allen",
+      "Steven Spielberg",
+      "Quentin Tarantino"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c3c7cc59eab6f951799",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Which of these is a movie directed by Alfred Hitchcock?",
+    "choices": [
+      "Headache",
+      "Insomnia",
+      "Vertigo",
+      "Nausea"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:62573f159da29df7b05f7387",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "What is the plot of the movie Goodfellas?",
+    "choices": [
+      "A secretary checks into a remote motel run by a young man under the domination of his mother.",
+      "In World War II a group of soldiers go behind enemy lines to rescue a paratrooper.",
+      "A woman works with a hardened boxing trainer to become a professional.",
+      "The story of a mobster, covering his relationship with his wife and his mob partners."
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:625698b49da29df7b05f7298",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Which actor plays the role of Drax the Destroyer in the Marvel Cinematic Universe?",
+    "choices": [
+      "Paul Bettany",
+      "Dave Bautista",
+      "Jeremy Renner",
+      "Paul Rudd"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:625698a89da29df7b05f7295",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Elizabeth Olsen plays the role of which character in the Marvel Cinematic Universe?",
+    "choices": [
+      "The Ancient One",
+      "Carol Danvers",
+      "Wanda Maximoff",
+      "Valkyrie"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:647a121e55463d5ce2994fbb",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "In which 1999 film does Bruce Willis meet a boy who can see dead people?",
+    "choices": [
+      "The Others",
+      "The Ring",
+      "The Grudge",
+      "The Sixth Sense"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:6257408d9da29df7b05f73e6",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Name the movie that matches the following plot summary: 'Follows the rise and fall of a stock-broker living the high life.'",
+    "choices": [
+      "Up",
+      "Django Unchained",
+      "The Wolf of Wall Street",
+      "Snatch"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:624db9dade6018633d31f6a6",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Who played the role of James Bond in The Man with the Golden Gun?",
+    "choices": [
+      "George Lazenby",
+      "Timothy Dalton",
+      "Pierce Brosnan",
+      "Roger Moore"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:62573f899da29df7b05f73a1",
+    "category": "entertainment",
+    "difficulty": "easy",
+    "text": "What is the plot of the movie Star Wars?",
+    "choices": [
+      "The son of a city's mastermind falls in love with a working-class prophet.",
+      "Violence and mayhem ensue after a man stumbles upon more than two million dollars.",
+      "After two male musicians witness a murder, they flee in an all-female band disguised as women.",
+      "A young man joins forces with an old man, a cocky pilot, a beast and two robots to save the galaxy."
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:646140774d46e537ca8cd9b1",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "What horror video game involves surviving environments infested with zombies, and was later adapted into a movie starring Milla Jovovich?",
+    "choices": [
+      "The Last of Us",
+      "Resident Evil",
+      "Left 4 Dead",
+      "Dead Space"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:625698689da29df7b05f7285",
+    "category": "entertainment",
+    "difficulty": "easy",
+    "text": "Chris Evans plays the role of which character in the Marvel Cinematic Universe?",
+    "choices": [
+      "Thor",
+      "Captain America",
+      "Spiderman",
+      "The Collector"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:622a1c347cc59eab6f94f8ed",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Which actor played the role of Jules Winnfield in Pulp Fiction?",
+    "choices": [
+      "Johnny Depp",
+      "John Travolta",
+      "Samuel L. Jackson",
+      "Michael Douglas"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c347cc59eab6f94fbe5",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Which of these quotes is from the film 'Inglourious Basterds'?",
+    "choices": [
+      "\"That’s a bingo!\"",
+      "\"Cinderella story. Outta nowhere. A former greenskeeper, now, about to become the Masters champion. It looks like a mirac...It's in the hole! It's in the hole! It's in the hole!\"",
+      "\"Hello, gorgeous.\"",
+      "\"Soylent Green is people!\""
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:622a1c347cc59eab6f94f8f3",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Which actor played the role of Tony Montana in Scarface?",
+    "choices": [
+      "Al Pacino",
+      "Robert Shaw",
+      "Arnold Schwarzenegger",
+      "Macaulay Culkin"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:622a1c377cc59eab6f9506c7",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Which actor has played roles in House of Cards and American Beauty?",
+    "choices": [
+      "Jean-Claude Van Damme",
+      "Russell Crowe",
+      "Kevin Spacey",
+      "John Turturro"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:625740bc9da29df7b05f73f4",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Name the movie that matches the following plot summary: 'The son of a former boxer is trained by his father for a mixed martial arts tournament.'",
+    "choices": [
+      "No Country for Old Men",
+      "The Terminator",
+      "Warrior",
+      "Lawrence of Arabia"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c377cc59eab6f95070e",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Which actress has played prominent roles in films including Mad Max: Fury Road and Prometheus?",
+    "choices": [
+      "Charlize Theron",
+      "Kirsten Dunst",
+      "Emma Thompson",
+      "Sandra Bæ Hovedr"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:6463398e01d576cfac3aa389",
+    "category": "entertainment",
+    "difficulty": "medium",
+    "text": "Which futuristic 1999 film did Will Smith famously turn down for the lead role, later praising Keanu Reeves for his performance?",
+    "choices": [
+      "Star Trek: First Contact",
+      "The Matrix",
+      "Terminator 2: Judgment Day",
+      "Blade Runner"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:627164361ba117625baac94f",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Which of these is a popular drink in Mexico?",
+    "choices": [
+      "Sang Som Rum",
+      "Tequila",
+      "Sombai",
+      "Guinness"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:624c60b550d1a5e051325a6e",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Where in the world would you most expect to be served Polenta?",
+    "choices": [
+      "Ghana",
+      "Ivory Coast",
+      "Italy",
+      "France"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:646261c8ab138b829b81e995",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Vegemite, a trademarked vegetable extract used as a food spread, is from which country?",
+    "choices": [
+      "Canada",
+      "Australia",
+      "New Zealand",
+      "Ireland"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:648ef5e14fe93387161138b9",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "What is the main fruit ingredient in a Waldorf salad?",
+    "choices": [
+      "Apples",
+      "Oranges",
+      "Pineapple",
+      "Grapes"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:647f9d783a4302a7192715bc",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "What is the name of the Hungarian stew that contains meat and vegetables and is flavored with paprika?",
+    "choices": [
+      "Sauerkraut",
+      "Stroganoff",
+      "Goulash",
+      "Borscht"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f95024c",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Which flavouring is added to brandy and egg yolks to make advocaat?",
+    "choices": [
+      "Cinnamon",
+      "Cocoa",
+      "Vanilla",
+      "Almond"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f95029b",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Which Italian cheese is traditionally made from buffalo milk?",
+    "choices": [
+      "Pecorino",
+      "Parmesan",
+      "Gorgonzola",
+      "Mozzarella"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f950222",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Which vegetable is also a Welsh emblem?",
+    "choices": [
+      "Onion",
+      "Potato",
+      "Carrot",
+      "Leek"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:63f3951b989356ef48370c18",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Which of these fruits is a stone fruit?",
+    "choices": [
+      "Kiwi",
+      "Banana",
+      "Pineapple",
+      "Peach"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:624c60d850d1a5e051325a77",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Dal Bhaath is a dish that is most associated with which part of the world?",
+    "choices": [
+      "Georgia",
+      "Barbados",
+      "Peru",
+      "India"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f950227",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Which type of rice should be used to make risotto?",
+    "choices": [
+      "Basmati",
+      "Jasmine",
+      "Long-grain",
+      "Arborio"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:624c60aa50d1a5e051325a6b",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Which of these dishes is most associated with The Middle East?",
+    "choices": [
+      "Dholl Puri",
+      "Succotash",
+      "Falafel",
+      "Ema Datshi"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c3b7cc59eab6f95161c",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Apparently resembling a marine creature, which morsel of meat found in a fowl's back is reckoned by some to be the tastiest?",
+    "choices": [
+      "Shrimp",
+      "Lobster",
+      "Clam",
+      "Oyster"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f9502c9",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "What does the Russian word 'vodka' literally mean?",
+    "choices": [
+      "Strong water",
+      "Water of life",
+      "Little water",
+      "Clear spirit"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c3b7cc59eab6f9515a9",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "How is steak cooked if cooked blue?",
+    "choices": [
+      "Medium",
+      "Very Rare",
+      "Very Well Done",
+      "Boiled"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f950280",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Which fast-food chain did Ray Kroc begin franchising in 1954 and later buy outright from its founders?",
+    "choices": [
+      "KFC",
+      "McDonald's",
+      "Burger King",
+      "Wendy's"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:624c60d550d1a5e051325a76",
+    "category": "food",
+    "difficulty": "easy",
+    "text": "Tagine is a dish that is most associated with which part of the world?",
+    "choices": [
+      "North Africa",
+      "South America",
+      "Belgium",
+      "Ghana"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:6488dead50a27f7378a91dca",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "What is the main alcoholic ingredient typically used in a screwdriver?",
+    "choices": [
+      "Rum",
+      "Vodka",
+      "Tequila",
+      "Gin"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:624c608d50d1a5e051325a63",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Which of these dishes is most associated with Germany?",
+    "choices": [
+      "Khachapuri",
+      "Kuli Kuli",
+      "Pho",
+      "Sauerbraten"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f9502a7",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "What name is given to the unripe, ground or whole berries of Piper nigrum?",
+    "choices": [
+      "Juniper",
+      "Black Pepper",
+      "Sultanas",
+      "Cardamon"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:6b0e67e0ea2a98719673dc70",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "What are sushi rolls wrapped in seaweed called?",
+    "choices": [
+      "Maki",
+      "Sashimi",
+      "Nigiri",
+      "Temari"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:6b1259c5ea2a98719673de84",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Which Italian hard cheese, aged in large wheels, is nicknamed the king of cheeses?",
+    "choices": [
+      "Pecorino Romano",
+      "Gorgonzola",
+      "Mozzarella",
+      "Parmigiano Reggiano"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:625006e30d86c8f685d80f04",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Which pasta's name means 'Pens'?",
+    "choices": [
+      "Ravioli",
+      "Penne",
+      "Orecchiette",
+      "Fusilli"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:64e6fda00b79e5bedd55c8ca",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Which high-protein grain, related to spinach, was known as the \"gold of the Incas\"?",
+    "choices": [
+      "Buckwheat",
+      "Amaranth",
+      "Barley",
+      "Quinoa"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f950279",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Which country is Stilton cheese from?",
+    "choices": [
+      "England",
+      "Belgium",
+      "France",
+      "Netherlands"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:6398984d5c9a75021f310476",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "What type of wine is Beaujolais Nouveau?",
+    "choices": [
+      "White",
+      "Sparkling",
+      "Rosé",
+      "Red"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c3b7cc59eab6f9515cb",
+    "category": "food",
+    "difficulty": "easy",
+    "text": "From which country does the drink Tequila originate?",
+    "choices": [
+      "Australia",
+      "France",
+      "Mexico",
+      "China"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f950246",
+    "category": "food",
+    "difficulty": "easy",
+    "text": "What is the main ingredient of guacamole?",
+    "choices": [
+      "Avocado",
+      "Mango",
+      "Tomato",
+      "Cucumber"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:63bc3f990e893d6e5a6a0fc1",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "What is the name of an Italian pastry made of deep-fried dough shaped into a tube and filled with custard or cream?",
+    "choices": [
+      "Cannoli",
+      "Kringle",
+      "Bomboloni",
+      "Torti"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:624c60e750d1a5e051325a7b",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Where in the world would you most expect to be served Ceviche?",
+    "choices": [
+      "Peru",
+      "Belgium",
+      "Japan",
+      "Cambodia"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:65056e6e7a97013de78b52e0",
+    "category": "food",
+    "difficulty": "easy",
+    "text": "What food makes your eyes water when cut?",
+    "choices": [
+      "Onions",
+      "Broccoli",
+      "Turnip",
+      "Cauliflower"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:63bc3f8d0e893d6e5a6a0fb2",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Which of these is a layered pastry traditionally made with a rich, sweet filling?",
+    "choices": [
+      "Tart",
+      "Custard Pie",
+      "Strudel",
+      "Croissant"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f950297",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "In British baking, a 'bloomer' is a style of which food?",
+    "choices": [
+      "Mushroom",
+      "Fish",
+      "Cheese",
+      "Bread"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f95028d",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "What type of milk is a basic ingredient of Thai cookery?",
+    "choices": [
+      "Sheep milk",
+      "Almond milk",
+      "Coconut milk",
+      "Goat milk"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:6477ba9d550bc819ad646ae3",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "What is the name of the Swedish specialty that consists of raw salmon cured in a salt-sugar-dill mixture?",
+    "choices": [
+      "Kroppkakor",
+      "Gravlax",
+      "Falukorv",
+      "Smorgasbord"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:65056e927a97013de78b5313",
+    "category": "food",
+    "difficulty": "easy",
+    "text": "What is the process of soaking and storing food in brine or vinegar?",
+    "choices": [
+      "Chilling",
+      "Canning",
+      "Smoking",
+      "Pickling"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:65056e427a97013de78b52a2",
+    "category": "food",
+    "difficulty": "easy",
+    "text": "Which of these dishes isn't Italian?",
+    "choices": [
+      "Risotto",
+      "Sashimi",
+      "Pizza",
+      "Lasagne"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:64fb150b717513cb7919038d",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "What is the common name of the long, thin red chili pepper often ground into a powder and used in Cajun cuisine?",
+    "choices": [
+      "Habanero",
+      "Jalapeno",
+      "Serrano",
+      "Cayenne"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:65056e537a97013de78b52ba",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "What is the term used for a trained wine professional?",
+    "choices": [
+      "Caranee",
+      "Chimbaud",
+      "Charnaud",
+      "Sommelier"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c3b7cc59eab6f95162a",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "What drink is an almond liqueur that comes from the Italian word for 'bitter'?",
+    "choices": [
+      "Limoncello",
+      "Schnapps",
+      "Amaretto",
+      "Grappa"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:645c9f8742ea81e2554c5f3d",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "What type of whiskey is Old Rip Van Winkle, a brand made in Kentucky?",
+    "choices": [
+      "Irish whiskey",
+      "Rye",
+      "Bourbon",
+      "Scotch"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:624ab0b4348a461bfc670691",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Where in the world are olives originally from?",
+    "choices": [
+      "The Middle East",
+      "Europe",
+      "South America",
+      "Africa"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:645f9565541c4d4fc8cf2ed8",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "What is the name of the starchy 'cooking bananas' that can be sautéed and served as a side dish?",
+    "choices": [
+      "Guava",
+      "Plantain",
+      "Casava",
+      "Durian"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f9502d0",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "What do Americans call an Aubergine?",
+    "choices": [
+      "Squash",
+      "Zucchini",
+      "Eggplant",
+      "Rutabaga"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f9502ce",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "What does UHT stand for on a carton of milk?",
+    "choices": [
+      "Universal heat test",
+      "Unfiltered heat treatment",
+      "Ultra high temperature",
+      "Ultra hygienic treatment"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c3b7cc59eab6f9515fd",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "Which Cocktail is made with brandy and creme de menthe?",
+    "choices": [
+      "Brave Bull",
+      "Godfather",
+      "Black Russian",
+      "Stinger"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f9502c3",
+    "category": "food",
+    "difficulty": "easy",
+    "text": "What is a segment of garlic called?",
+    "choices": [
+      "Kernel",
+      "Stem",
+      "Clove",
+      "Husk"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c367cc59eab6f950248",
+    "category": "food",
+    "difficulty": "easy",
+    "text": "Which fruit is traditionally covered with toffee at a fairground?",
+    "choices": [
+      "Strawberry",
+      "Blackberry",
+      "Apple",
+      "Banana"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:6b02b7e1190100fae96273ee",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "What unusual feature gives Cornwall's stargazy pie its name?",
+    "choices": [
+      "A hollow pastry lighthouse in the centre",
+      "Pastry stars baked on top",
+      "A crust dyed sea-blue",
+      "Fish heads poking up through the crust"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c3b7cc59eab6f951613",
+    "category": "food",
+    "difficulty": "medium",
+    "text": "What is the name given to a black German rye bread?",
+    "choices": [
+      "Pumpernickel",
+      "Lumperpickel",
+      "Grumperfickel",
+      "Mumperdickel"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:63d95307168979b94b2e4f7e",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "What is the name of the scientific theory that states that the universe began with a singularity?",
+    "choices": [
+      "Big Bang Theory",
+      "General Relativity",
+      "String Theory",
+      "Quantum Theory"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:647f9ded3a4302a71927167f",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which chemical compounds, responsible for breaking down the ozone layer, were the subject of a 1987 treaty?",
+    "choices": [
+      "CFCs",
+      "HFCs",
+      "OFCs",
+      "NFCs"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:648889175dba6c873ef650de",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "What is the term for animals that are at risk of becoming extinct?",
+    "choices": [
+      "Declining species",
+      "Endangered species",
+      "Exotic species",
+      "Invasive species"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:6476390cf05ea6d6f587a180",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What is the lustrous material which lines the inside of an abalone shell?",
+    "choices": [
+      "Diamond",
+      "Fool's Gold",
+      "Faux Satin",
+      "Mother of Pearl"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:63f39512989356ef48370c03",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which planet in the solar system comes the closest to Earth?",
+    "choices": [
+      "Mars",
+      "Jupiter",
+      "Venus",
+      "Neptune"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:646140b74d46e537ca8cda0a",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What is the name of the second-largest planet in our solar system?",
+    "choices": [
+      "Jupiter",
+      "Mars",
+      "Saturn",
+      "Uranus"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:65056ef67a97013de78b539e",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "Which animal is NOT native to Africa?",
+    "choices": [
+      "Tiger",
+      "Giraffe",
+      "Cheetah",
+      "Ostrich"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:65056f687a97013de78b543e",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "Which animal belongs to the same family as leopards and pumas?",
+    "choices": [
+      "Dog",
+      "Cat",
+      "Pig",
+      "Horse"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:65056e0f7a97013de78b525b",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "What lies between Earth's crust and core?",
+    "choices": [
+      "Inner core",
+      "Mantle",
+      "Lithosphere",
+      "Outer core"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:65056f0d7a97013de78b53be",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "To which family does the wolf belong?",
+    "choices": [
+      "Felidae",
+      "Equidae",
+      "Canidae",
+      "Lemuridae"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:647f9deb3a4302a719271659",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What term refers to a condition of very small gravitational forces?",
+    "choices": [
+      "Hypergravity",
+      "Zero gravity",
+      "Minigravity",
+      "Microgravity"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:65056fa67a97013de78b5492",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "Which dog breed is commonly used as a sled dog in Arctic and subarctic regions?",
+    "choices": [
+      "Boxer",
+      "Dalmatian",
+      "Dachshund",
+      "Husky"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:6505701f7a97013de78b5539",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which is an example of a neurodegenerative disease?",
+    "choices": [
+      "Fatty liver",
+      "Dyspepsia",
+      "Huntington's disease",
+      "Pericarditis"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:6461407e4d46e537ca8cd9e5",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What is the name of the number that represents how fast something is travelling relative to the speed of sound?",
+    "choices": [
+      "Chain Number",
+      "Mach Number",
+      "Sound Multiple",
+      "Speed Ratio Number"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:65056f577a97013de78b5426",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "How many centimeters are there in one meter?",
+    "choices": [
+      "100",
+      "10",
+      "1000",
+      "10000"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:622a1c3a7cc59eab6f95104f",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What does a micron measure?",
+    "choices": [
+      "Time",
+      "Magnetism",
+      "Pressure",
+      "Distance"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c3a7cc59eab6f950fd3",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which star is nearest the Earth?",
+    "choices": [
+      "Proxima Centauri",
+      "Ursa Minor",
+      "Sol",
+      "Epsilon Eridani"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c3a7cc59eab6f951021",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What is the term for the group of plants that catch and digest insects?",
+    "choices": [
+      "Belljar",
+      "Trap",
+      "Carnivorous",
+      "Pitcher"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:624437b1746187c5e7be936c",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What is the chemical isopropyl alcohol often used for?",
+    "choices": [
+      "It is used in disinfectants and antiseptics.",
+      "It is used in nuclear reactors, as a neutron moderator.",
+      "It is used for surface purification, bleaching, odour removal and water disinfection.",
+      "It is used as oscillators in radios, watches."
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:65056fd97a97013de78b54d7",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "In what year was Pluto demoted to a dwarf planet?",
+    "choices": [
+      "1995",
+      "1973",
+      "1930",
+      "2006"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:65056e3d7a97013de78b529c",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "Which of these birds cannot fly?",
+    "choices": [
+      "Emu",
+      "Pigeon",
+      "Pelican",
+      "Nightjar"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:65056e817a97013de78b52fa",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which of these snakes is NOT venomous?",
+    "choices": [
+      "Viper",
+      "Rattlesnake",
+      "Anaconda",
+      "Mamba"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:623388230161109f922aac6a",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which instrument measures atmospheric pressure?",
+    "choices": [
+      "Barometer",
+      "Thermometer",
+      "Hygrometer",
+      "Anemometer"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:65056fa87a97013de78b5494",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "For what does USB stand?",
+    "choices": [
+      "Unified Speed Bus",
+      "Uniform Serial Bus",
+      "Ultra-high Speed Bus",
+      "Universal Serial Bus"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c3f7cc59eab6f952399",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "What is the name for a shallow dish with a cover, used for science specimens?",
+    "choices": [
+      "Petri dish",
+      "Erlenmeyer flask",
+      "Graduated cylinder",
+      "Bunson burner"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:65056fb07a97013de78b549f",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What is the term for a liquid rising through a narrow tube against gravity?",
+    "choices": [
+      "Buoyancy",
+      "Capillary action",
+      "Osmosis",
+      "Viscosity"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:65056eb67a97013de78b5345",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What country sent the first human to outer space?",
+    "choices": [
+      "China",
+      "USA",
+      "Soviet Union",
+      "Mexico"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c3a7cc59eab6f95100f",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which form of plague is thought to have caused the Black Death?",
+    "choices": [
+      "Septicemic",
+      "Pharyngeal",
+      "Bubonic",
+      "Pneumonic"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c377cc59eab6f950552",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What is Etymology the study of?",
+    "choices": [
+      "The age of trees",
+      "Word origins",
+      "Dust in the atmosphere and its effects",
+      "The skull"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:622a1c3a7cc59eab6f951076",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Hypoglycemia is the medical term for abnormally low levels of what in the blood?",
+    "choices": [
+      "Iron",
+      "Cholesterol",
+      "Glucose",
+      "Calcium"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:6476390bf05ea6d6f587a17a",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What is a unit of computer memory equal to 1024 bytes?",
+    "choices": [
+      "Gigabyte",
+      "Megabyte",
+      "Terabyte",
+      "Kilobyte"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:64e652ff0b79e5bedd5494db",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What field of study is related to fossils, and can be represented by the anagram 'LOOPY TANGELO'?",
+    "choices": [
+      "Anthropology",
+      "Paleontology",
+      "Archaeology",
+      "Geology"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:65056f717a97013de78b544a",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What do you call matter that does NOT enter chemical reactions?",
+    "choices": [
+      "volatile",
+      "soluble",
+      "inert",
+      "malleable"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c3a7cc59eab6f951070",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What is a Salamander ?",
+    "choices": [
+      "Amphibian",
+      "Mollusc",
+      "Fish",
+      "Reptile"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:646089e4de964ebc39016ca0",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "According to Boyle's Law, what increases when a gas is compressed to half its size?",
+    "choices": [
+      "Volume",
+      "Pressure",
+      "Luminescence",
+      "Temperature"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:63e13a10106de6ffa7d4a788",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What is the medical name for the collarbone?",
+    "choices": [
+      "Ulna",
+      "Clavicle",
+      "Humerus",
+      "Femur"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:62443772746187c5e7be9353",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What is the chemical formula for deuterium oxide?",
+    "choices": [
+      "D2O",
+      "Fe2O3",
+      "KNO3",
+      "N2O"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:65056fdc7a97013de78b54db",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "What does metal do when heated?",
+    "choices": [
+      "Become rigid",
+      "Expand",
+      "Get colder",
+      "Contract"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:622a1c377cc59eab6f95055a",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What is Ecogeomorphology the study of?",
+    "choices": [
+      "The Sun",
+      "Interactions between organisms and geomorphological processes",
+      "Music in society",
+      "Volcanoes"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:63e13a2d106de6ffa7d4a7ac",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "In the human body, what is the name given to glands responsible for producing hormones?",
+    "choices": [
+      "Salivary glands",
+      "Eccrine glands",
+      "Endocrine glands",
+      "Mammary glands"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:650570027a97013de78b5510",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "How many spleens do humans have?",
+    "choices": [
+      "6",
+      "4",
+      "1",
+      "2"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:64e6fce50b79e5bedd55c820",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "The 2011 Sendai earthquake caused a series of what natural disasters, which in turn triggered the Fukushima nuclear accident?",
+    "choices": [
+      "Tornadoes",
+      "Tsunamis",
+      "Earthquakes",
+      "Volcanic eruptions"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:622a1c3a7cc59eab6f951075",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What is the main cause of delayed onset muscle soreness a day or two after unaccustomed exercise?",
+    "choices": [
+      "Dehydration",
+      "Low blood oxygen",
+      "Lactic acid buildup",
+      "Microscopic damage to muscle fibers"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:696572d743ab5a14e1b7d46b",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which American chemical company developed nylon, first announced to the public in 1938?",
+    "choices": [
+      "DuPont",
+      "Union Carbide",
+      "Dow Chemical",
+      "Monsanto"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:622a1c377cc59eab6f9504e4",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What is Neurophysiology the study of?",
+    "choices": [
+      "drugs",
+      "the functions of the nervous system",
+      "Church architecture and decoration, or separately the Christian Church",
+      "the study and interpretation of symbols, or a set of symbols"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:65056e407a97013de78b52a0",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "Which of these substances is part of tobacco?",
+    "choices": [
+      "Mold",
+      "Nicotine",
+      "Opium",
+      "Caffeine"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:648888d35dba6c873ef65088",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "What term is used for a female horse that is aged four years or under?",
+    "choices": [
+      "Filly",
+      "Mare",
+      "Pony",
+      "Stallion"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:6477bb12550bc819ad646b60",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What scientific term refers to a temperature of -273 Celsius?",
+    "choices": [
+      "Boiling point",
+      "Freezing point",
+      "Absolute zero",
+      "The point of no return"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c3a7cc59eab6f950fce",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Who Invented The Telephone?",
+    "choices": [
+      "Claude Decibel",
+      "Guglielmo Marconi",
+      "Alexander Graham Bell",
+      "Thomas Edison"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:6939529fe9ac2e4bbba3b19a",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What kind of colonial organism is the Portuguese man o' war?",
+    "choices": [
+      "A sea sponge",
+      "A siphonophore",
+      "A coral reef",
+      "A true jellyfish"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:64730798cf09068746f6377b",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which iconic landmark was originally built for the 1889 World's Fair?",
+    "choices": [
+      "Big Ben",
+      "The Eiffel Tower",
+      "The Statue of Liberty",
+      "The Colosseum"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:645bc75b4638d58091b1b9ea",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What German city was named for a stud farm that was formerly on the site?",
+    "choices": [
+      "Berlin",
+      "Munich",
+      "Hamburg",
+      "Stuttgart"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:625e9ec9796f721e95543f6c",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which of these colors would you find on the flag of Iceland?",
+    "choices": [
+      "Blue",
+      "Gold",
+      "Yellow",
+      "Maroon"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:623b5824fd6c701a9211839e",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "In which country would you find the UNESCO World Heritage site of Delphi?",
+    "choices": [
+      "Greece",
+      "Belgium",
+      "Jordan",
+      "Turkey"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:622a1c357cc59eab6f94fe28",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which American state's name is Spanish for \"flowered\" or \"flowery land\"?",
+    "choices": [
+      "Florida",
+      "California",
+      "Texas",
+      "Kansas"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:622a1c357cc59eab6f94fd58",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which country has the largest amount of timezones on its mainland?",
+    "choices": [
+      "China",
+      "Russia",
+      "Australia",
+      "The USA"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:625e9e47796f721e95543f4c",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which of these colors is included on the flag of Cote d'Ivoire?",
+    "choices": [
+      "Gold",
+      "Orange",
+      "Blue",
+      "Maroon"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:64746b6f5a4c31088dd9d058",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which of these countries shares the same first letter as its capital city?",
+    "choices": [
+      "Sweden",
+      "Peru",
+      "Colombia",
+      "Greece"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:65056ec87a97013de78b535d",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which is NOT a state of the USA?",
+    "choices": [
+      "Montana",
+      "Alberta",
+      "Alaska",
+      "Wyoming"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:639c9da2929b90846f2fc977",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What is the name of the iconic Gaudi building located in Barcelona?",
+    "choices": [
+      "Palau de la Musica Catalana",
+      "Sagrada Familia",
+      "Palau Guell",
+      "Basilica de la Merce"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:62602fe34b176d54800e3d01",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "In which country is the city of Alexandria?",
+    "choices": [
+      "Egypt",
+      "Lebanon",
+      "Saudi Arabia",
+      "Qatar"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:6233845a62eaad73716a8c02",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which airline is the flag carrier of Russia?",
+    "choices": [
+      "TAP Air Portugal",
+      "Aeroflot",
+      "Lufthansa",
+      "Turkish Airlines"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:6233861c62eaad73716a8cb3",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Cape Horn lies at the far tip of which continent?",
+    "choices": [
+      "Australia",
+      "Africa",
+      "Asia",
+      "South America"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:6461407e4d46e537ca8cd9e0",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "Which of these structures stretches for over 4,000 miles, often called the largest building project ever completed?",
+    "choices": [
+      "The Hoover Dam",
+      "The Panama Canal",
+      "The Great Wall of China",
+      "The Golden Gate Bridge"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:65056f107a97013de78b53c2",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What is the capital of Colombia?",
+    "choices": [
+      "Bogotá",
+      "Caracas",
+      "Quito",
+      "San Jose"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:623385ea62eaad73716a8c9f",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "In which part of the world are the Atlas Mountains?",
+    "choices": [
+      "Northern Europe",
+      "Central Asia",
+      "North Africa",
+      "South America"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:6b1259d4ea2a98719673de88",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which sea is brackish, with far lower salinity than most seas, because many rivers flow into it and little water enters from the ocean?",
+    "choices": [
+      "Red Sea",
+      "Mediterranean Sea",
+      "Arabian Sea",
+      "Baltic Sea"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:623740e2cb85f7ce9e949d2c",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What is the capital city of Jamaica?",
+    "choices": [
+      "Bridgetown",
+      "Mogadishu",
+      "Gaborone",
+      "Kingston"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:6ac2416c7457498440f6ee66",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which city was the capital of Poland before Warsaw?",
+    "choices": [
+      "Poznan",
+      "Krakow",
+      "Gdansk",
+      "Wroclaw"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:623385e562eaad73716a8c9d",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What's the opposite of the orient?",
+    "choices": [
+      "The Occident",
+      "The Norient",
+      "Leyton",
+      "The Orrious"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:62602d284b176d54800e3c83",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "Which of these cities is in Germany?",
+    "choices": [
+      "Budapest",
+      "Milan",
+      "Valencia",
+      "Munich"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:62602d524b176d54800e3c8f",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "Which of these cities is in Turkey?",
+    "choices": [
+      "Dubai",
+      "Tehran",
+      "Manama",
+      "Istanbul"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:64f3a941601ffca0b7615dd6",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which lost city can you see while hiking the Inca trail from Cuzco?",
+    "choices": [
+      "Chichen Itza",
+      "Angkor Wat",
+      "Petra",
+      "Machu Picchu"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c357cc59eab6f94fe40",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "On what mountain are four presidents' faces carved?",
+    "choices": [
+      "Mount Rainier",
+      "Mount Whitney",
+      "Mount Rushmore",
+      "Mount Washington"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c357cc59eab6f94ff7d",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What is the largest island in the Caribbean?",
+    "choices": [
+      "Cuba",
+      "Jamaica",
+      "Dominican Republic",
+      "Haiti"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:625e9e4b796f721e95543f4d",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What does the flag of Cuba look like?",
+    "choices": [
+      "Green with a yellow diamond in the center with a blue celestial globe.",
+      "Five equal horizontal bands of blue alternating with white, a red triangle on the left with a white star inside.",
+      "White with a blue cross extending to the edges.",
+      "Maroon with a broad white serrated band on the left side."
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:623b57fcfd6c701a9211838f",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "In which country would you find the UNESCO World Heritage site of Wulingyuan?",
+    "choices": [
+      "Peru",
+      "Italy",
+      "China",
+      "Cambodia"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:63b0586b4799123c67712f23",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which is the longest river within India's borders?",
+    "choices": [
+      "Ganges",
+      "Yamuna",
+      "Krishna",
+      "Godavari"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:62602d104b176d54800e3c7c",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "In which country is the city of Berlin?",
+    "choices": [
+      "Albania",
+      "Croatia",
+      "Germany",
+      "Switzerland"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c357cc59eab6f94ff97",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What city is associated with Alcatraz?",
+    "choices": [
+      "San Francisco",
+      "New York City",
+      "Los Angeles",
+      "Washington, D.C."
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:6ae6d72371a88a244c24a312",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which Indian city is nicknamed the 'Pink City'?",
+    "choices": [
+      "Udaipur",
+      "Jaipur",
+      "Jodhpur",
+      "Jaisalmer"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:623387770161109f922aac27",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which country has the longest coastline in the world?",
+    "choices": [
+      "Australia",
+      "Russia",
+      "Indonesia",
+      "Canada"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:64f6d9bd660c3a8d960101f5",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which waterfall is on the Zambezi River, on the border between Zambia and Zimbabwe?",
+    "choices": [
+      "The Iguazu Falls",
+      "The Niagara Falls",
+      "The Angel Falls",
+      "The Victoria Falls"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:623389330161109f922aacd3",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which Australian town lies close to the geographic center of the country?",
+    "choices": [
+      "Darwin",
+      "Canberra",
+      "Alice Springs",
+      "Perth"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:6233852f62eaad73716a8c55",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What river is Liverpool on?",
+    "choices": [
+      "The Rhine",
+      "The Mersey",
+      "The Tyne",
+      "The Thames"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:6477bada550bc819ad646b49",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which US state is home to Muir Woods, a national monument that contains giant redwood trees?",
+    "choices": [
+      "Washington",
+      "Maine",
+      "California",
+      "Florida"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:6abb55d6350de7c80d60c58c",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which famous waterfall is known locally as 'the smoke that thunders'?",
+    "choices": [
+      "Iguazu Falls",
+      "Angel Falls",
+      "Victoria Falls",
+      "Niagara Falls"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:62373594cfe13103f55eb547",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which region of the world uses '.nl' at the end of its web addresses?",
+    "choices": [
+      "Netherlands",
+      "Finland",
+      "Greenland",
+      "Nepal"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:62602d174b176d54800e3c7e",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "Sydney is a city in which country?",
+    "choices": [
+      "New Zealand",
+      "Australia",
+      "Canada",
+      "Ireland"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:62374278cb85f7ce9e949dd0",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What is the capital city of Sweden?",
+    "choices": [
+      "Monrovia",
+      "Oslo",
+      "Helsinki",
+      "Stockholm"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:625ea012796f721e95543fcc",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "What does the flag of United States look like?",
+    "choices": [
+      "Green with a yellow diamond in the center with a blue celestial globe.",
+      "Red with a white cross that extends to the edges.",
+      "13 horizontal stripes of red and white, with a blue rectangle in the top left containing 50 white stars.",
+      "Two equal horizontal bands of blue and yellow."
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:647c981ff89e0968cfbc1a19",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which volcano's 1980 eruption caused the city of Spokane to be plunged into darkness due to the ash?",
+    "choices": [
+      "Mount St. Helens",
+      "Mount Fuji",
+      "Mount Vesuvius",
+      "Mount Kilimanjaro"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:622a1c387cc59eab6f950860",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which of these countries borders San Marino?",
+    "choices": [
+      "Liechtenstein",
+      "Croatia",
+      "Italy",
+      "Slovenia"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c357cc59eab6f94ffa4",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "In which country is the Bay of Pigs?",
+    "choices": [
+      "Jamaica",
+      "Dominican Republic",
+      "Haiti",
+      "Cuba"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:622a1c387cc59eab6f95080e",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "The country of Kuwait is on which continent?",
+    "choices": [
+      "South America",
+      "Asia",
+      "Europe",
+      "Oceania"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "trivia:62602dee4b176d54800e3cb5",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Basel is a city in which country?",
+    "choices": [
+      "Portugal",
+      "Finland",
+      "Denmark",
+      "Switzerland"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "trivia:623384be62eaad73716a8c2a",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What is the world's highest waterfall?",
+    "choices": [
+      "Angel Falls",
+      "Niagara Falls",
+      "Victoria Falls",
+      "Olympus Falls"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:646140b54d46e537ca8cda08",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "What name, meaning 'shore', today refers to the southeastern coastline of France?",
+    "choices": [
+      "The Coastline",
+      "The Promenade",
+      "The Riviera",
+      "The Mediterranean"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "trivia:622a1c357cc59eab6f94fe0d",
+    "category": "world",
+    "difficulty": "easy",
+    "text": "Which is the Earth's largest continent?",
+    "choices": [
+      "Asia",
+      "Europe",
+      "North America",
+      "Africa"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "trivia:625e9eb5796f721e95543f67",
+    "category": "world",
+    "difficulty": "medium",
+    "text": "Which of these colors is included on the flag of India?",
+    "choices": [
+      "Orange",
+      "Yellow",
+      "Gold",
+      "Black"
+    ],
+    "answerIndex": 0
+  }
+]

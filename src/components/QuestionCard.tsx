@@ -1,11 +1,10 @@
 import { useState } from 'react'
-import type { Question } from '../data/questions'
+import type { TriviaQuestion } from '../data/questions'
 import { useT } from '../i18n/useT'
-import { AudioClip } from './AudioClip'
 import styles from './QuestionCard.module.css'
 
 interface QuestionCardProps {
-  question: Question
+  question: TriviaQuestion
   teamName: string
   onAnswered: (correct: boolean) => void
 }
@@ -25,8 +24,8 @@ export function QuestionCard({ question, teamName, onAnswered }: QuestionCardPro
     <div className={styles.overlay}>
       <div className={styles.card}>
         <p className="muted">{t('question.forTeam', { name: teamName })}</p>
+        <p className={styles.category}>{t(`tile.trivia-${question.category}`)}</p>
         <h2 className={styles.text}>{question.text}</h2>
-        {question.audio && <AudioClip {...question.audio} />}
         <div className={styles.choices}>
           {question.choices.map((choice, i) => (
             <button

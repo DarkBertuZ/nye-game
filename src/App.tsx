@@ -2,13 +2,15 @@ import styles from './App.module.css'
 import { Board } from './components/Board'
 import { FullscreenButton } from './components/FullscreenButton'
 import { LanguageSelect } from './components/LanguageSelect'
+import { LogoImage } from './components/LogoImage'
 import { QuestionCard } from './components/QuestionCard'
+import { RevealQuestion } from './components/RevealQuestion'
 import { SetupScreen } from './components/SetupScreen'
 import { TeamPanel } from './components/TeamPanel'
 import { TurnControls } from './components/TurnControls'
 import { TurnWheel } from './components/TurnWheel'
 import { LAST_TILE } from './data/board'
-import { questions } from './data/questions'
+import { getChallenge } from './data/challenges'
 import { useT } from './i18n/useT'
 import { useGameStore } from './store/gameStore'
 
@@ -29,7 +31,7 @@ export default function App() {
     resetGame,
   } = useGameStore()
   const currentTeam = teams[currentTeamIndex]
-  const question = turn.step === 'question' ? questions.find((q) => q.id === turn.questionId) : null
+  const challenge = turn.step === 'question' ? getChallenge(turn.questionId) : undefined
 
   const handleNewGame = () => {
     if (window.confirm(t('app.newGameConfirm'))) resetGame()
@@ -82,10 +84,20 @@ export default function App() {
               />
             )}
           </aside>
-          {question && (
+          {challenge?.kind === 'trivia' && (
             <QuestionCard
-              key={question.id}
-              question={question}
+              key={challenge.question.id}
+              question={challenge.question}
+              teamName={currentTeam.name}
+              onAnswered={answer}
+            />
+          )}
+          {challenge?.kind === 'logo' && (
+            <RevealQuestion
+              key={challenge.logo.id}
+              prompt={t('question.whichBrand')}
+              media={<LogoImage logo={challenge.logo} />}
+              answer={challenge.logo.title}
               teamName={currentTeam.name}
               onAnswered={answer}
             />
