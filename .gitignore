@@ -25,3 +25,4 @@ dist-ssr
 
 # Copyrighted music fragments: keep them local only
 /public/audio/copyright/
+/src/data/generated/music.json

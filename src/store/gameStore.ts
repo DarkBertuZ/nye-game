@@ -110,7 +110,11 @@ function resolveTile(
         turn: { ...postTile, message: 'turn.money' },
       }
     case 'question': {
-      const picked = pickQuestion(challengePool(landing.tileType), usedQuestionIds, rng)
+      const picked = pickQuestion(
+        challengePool(landing.tileType, usedQuestionIds),
+        usedQuestionIds,
+        rng,
+      )
       return {
         usedQuestionIds: picked.usedIds,
         turn: { step: 'question', roll, questionId: picked.question.id },

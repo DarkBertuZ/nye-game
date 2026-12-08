@@ -10,12 +10,12 @@ A music tile picks a random song and a random **variant** — beginning, middle,
 
 | Topic             | Decision                                                                                                                                                                                                                                          |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Input             | Your MP3s in `music-src/` (gitignored). ~30 songs recommended.                                                                                                                                                                                    |
+| Input             | Your MP3s in `public/audio/copyright/fullsongs/` (gitignored). ~30 songs recommended.                                                                                                                                                             |
 | Cutting           | Prep script `scripts/cut-music.ts` with ffmpeg. Fragments are **pre-cut files** (small, no decoding in the browser, works with the existing Howler-based `AudioClip`).                                                                            |
 | Variants          | `begin` = first 15 s, `middle` = 15 s centred on the middle of the song (or a per-song override, e.g. the chorus), `end` = last 15 s, `reversed` = the **middle** fragment played backwards. Length is a constant (15 s) in the script.           |
 | Reversing         | ffmpeg `areverse` audio filter at cut time (`-af areverse`). Doing it in the script avoids runtime audio decoding and gives identical behaviour on every browser. Browser alternative (Web Audio API reverse buffer) is more code and not needed. |
 | Hiding the answer | Output files named `<songId>-<variant>.mp3` with an opaque id (`s001`, …) and **all metadata stripped** (`-map_metadata -1`), so neither the filename nor the tags give the answer away. Artist/title live only in the manifest.                  |
-| Output            | `public/audio/copyright/` (already gitignored) + manifest `src/data/generated/music.json` (gitignored). Neither is committed (copyright).                                                                                                         |
+| Output            | `public/audio/copyright/fragments/` (already gitignored) + manifest `src/data/generated/music.json` (gitignored). Neither is committed (copyright).                                                                                               |
 | Playback          | No autoplay: the pop-up shows a Play button; pressing it plays the clip (the existing [AudioClip](src/components/AudioClip.tsx) already has play/stop and `status` handling — it is reused with `start: 0` and the clip length).                  |
 | Answer            | `artist – title`, shown on reveal; host judges GOED/FOUT.                                                                                                                                                                                         |
 | No repeats        | Max **one fragment per song per game** (plan.md rule): ids `music:<songId>:<variant>` in `usedQuestionIds`; a song is excluded once any of its variants was used. The 4 variants give variety across games.                                       |
@@ -37,10 +37,10 @@ A music tile picks a random song and a random **variant** — beginning, middle,
 
 ### 1. Cut script — `scripts/cut-music.ts`
 
-- Scan `music-src/*.mp3`. For each file: `ffprobe` → duration, artist, title (ID3). If artist/title tags are missing, fall back to the filename (`Artist - Title.mp3`) and print a warning.
+- Scan `public/audio/copyright/fullsongs/*.mp3`. For each file: `ffprobe` → duration, artist, title (ID3). If artist/title tags are missing, fall back to the filename (`Artist - Title.mp3`) and print a warning.
 - Assign `songId` (`s001`, …) by stable order of sorted filenames, and write fragments with ffmpeg: `-ss <start> -t 15 -map_metadata -1 -c:a libmp3lame -q:a 4` for `begin`/`middle`/`end`; `reversed` adds `-af areverse` on the middle segment.
 - Songs shorter than ~45 s: skip the variants that would overlap or clamp them; warn.
-- Optional `music-src/overrides.json`: `{ "<filename>": { "middleStart": 62 } }` for a chorus.
+- Optional `public/audio/copyright/fullsongs/overrides.json`: `{ "<filename>": { "middleStart": 62 } }` for a chorus.
 - Fade in/out (~50 ms) to avoid clicks at the cut points — optional but cheap (`afade`).
 - Writes `src/data/generated/music.json`: `[{ id, artist, title, durationSeconds, variants: { begin, middle, end, reversed } }]` (relative file names).
 - Re-runnable: overwrites output; prints a summary (songs, files, total size).
@@ -58,7 +58,7 @@ A music tile picks a random song and a random **variant** — beginning, middle,
 
 - Reuse `RevealQuestion` from 3.2: `media` = `AudioClip` (`file`, `start: 0`, `duration` = fragment length); prompt "Which song is this? (artist + title)".
 - Show a small hint for the variant? Default **no** (a visible "reversed" label is a hint; but the host may want to know). Open question 1.
-- The `audio.notFound` message stays as the failure state (file missing in `public/audio/copyright/`); the host can use "Other question".
+- The `audio.notFound` message stays as the failure state (file missing in `public/audio/copyright/fragments/`); the host can use "Other question".
 - Stop playback when the card unmounts / answer revealed (Howler `unload` already happens in `AudioClip`'s effect cleanup — verify with a test).
 - i18n (NL/EN): `question.whichSong`; reuse `question.showAnswer`, `question.correct`, `question.wrong` from 3.2, and the existing `audio.play` / `audio.stop`.
 

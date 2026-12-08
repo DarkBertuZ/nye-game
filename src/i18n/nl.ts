@@ -51,6 +51,7 @@ export const nl = {
   'question.correct': 'Goed',
   'question.wrong': 'Fout',
   'question.whichBrand': 'Welk merk is dit?',
+  'question.whichSong': 'Welk nummer is dit? (artiest + titel)',
   'team.stats': 'Vakje {position} · {money}',
   'team.players': 'Spelers: {players}',
   'wheel.spin': 'Draai!',
