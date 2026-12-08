@@ -1,0 +1,25 @@
+.die {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  place-items: center;
+  width: 8rem;
+  height: 8rem;
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 0.4rem 1rem rgb(0 0 0 / 0.5);
+}
+
+.pip {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: #1b1b2f;
+}
+
+.unknown {
+  grid-area: 2 / 2;
+  color: #1b1b2f;
+  font-size: 3.5rem;
+  font-weight: 800;
+}

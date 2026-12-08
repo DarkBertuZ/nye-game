@@ -9,13 +9,24 @@
 
 .team {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  gap: 0.2rem;
   padding: 0.6rem 1rem;
   border-left: 0.5rem solid var(--team-color);
   border-radius: var(--radius);
   background: var(--panel);
   transition: transform 0.2s;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.players {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .active {

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Question } from '../data/questions'
+import { useT } from '../i18n/useT'
 import { AudioClip } from './AudioClip'
 import styles from './QuestionCard.module.css'
 
@@ -10,6 +11,7 @@ interface QuestionCardProps {
 }
 
 export function QuestionCard({ question, teamName, onAnswered }: QuestionCardProps) {
+  const t = useT()
   const [picked, setPicked] = useState<number | null>(null)
   const answered = picked !== null
 
@@ -22,7 +24,7 @@ export function QuestionCard({ question, teamName, onAnswered }: QuestionCardPro
   return (
     <div className={styles.overlay}>
       <div className={styles.card}>
-        <p className="muted">Question for team {teamName}</p>
+        <p className="muted">{t('question.forTeam', { name: teamName })}</p>
         <h2 className={styles.text}>{question.text}</h2>
         {question.audio && <AudioClip {...question.audio} />}
         <div className={styles.choices}>
@@ -39,7 +41,7 @@ export function QuestionCard({ question, teamName, onAnswered }: QuestionCardPro
         </div>
         {answered && (
           <button className="btn large" onClick={() => onAnswered(picked === question.answerIndex)}>
-            Continue
+            {t('question.continue')}
           </button>
         )}
       </div>

@@ -1,95 +1,93 @@
-import { useState } from 'react'
 import styles from './App.module.css'
 import { Board } from './components/Board'
 import { FullscreenButton } from './components/FullscreenButton'
+import { LanguageSelect } from './components/LanguageSelect'
 import { QuestionCard } from './components/QuestionCard'
+import { SetupScreen } from './components/SetupScreen'
 import { TeamPanel } from './components/TeamPanel'
-import { Wheel } from './components/Wheel'
-import { LAST_TILE, tiles } from './data/board'
-import { questions, type Question } from './data/questions'
-import { MAX_TEAMS, useGameStore } from './store/gameStore'
-
-const WHEEL_VALUES = [1, 2, 3, 4, 5, 6]
-const TEAM_COUNTS = Array.from({ length: MAX_TEAMS - 1 }, (_, i) => i + 2)
-
-const randomQuestion = () => questions[Math.floor(Math.random() * questions.length)]
+import { TurnControls } from './components/TurnControls'
+import { TurnWheel } from './components/TurnWheel'
+import { LAST_TILE } from './data/board'
+import { questions } from './data/questions'
+import { useT } from './i18n/useT'
+import { useGameStore } from './store/gameStore'
 
 export default function App() {
+  const t = useT()
   const {
     phase,
+    board,
     teams,
     currentTeamIndex,
+    turn,
     startGame,
-    moveCurrentTeam,
-    addScore,
-    nextTurn,
+    roll,
+    finishRoll,
+    answer,
+    applyWheelSegment,
+    endTurn,
     resetGame,
   } = useGameStore()
-  const [question, setQuestion] = useState<Question | null>(null)
   const currentTeam = teams[currentTeamIndex]
-
-  const handleSpin = (steps: number) => {
-    const landedOn = moveCurrentTeam(steps)
-    if (tiles[landedOn].kind === 'question') setQuestion(randomQuestion())
-    else nextTurn()
-  }
-
-  const handleAnswered = (correct: boolean) => {
-    if (correct) addScore(currentTeam.id, 1)
-    setQuestion(null)
-    nextTurn()
-  }
+  const question = turn.step === 'question' ? questions.find((q) => q.id === turn.questionId) : null
 
   const handleNewGame = () => {
-    if (window.confirm('Start a new game? Current progress will be lost.')) {
-      setQuestion(null)
-      resetGame()
-    }
+    if (window.confirm(t('app.newGameConfirm'))) resetGame()
   }
 
   return (
     <div className={styles.app}>
       <header className={styles.topbar}>
-        <h1 className={styles.title}>NYE Game</h1>
+        <h1 className={styles.title}>{t('app.title')}</h1>
         <div className={styles.actions}>
           {phase !== 'setup' && (
             <button className="btn secondary" onClick={handleNewGame}>
-              New game
+              {t('app.newGame')}
             </button>
           )}
+          <LanguageSelect />
           <FullscreenButton />
         </div>
       </header>
 
-      {phase === 'setup' && (
-        <main className={styles.center}>
-          <h2 className={styles.headline}>How many teams?</h2>
-          <div className={styles.row}>
-            {TEAM_COUNTS.map((count) => (
-              <button key={count} className="btn large" onClick={() => startGame(count)}>
-                {count}
-              </button>
-            ))}
-          </div>
-        </main>
-      )}
+      {phase === 'setup' && <SetupScreen onStart={startGame} />}
 
       {phase === 'playing' && currentTeam && (
         <main className={styles.game}>
-          <Board teams={teams} />
+          <Board board={board} teams={teams} />
           <aside className={styles.sidebar}>
             <TeamPanel teams={teams} currentTeamId={currentTeam.id} />
             <p className={styles.turn} style={{ color: currentTeam.color }}>
-              Team {currentTeam.name}'s turn
+              {t('app.turn', { name: currentTeam.name })}
             </p>
-            <Wheel values={WHEEL_VALUES} disabled={question !== null} onResult={handleSpin} />
+            {(turn.step === 'positiveWheel' || turn.step === 'negativeWheel') && (
+              <>
+                <p className={styles.prompt}>
+                  {t(turn.step === 'positiveWheel' ? 'turn.positiveWheel' : 'turn.negativeWheel')}
+                </p>
+                <TurnWheel
+                  key={turn.step}
+                  kind={turn.step === 'positiveWheel' ? 'positive' : 'negative'}
+                  onResult={applyWheelSegment}
+                />
+              </>
+            )}
+            {turn.step !== 'positiveWheel' && turn.step !== 'negativeWheel' && (
+              <TurnControls
+                turn={turn}
+                team={currentTeam}
+                onRoll={() => roll()}
+                onRollEnd={() => finishRoll()}
+                onEndTurn={endTurn}
+              />
+            )}
           </aside>
           {question && (
             <QuestionCard
               key={question.id}
               question={question}
               teamName={currentTeam.name}
-              onAnswered={handleAnswered}
+              onAnswered={answer}
             />
           )}
         </main>
@@ -98,11 +96,11 @@ export default function App() {
       {phase === 'finished' && (
         <main className={styles.center}>
           <h2 className={styles.headline}>
-            Team {teams.find((team) => team.position === LAST_TILE)?.name} wins!
+            {t('app.wins', { name: teams.find((team) => team.position === LAST_TILE)?.name ?? '' })}
           </h2>
           <TeamPanel teams={teams} />
           <button className="btn large" onClick={resetGame}>
-            Play again
+            {t('app.playAgain')}
           </button>
         </main>
       )}

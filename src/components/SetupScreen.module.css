@@ -1,0 +1,90 @@
+.setup {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 0;
+  text-align: center;
+}
+
+.headline {
+  margin: 0;
+  font-size: 3rem;
+}
+
+.row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.input {
+  padding: 0.6rem 1rem;
+  border: 0.15rem solid var(--panel);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.25rem;
+  user-select: text;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 50rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.3rem 0.5rem 0.3rem 1rem;
+  border-radius: 2rem;
+  background: var(--panel);
+  font-size: 1.25rem;
+}
+
+.remove {
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.teams {
+  display: grid;
+  grid-template-columns: repeat(3, 16rem);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  border-top: 0.4rem solid var(--team-color);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.members {
+  margin: 0;
+  color: var(--muted);
+}
+
+.result {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+}

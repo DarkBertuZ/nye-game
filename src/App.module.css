@@ -60,3 +60,10 @@
   font-weight: 800;
   text-align: center;
 }
+
+.prompt {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+}

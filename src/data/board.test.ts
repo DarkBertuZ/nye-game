@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { BOARD_COLUMNS, BOARD_ROWS, LAST_TILE, tilePosition, tiles } from './board'
+import { BOARD_COLUMNS, BOARD_ROWS, LAST_TILE, TILE_COUNT, tilePosition } from './board'
 
-describe('board', () => {
+describe('board geometry', () => {
   it('starts bottom-left and snakes upwards', () => {
     expect(tilePosition(0)).toEqual({ col: 0, row: BOARD_ROWS - 1 })
     expect(tilePosition(BOARD_COLUMNS - 1)).toEqual({ col: BOARD_COLUMNS - 1, row: BOARD_ROWS - 1 })
@@ -9,12 +9,16 @@ describe('board', () => {
   })
 
   it('places every tile on a unique cell', () => {
-    const cells = new Set(tiles.map((tile) => `${tile.col},${tile.row}`))
-    expect(cells.size).toBe(tiles.length)
+    const cells = new Set(
+      Array.from({ length: TILE_COUNT }, (_, i) => {
+        const { col, row } = tilePosition(i)
+        return `${col},${row}`
+      }),
+    )
+    expect(cells.size).toBe(TILE_COUNT)
   })
 
-  it('has a start and finish tile', () => {
-    expect(tiles[0].kind).toBe('start')
-    expect(tiles[LAST_TILE].kind).toBe('finish')
+  it('ends on the top row', () => {
+    expect(tilePosition(LAST_TILE).row).toBe(0)
   })
 })

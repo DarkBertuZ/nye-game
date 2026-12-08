@@ -1,0 +1,42 @@
+import type { GameConfig } from './types'
+
+// Returns a list of human-readable problems; empty means the config is valid.
+export function validateConfig(config: GameConfig): string[] {
+  const errors: string[] = []
+  const { board, weights, wheelSegments } = config
+
+  if (board.tileCount !== board.columns * board.rows) {
+    errors.push(`tileCount ${board.tileCount} != columns * rows`)
+  }
+
+  const used = new Set<number>()
+  for (const { from, to } of board.snakesAndLadders) {
+    for (const index of [from, to]) {
+      if (!Number.isInteger(index) || index <= 0 || index >= board.tileCount - 1) {
+        errors.push(`snake/ladder endpoint ${index} outside 1..${board.tileCount - 2}`)
+      }
+      if (used.has(index)) errors.push(`snake/ladder endpoint ${index} used twice`)
+      used.add(index)
+    }
+    if (from === to) errors.push(`snake/ladder ${from} points to itself`)
+  }
+
+  for (const wheel of ['positiveWheel', 'negativeWheel'] as const) {
+    for (const key of Object.keys(weights[wheel])) {
+      if (!(key in wheelSegments)) errors.push(`${wheel} weight "${key}" has no wheelSegment`)
+    }
+  }
+
+  const allWeights: (number | undefined)[] = [
+    ...Object.values(weights.tiles),
+    ...Object.values(weights.positiveWheel),
+    ...Object.values(weights.negativeWheel),
+  ]
+  if (
+    allWeights.some((weight) => weight !== undefined && (weight < 0 || !Number.isFinite(weight)))
+  ) {
+    errors.push('weights must be finite and >= 0')
+  }
+
+  return errors
+}

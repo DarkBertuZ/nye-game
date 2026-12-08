@@ -1,15 +1,98 @@
-import { fireEvent, render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
+import { questions } from './data/questions'
+import { useGameStore } from './store/gameStore'
+
+const teamSetup = (count: number) => ({
+  teams: ['Rood', 'Blauw', 'Groen'].slice(0, count).map((name, i) => ({
+    name,
+    color: ['#e63946', '#4cc9f0', '#80ed99'][i],
+    players: [`Speler ${i + 1}`],
+  })),
+})
 
 describe('App', () => {
-  it('starts a game after picking the number of teams', () => {
+  beforeEach(() => {
+    useGameStore.getState().resetGame()
+    useGameStore.getState().setLanguage('nl')
+  })
+
+  it('shows the setup screen first and the game once it is started', () => {
     render(<App />)
-    expect(screen.getByText('How many teams?')).toBeInTheDocument()
+    expect(screen.getByText('Wie doen er mee?')).toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole('button', { name: '3' }))
+    act(() => useGameStore.getState().startGame(teamSetup(3)))
 
-    expect(screen.getByText("Team Red's turn")).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Spin!' })).toBeEnabled()
+    expect(screen.getByText('Team Rood is aan de beurt')).toBeInTheDocument()
+    expect(screen.getByText('Spelers: Speler 1')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Dobbel!' })).toBeEnabled()
+    expect(screen.getByRole('list', { name: 'Legenda' })).toBeInTheDocument()
+  })
+
+  it('plays a turn: roll, answer a question, spin the wheel, end the turn', async () => {
+    render(<App />)
+    act(() => useGameStore.getState().startGame(teamSetup(2)))
+    // Make every tile a question tile so any roll asks a question.
+    act(() => {
+      useGameStore.setState({
+        board: useGameStore
+          .getState()
+          .board.map((tile, i) => (i === 0 ? tile : { index: i, type: 'trivia-sport' })),
+      })
+    })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Dobbel!' }))
+    expect(useGameStore.getState().turn.step).toBe('rolling')
+
+    // The Die animation ends the roll and the question card shows up.
+    expect(
+      await screen.findByText('Vraag voor team Rood', {}, { timeout: 4000 }),
+    ).toBeInTheDocument()
+    expect(useGameStore.getState().turn.step).toBe('question')
+    expect(useGameStore.getState().teams[0].position).toBeGreaterThan(0)
+
+    const question = questions.find((q) => q.id === useGameStore.getState().turn.questionId)
+    expect(question).toBeDefined()
+    fireEvent.click(screen.getByRole('button', { name: question!.choices[0] }))
+    fireEvent.click(screen.getByRole('button', { name: 'Verder' }))
+    expect(['positiveWheel', 'negativeWheel']).toContain(useGameStore.getState().turn.step)
+    expect(screen.getByRole('button', { name: 'Draai!' })).toBeInTheDocument()
+
+    act(() => useGameStore.getState().applyWheelSegment('nothing'))
+    await waitFor(() => expect(useGameStore.getState().turn.step).toBe('postTile'))
+    fireEvent.click(screen.getByRole('button', { name: 'Beëindig beurt' }))
+
+    expect(screen.getByText('Team Blauw is aan de beurt')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Dobbel!' })).toBeInTheDocument()
+  })
+
+  it('shows the winner when a team reaches the finish', () => {
+    render(<App />)
+    act(() => useGameStore.getState().startGame(teamSetup(2)))
+    act(() => {
+      const { teams } = useGameStore.getState()
+      useGameStore.setState({
+        phase: 'finished',
+        teams: teams.map((team, i) => (i === 1 ? { ...team, position: 49 } : team)),
+      })
+    })
+
+    expect(screen.getByText('Team Blauw wint!')).toBeInTheDocument()
+  })
+
+  it('switches language', () => {
+    render(<App />)
+    fireEvent.change(screen.getByRole('combobox', { name: 'Taal' }), { target: { value: 'en' } })
+
+    expect(screen.getByText("Who's playing?")).toBeInTheDocument()
+    expect(useGameStore.getState().language).toBe('en')
+  })
+
+  it('falls back to Dutch for the empty dialect', () => {
+    render(<App />)
+    fireEvent.change(screen.getByRole('combobox', { name: 'Taal' }), { target: { value: 'li' } })
+
+    expect(screen.getByText('Wie doen er mee?')).toBeInTheDocument()
   })
 })
