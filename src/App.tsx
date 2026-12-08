@@ -1,4 +1,5 @@
 import styles from './App.module.css'
+import { AudioClip } from './components/AudioClip'
 import { Board } from './components/Board'
 import { Celebration } from './components/Celebration'
 import { FullscreenButton } from './components/FullscreenButton'
@@ -12,6 +13,7 @@ import { TurnControls } from './components/TurnControls'
 import { TurnWheel } from './components/TurnWheel'
 import { LAST_TILE } from './data/board'
 import { getChallenge } from './data/challenges'
+import { MUSIC_CLIP_SECONDS } from './data/music'
 import { useT } from './i18n/useT'
 import { useGameStore } from './store/gameStore'
 
@@ -106,6 +108,18 @@ export default function App() {
               prompt={t('question.whichBrand')}
               media={<LogoImage logo={challenge.logo} />}
               answer={challenge.logo.title}
+              teamName={currentTeam.name}
+              onAnswered={answer}
+            />
+          )}
+          {challenge?.kind === 'music' && (
+            <RevealQuestion
+              key={challenge.clip.id}
+              prompt={t('question.whichSong')}
+              media={
+                <AudioClip file={challenge.clip.file} start={0} duration={MUSIC_CLIP_SECONDS} />
+              }
+              answer={`${challenge.clip.artist} – ${challenge.clip.title}`}
               teamName={currentTeam.name}
               onAnswered={answer}
             />

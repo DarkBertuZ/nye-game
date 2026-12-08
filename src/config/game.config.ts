@@ -26,7 +26,7 @@ export const gameConfig = defineConfig({
       'trivia-entertainment': 2,
       'trivia-food': 2,
       'trivia-world': 2,
-      music: 3,
+      music: 20,
       logo: 2,
       money: 1.5,
     },

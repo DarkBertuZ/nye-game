@@ -1,9 +1,13 @@
 import type { TileType } from '../config/types'
 import { questionPool } from '../lib/turn'
 import { logos, type Logo } from './logos'
+import { availableClips, musicClips, type MusicClip } from './music'
 import { questions, type TriviaQuestion } from './questions'
 
-export type Challenge = { kind: 'trivia'; question: TriviaQuestion } | { kind: 'logo'; logo: Logo }
+export type Challenge =
+  | { kind: 'trivia'; question: TriviaQuestion }
+  | { kind: 'logo'; logo: Logo }
+  | { kind: 'music'; clip: MusicClip }
 
 // Resolves a turn's questionId by its namespace prefix.
 export function getChallenge(id: string | undefined): Challenge | undefined {
@@ -11,12 +15,17 @@ export function getChallenge(id: string | undefined): Challenge | undefined {
     const logo = logos.find((candidate) => candidate.id === id)
     return logo && { kind: 'logo', logo }
   }
+  if (id?.startsWith('music:')) {
+    const clip = musicClips.find((candidate) => candidate.id === id)
+    return clip && { kind: 'music', clip }
+  }
   const question = questions.find((candidate) => candidate.id === id)
   return question && { kind: 'trivia', question }
 }
 
-// Logo tiles draw from the logo pool; an empty pool falls back to trivia.
-// shortcut: music tiles ask a random trivia question until 3.3 adds their own pool.
-export function challengePool(tileType: TileType): { id: string }[] {
-  return tileType === 'logo' && logos.length > 0 ? logos : questionPool(tileType, questions)
+// Logo and music tiles draw from their own pool; an empty pool falls back to trivia.
+export function challengePool(tileType: TileType, usedIds: string[] = []): { id: string }[] {
+  if (tileType === 'logo' && logos.length > 0) return logos
+  if (tileType === 'music' && musicClips.length > 0) return availableClips(musicClips, usedIds)
+  return questionPool(tileType, questions)
 }

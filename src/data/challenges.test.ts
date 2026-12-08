@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { challengePool, getChallenge } from './challenges'
 import { excludedLogos } from './logo-excluded'
 import { allLogos, logos } from './logos'
+import { musicClips } from './music'
 import { questions } from './questions'
 
 describe('logo data', () => {
@@ -32,5 +33,12 @@ describe('getChallenge / challengePool', () => {
   it('draws logo tiles from the logo pool and trivia tiles from their category', () => {
     expect(challengePool('logo')).toBe(logos)
     expect(challengePool('trivia-food').every((q) => q.id.startsWith('trivia:'))).toBe(true)
+  })
+
+  it('draws music tiles from the music pool, or trivia when there is none', () => {
+    const music = challengePool('music').every((item) => item.id.startsWith('music:'))
+    const trivia = challengePool('music').every((item) => item.id.startsWith('trivia:'))
+    expect(musicClips.length > 0 ? music : trivia).toBe(true)
+    expect(getChallenge('music:nope:begin')).toBeUndefined()
   })
 })

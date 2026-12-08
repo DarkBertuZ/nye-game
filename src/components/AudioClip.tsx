@@ -16,17 +16,21 @@ export function AudioClip({ file, start, duration }: AudioClipProps) {
   const sound = useRef<Howl | null>(null)
 
   useEffect(() => {
+    // StrictMode (and a changed clip) unloads a Howl that may still be loading; its late
+    // "decode failed" error must not override the state of the current instance.
+    let active = true
     const howl = new Howl({
       src: [`${import.meta.env.BASE_URL}audio/${file}`],
       sprite: { clip: [start * 1000, duration * 1000] },
-      onload: () => setStatus('ready'),
-      onloaderror: () => setStatus('error'),
-      onplay: () => setStatus('playing'),
-      onend: () => setStatus('ready'),
-      onstop: () => setStatus('ready'),
+      onload: () => active && setStatus('ready'),
+      onloaderror: () => active && setStatus('error'),
+      onplay: () => active && setStatus('playing'),
+      onend: () => active && setStatus('ready'),
+      onstop: () => active && setStatus('ready'),
     })
     sound.current = howl
     return () => {
+      active = false
       howl.unload()
     }
   }, [file, start, duration])

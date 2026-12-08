@@ -53,6 +53,7 @@ export const en: Messages = {
   'question.correct': 'Correct',
   'question.wrong': 'Wrong',
   'question.whichBrand': 'Which brand is this?',
+  'question.whichSong': 'Which song is this? (artist + title)',
   'team.stats': 'Tile {position} · {money}',
   'team.players': 'Players: {players}',
   'wheel.spin': 'Spin!',

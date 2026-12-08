@@ -250,8 +250,8 @@ Conclusie: er is geen kant-en-klare open set; de logo-quizgames bewerken hun log
 
 **Muziek** — `scripts/cut-music.ts`
 
-- Gebruiker zet eigen MP3's in `music-src/` (gitignored).
-- Script leest artiest/titel uit ID3 via `ffprobe`, knipt met `ffmpeg` drie fragmenten van 15s (begin, midden, laatste 15s vóór het einde) naar `public/audio/copyright/` (gitignored) en schrijft een manifest `src/data/generated/music.json` (gitignored).
+- Gebruiker zet eigen MP3's in `public/audio/copyright/fullsongs/` (gitignored).
+- Script leest artiest/titel uit ID3 via `ffprobe`, knipt met `ffmpeg` drie fragmenten van 15s (begin, midden, laatste 15s vóór het einde) naar `public/audio/copyright/fragments/` (gitignored) en schrijft een manifest `src/data/generated/music.json` (gitignored).
 - Optioneel per nummer een eigen startpunt voor het "midden"-fragment (refrein) via een klein override-bestand.
 - Uitsluiting: per nummer wordt max. één fragment per spel gebruikt; daarna valt het hele nummer af. Gebruikte fragmenten staan in `usedQuestionIds` als `<songId>:<variant>`.
 - App laadt het manifest via `import.meta.glob` zodat build/tests ook werken als het ontbreekt (muziekvakjes vallen dan terug op trivia).
