@@ -3,7 +3,7 @@ import { LogoImage } from './components/LogoImage'
 import { allLogos } from './data/logos'
 import { excludedLogos } from './data/logo-excluded'
 
-// Dev-only (?review=logos): tick the logos that show their brand name or are unrecognisable,
+// Dev-only (?preview=logos): tick the logos that show their brand name or are unrecognisable,
 // then paste the output into src/data/logo-excluded.ts.
 export default function ReviewLogos() {
   const [excluded, setExcluded] = useState(new Set(excludedLogos))

@@ -41,7 +41,7 @@ If the mix feels too nerdy: allow a handful of own SVGs (e.g. Disney, LEGO, Hein
 
 ### 2. Review page (dev-only) — pick out text-in-logo
 
-- A dev route/page (e.g. `?review=logos`, excluded from production build or guarded by `import.meta.env.DEV`) showing every candidate **without its name**, large, on a light background, with a checkbox "contains brand text / unusable".
+- A dev route/page (e.g. `?preview=logos`, excluded from production build or guarded by `import.meta.env.DEV`) showing every candidate **without its name**, large, on a light background, with a checkbox "contains brand text / unusable".
 - Output: a list of slugs written to `src/data/logo-excluded.ts` (copy/paste or a tiny download button). `logos.ts` filters the generated data with it at load.
 - Review once, then keep committed. Goal after review: **≥ 200 usable** (start with ~230 candidates because ~10–15% usually fall out).
 

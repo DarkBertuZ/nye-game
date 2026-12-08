@@ -76,11 +76,107 @@
   border-top: 0.4rem solid var(--team-color);
   border-radius: var(--radius);
   background: var(--panel);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+
+.spotlight {
+  box-shadow: 0 0 1.5rem 0.3rem var(--team-color);
+  transform: scale(1.06);
 }
 
 .members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-height: 2.4rem;
   margin: 0;
-  color: var(--muted);
+  padding: 0;
+  list-style: none;
+}
+
+.deck {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.4rem;
+  max-width: 50rem;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  height: 4rem;
+}
+
+.card {
+  padding: 0.3rem 0.8rem;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #1b1b2f;
+  font-weight: 700;
+  box-shadow: 0 0.2rem 0.4rem rgb(0 0 0 / 0.35);
+}
+
+.current {
+  padding: 0.6rem 1.6rem;
+  font-size: 2rem;
+}
+
+.pawns {
+  display: grid;
+  grid-template-columns: repeat(4, 10rem);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pawn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0.6rem;
+  border: 0.2rem solid transparent;
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+
+.pawn:hover:not(:disabled) {
+  border-color: var(--team-color);
+  transform: translateY(-0.2rem);
+}
+
+.pawn:disabled {
+  cursor: default;
+}
+
+.taken {
+  border-color: var(--team-color);
+  opacity: 0.75;
+}
+
+.pawnArt {
+  display: block;
+}
+
+.pawnIcon {
+  width: 4.5rem;
+  height: 8rem;
+}
+
+.owner {
+  min-height: 1.2em;
+  color: var(--team-color);
+  font-weight: 800;
 }
 
 .result {

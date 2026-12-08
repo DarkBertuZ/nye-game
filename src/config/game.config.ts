@@ -27,7 +27,7 @@ export const gameConfig = defineConfig({
       'trivia-food': 2,
       'trivia-world': 2,
       music: 3,
-      logo: 0,
+      logo: 2,
       money: 1.5,
     },
     positiveWheel: {
@@ -81,5 +81,13 @@ export const gameConfig = defineConfig({
       { id: 'golden-pawn', slot: 'skin', price: 2000 },
     ],
     items: [],
+  },
+
+  animation: {
+    stepMs: 280,
+    slideMs: 1400,
+    landingDelayMs: 900,
+    drawHopMs: 70,
+    drawSettleMs: 550,
   },
 })

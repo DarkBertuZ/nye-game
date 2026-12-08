@@ -3,6 +3,7 @@ import { gameConfig } from '../config/game.config'
 import type { TileType } from '../config/types'
 import { LAST_TILE } from '../data/board'
 import { questions } from '../data/questions'
+import { PAWN_IDS } from '../data/pawns'
 import { useGameStore } from './gameStore'
 
 const store = () => useGameStore.getState()
@@ -14,6 +15,7 @@ const setupTeams = (count: number) => ({
   teams: Array.from({ length: count }, (_, i) => ({
     name: `Team ${i + 1}`,
     color: `#00000${i}`,
+    pawn: PAWN_IDS[i],
     players: [`Speler ${i + 1}a`, `Speler ${i + 1}b`],
   })),
 })
@@ -32,6 +34,11 @@ function setTiles(tiles: Record<number, { type: TileType; target?: number }>) {
 
 const setStep = (step: 'postTile' | 'positiveWheel' | 'negativeWheel' | 'question' | 'rolling') =>
   useGameStore.setState({ turn: { step } })
+
+// Plays out the board animations: every move (and the jump after it) completes.
+const settle = (rng?: () => number) => {
+  for (let i = 0; i < 5 && store().turn.step === 'moving'; i++) store().completeMove(rng)
+}
 
 describe('gameStore', () => {
   beforeEach(() => {
@@ -61,6 +68,7 @@ describe('gameStore', () => {
         id: 'team-1',
         name: 'Team 1',
         color: '#000000',
+        pawn: 'oliebol',
         players: ['Speler 1a', 'Speler 1b'],
         inventory: {},
         cosmetics: [],
@@ -95,10 +103,18 @@ describe('gameStore', () => {
       expect(store().turn).toEqual({ step: 'preRoll' })
     })
 
-    it('plays a full turn: roll, question, correct answer, wheel, end turn', () => {
+    it('plays a full turn: roll, move, question, correct answer, wheel, end turn', () => {
       setTiles({ 3: { type: 'trivia-sport' } })
       store().roll(ROLL[3])
-      store().finishRoll(() => 0)
+      store().finishRoll()
+      expect(store().turn).toEqual({
+        step: 'moving',
+        roll: 3,
+        move: { path: [0, 1, 2, 3], style: 'walk', then: 'landing' },
+      })
+      // The position changes once the pawn has arrived.
+      expect(store().teams[0].position).toBe(0)
+      store().completeMove(() => 0)
       expect(store().teams[0].position).toBe(3)
       expect(store().turn).toEqual({ step: 'question', roll: 3, questionId: sportId })
       expect(store().usedQuestionIds).toEqual([sportId])
@@ -107,6 +123,11 @@ describe('gameStore', () => {
       expect(store().turn.step).toBe('positiveWheel')
 
       store().applyWheelSegment('move+2')
+      expect(store().turn).toMatchObject({
+        step: 'moving',
+        move: { path: [3, 4, 5], style: 'walk', then: 'postTile' },
+      })
+      store().completeMove()
       expect(store().teams[0].position).toBe(5)
       expect(store().turn).toMatchObject({ step: 'postTile', segmentId: 'move+2' })
       expect(store().phase).toBe('playing')
@@ -116,13 +137,21 @@ describe('gameStore', () => {
       expect(store().turn).toEqual({ step: 'preRoll' })
     })
 
+    it('only completes a move while moving', () => {
+      store().completeMove()
+      expect(store().turn).toEqual({ step: 'preRoll' })
+      expect(store().teams[0].position).toBe(0)
+    })
+
     it('does not repeat questions', () => {
       setTiles({ 1: { type: 'music' }, 2: { type: 'logo' } })
       store().roll(ROLL[1])
-      store().finishRoll(() => 0)
+      store().finishRoll()
+      settle(() => 0)
       const first = store().turn.questionId
       useGameStore.setState({ turn: { step: 'rolling', roll: 1 } })
-      store().finishRoll(() => 0)
+      store().finishRoll()
+      settle(() => 0)
       expect(store().turn.questionId).not.toBe(first)
       expect(store().usedQuestionIds).toHaveLength(2)
     })
@@ -131,6 +160,7 @@ describe('gameStore', () => {
       setTiles({ 2: { type: 'logo' } })
       store().roll(ROLL[2])
       store().finishRoll()
+      store().completeMove()
       expect(store().turn.questionId).toMatch(/^logo:/)
       store().answer(false)
       expect(store().turn.step).toBe('negativeWheel')
@@ -140,6 +170,7 @@ describe('gameStore', () => {
       setTiles({ 2: { type: 'trivia-world' } })
       store().roll(ROLL[2])
       store().finishRoll()
+      settle()
       store().answer(false)
       expect(store().turn.step).toBe('negativeWheel')
       store().applyWheelSegment('bankrupt')
@@ -170,6 +201,13 @@ describe('gameStore', () => {
       setTiles({ 3: { type: 'ladder', target: 12 }, 13: { type: 'snake', target: 5 } })
       store().roll(ROLL[3])
       store().finishRoll()
+      store().completeMove()
+      expect(store().teams[0].position).toBe(3)
+      expect(store().turn).toMatchObject({
+        step: 'moving',
+        move: { path: [3, 12], style: 'climb', then: 'postTile' },
+      })
+      store().completeMove()
       expect(store().teams[0].position).toBe(12)
       expect(store().turn).toMatchObject({ step: 'postTile', message: 'turn.ladder' })
 
@@ -179,6 +217,9 @@ describe('gameStore', () => {
       })
       store().roll(ROLL[1])
       store().finishRoll()
+      store().completeMove()
+      expect(store().turn.move).toMatchObject({ path: [13, 5], style: 'slide' })
+      store().completeMove()
       expect(store().teams[1].position).toBe(5)
       expect(store().turn).toMatchObject({ step: 'postTile', message: 'turn.snake' })
     })
@@ -187,6 +228,7 @@ describe('gameStore', () => {
       setTiles({ 2: { type: 'money' } })
       store().roll(ROLL[2])
       store().finishRoll()
+      settle()
       expect(store().teams[0].money).toBe(
         gameConfig.economy.startMoney + gameConfig.economy.moneyTileReward,
       )
@@ -201,6 +243,8 @@ describe('gameStore', () => {
       })
       store().roll(ROLL[6])
       store().finishRoll()
+      expect(store().turn.move?.path).toEqual([LAST_TILE - 2, LAST_TILE - 1, LAST_TILE])
+      settle()
       expect(store().teams[0].position).toBe(LAST_TILE)
       expect(store().phase).toBe('finished')
     })
@@ -213,6 +257,8 @@ describe('gameStore', () => {
       })
       setStep('positiveWheel')
       store().applyWheelSegment('move+10')
+      expect(store().phase).toBe('playing')
+      settle()
       expect(store().teams[0].position).toBe(LAST_TILE)
       expect(store().phase).toBe('finished')
     })
@@ -223,9 +269,11 @@ describe('gameStore', () => {
       const rng = () => (n++ * 0.6180339887) % 1
       for (let i = 0; i < 5000 && store().phase === 'playing'; i++) {
         store().roll(rng)
-        store().finishRoll(rng)
+        store().finishRoll()
+        settle(rng)
         if (store().turn.step === 'question') store().answer(true)
         if (store().turn.step === 'positiveWheel') store().applyWheelSegment('move+1')
+        settle(rng)
         store().endTurn()
       }
       expect(store().phase).toBe('finished')
@@ -236,8 +284,10 @@ describe('gameStore', () => {
       setTiles({ 3: { type: 'money' } })
       setStep('positiveWheel')
       store().applyWheelSegment('move+3')
+      settle()
       expect(store().teams[0].position).toBe(3)
       expect(store().teams[0].money).toBe(gameConfig.economy.startMoney)
+      expect(store().turn.step).toBe('postTile')
     })
   })
 
@@ -263,6 +313,17 @@ describe('gameStore', () => {
       await useGameStore.persist.rehydrate()
       expect(store().turn).toEqual({ step: 'positiveWheel', roll: 5 })
       expect(store().board).toHaveLength(gameConfig.board.tileCount)
+
+      // A move is kept, so the board replays it.
+      const moving = {
+        step: 'moving' as const,
+        roll: 2,
+        move: { path: [0, 1, 2], style: 'walk' as const, then: 'landing' as const },
+      }
+      useGameStore.setState({ turn: moving })
+      await useGameStore.persist.rehydrate()
+      expect(store().turn).toEqual(moving)
+      expect(store().teams[0].position).toBe(0)
     })
   })
 })

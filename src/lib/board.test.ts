@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { gameConfig } from '../config/game.config'
 import type { GameConfig, TileType } from '../config/types'
-import { generateBoard, shuffle, tileCounts } from './board'
+import { generateBoard, tileCounts } from './board'
+import { shuffle } from './random'
 
 // Deterministic rng (mulberry32).
 function seeded(seed: number) {

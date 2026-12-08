@@ -1,18 +1,32 @@
-import { lazy, StrictMode, Suspense } from 'react'
+import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './index.css'
 import App from './App.tsx'
+import './index.css'
 
-// import.meta.env.DEV is false in a production build, so the review page is tree-shaken out.
-const Root =
-  import.meta.env.DEV && location.search.includes('review=logos')
-    ? lazy(() => import('./ReviewLogos.tsx'))
-    : App
+const root = createRoot(document.getElementById('root')!)
+const preview = import.meta.env.DEV ? new URLSearchParams(location.search).get('preview') : null
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <Suspense>
-      <Root />
-    </Suspense>
-  </StrictMode>,
-)
+// Dev-only previews: `?preview=pawns`, `?preview=logos` (logo review, see src/ReviewLogos.tsx).
+if (preview === 'pawns') {
+  void import('./components/PawnPreview').then(({ PawnPreview }) =>
+    root.render(
+      <StrictMode>
+        <PawnPreview />
+      </StrictMode>,
+    ),
+  )
+} else if (preview === 'logos') {
+  void import('./ReviewLogos').then(({ default: ReviewLogos }) =>
+    root.render(
+      <StrictMode>
+        <ReviewLogos />
+      </StrictMode>,
+    ),
+  )
+} else {
+  root.render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+}

@@ -1,12 +1,20 @@
-import { motion } from 'motion/react'
+import { animate as animateValue, useAnimate } from 'motion/react'
+import { useEffect, useEffectEvent, useRef } from 'react'
+import { gameConfig } from '../config/game.config'
 import type { Tile, TileType } from '../config/types'
 import { BOARD_COLUMNS, BOARD_ROWS, tilePosition } from '../data/board'
 import { useT } from '../i18n/useT'
-import type { Team } from '../store/gameStore'
+import { sfx } from '../lib/sfx'
+import { snakeOutline, snakeSpine, type Point } from '../lib/snake'
+import type { Move, Team } from '../store/gameStore'
 import styles from './Board.module.css'
+import { Pawn } from './Pawn'
 
 const TILE = 100
 const ROW_PITCH = 160
+const PAWN_SCALE = 1.15
+// Pawns stand a bit below the middle of a tile.
+const FEET_OFFSET = 28
 
 // Stable pseudo-random value in [-1, 1] per tile and seed.
 const rand = (index: number, seed: number) => {
@@ -30,7 +38,7 @@ const origin = (index: number) => {
 const tilt = (index: number) => rand(index, 3) * 7
 
 const TILE_STYLE: Record<TileType, { color: string }> = {
-  start: { color: '#06d6a0' },
+  start: { color: '#e0a800' },
   finish: { color: '#e0a800' },
   'trivia-sport': { color: '#3a86ff' },
   'trivia-entertainment': { color: '#d6336c' },
@@ -39,16 +47,24 @@ const TILE_STYLE: Record<TileType, { color: string }> = {
   music: { color: '#7b2cbf' },
   logo: { color: '#0b8ea8' },
   money: { color: '#6a994e' },
-  snake: { color: '#9d0208' },
-  ladder: { color: '#8d5a2b' },
+  // The snake or ladder drawn on top already shows what these tiles do.
+  snake: { color: '#8ecae6' },
+  ladder: { color: '#8ecae6' },
 }
 
-const LEGEND_ORDER = Object.keys(TILE_STYLE) as TileType[]
+const UNLISTED: TileType[] = ['start', 'finish', 'snake', 'ladder']
+const LEGEND_ORDER = (Object.keys(TILE_STYLE) as TileType[]).filter(
+  (type) => !UNLISTED.includes(type),
+)
 
 const center = (index: number) => {
   const { x, y } = origin(index)
   return { x: x + TILE / 2, y: y + TILE / 2 }
 }
+
+const feet = ({ x, y }: Point): Point => ({ x, y: y + FEET_OFFSET })
+
+const rungCount = (length: number) => Math.max(2, Math.floor(length / 36))
 
 // Unit direction and normal of the line between two tiles.
 function lineGeometry(from: number, to: number) {
@@ -76,7 +92,7 @@ function Present({ color, ribbon }: { color: string; ribbon: string }) {
 function Ladder({ from, to }: { from: number; to: number }) {
   const { a, b, length, d, n } = lineGeometry(from, to)
   const rail = 9
-  const rungs = Math.max(2, Math.floor(length / 36))
+  const rungs = rungCount(length)
   return (
     <g className={styles.overlay} stroke="#d4a373" strokeWidth={5} strokeLinecap="round">
       {[-rail, rail].map((offset) => (
@@ -109,35 +125,193 @@ function Ladder({ from, to }: { from: number; to: number }) {
 
 // A snake slides from its head (`from`, high) down to its tail (`to`, low).
 function Snake({ from, to }: { from: number; to: number }) {
-  const { a, b, length, d, n } = lineGeometry(from, to)
-  const bend = length * 0.18
-  const c1 = { x: a.x + d.x * (length / 3) + n.x * bend, y: a.y + d.y * (length / 3) + n.y * bend }
-  const c2 = {
-    x: a.x + d.x * ((2 * length) / 3) - n.x * bend,
-    y: a.y + d.y * ((2 * length) / 3) - n.y * bend,
-  }
+  const spine = snakeSpine(center(from), center(to))
+  const { x, y, angle } = spine[0]
   return (
     <g className={styles.overlay}>
       <path
-        d={`M${a.x} ${a.y} C${c1.x} ${c1.y} ${c2.x} ${c2.y} ${b.x} ${b.y}`}
-        fill="none"
-        stroke="#ef476f"
-        strokeWidth={10}
-        strokeLinecap="round"
-        opacity={0.85}
+        d={snakeOutline(spine)}
+        fill="#ef476f"
+        stroke="#9d0208"
+        strokeWidth={2}
+        strokeLinejoin="round"
+        opacity={0.92}
       />
-      <circle cx={a.x} cy={a.y} r={10} fill="#ef476f" stroke="#fff" strokeWidth={2} />
+      {/* Local +x points away from the body. */}
+      <g transform={`translate(${x} ${y}) rotate(${angle + 180})`}>
+        <path
+          d="M14 0 L25 0 M25 0 L30 -4 M25 0 L30 4"
+          stroke="#d00000"
+          strokeWidth={2}
+          strokeLinecap="round"
+          fill="none"
+        />
+        <ellipse cx={3} cy={0} rx={14} ry={11} fill="#ef476f" stroke="#9d0208" strokeWidth={2} />
+        {[-5, 5].map((eyeY) => (
+          <g key={eyeY}>
+            <circle cx={7} cy={eyeY} r={3.4} fill="#fff" />
+            <circle cx={8} cy={eyeY} r={1.7} fill="#1b1b2f" />
+          </g>
+        ))}
+      </g>
     </g>
   )
+}
+
+// Points a pawn passes during a move, in order.
+function moveRoute({ path, style }: Move): Point[] {
+  if (style === 'walk') return path.map((index) => feet(center(index)))
+  const [from, to] = path
+  if (style === 'slide') return snakeSpine(center(from), center(to)).map(feet)
+  const { a, length, d } = lineGeometry(from, to)
+  const rungs = rungCount(length)
+  return Array.from({ length: rungs + 1 }, (_, i) =>
+    feet({ x: a.x + (d.x * length * i) / rungs, y: a.y + (d.y * length * i) / rungs }),
+  )
+}
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+interface BoardPawnProps {
+  team: Team
+  // Resting place when the pawn is not moving.
+  slot: Point
+  active: boolean
+  move?: Move
+  onMoveEnd: () => void
+}
+
+// A pawn that hops along `move` tile by tile, lands with a squash and a ring, waits a
+// moment and then reports the arrival.
+function BoardPawn({ team, slot, active, move, onMoveEnd }: BoardPawnProps) {
+  const [scope, animate] = useAnimate<SVGGElement>()
+  const body = useRef<SVGGElement>(null)
+  const ring = useRef<SVGEllipseElement>(null)
+  const placed = useRef(false)
+  const moveKey = move ? `${move.style}:${move.path.join(',')}` : ''
+  const arrive = useEffectEvent(onMoveEnd)
+  const route = useEffectEvent(() => (move ? { style: move.style, points: moveRoute(move) } : null))
+
+  useEffect(() => {
+    if (moveKey) return
+    const transition = placed.current
+      ? { type: 'spring' as const, stiffness: 220, damping: 22 }
+      : { duration: 0 }
+    placed.current = true
+    void animate(scope.current, { x: slot.x, y: slot.y }, transition)
+  }, [animate, scope, slot.x, slot.y, moveKey])
+
+  useEffect(() => {
+    const current = route()
+    if (!current) return
+    let cancelled = false
+    const { stepMs, slideMs, landingDelayMs } = gameConfig.animation
+    const { style, points } = current
+
+    const hop = (from: Point, to: Point, height: number, ms: number) =>
+      animate(
+        scope.current,
+        { x: [from.x, to.x], y: [from.y, Math.min(from.y, to.y) - height, to.y] },
+        { duration: ms / 1000, x: { ease: 'linear' }, y: { ease: ['easeOut', 'easeIn'] } },
+      )
+
+    const land = () => {
+      sfx.land()
+      return Promise.all([
+        animateValue(0, 1, {
+          duration: 0.45,
+          onUpdate: (t) => {
+            const s = Math.sin(t * Math.PI * 2) * (1 - t) * 0.3
+            body.current?.setAttribute(
+              'transform',
+              `scale(${PAWN_SCALE * (1 + s)} ${PAWN_SCALE * (1 - s)})`,
+            )
+          },
+        }),
+        animateValue(0, 1, {
+          duration: 0.7,
+          onUpdate: (t) => {
+            ring.current?.setAttribute('rx', String(8 + 44 * t))
+            ring.current?.setAttribute('ry', String((8 + 44 * t) * 0.4))
+            ring.current?.setAttribute('opacity', String(1 - t))
+          },
+        }),
+      ])
+    }
+
+    const run = async () => {
+      await animate(scope.current, { x: points[0].x, y: points[0].y }, { duration: 0.15 })
+      if (style === 'slide') {
+        sfx.slide(slideMs / 1000)
+        await animate(
+          scope.current,
+          { x: points.map((p) => p.x), y: points.map((p) => p.y) },
+          { duration: slideMs / 1000, ease: 'easeIn' },
+        )
+      } else {
+        const climbing = style === 'climb'
+        for (let i = 1; i < points.length && !cancelled; i++) {
+          await hop(points[i - 1], points[i], climbing ? 8 : 30, climbing ? stepMs * 0.6 : stepMs)
+          sfx.step(climbing ? 1 + i * 0.08 : 1)
+        }
+      }
+      if (cancelled) return
+      await land()
+      await wait(landingDelayMs)
+      if (!cancelled) arrive()
+    }
+    void run()
+    return () => {
+      cancelled = true
+    }
+  }, [animate, scope, moveKey])
+
+  return (
+    <g ref={scope}>
+      <ellipse
+        ref={ring}
+        rx={0}
+        ry={0}
+        fill="none"
+        stroke={team.color}
+        strokeWidth={4}
+        opacity={0}
+      />
+      {active && <ellipse className={styles.glow} rx={22} ry={7} fill={team.color} />}
+      <g ref={body} transform={`scale(${PAWN_SCALE})`}>
+        <Pawn pawn={team.pawn} color={team.color} hat={team.equipped.head} />
+      </g>
+    </g>
+  )
+}
+
+// Resting place of every pawn: pawns that share a tile stand side by side.
+function slots(teams: Team[]): Point[] {
+  return teams.map((team, i) => {
+    const sharing = teams.filter((other) => other.position === team.position)
+    const rank = teams.slice(0, i).filter((other) => other.position === team.position).length
+    const spacing = sharing.length > 1 ? Math.min(26, 66 / (sharing.length - 1)) : 0
+    const { x, y } = feet(center(team.position))
+    return { x: x + (rank - (sharing.length - 1) / 2) * spacing, y }
+  })
 }
 
 interface BoardProps {
   board: Tile[]
   teams: Team[]
+  currentTeamId?: string
+  // Move of the current team, animated on the board.
+  move?: Move
+  onMoveEnd?: () => void
 }
 
-export function Board({ board, teams }: BoardProps) {
+export function Board({ board, teams, currentTeamId, move, onMoveEnd = () => {} }: BoardProps) {
   const t = useT()
+  const resting = slots(teams)
+  // The current team is drawn last, on top of the others.
+  const order = teams
+    .map((team, i) => ({ team, slot: resting[i] }))
+    .sort((a, b) => Number(a.team.id === currentTeamId) - Number(b.team.id === currentTeamId))
   return (
     <div className={styles.wrapper}>
       <svg
@@ -156,9 +330,15 @@ export function Board({ board, teams }: BoardProps) {
                 color={tileStyle.color}
                 ribbon={tile.type === 'finish' ? '#c1121f' : '#f4d35e'}
               />
-              <text x={10} y={34} className={styles.label}>
-                {tile.index}
-              </text>
+              {tile.type === 'start' || tile.type === 'finish' ? (
+                <text x={50} y={58} textAnchor="middle" className={styles.label}>
+                  {t(`tile.${tile.type}`)}
+                </text>
+              ) : (
+                <text x={10} y={34} className={styles.label}>
+                  {tile.index}
+                </text>
+              )}
             </g>
           )
         })}
@@ -169,24 +349,16 @@ export function Board({ board, teams }: BoardProps) {
             <Snake key={tile.index} from={tile.index} to={tile.target} />
           ),
         )}
-        {teams.map((team, i) => {
-          const { x, y } = origin(team.position)
-          // Up to 6 pawns share a tile in a 3x2 grid.
-          const cx = x + 25 + (i % 3) * 25
-          const cy = y + 62 + Math.floor(i / 3) * 22
-          return (
-            <motion.circle
-              key={team.id}
-              r={10}
-              fill={team.color}
-              stroke="#fff"
-              strokeWidth={3}
-              initial={false}
-              animate={{ cx, cy }}
-              transition={{ type: 'spring', stiffness: 120, damping: 15 }}
-            />
-          )
-        })}
+        {order.map(({ team, slot }) => (
+          <BoardPawn
+            key={team.id}
+            team={team}
+            slot={slot}
+            active={team.id === currentTeamId}
+            move={team.id === currentTeamId ? move : undefined}
+            onMoveEnd={onMoveEnd}
+          />
+        ))}
       </svg>
       <ul className={styles.legend} aria-label={t('board.legend')}>
         {LEGEND_ORDER.map((type) => (

@@ -1,17 +1,17 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { gameConfig } from '../config/game.config'
-import type { CosmeticId, CosmeticSlot, ItemId, Tile } from '../config/types'
+import type { CosmeticId, CosmeticSlot, ItemId, PawnId, Tile } from '../config/types'
 import { LAST_TILE } from '../data/board'
 import { challengePool, getChallenge } from '../data/challenges'
 import { DEFAULT_LOCALE, type Locale, type MessageKey } from '../i18n'
 import { generateBoard } from '../lib/board'
 import {
   applyWheelEffect,
-  movePosition,
   pickQuestion,
   resolveLanding,
   rollDie,
+  walkPath,
   wheelEntries,
   type WheelKind,
 } from '../lib/turn'
@@ -20,6 +20,7 @@ export interface Team {
   id: string
   name: string
   color: string
+  pawn: PawnId
   players: string[]
   position: number
   money: number
@@ -40,6 +41,14 @@ export type TurnStep =
   | 'negativeWheel'
   | 'postTile'
 
+export interface Move {
+  // Tiles from the current position to the destination.
+  path: number[]
+  style: 'walk' | 'slide' | 'climb'
+  // `landing`: the destination tile does its thing; `postTile`: the turn just continues.
+  then: 'landing' | 'postTile'
+}
+
 export interface Turn {
   step: TurnStep
   roll?: number
@@ -48,12 +57,15 @@ export interface Turn {
   message?: MessageKey
   // Wheel segment that was hit, for the `turn.wheelResult` message.
   segmentId?: string
+  // While `moving`: the board animates it and then calls completeMove.
+  move?: Move
 }
 
 // A team as configured on the setup screen.
 export interface TeamSetup {
   name: string
   color: string
+  pawn: PawnId
   players: string[]
 }
 
@@ -64,6 +76,50 @@ export interface GameSetup {
 
 const patchTeam = (teams: Team[], index: number, patch: Partial<Team>): Team[] =>
   teams.map((team, i) => (i === index ? { ...team, ...patch } : team))
+
+type TileState = Pick<GameState, 'teams' | 'currentTeamIndex' | 'board' | 'usedQuestionIds'>
+
+// What the tile under the current team does after a dice move.
+function resolveTile(
+  state: TileState,
+  roll: number | undefined,
+  rng: () => number,
+): Partial<Pick<GameState, 'phase' | 'teams' | 'turn' | 'usedQuestionIds'>> {
+  const { teams, currentTeamIndex, board, usedQuestionIds } = state
+  const team = teams[currentTeamIndex]
+  const tile = board[team.position]
+  const landing = resolveLanding(tile, gameConfig)
+  const postTile: Turn = { step: 'postTile', roll }
+  switch (landing.kind) {
+    case 'finish':
+      return { phase: 'finished', turn: postTile }
+    case 'jump': {
+      const ladder = tile.type === 'ladder'
+      const move: Move = {
+        path: [team.position, landing.to],
+        style: ladder ? 'climb' : 'slide',
+        then: 'postTile',
+      }
+      return {
+        turn: { step: 'moving', roll, message: ladder ? 'turn.ladder' : 'turn.snake', move },
+      }
+    }
+    case 'money':
+      return {
+        teams: patchTeam(teams, currentTeamIndex, { money: team.money + landing.amount }),
+        turn: { ...postTile, message: 'turn.money' },
+      }
+    case 'question': {
+      const picked = pickQuestion(challengePool(landing.tileType), usedQuestionIds, rng)
+      return {
+        usedQuestionIds: picked.usedIds,
+        turn: { step: 'question', roll, questionId: picked.question.id },
+      }
+    }
+    default:
+      return { turn: postTile }
+  }
+}
 
 interface GameState {
   phase: Phase
@@ -77,8 +133,10 @@ interface GameState {
   startGame: (setup: GameSetup, rng?: () => number) => void
   // preRoll -> rolling (the Die animation then calls finishRoll).
   roll: (rng?: () => number) => void
-  // rolling -> moves the team and resolves the landing tile.
-  finishRoll: (rng?: () => number) => void
+  // rolling -> moving along the rolled number of tiles.
+  finishRoll: () => void
+  // moving -> the destination is reached (called by the board animation).
+  completeMove: (rng?: () => number) => void
   // question -> positiveWheel / negativeWheel
   answer: (correct: boolean) => void
   // positiveWheel / negativeWheel -> postTile (or finished)
@@ -115,6 +173,7 @@ export const useGameStore = create<GameState>()(
             id: `team-${i + 1}`,
             name: team.name,
             color: team.color,
+            pawn: team.pawn,
             players: [...team.players],
             position: 0,
             money: gameConfig.economy.startMoney,
@@ -130,36 +189,34 @@ export const useGameStore = create<GameState>()(
         set({ turn: { step: 'rolling', roll: rollDie(gameConfig.die, rng) } })
       },
 
-      finishRoll: (rng = Math.random) => {
-        const { phase, turn, teams, currentTeamIndex, board, usedQuestionIds } = get()
+      finishRoll: () => {
+        const { phase, turn, teams, currentTeamIndex } = get()
         if (phase !== 'playing' || turn.step !== 'rolling' || turn.roll === undefined) return
-        const team = teams[currentTeamIndex]
-        let position = movePosition(team.position, turn.roll, LAST_TILE)
-        let money = team.money
-        let nextTurn: Turn = { step: 'postTile', roll: turn.roll }
-        let nextPhase: Phase = 'playing'
-        let used = usedQuestionIds
-
-        const tile = board[position]
-        const landing = resolveLanding(tile, gameConfig)
-        if (landing.kind === 'finish') nextPhase = 'finished'
-        else if (landing.kind === 'jump') {
-          position = landing.to
-          nextTurn.message = tile.type === 'ladder' ? 'turn.ladder' : 'turn.snake'
-        } else if (landing.kind === 'money') {
-          money += landing.amount
-          nextTurn.message = 'turn.money'
-        } else if (landing.kind === 'question') {
-          const picked = pickQuestion(challengePool(landing.tileType), usedQuestionIds, rng)
-          used = picked.usedIds
-          nextTurn = { step: 'question', roll: turn.roll, questionId: picked.question.id }
-        }
-
+        const path = walkPath(teams[currentTeamIndex].position, turn.roll, LAST_TILE)
         set({
-          phase: nextPhase,
-          teams: patchTeam(teams, currentTeamIndex, { position, money }),
-          turn: nextTurn,
-          usedQuestionIds: used,
+          turn: { step: 'moving', roll: turn.roll, move: { path, style: 'walk', then: 'landing' } },
+        })
+      },
+
+      completeMove: (rng = Math.random) => {
+        const state = get()
+        const { phase, turn, currentTeamIndex } = state
+        if (phase !== 'playing' || turn.step !== 'moving' || !turn.move) return
+        const position = turn.move.path[turn.move.path.length - 1]
+        const teams = patchTeam(state.teams, currentTeamIndex, { position })
+        if (turn.move.then === 'landing') {
+          set({ teams, ...resolveTile({ ...state, teams }, turn.roll, rng) })
+          return
+        }
+        set({
+          phase: position === LAST_TILE ? 'finished' : 'playing',
+          teams,
+          turn: {
+            step: 'postTile',
+            roll: turn.roll,
+            message: turn.message,
+            segmentId: turn.segmentId,
+          },
         })
       },
 
@@ -176,11 +233,24 @@ export const useGameStore = create<GameState>()(
         const kind: WheelKind = turn.step === 'positiveWheel' ? 'positive' : 'negative'
         const entry = wheelEntries(kind, gameConfig).find((candidate) => candidate.id === segmentId)
         if (!entry) return
-        const result = applyWheelEffect(entry.def, teams[currentTeamIndex], LAST_TILE)
+        const team = teams[currentTeamIndex]
+        const result: Turn = {
+          step: 'postTile',
+          roll: turn.roll,
+          message: 'turn.wheelResult',
+          segmentId,
+        }
+        // Wheel moves never trigger the destination tile (except the finish).
+        if (entry.def.type === 'move') {
+          const path = walkPath(team.position, entry.def.steps, LAST_TILE)
+          set({
+            turn: { ...result, step: 'moving', move: { path, style: 'walk', then: 'postTile' } },
+          })
+          return
+        }
         set({
-          phase: result.position === LAST_TILE ? 'finished' : 'playing',
-          teams: patchTeam(teams, currentTeamIndex, result),
-          turn: { step: 'postTile', roll: turn.roll, message: 'turn.wheelResult', segmentId },
+          teams: patchTeam(teams, currentTeamIndex, applyWheelEffect(entry.def, team, LAST_TILE)),
+          turn: result,
         })
       },
 
@@ -202,9 +272,9 @@ export const useGameStore = create<GameState>()(
     }),
     {
       name: 'nye-game-state',
-      // Version 3: question ids changed from "sample-N" to "trivia:<id>"; older saves are dropped.
-      version: 3,
-      // A refresh during the roll animation discards the roll.
+      // Version 4: question ids are namespaced ("trivia:<id>", "logo:<slug>"); older saves are dropped.
+      version: 4,
+      // A refresh during the roll animation discards the roll; a move replays from its start.
       merge: (persisted, current) => {
         const merged = { ...current, ...(persisted as Partial<GameState>) }
         if (merged.turn.step === 'rolling') merged.turn = { step: 'preRoll' }
