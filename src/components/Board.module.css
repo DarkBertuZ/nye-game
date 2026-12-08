@@ -21,11 +21,6 @@
   stroke-width: 3px;
 }
 
-.icon {
-  font-size: 30px;
-  text-anchor: middle;
-}
-
 .overlay {
   pointer-events: none;
 }
