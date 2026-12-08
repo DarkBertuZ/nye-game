@@ -2,10 +2,14 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { gameConfig } from '../config/game.config'
 import type { TileType } from '../config/types'
 import { LAST_TILE } from '../data/board'
+import { questions } from '../data/questions'
 import { PAWN_IDS } from '../data/pawns'
 import { useGameStore } from './gameStore'
 
 const store = () => useGameStore.getState()
+
+// With rng() = 0 the first question of the category is picked.
+const sportId = questions.find((q) => q.category === 'sport')!.id
 
 const setupTeams = (count: number) => ({
   teams: Array.from({ length: count }, (_, i) => ({
@@ -112,8 +116,8 @@ describe('gameStore', () => {
       expect(store().teams[0].position).toBe(0)
       store().completeMove(() => 0)
       expect(store().teams[0].position).toBe(3)
-      expect(store().turn).toEqual({ step: 'question', roll: 3, questionId: 'sample-1' })
-      expect(store().usedQuestionIds).toEqual(['sample-1'])
+      expect(store().turn).toEqual({ step: 'question', roll: 3, questionId: sportId })
+      expect(store().usedQuestionIds).toEqual([sportId])
 
       store().answer(true)
       expect(store().turn.step).toBe('positiveWheel')
@@ -150,6 +154,16 @@ describe('gameStore', () => {
       settle(() => 0)
       expect(store().turn.questionId).not.toBe(first)
       expect(store().usedQuestionIds).toHaveLength(2)
+    })
+
+    it('asks a logo on a logo tile and routes the answer to the right wheel', () => {
+      setTiles({ 2: { type: 'logo' } })
+      store().roll(ROLL[2])
+      store().finishRoll()
+      store().completeMove()
+      expect(store().turn.questionId).toMatch(/^logo:/)
+      store().answer(false)
+      expect(store().turn.step).toBe('negativeWheel')
     })
 
     it('sends a wrong answer to the negative wheel, where bankrupt empties the wallet', () => {

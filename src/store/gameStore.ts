@@ -3,7 +3,7 @@ import { persist } from 'zustand/middleware'
 import { gameConfig } from '../config/game.config'
 import type { CosmeticId, CosmeticSlot, ItemId, PawnId, Tile } from '../config/types'
 import { LAST_TILE } from '../data/board'
-import { questions } from '../data/questions'
+import { challengePool, getChallenge } from '../data/challenges'
 import { DEFAULT_LOCALE, type Locale, type MessageKey } from '../i18n'
 import { generateBoard } from '../lib/board'
 import {
@@ -110,7 +110,7 @@ function resolveTile(
         turn: { ...postTile, message: 'turn.money' },
       }
     case 'question': {
-      const picked = pickQuestion(questions, usedQuestionIds, rng)
+      const picked = pickQuestion(challengePool(landing.tileType), usedQuestionIds, rng)
       return {
         usedQuestionIds: picked.usedIds,
         turn: { step: 'question', roll, questionId: picked.question.id },
@@ -272,11 +272,16 @@ export const useGameStore = create<GameState>()(
     }),
     {
       name: 'nye-game-state',
-      version: 3,
+      // Version 4: question ids are namespaced ("trivia:<id>", "logo:<slug>"); older saves are dropped.
+      version: 4,
       // A refresh during the roll animation discards the roll; a move replays from its start.
       merge: (persisted, current) => {
         const merged = { ...current, ...(persisted as Partial<GameState>) }
         if (merged.turn.step === 'rolling') merged.turn = { step: 'preRoll' }
+        // A question that no longer exists (regenerated data) must not leave the UI stuck.
+        if (merged.turn.step === 'question' && !getChallenge(merged.turn.questionId)) {
+          merged.turn = { step: 'postTile', roll: merged.turn.roll }
+        }
         return merged
       },
     },

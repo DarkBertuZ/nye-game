@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { gameConfig } from '../config/game.config'
 import type { Tile } from '../config/types'
-import type { Question } from '../data/questions'
+import type { TriviaCategory } from '../data/questions'
 import {
   applyWheelEffect,
   movePosition,
   pickQuestion,
+  questionPool,
   resolveLanding,
   rollDie,
   segmentLabel,
@@ -56,7 +57,7 @@ describe('resolveLanding', () => {
     })
     expect(land({ index: 1, type: 'start' })).toEqual({ kind: 'none' })
     for (const type of ['trivia-sport', 'trivia-world', 'music', 'logo'] as const) {
-      expect(land({ index: 2, type })).toEqual({ kind: 'question' })
+      expect(land({ index: 2, type })).toEqual({ kind: 'question', tileType: type })
     }
   })
 })
@@ -120,12 +121,7 @@ describe('segmentLabel', () => {
 })
 
 describe('pickQuestion', () => {
-  const pool: Question[] = ['a', 'b', 'c'].map((id) => ({
-    id,
-    text: id,
-    choices: ['x', 'y'],
-    answerIndex: 0,
-  }))
+  const pool = ['a', 'b', 'c'].map((id) => ({ id }))
 
   it('picks an unused question and records it', () => {
     const { question, usedIds } = pickQuestion(pool, ['a', 'b'], () => 0)
@@ -133,9 +129,24 @@ describe('pickQuestion', () => {
     expect(usedIds).toEqual(['a', 'b', 'c'])
   })
 
-  it('starts over when every question was used', () => {
-    const { question, usedIds } = pickQuestion(pool, ['a', 'b', 'c'], () => 0)
+  it('restarts only the exhausted pool', () => {
+    const { question, usedIds } = pickQuestion(pool, ['x', 'a', 'b', 'c'], () => 0)
     expect(question.id).toBe('a')
-    expect(usedIds).toEqual(['a'])
+    expect(usedIds).toEqual(['x', 'a'])
+  })
+})
+
+describe('questionPool', () => {
+  const all: { id: string; category: TriviaCategory }[] = [
+    { id: '1', category: 'sport' },
+    { id: '2', category: 'food' },
+  ]
+
+  it('filters on the trivia tile category', () => {
+    expect(questionPool('trivia-food', all)).toEqual([all[1]])
+  })
+
+  it('uses every question for tiles without a category', () => {
+    expect(questionPool('music', all)).toEqual(all)
   })
 })

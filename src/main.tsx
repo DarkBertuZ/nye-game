@@ -4,13 +4,22 @@ import App from './App.tsx'
 import './index.css'
 
 const root = createRoot(document.getElementById('root')!)
+const preview = import.meta.env.DEV ? new URLSearchParams(location.search).get('preview') : null
 
-// Dev-only previews, e.g. `?preview=pawns`.
-if (import.meta.env.DEV && new URLSearchParams(location.search).get('preview') === 'pawns') {
+// Dev-only previews: `?preview=pawns`, `?preview=logos` (logo review, see src/ReviewLogos.tsx).
+if (preview === 'pawns') {
   void import('./components/PawnPreview').then(({ PawnPreview }) =>
     root.render(
       <StrictMode>
         <PawnPreview />
+      </StrictMode>,
+    ),
+  )
+} else if (preview === 'logos') {
+  void import('./ReviewLogos').then(({ default: ReviewLogos }) =>
+    root.render(
+      <StrictMode>
+        <ReviewLogos />
       </StrictMode>,
     ),
   )
