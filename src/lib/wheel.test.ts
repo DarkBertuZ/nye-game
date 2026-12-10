@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { pickSegment, segmentArcs, segmentAt, segmentPath, spinTarget } from './wheel'
+import {
+  labelFontSize,
+  pickSegment,
+  radialLabelFits,
+  segmentArcs,
+  segmentAt,
+  segmentPath,
+  spinTarget,
+} from './wheel'
 
 const WEIGHT_SETS = [[[1, 1]], [[1, 1, 1, 1, 1, 1]], [[2, 1, 0.5, 3, 1.5]], [[10, 0.5, 0.5]]]
 
@@ -8,6 +16,24 @@ describe('segmentArcs', () => {
     const arcs = segmentArcs([1, 3])
     expect(arcs[0]).toEqual({ start: 0, end: 90 })
     expect(arcs[1]).toEqual({ start: 90, end: 360 })
+  })
+})
+
+describe('labelFontSize', () => {
+  it('keeps short labels full size and fits a long label against the narrow end', () => {
+    const arc = { start: 40, end: 56 }
+    expect(labelFontSize(arc, 1.2, 0.8, 16, 9)).toBe(16)
+    const fitted = labelFontSize(arc, 6, 0.8, 16, 9)
+    expect(fitted).toBeLessThan(16)
+    expect(fitted).toBeGreaterThan(9)
+    expect(radialLabelFits(arc, 6 * fitted, 0.8 * fitted)).toBe(true)
+    expect(radialLabelFits(arc, 6 * (fitted + 0.1), 0.8 * (fitted + 0.1))).toBe(false)
+  })
+
+  it('respects the minimum and lets the renderer detect text that still needs shortening', () => {
+    const arc = { start: 40, end: 43 }
+    expect(labelFontSize(arc, 12, 0.8, 16, 9)).toBe(9)
+    expect(radialLabelFits(arc, 12 * 9, 0.8 * 9)).toBe(false)
   })
 })
 

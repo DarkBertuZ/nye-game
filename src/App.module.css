@@ -59,6 +59,15 @@
   min-height: 0;
 }
 
+.wheelSidebar {
+  gap: 0.5rem;
+}
+
+.wheelSidebar .prompt {
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
 .turn {
   margin: 0;
   font-size: 1.75rem;

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { gameConfig } from '../config/game.config'
-import type { Tile } from '../config/types'
+import type { Tile, WheelSegmentDef } from '../config/types'
 import type { TriviaCategory } from '../data/questions'
+import { translate } from '../i18n'
 import {
   applyWheelEffect,
   movePosition,
@@ -9,7 +10,7 @@ import {
   questionPool,
   resolveLanding,
   rollDie,
-  segmentLabel,
+  segmentLabelKey,
   walkPath,
   wheelEntries,
 } from './turn'
@@ -79,6 +80,20 @@ describe('wheelEntries', () => {
     }
     expect(wheelEntries('positive', config).map((entry) => entry.id)).toEqual(['nothing'])
   })
+
+  it('only shows transfer segments to eligible teams', () => {
+    const teams = [
+      { id: 'red', players: ['Ada', 'Bo'] },
+      { id: 'blue', players: ['Cam', 'Dee'] },
+      { id: 'green', players: ['Eve', 'Finn', 'Gus'] },
+    ]
+    const show = (kind: 'positive' | 'negative', teamIndex: number) =>
+      wheelEntries(kind, gameConfig, { teams, teamIndex }).map((entry) => entry.id)
+    expect(show('positive', 0)).toContain('steal-player')
+    expect(show('negative', 0)).not.toContain('lose-player')
+    expect(show('positive', 2)).not.toContain('steal-player')
+    expect(show('negative', 2)).toContain('lose-player')
+  })
 })
 
 describe('applyWheelEffect', () => {
@@ -101,22 +116,21 @@ describe('applyWheelEffect', () => {
   })
 })
 
-describe('segmentLabel', () => {
-  const text = {
-    move: '',
-    money: '',
-    bankrupt: 'Bankroet',
-    nothing: 'Niks',
-    'steal-player': '',
-    'lose-player': '',
-  }
-
-  it('formats moves, money and text segments', () => {
-    expect(segmentLabel({ type: 'move', steps: 3 }, 'ƒ', text)).toBe('+3')
-    expect(segmentLabel({ type: 'move', steps: -2 }, 'ƒ', text)).toBe('−2')
-    expect(segmentLabel({ type: 'money', amount: 1000 }, 'ƒ', text)).toBe('+ƒ1000')
-    expect(segmentLabel({ type: 'money', amount: -500 }, 'ƒ', text)).toBe('−ƒ500')
-    expect(segmentLabel({ type: 'bankrupt' }, 'ƒ', text)).toBe('Bankroet')
+describe('segmentLabelKey', () => {
+  it.each<[WheelSegmentDef, string, string]>([
+    [{ type: 'move', steps: 3 }, '+3', '+3'],
+    [{ type: 'move', steps: -2 }, '−2', '−2'],
+    [{ type: 'money', amount: 1000 }, '+ƒ1000', '+ƒ1000'],
+    [{ type: 'money', amount: -500 }, '−ƒ500', '−ƒ500'],
+    [{ type: 'bankrupt' }, 'Bankcorrupt', 'Bankcorrupt'],
+    [{ type: 'nothing' }, 'Niks', 'Nothing'],
+    [{ type: 'steal-player' }, 'Steel speler', 'Steal player'],
+    [{ type: 'lose-player' }, 'Verlies speler', 'Lose player'],
+  ])('translates %j', (def, dutch, english) => {
+    const { key, params } = segmentLabelKey(def, 'ƒ')
+    expect(translate('nl', key, params)).toBe(dutch)
+    expect(translate('en', key, params)).toBe(english)
+    expect(translate('li', key, params)).toBe(dutch)
   })
 })
 

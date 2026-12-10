@@ -1,11 +1,13 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { gameConfig } from '../config/game.config'
-import type { CosmeticId, CosmeticSlot, ItemId, PawnId, Tile } from '../config/types'
+import type { CosmeticId, EquippedCosmetics, ItemId, PawnId, Tile } from '../config/types'
 import { LAST_TILE } from '../data/board'
 import { challengePool, getChallenge } from '../data/challenges'
 import { DEFAULT_LOCALE, type Locale, type MessageKey } from '../i18n'
 import { generateBoard } from '../lib/board'
+import { buyCosmetic, toggleCosmetic } from '../lib/shop'
+import { transferPlayer, type Transfer } from '../lib/teams'
 import {
   applyWheelEffect,
   pickQuestion,
@@ -26,7 +28,7 @@ export interface Team {
   money: number
   inventory: Partial<Record<ItemId, number>>
   cosmetics: CosmeticId[]
-  equipped: Partial<Record<CosmeticSlot, CosmeticId>>
+  equipped: EquippedCosmetics
 }
 
 export type Phase = 'setup' | 'playing' | 'finished'
@@ -40,6 +42,10 @@ export type TurnStep =
   | 'positiveWheel'
   | 'negativeWheel'
   | 'postTile'
+
+export function canShop(phase: Phase, step: TurnStep): boolean {
+  return phase === 'playing' && (step === 'preRoll' || step === 'postTile')
+}
 
 export interface Move {
   // Tiles from the current position to the destination.
@@ -57,6 +63,7 @@ export interface Turn {
   message?: MessageKey
   // Wheel segment that was hit, for the `turn.wheelResult` message.
   segmentId?: string
+  transfer?: Transfer
   // While `moving`: the board animates it and then calls completeMove.
   move?: Move
 }
@@ -144,10 +151,12 @@ interface GameState {
   // question -> positiveWheel / negativeWheel
   answer: (correct: boolean) => void
   // positiveWheel / negativeWheel -> postTile (or finished)
-  applyWheelSegment: (segmentId: string) => void
+  applyWheelSegment: (segmentId: string, rng?: () => number) => void
   // postTile -> next team's preRoll
   endTurn: () => void
   addMoney: (teamId: string, amount: number) => void
+  buyCosmetic: (id: CosmeticId) => void
+  toggleCosmetic: (id: CosmeticId) => void
   resetGame: () => void
 }
 
@@ -230,12 +239,14 @@ export const useGameStore = create<GameState>()(
         set({ turn: { step: correct ? 'positiveWheel' : 'negativeWheel', roll: turn.roll } })
       },
 
-      applyWheelSegment: (segmentId) => {
+      applyWheelSegment: (segmentId, rng = Math.random) => {
         const { phase, turn, teams, currentTeamIndex } = get()
         if (phase !== 'playing') return
         if (turn.step !== 'positiveWheel' && turn.step !== 'negativeWheel') return
         const kind: WheelKind = turn.step === 'positiveWheel' ? 'positive' : 'negative'
-        const entry = wheelEntries(kind, gameConfig).find((candidate) => candidate.id === segmentId)
+        const entry = wheelEntries(kind, gameConfig, { teams, teamIndex: currentTeamIndex }).find(
+          (candidate) => candidate.id === segmentId,
+        )
         if (!entry) return
         const team = teams[currentTeamIndex]
         const result: Turn = {
@@ -243,6 +254,16 @@ export const useGameStore = create<GameState>()(
           roll: turn.roll,
           message: 'turn.wheelResult',
           segmentId,
+        }
+        if (entry.def.type === 'steal-player' || entry.def.type === 'lose-player') {
+          const moved = transferPlayer(teams, currentTeamIndex, entry.def.type, rng)
+          if (moved) {
+            set({
+              teams: moved.teams,
+              turn: { ...result, message: 'turn.playerMoved', transfer: moved.transfer },
+            })
+          }
+          return
         }
         // Wheel moves never trigger the destination tile (except the finish).
         if (entry.def.type === 'move') {
@@ -271,6 +292,24 @@ export const useGameStore = create<GameState>()(
             team.id === teamId ? { ...team, money: Math.max(0, team.money + amount) } : team,
           ),
         })),
+
+      buyCosmetic: (id) => {
+        const { phase, turn, teams, currentTeamIndex } = get()
+        const team = teams[currentTeamIndex]
+        const def = gameConfig.shop.cosmetics.find((cosmetic) => cosmetic.id === id)
+        if (!canShop(phase, turn.step) || !team || !def) return
+        const purchase = buyCosmetic(team, def)
+        if (purchase) set({ teams: patchTeam(teams, currentTeamIndex, purchase) })
+      },
+
+      toggleCosmetic: (id) => {
+        const { phase, turn, teams, currentTeamIndex } = get()
+        const team = teams[currentTeamIndex]
+        const def = gameConfig.shop.cosmetics.find((cosmetic) => cosmetic.id === id)
+        if (!canShop(phase, turn.step) || !team || !def) return
+        const equipped = toggleCosmetic(team, def)
+        if (equipped) set({ teams: patchTeam(teams, currentTeamIndex, { equipped }) })
+      },
 
       resetGame: () => set({ ...initialState }),
     }),

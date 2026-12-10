@@ -25,6 +25,8 @@ export type CosmeticSlot = 'head' | 'face' | 'skin'
 export type CosmeticId =
   'party-hat' | 'top-hat' | 'crown' | 'sunglasses' | 'mustache' | 'golden-pawn'
 export type HatId = Extract<CosmeticId, 'party-hat' | 'top-hat' | 'crown'>
+export type FaceId = Extract<CosmeticId, 'sunglasses' | 'mustache'>
+export type EquippedCosmetics = Partial<Record<CosmeticSlot, CosmeticId>>
 export type PawnId =
   'oliebol' | 'champagne' | 'rocket' | 'clock' | 'snowman' | 'bauble' | 'gingerbread' | 'stocking'
 // Candidate functional items (NICE, Phase 6).

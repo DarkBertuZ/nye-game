@@ -1,5 +1,7 @@
 import type { GameConfig, Tile, TileType, WheelSegmentDef } from '../config/types'
 import type { TriviaCategory } from '../data/questions'
+import type { MessageKey, Params } from '../i18n'
+import { canTransfer, type TransferContext } from './teams'
 
 type Rng = () => number
 
@@ -70,16 +72,20 @@ export interface WheelEntry {
   weight: number
 }
 
-// shortcut: steal-player / lose-player are left out until Phase 4 implements them.
-const SUPPORTED_SEGMENTS: WheelSegmentDef['type'][] = ['move', 'money', 'bankrupt', 'nothing']
-
-// The segments of a wheel: configured weight > 0 and an effect that is implemented.
-export function wheelEntries(kind: WheelKind, config: GameConfig): WheelEntry[] {
+export function wheelEntries(
+  kind: WheelKind,
+  config: GameConfig,
+  context?: TransferContext,
+): WheelEntry[] {
   const weights: Partial<Record<string, number>> =
     kind === 'positive' ? config.weights.positiveWheel : config.weights.negativeWheel
   return Object.entries(weights).flatMap(([id, weight = 0]) => {
     const def = (config.wheelSegments as Record<string, WheelSegmentDef | undefined>)[id]
-    return def && weight > 0 && SUPPORTED_SEGMENTS.includes(def.type) ? [{ id, def, weight }] : []
+    if (!def || weight <= 0) return []
+    if (def.type === 'steal-player' || def.type === 'lose-player') {
+      if (!context || !canTransfer(context, def.type)) return []
+    }
+    return [{ id, def, weight }]
   })
 }
 
@@ -102,18 +108,30 @@ export function applyWheelEffect(def: WheelSegmentDef, wallet: Wallet, lastTile:
   }
 }
 
-const signed = (value: number) => (value < 0 ? `−${-value}` : `+${value}`)
-
-export function segmentLabel(
+export function segmentLabelKey(
   def: WheelSegmentDef,
   currencySymbol: string,
-  text: Record<WheelSegmentDef['type'], string>,
-): string {
-  if (def.type === 'move') return signed(def.steps)
-  if (def.type === 'money') {
-    return `${def.amount < 0 ? '−' : '+'}${currencySymbol}${Math.abs(def.amount)}`
+): { key: MessageKey; params?: Params } {
+  switch (def.type) {
+    case 'move':
+      return {
+        key: def.steps < 0 ? 'wheel.moveBack' : 'wheel.moveForward',
+        params: { steps: Math.abs(def.steps) },
+      }
+    case 'money':
+      return {
+        key: def.amount < 0 ? 'wheel.moneyLoss' : 'wheel.moneyGain',
+        params: { symbol: currencySymbol, amount: Math.abs(def.amount) },
+      }
+    case 'bankrupt':
+      return { key: 'wheel.bankrupt' }
+    case 'nothing':
+      return { key: 'wheel.nothing' }
+    case 'steal-player':
+      return { key: 'wheel.stealPlayer' }
+    case 'lose-player':
+      return { key: 'wheel.losePlayer' }
   }
-  return text[def.type]
 }
 
 export function segmentColor(def: WheelSegmentDef): string {

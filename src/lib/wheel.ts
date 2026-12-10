@@ -7,6 +7,25 @@ export interface Arc {
   end: number
 }
 
+export function radialLabelFits(arc: Arc, width: number, height: number): boolean {
+  const halfAngle = (Math.min(arc.end - arc.start, 180) * Math.PI) / 360
+  const inner = 90 - width
+  return inner >= 15 - 0.001 && height / 2 <= inner * Math.tan(halfAngle) + 0.001
+}
+
+export function labelFontSize(
+  arc: Arc,
+  widthPerUnit: number,
+  heightPerUnit: number,
+  base: number,
+  minimum: number,
+): number {
+  const tangent = Math.tan((Math.min(arc.end - arc.start, 180) * Math.PI) / 360)
+  const radialLimit = 75 / widthPerUnit
+  const angleLimit = 90 / (widthPerUnit + heightPerUnit / (2 * tangent))
+  return Math.max(minimum, Math.min(base, radialLimit, angleLimit))
+}
+
 // Angles are in degrees, clockwise from 12 o'clock where the pointer sits.
 // A segment's arc is proportional to its weight.
 export function segmentArcs(weights: number[]): Arc[] {
