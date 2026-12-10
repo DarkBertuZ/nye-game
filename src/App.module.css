@@ -14,8 +14,13 @@
 
 .title {
   margin: 0;
-  color: var(--accent);
-  font-size: 2rem;
+  line-height: 0;
+}
+
+.logo {
+  height: 4.5rem;
+  /* Crops the cream background of the PNG to the drawn oval. */
+  clip-path: ellipse(49.3% 45.5% at 49.9% 51.3%);
 }
 
 .actions,

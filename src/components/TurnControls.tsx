@@ -23,7 +23,7 @@ export function TurnControls({ turn, team, onRoll, onRollEnd, onEndTurn }: TurnC
   ]
 
   return (
-    <div className={styles.controls}>
+    <div className={styles.controls} data-turn-controls>
       <Die value={turn.roll} rolling={turn.step === 'rolling'} onRollEnd={onRollEnd} />
       {turn.step === 'preRoll' && (
         <button className="btn large" onClick={onRoll}>

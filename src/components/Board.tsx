@@ -89,6 +89,38 @@ function Present({ color, ribbon }: { color: string; ribbon: string }) {
   )
 }
 
+// Side view of a stack of gulden coins, standing on the tile.
+function CoinStack() {
+  return (
+    <g stroke="#8a6508" strokeWidth={1}>
+      {[0, 1, 2, 3].map((i) => {
+        const cy = 78 - i * 7
+        return (
+          <g key={i}>
+            <ellipse cx={50} cy={cy + 5} rx={22} ry={7} fill="#c99a14" />
+            <rect x={28} y={cy} width={44} height={5} fill="#c99a14" stroke="none" />
+            <line x1={28} y1={cy} x2={28} y2={cy + 5} />
+            <line x1={72} y1={cy} x2={72} y2={cy + 5} />
+            <ellipse cx={50} cy={cy} rx={22} ry={7} fill="#f4c430" />
+          </g>
+        )
+      })}
+      <text
+        x={50}
+        y={53}
+        textAnchor="middle"
+        fontSize={11}
+        fontWeight={700}
+        fontStyle="italic"
+        fill="#8a6508"
+        stroke="none"
+      >
+        ƒ
+      </text>
+    </g>
+  )
+}
+
 function Ladder({ from, to }: { from: number; to: number }) {
   const { a, b, length, d, n } = lineGeometry(from, to)
   const rail = 9
@@ -324,12 +356,14 @@ export function Board({ board, teams, currentTeamId, move, onMoveEnd = () => {} 
           return (
             <g
               key={tile.index}
+              data-tile={tile.index}
               transform={`translate(${x} ${y}) rotate(${tilt(tile.index)} 50 50)`}
             >
               <Present
                 color={tileStyle.color}
                 ribbon={tile.type === 'finish' ? '#c1121f' : '#f4d35e'}
               />
+              {tile.type === 'money' && <CoinStack />}
               {tile.type === 'start' || tile.type === 'finish' ? (
                 <text x={50} y={58} textAnchor="middle" className={styles.label}>
                   {t(`tile.${tile.type}`)}

@@ -1,7 +1,10 @@
 import styles from './App.module.css'
+import { gameConfig } from './config/game.config'
+import type { WheelSegmentDef } from './config/types'
 import { AudioClip } from './components/AudioClip'
 import { Board } from './components/Board'
 import { Celebration } from './components/Celebration'
+import { CoinFlight } from './components/CoinFlight'
 import { FullscreenButton } from './components/FullscreenButton'
 import { LanguageSelect } from './components/LanguageSelect'
 import { LogoImage } from './components/LogoImage'
@@ -11,6 +14,7 @@ import { SetupScreen } from './components/SetupScreen'
 import { TeamPanel } from './components/TeamPanel'
 import { TurnControls } from './components/TurnControls'
 import { TurnWheel } from './components/TurnWheel'
+import { useBackgroundMusic } from './components/useBackgroundMusic'
 import { LAST_TILE } from './data/board'
 import { getChallenge } from './data/challenges'
 import { MUSIC_CLIP_SECONDS } from './data/music'
@@ -36,6 +40,19 @@ export default function App() {
   } = useGameStore()
   const currentTeam = teams[currentTeamIndex]
   const challenge = turn.step === 'question' ? getChallenge(turn.questionId) : undefined
+  useBackgroundMusic(phase === 'playing', challenge?.kind === 'music')
+  const wheelDef = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[
+    turn.segmentId ?? ''
+  ]
+  const earnedOnWheel = wheelDef?.type === 'money' && wheelDef.amount > 0
+  const coinSource =
+    turn.step !== 'postTile'
+      ? undefined
+      : turn.message === 'turn.money'
+        ? `[data-tile="${currentTeam?.position}"]`
+        : earnedOnWheel
+          ? '[data-turn-controls]'
+          : undefined
 
   const handleNewGame = () => {
     if (window.confirm(t('app.newGameConfirm'))) resetGame()
@@ -44,7 +61,13 @@ export default function App() {
   return (
     <div className={styles.app}>
       <header className={styles.topbar}>
-        <h1 className={styles.title}>{t('app.title')}</h1>
+        <h1 className={styles.title}>
+          <img
+            className={styles.logo}
+            src={`${import.meta.env.BASE_URL}img/logo.png`}
+            alt={t('app.title')}
+          />
+        </h1>
         <div className={styles.actions}>
           {phase !== 'setup' && (
             <button className="btn secondary" onClick={handleNewGame}>
@@ -94,6 +117,7 @@ export default function App() {
               />
             )}
           </aside>
+          {coinSource && <CoinFlight from={coinSource} teamId={currentTeam.id} />}
           {challenge?.kind === 'trivia' && (
             <QuestionCard
               key={challenge.question.id}

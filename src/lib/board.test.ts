@@ -25,9 +25,9 @@ describe('tileCounts', () => {
   it('adds up to the slots and follows the weights', () => {
     const counts = Object.fromEntries(tileCounts(gameConfig.weights.tiles, 40))
     expect(Object.values(counts).reduce((a, b) => a + b, 0)).toBe(40)
-    // 40 slots * weights 2,2,2,2,3,2,1.5 / 14.5
+    // 40 slots * weights 2,2,2,2,2,2,1.5 / 13.5
     expect(counts['trivia-sport']).toBe(6)
-    expect(counts.music).toBe(8)
+    expect(counts.music).toBe(6)
     expect(counts.money).toBe(4)
   })
 

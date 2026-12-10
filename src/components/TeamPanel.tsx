@@ -17,6 +17,7 @@ export function TeamPanel({ teams, currentTeamId }: TeamPanelProps) {
       {teams.map((team) => (
         <li
           key={team.id}
+          data-team-id={team.id}
           className={team.id === currentTeamId ? `${styles.team} ${styles.active}` : styles.team}
           style={{ '--team-color': team.color } as CSSProperties}
         >

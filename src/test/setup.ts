@@ -8,6 +8,12 @@ MotionGlobalConfig.skipAnimations = true
 // jsdom has no canvas.
 vi.mock('canvas-confetti', () => ({ default: vi.fn() }))
 
+// Tests assert on the real data, so run them with the dummy test mode off.
+vi.mock('../config/game.config', async (importOriginal) => {
+  const { gameConfig } = await importOriginal<typeof import('../config/game.config')>()
+  return { gameConfig: { ...gameConfig, testMode: false } }
+})
+
 afterEach(() => {
   cleanup()
   localStorage.clear()

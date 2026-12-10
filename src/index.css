@@ -29,7 +29,7 @@ body {
   user-select: none;
 }
 
-/* Slow snowfall: three flake sizes, each layer loops by exactly one tile height. */
+/* Gentle snowfall: three flake sizes, each layer loops by exactly one tile height. */
 body::before {
   content: '';
   position: fixed;
@@ -57,7 +57,7 @@ body::before {
     300px 300px,
     300px 300px;
   opacity: 0.85;
-  animation: snow 60s linear infinite;
+  animation: snow 30s linear infinite;
 }
 
 @keyframes snow {
