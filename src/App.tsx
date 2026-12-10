@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import styles from './App.module.css'
+import type { WheelSegmentDef } from './config/types'
 import { AudioClip } from './components/AudioClip'
 import { Board } from './components/Board'
 import { Celebration } from './components/Celebration'
+import { CoinFlight } from './components/CoinFlight'
 import { FullscreenButton } from './components/FullscreenButton'
 import { LanguageSelect } from './components/LanguageSelect'
 import { LogoImage } from './components/LogoImage'
@@ -13,6 +15,7 @@ import { Shop } from './components/Shop'
 import { TeamPanel } from './components/TeamPanel'
 import { TurnControls } from './components/TurnControls'
 import { TurnWheel } from './components/TurnWheel'
+import { useBackgroundMusic } from './components/useBackgroundMusic'
 import { gameConfig } from './config/game.config'
 import { LAST_TILE } from './data/board'
 import { getChallenge } from './data/challenges'
@@ -44,6 +47,19 @@ export default function App() {
   const [shop, setShop] = useState<{ teamId: string; turn: Turn }>()
   const shopAvailable = canShop(phase, turn.step)
   const challenge = turn.step === 'question' ? getChallenge(turn.questionId) : undefined
+  useBackgroundMusic(phase === 'playing', challenge?.kind === 'music')
+  const wheelDef = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[
+    turn.segmentId ?? ''
+  ]
+  const earnedOnWheel = wheelDef?.type === 'money' && wheelDef.amount > 0
+  const coinSource =
+    turn.step !== 'postTile'
+      ? undefined
+      : turn.message === 'turn.money'
+        ? `[data-tile="${currentTeam?.position}"]`
+        : earnedOnWheel
+          ? '[data-turn-controls]'
+          : undefined
   const awaitingWheel = turn.step === 'positiveWheel' || turn.step === 'negativeWheel'
   const wheelKind = awaitingWheel
     ? turn.step === 'positiveWheel'
@@ -72,7 +88,13 @@ export default function App() {
   return (
     <div className={styles.app}>
       <header className={styles.topbar}>
-        <h1 className={styles.title}>{t('app.title')}</h1>
+        <h1 className={styles.title}>
+          <img
+            className={styles.logo}
+            src={`${import.meta.env.BASE_URL}img/logo.png`}
+            alt={t('app.title')}
+          />
+        </h1>
         <div className={styles.actions}>
           {phase !== 'setup' && (
             <button className="btn secondary" onClick={handleNewGame}>
@@ -135,6 +157,7 @@ export default function App() {
               />
             )}
           </aside>
+          {coinSource && <CoinFlight from={coinSource} teamId={currentTeam.id} />}
           {shopAvailable && shop?.turn === turn && shop.teamId === currentTeam.id && (
             <Shop
               team={currentTeam}

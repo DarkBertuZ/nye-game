@@ -66,16 +66,21 @@ function brass(ctx: AudioContext, note: number, at: number, duration: number, vo
   }
 }
 
-// Short burst of band-passed noise (clicks, crunches, drum hits).
-function noise(ctx: AudioContext, at: number, duration: number, freq: number, volume: number) {
+function noiseSource(ctx: AudioContext) {
   if (!noiseBuffer) {
     noiseBuffer = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate)
     const data = noiseBuffer.getChannelData(0)
     for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
   }
-  const start = ctx.currentTime + at
   const source = ctx.createBufferSource()
   source.buffer = noiseBuffer
+  return source
+}
+
+// Short burst of band-passed noise (clicks, crunches, drum hits).
+function noise(ctx: AudioContext, at: number, duration: number, freq: number, volume: number) {
+  const start = ctx.currentTime + at
+  const source = noiseSource(ctx)
   const filter = ctx.createBiquadFilter()
   filter.type = 'bandpass'
   filter.frequency.value = freq
@@ -157,5 +162,25 @@ export const sfx = {
     const ctx = audio()
     if (!ctx) return
     tone(ctx, 900, { at: 0, duration, to: 160, type: 'triangle', volume: 0.12 })
+  },
+
+  // Airy sweep for something flying past.
+  whoosh() {
+    const ctx = audio()
+    if (!ctx) return
+    const start = ctx.currentTime
+    const source = noiseSource(ctx)
+    const filter = ctx.createBiquadFilter()
+    filter.type = 'bandpass'
+    filter.Q.value = 1.2
+    filter.frequency.setValueAtTime(300, start)
+    filter.frequency.exponentialRampToValueAtTime(3500, start + 0.7)
+    const gain = ctx.createGain()
+    gain.gain.setValueAtTime(0.0001, start)
+    gain.gain.exponentialRampToValueAtTime(0.5, start + 0.25)
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.8)
+    source.connect(filter).connect(gain).connect(ctx.destination)
+    source.start(start)
+    source.stop(start + 0.85)
   },
 }

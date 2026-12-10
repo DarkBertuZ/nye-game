@@ -38,7 +38,7 @@ export function TurnControls({
   )
 
   return (
-    <div className={`${styles.controls} ${turn.transfer ? styles.compact : ''}`}>
+    <div className={`${styles.controls} ${turn.transfer ? styles.compact : ''}`} data-turn-controls>
       {!turn.transfer && (
         <Die value={turn.roll} rolling={turn.step === 'rolling'} onRollEnd={onRollEnd} />
       )}

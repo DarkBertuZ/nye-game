@@ -2,6 +2,7 @@ import { defineConfig } from './types'
 
 // Everything that needs tuning lives here. Probabilities: `weights` only.
 export const gameConfig = defineConfig({
+  testMode: true,
   board: {
     tileCount: 50,
     columns: 10,
@@ -19,15 +20,16 @@ export const gameConfig = defineConfig({
   },
   die: { min: 1, max: 6 },
   economy: { currencySymbol: 'ƒ', startMoney: 500, moneyTileReward: 1000 },
+  backgroundMusicVolume: 0.1,
 
   weights: {
     tiles: {
       'trivia-sport': 2,
       'trivia-entertainment': 2,
-      'trivia-food': 3,
-      'trivia-world': 3,
-      music: 3,
-      logo: 0,
+      'trivia-food': 2,
+      'trivia-world': 2,
+      music: 2,
+      logo: 2,
       money: 1.5,
     },
     positiveWheel: {

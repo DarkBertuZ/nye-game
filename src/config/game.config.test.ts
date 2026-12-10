@@ -38,6 +38,7 @@ describe('gameConfig', () => {
         ],
       },
       weights: { ...gameConfig.weights, positiveWheel: { unknown: 1, nothing: -1 } },
+      backgroundMusicVolume: 1.5,
     }
     const errors = validateConfig(broken)
     expect(errors).toEqual(
@@ -47,6 +48,7 @@ describe('gameConfig', () => {
         expect.stringContaining('outside'),
         expect.stringContaining('"unknown"'),
         expect.stringContaining('>= 0'),
+        expect.stringContaining('backgroundMusicVolume'),
       ]),
     )
   })

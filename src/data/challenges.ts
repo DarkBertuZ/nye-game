@@ -1,8 +1,15 @@
+import { gameConfig } from '../config/game.config'
 import type { TileType } from '../config/types'
 import { questionPool } from '../lib/turn'
-import { logos, type Logo } from './logos'
-import { availableClips, musicClips, type MusicClip } from './music'
-import { questions, type TriviaQuestion } from './questions'
+import { logos as realLogos, type Logo } from './logos'
+import { availableClips, musicClips as realClips, type MusicClip } from './music'
+import { questions as realQuestions, type TriviaQuestion } from './questions'
+import { testClips, testLogos, testQuestions } from './testData'
+
+const { testMode } = gameConfig
+const logos = testMode ? testLogos : realLogos
+const musicClips = testMode ? testClips : realClips
+const questions = testMode ? testQuestions : realQuestions
 
 export type Challenge =
   | { kind: 'trivia'; question: TriviaQuestion }

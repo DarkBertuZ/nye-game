@@ -38,5 +38,9 @@ export function validateConfig(config: GameConfig): string[] {
     errors.push('weights must be finite and >= 0')
   }
 
+  if (!(config.backgroundMusicVolume >= 0 && config.backgroundMusicVolume <= 1)) {
+    errors.push('backgroundMusicVolume must be between 0 and 1')
+  }
+
   return errors
 }

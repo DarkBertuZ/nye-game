@@ -61,6 +61,8 @@ export interface ItemDef {
  * of them (`NoInfer` stops TypeScript from widening `S` to accept unknown keys).
  */
 export interface GameConfig<S extends string = string> {
+  // Replaces all trivia questions, logos and songs with dummies, so the host can play unspoiled.
+  testMode: boolean
   board: {
     tileCount: number
     columns: number
@@ -69,6 +71,8 @@ export interface GameConfig<S extends string = string> {
   }
   die: { min: number; max: number }
   economy: { currencySymbol: string; startMoney: number; moneyTileReward: number }
+  // Volume of the looping background songs, from 0 (off) to 1.
+  backgroundMusicVolume: number
   // The only place where probabilities live; 0 = off.
   weights: {
     tiles: Partial<Record<WeightedTileType, number>>
