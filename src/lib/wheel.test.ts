@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import {
-    labelFontSize,
-    pickSegment,
-    radialLabelFits,
-    segmentArcs,
-    segmentAt,
-    segmentPath,
-    spinTarget,
+  labelFontSize,
+  pickSegment,
+  radialLabelFits,
+  segmentArcs,
+  segmentAt,
+  segmentPath,
+  spinTarget,
 } from './wheel'
 
 const WEIGHT_SETS = [[[1, 1]], [[1, 1, 1, 1, 1, 1]], [[2, 1, 0.5, 3, 1.5]], [[10, 0.5, 0.5]]]

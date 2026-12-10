@@ -4,15 +4,15 @@ import type { Tile, WheelSegmentDef } from '../config/types'
 import type { TriviaCategory } from '../data/questions'
 import { translate } from '../i18n'
 import {
-    applyWheelEffect,
-    movePosition,
-    pickQuestion,
-    questionPool,
-    resolveLanding,
-    rollDie,
-    segmentLabelKey,
-    walkPath,
-    wheelEntries,
+  applyWheelEffect,
+  movePosition,
+  pickQuestion,
+  questionPool,
+  resolveLanding,
+  rollDie,
+  segmentLabelKey,
+  walkPath,
+  wheelEntries,
 } from './turn'
 
 describe('movePosition', () => {

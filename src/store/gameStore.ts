@@ -9,13 +9,13 @@ import { generateBoard } from '../lib/board'
 import { buyCosmetic, toggleCosmetic } from '../lib/shop'
 import { transferPlayer, type Transfer } from '../lib/teams'
 import {
-    applyWheelEffect,
-    pickQuestion,
-    resolveLanding,
-    rollDie,
-    walkPath,
-    wheelEntries,
-    type WheelKind,
+  applyWheelEffect,
+  pickQuestion,
+  resolveLanding,
+  rollDie,
+  walkPath,
+  wheelEntries,
+  type WheelKind,
 } from '../lib/turn'
 
 export interface Team {

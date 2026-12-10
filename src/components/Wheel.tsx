@@ -3,13 +3,13 @@ import { motion, MotionGlobalConfig, useReducedMotion } from 'motion/react'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useT } from '../i18n/useT'
 import {
-    labelFontSize,
-    pickSegment,
-    radialLabelFits,
-    segmentArcs,
-    segmentAt,
-    segmentPath,
-    spinTarget,
+  labelFontSize,
+  pickSegment,
+  radialLabelFits,
+  segmentArcs,
+  segmentAt,
+  segmentPath,
+  spinTarget,
 } from '../lib/wheel'
 import styles from './Wheel.module.css'
 
