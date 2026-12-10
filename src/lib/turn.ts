@@ -94,7 +94,7 @@ export interface Wallet {
   money: number
 }
 
-// Wheel results never trigger the landing tile. Money never drops below 0.
+// The store runs money and snake/ladder on the tile a wheel move lands on. Money never drops below 0.
 export function applyWheelEffect(def: WheelSegmentDef, wallet: Wallet, lastTile: number): Wallet {
   switch (def.type) {
     case 'move':

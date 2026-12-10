@@ -7,16 +7,19 @@ interface Delta {
   amount: number
 }
 
-export function MoneyAmount({ amount }: { amount: number }) {
+// `quiet` suppresses the +/- popups, for amounts that tick through an animation.
+export function MoneyAmount({ amount, quiet }: { amount: number; quiet?: boolean }) {
   const [previous, setPrevious] = useState(amount)
   const [deltas, setDeltas] = useState<Delta[]>([])
   const currency = gameConfig.economy.currencySymbol
   if (amount !== previous) {
     setPrevious(amount)
-    setDeltas((current) => [
-      ...current,
-      { id: (current.at(-1)?.id ?? 0) + 1, amount: amount - previous },
-    ])
+    if (!quiet) {
+      setDeltas((current) => [
+        ...current,
+        { id: (current.at(-1)?.id ?? 0) + 1, amount: amount - previous },
+      ])
+    }
   }
 
   return (

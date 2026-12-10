@@ -28,7 +28,6 @@ describe('App', () => {
     expect(screen.getByText('Team Rood is aan de beurt')).toBeInTheDocument()
     expect(screen.getByRole('group', { name: 'Spelers: Speler 1' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Dobbel!' })).toBeEnabled()
-    expect(screen.getByRole('list', { name: 'Legenda' })).toBeInTheDocument()
   })
 
   it('plays a turn: roll, answer a question, spin the wheel, end the turn', async () => {

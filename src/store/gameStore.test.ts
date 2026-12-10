@@ -104,7 +104,7 @@ describe('gameStore', () => {
     })
 
     it('plays a full turn: roll, move, question, correct answer, wheel, end turn', () => {
-      setTiles({ 3: { type: 'trivia-sport' } })
+      setTiles({ 3: { type: 'trivia-sport' }, 5: { type: 'start' } })
       store().roll(ROLL[3])
       store().finishRoll()
       expect(store().turn).toEqual({
@@ -125,7 +125,7 @@ describe('gameStore', () => {
       store().applyWheelSegment('move+2')
       expect(store().turn).toMatchObject({
         step: 'moving',
-        move: { path: [3, 4, 5], style: 'walk', then: 'postTile' },
+        move: { path: [3, 4, 5], style: 'walk', then: 'effects' },
       })
       store().completeMove()
       expect(store().teams[0].position).toBe(5)
@@ -135,6 +135,29 @@ describe('gameStore', () => {
       store().endTurn()
       expect(store().currentTeamIndex).toBe(1)
       expect(store().turn).toEqual({ step: 'preRoll' })
+    })
+
+    it('executes a money tile or snake after a wheel move', () => {
+      setTiles({ 5: { type: 'money' } })
+      setStep('positiveWheel')
+      useGameStore.setState({
+        teams: store().teams.map((t, i) => (i === 0 ? { ...t, position: 3 } : t)),
+      })
+      store().applyWheelSegment('move+2')
+      settle()
+      expect(store().teams[0].money).toBe(
+        gameConfig.economy.startMoney + gameConfig.economy.moneyTileReward,
+      )
+
+      setTiles({ 5: { type: 'snake', target: 2 }, 2: { type: 'start' } })
+      useGameStore.setState({
+        teams: store().teams.map((t, i) => (i === 0 ? { ...t, position: 3 } : t)),
+      })
+      setStep('positiveWheel')
+      store().applyWheelSegment('move+2')
+      settle()
+      expect(store().teams[0].position).toBe(2)
+      expect(store().turn).toMatchObject({ step: 'postTile', message: 'turn.snake' })
     })
 
     it('only completes a move while moving', () => {
@@ -232,15 +255,20 @@ describe('gameStore', () => {
       expect(store().currentTeamIndex).toBe(0)
     })
 
-    it('moves a team up a ladder and down a snake without triggering the target', () => {
-      setTiles({ 3: { type: 'ladder', target: 12 }, 13: { type: 'snake', target: 5 } })
+    it('moves a team up a ladder and down a snake', () => {
+      setTiles({
+        3: { type: 'ladder', target: 12 },
+        13: { type: 'snake', target: 5 },
+        5: { type: 'start' },
+        12: { type: 'start' },
+      })
       store().roll(ROLL[3])
       store().finishRoll()
       store().completeMove()
       expect(store().teams[0].position).toBe(3)
       expect(store().turn).toMatchObject({
         step: 'moving',
-        move: { path: [3, 12], style: 'climb', then: 'postTile' },
+        move: { path: [3, 12], style: 'climb', then: 'effects' },
       })
       store().completeMove()
       expect(store().teams[0].position).toBe(12)
@@ -257,6 +285,25 @@ describe('gameStore', () => {
       store().completeMove()
       expect(store().teams[1].position).toBe(5)
       expect(store().turn).toMatchObject({ step: 'postTile', message: 'turn.snake' })
+    })
+
+    it('pays out on a money tile reached by a ladder, but asks no question there', () => {
+      setTiles({ 3: { type: 'ladder', target: 12 }, 12: { type: 'money' } })
+      store().roll(ROLL[3])
+      store().finishRoll()
+      settle()
+      expect(store().teams[0].position).toBe(12)
+      expect(store().teams[0].money).toBe(
+        gameConfig.economy.startMoney + gameConfig.economy.moneyTileReward,
+      )
+      expect(store().turn).toMatchObject({ step: 'postTile', message: 'turn.money' })
+
+      store().endTurn()
+      setTiles({ 3: { type: 'ladder', target: 12 }, 12: { type: 'trivia-sport' } })
+      store().roll(ROLL[3])
+      store().finishRoll()
+      settle(() => 0)
+      expect(store().turn).toMatchObject({ step: 'postTile', message: 'turn.ladder' })
     })
 
     it('pays out on a money tile', () => {
@@ -315,13 +362,12 @@ describe('gameStore', () => {
       expect(store().teams.some((team) => team.position === LAST_TILE)).toBe(true)
     })
 
-    it('does not trigger the tile after a wheel move', () => {
-      setTiles({ 3: { type: 'money' } })
+    it('does not ask a question on the tile after a wheel move', () => {
+      setTiles({ 3: { type: 'trivia-sport' } })
       setStep('positiveWheel')
       store().applyWheelSegment('move+3')
-      settle()
+      settle(() => 0)
       expect(store().teams[0].position).toBe(3)
-      expect(store().teams[0].money).toBe(gameConfig.economy.startMoney)
       expect(store().turn.step).toBe('postTile')
     })
   })
