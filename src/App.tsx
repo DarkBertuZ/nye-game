@@ -2,6 +2,7 @@ import { useState } from 'react'
 import styles from './App.module.css'
 import type { WheelSegmentDef } from './config/types'
 import { AudioClip } from './components/AudioClip'
+import { BankruptEater } from './components/BankruptEater'
 import { Board } from './components/Board'
 import { Celebration } from './components/Celebration'
 import { CoinFlight } from './components/CoinFlight'
@@ -45,6 +46,9 @@ export default function App() {
   } = useGameStore()
   const currentTeam = teams[currentTeamIndex]
   const [shop, setShop] = useState<{ teamId: string; turn: Turn }>()
+  // Money of the bankrupt team before it was wiped, and what the scoreboard shows while it is eaten.
+  const [eaten, setEaten] = useState(0)
+  const [shownMoney, setShownMoney] = useState<number>()
   const shopAvailable = canShop(phase, turn.step)
   const challenge = turn.step === 'question' ? getChallenge(turn.questionId) : undefined
   useBackgroundMusic(phase === 'playing', challenge?.kind === 'music')
@@ -77,6 +81,11 @@ export default function App() {
   }
 
   const handleWheelResult = (segmentId: string) => {
+    const def = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[segmentId]
+    if (def?.type === 'bankrupt') {
+      setEaten(currentTeam.money)
+      setShownMoney(currentTeam.money)
+    }
     applyWheelSegment(segmentId)
     if (useGameStore.getState().turn.transfer) sfx.slide(gameConfig.animation.drawSettleMs / 1000)
   }
@@ -123,6 +132,11 @@ export default function App() {
               currentTeamId={currentTeam.id}
               compact={Boolean(wheelKind)}
               transfer={turn.transfer}
+              shownMoney={
+                shownMoney === undefined
+                  ? undefined
+                  : { teamId: currentTeam.id, amount: shownMoney }
+              }
             />
             {!wheelKind && (
               <p className={styles.turn} style={{ color: currentTeam.color }}>
@@ -158,6 +172,9 @@ export default function App() {
             )}
           </aside>
           {coinSource && <CoinFlight from={coinSource} teamId={currentTeam.id} />}
+          {turn.step === 'postTile' && wheelDef?.type === 'bankrupt' && (
+            <BankruptEater teamId={currentTeam.id} money={eaten} onMoney={setShownMoney} />
+          )}
           {shopAvailable && shop?.turn === turn && shop.teamId === currentTeam.id && (
             <Shop
               team={currentTeam}

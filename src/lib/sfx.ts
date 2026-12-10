@@ -164,6 +164,16 @@ export const sfx = {
     tone(ctx, 900, { at: 0, duration, to: 160, type: 'triangle', volume: 0.12 })
   },
 
+  // Ominous rising sweep ending in a boom and a diminished chord.
+  reveal() {
+    const ctx = audio()
+    if (!ctx) return
+    tone(ctx, 90, { at: 0, duration: 0.6, to: 500, type: 'sawtooth', volume: 0.08 })
+    tone(ctx, 90, { at: 0.6, duration: 1.2, to: 40, volume: 0.4 })
+    noise(ctx, 0.6, 0.6, 150, 0.5)
+    chord(ctx, [48, 51, 54, 57], 0.6, 1.4)
+  },
+
   // Airy sweep for something flying past.
   whoosh() {
     const ctx = audio()

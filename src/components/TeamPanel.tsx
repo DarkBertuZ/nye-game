@@ -13,9 +13,11 @@ interface TeamPanelProps {
   currentTeamId?: string
   compact?: boolean
   transfer?: Transfer
+  // Shown instead of the team's real money while an animation counts it down.
+  shownMoney?: { teamId: string; amount: number }
 }
 
-export function TeamPanel({ teams, currentTeamId, compact, transfer }: TeamPanelProps) {
+export function TeamPanel({ teams, currentTeamId, compact, transfer, shownMoney }: TeamPanelProps) {
   const t = useT()
   const reducedMotion = useReducedMotion()
   return (
@@ -42,7 +44,11 @@ export function TeamPanel({ teams, currentTeamId, compact, transfer }: TeamPanel
               <span className={styles.stats}>
                 {t('team.position', { position: team.position })}
                 {' · '}
-                <MoneyAmount amount={team.money} />
+                {shownMoney?.teamId === team.id ? (
+                  <MoneyAmount amount={shownMoney.amount} quiet />
+                ) : (
+                  <MoneyAmount amount={team.money} />
+                )}
               </span>
             </div>
             {team.players.length > 0 && (

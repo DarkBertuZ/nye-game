@@ -51,8 +51,9 @@ export interface Move {
   // Tiles from the current position to the destination.
   path: number[]
   style: 'walk' | 'slide' | 'climb'
-  // `landing`: the destination tile does its thing; `postTile`: the turn just continues.
-  then: 'landing' | 'postTile'
+  // `landing`: the destination tile does its thing; `effects`: only money and snake/ladder
+  // apply (after a jump or wheel move, no question); `postTile`: the turn just continues.
+  then: 'landing' | 'effects' | 'postTile'
 }
 
 export interface Turn {
@@ -86,17 +87,25 @@ const patchTeam = (teams: Team[], index: number, patch: Partial<Team>): Team[] =
 
 type TileState = Pick<GameState, 'teams' | 'currentTeamIndex' | 'board' | 'usedQuestionIds'>
 
-// What the tile under the current team does after a dice move.
+// What the tile under the current team does after a move. `questions: false` skips question tiles.
 function resolveTile(
   state: TileState,
-  roll: number | undefined,
+  turn: Turn,
   rng: () => number,
+  questions: boolean,
 ): Partial<Pick<GameState, 'phase' | 'teams' | 'turn' | 'usedQuestionIds'>> {
   const { teams, currentTeamIndex, board, usedQuestionIds } = state
+  const { roll } = turn
   const team = teams[currentTeamIndex]
   const tile = board[team.position]
   const landing = resolveLanding(tile, gameConfig)
-  const postTile: Turn = { step: 'postTile', roll }
+  // Keeps the message of the move that led here (snake, ladder, wheel).
+  const postTile: Turn = {
+    step: 'postTile',
+    roll,
+    message: turn.message,
+    segmentId: turn.segmentId,
+  }
   switch (landing.kind) {
     case 'finish':
       return { phase: 'finished', turn: postTile }
@@ -105,7 +114,7 @@ function resolveTile(
       const move: Move = {
         path: [team.position, landing.to],
         style: ladder ? 'climb' : 'slide',
-        then: 'postTile',
+        then: 'effects',
       }
       return {
         turn: { step: 'moving', roll, message: ladder ? 'turn.ladder' : 'turn.snake', move },
@@ -117,6 +126,7 @@ function resolveTile(
         turn: { ...postTile, message: 'turn.money' },
       }
     case 'question': {
+      if (!questions) return { turn: postTile }
       const picked = pickQuestion(
         challengePool(landing.tileType, usedQuestionIds),
         usedQuestionIds,
@@ -217,8 +227,11 @@ export const useGameStore = create<GameState>()(
         if (phase !== 'playing' || turn.step !== 'moving' || !turn.move) return
         const position = turn.move.path[turn.move.path.length - 1]
         const teams = patchTeam(state.teams, currentTeamIndex, { position })
-        if (turn.move.then === 'landing') {
-          set({ teams, ...resolveTile({ ...state, teams }, turn.roll, rng) })
+        if (turn.move.then !== 'postTile') {
+          set({
+            teams,
+            ...resolveTile({ ...state, teams }, turn, rng, turn.move.then === 'landing'),
+          })
           return
         }
         set({
@@ -265,11 +278,11 @@ export const useGameStore = create<GameState>()(
           }
           return
         }
-        // Wheel moves never trigger the destination tile (except the finish).
+        // Wheel moves trigger money and snake/ladder on the destination, not questions.
         if (entry.def.type === 'move') {
           const path = walkPath(team.position, entry.def.steps, LAST_TILE)
           set({
-            turn: { ...result, step: 'moving', move: { path, style: 'walk', then: 'postTile' } },
+            turn: { ...result, step: 'moving', move: { path, style: 'walk', then: 'effects' } },
           })
           return
         }
