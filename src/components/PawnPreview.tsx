@@ -1,19 +1,25 @@
-import { HAT_IDS, PAWN_IDS } from '../data/pawns'
+import { gameConfig } from '../config/game.config'
+import type { EquippedCosmetics } from '../config/types'
+import { PAWN_IDS } from '../data/pawns'
 import { TEAM_PRESETS } from '../lib/setup'
 import { PawnIcon } from './Pawn'
 
 // Dev-only (`?preview=pawns`): every pawn with every hat, to judge the fit.
 export function PawnPreview() {
-  const hats = [undefined, ...HAT_IDS]
+  const outfits: { name: string; equipped?: EquippedCosmetics }[] = [
+    { name: 'None' },
+    ...gameConfig.shop.cosmetics.map(({ id, slot }) => ({ name: id, equipped: { [slot]: id } })),
+    { name: 'All slots', equipped: { head: 'top-hat', face: 'sunglasses', skin: 'golden-pawn' } },
+  ]
   return (
     <main style={{ height: '100%', padding: '1.5rem', overflow: 'auto' }}>
-      <h1>Pawns × hats</h1>
+      <h1>Pawns × cosmetics</h1>
       <table style={{ borderSpacing: '1rem' }}>
         <thead>
           <tr>
             <th />
-            {hats.map((hat) => (
-              <th key={hat ?? 'none'}>{hat ?? '—'}</th>
+            {outfits.map(({ name }) => (
+              <th key={name}>{name}</th>
             ))}
           </tr>
         </thead>
@@ -21,17 +27,17 @@ export function PawnPreview() {
           {PAWN_IDS.map((pawn, row) => (
             <tr key={pawn}>
               <th style={{ textAlign: 'right' }}>{pawn}</th>
-              {hats.map((hat) => (
-                <td key={hat ?? 'none'}>
+              {outfits.map(({ name, equipped }) => (
+                <td key={name}>
                   <PawnIcon
                     pawn={pawn}
-                    hat={hat}
+                    equipped={equipped}
                     color={TEAM_PRESETS[row % TEAM_PRESETS.length].color}
                     className="preview-pawn"
                   />
                   <PawnIcon
                     pawn={pawn}
-                    hat={hat}
+                    equipped={equipped}
                     color={TEAM_PRESETS[row % TEAM_PRESETS.length].color}
                     className="preview-pawn-small"
                   />

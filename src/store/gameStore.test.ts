@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { gameConfig } from '../config/game.config'
 import type { TileType } from '../config/types'
 import { LAST_TILE } from '../data/board'
-import { questions } from '../data/questions'
 import { PAWN_IDS } from '../data/pawns'
+import { questions } from '../data/questions'
 import { useGameStore } from './gameStore'
 
 const store = () => useGameStore.getState()
@@ -189,6 +189,41 @@ describe('gameStore', () => {
       expect(store().turn.step).toBe('positiveWheel')
     })
 
+    it('steals from a randomly chosen largest team and can lose to a smallest team', () => {
+      store().startGame(setupTeams(3))
+      const players = [['Ada'], ['Bo', 'Cam', 'Dee'], ['Eve', 'Finn', 'Gus']]
+      useGameStore.setState({
+        teams: store().teams.map((team, index) => ({ ...team, players: players[index] })),
+      })
+      const rolls = [0.99, 0.5]
+      setStep('positiveWheel')
+      store().applyWheelSegment('steal-player', () => rolls.shift() ?? 0)
+      expect(store().turn).toMatchObject({
+        step: 'postTile',
+        message: 'turn.playerMoved',
+        transfer: { player: 'Finn', fromTeamId: 'team-3', toTeamId: 'team-1' },
+      })
+      expect(store().teams.map((team) => team.players)).toEqual([
+        ['Ada', 'Finn'],
+        ['Bo', 'Cam', 'Dee'],
+        ['Eve', 'Gus'],
+      ])
+
+      store().endTurn()
+      setStep('negativeWheel')
+      store().applyWheelSegment('lose-player', () => 0.99)
+      expect(store().turn.transfer).toEqual({
+        player: 'Dee',
+        fromTeamId: 'team-2',
+        toTeamId: 'team-3',
+      })
+      expect(store().teams.map((team) => team.players)).toEqual([
+        ['Ada', 'Finn'],
+        ['Bo', 'Cam'],
+        ['Eve', 'Gus', 'Dee'],
+      ])
+    })
+
     it('only ends the turn from postTile', () => {
       store().endTurn()
       expect(store().currentTeamIndex).toBe(0)
@@ -299,6 +334,44 @@ describe('gameStore', () => {
       expect(store().teams.map((team) => team.money)).toEqual([start, start + 1000])
       store().addMoney('team-2', -100000)
       expect(store().teams[1].money).toBe(0)
+    })
+  })
+
+  describe('cosmetics shop', () => {
+    it('rejects duplicate, unaffordable and out-of-turn actions', () => {
+      store().startGame(setupTeams(2))
+      store().toggleCosmetic('party-hat')
+      store().buyCosmetic('golden-pawn')
+      expect(store().teams[0].equipped).toEqual({})
+      expect(store().teams[0].cosmetics).toEqual([])
+      store().buyCosmetic('party-hat')
+      store().addMoney('team-1', 1500)
+      store().buyCosmetic('party-hat')
+      expect(store().teams[0].money).toBe(1700)
+      useGameStore.setState({ turn: { step: 'negativeWheel' } })
+      store().buyCosmetic('top-hat')
+      store().toggleCosmetic('party-hat')
+      expect(store().teams[0].equipped).toEqual({ head: 'party-hat' })
+      expect(store().teams[0].cosmetics).toEqual(['party-hat'])
+      expect(store().teams[1].cosmetics).toEqual([])
+    })
+
+    it('replaces only its slot and persists ownership separately from the equipped items', async () => {
+      store().startGame(setupTeams(2))
+      store().addMoney('team-1', 1000)
+      store().buyCosmetic('party-hat')
+      store().buyCosmetic('sunglasses')
+      useGameStore.setState({ turn: { step: 'postTile' } })
+      store().buyCosmetic('top-hat')
+      expect(store().teams[0].equipped).toEqual({ head: 'top-hat', face: 'sunglasses' })
+      store().toggleCosmetic('top-hat')
+      await useGameStore.persist.rehydrate()
+      expect(store().teams[0]).toMatchObject({
+        money: 400,
+        cosmetics: ['party-hat', 'sunglasses', 'top-hat'],
+        equipped: { face: 'sunglasses' },
+      })
+      expect(store().teams[0].equipped.head).toBeUndefined()
     })
   })
 

@@ -1,0 +1,135 @@
+.shop {
+  width: min(42rem, 94vw);
+  max-height: 92dvh;
+  padding: 1.25rem 1.5rem;
+  overflow: auto;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+}
+
+.shop::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header > button {
+  margin-inline-start: auto;
+  border: 1px solid var(--muted);
+}
+
+.header h2,
+.header p,
+.section h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.header h2 {
+  color: var(--accent);
+}
+
+.preview,
+.itemPreview {
+  flex: none;
+  width: 2.25rem;
+  height: 4rem;
+}
+
+.preview {
+  width: 3rem;
+  height: 5.25rem;
+}
+
+.section {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.itemDetails {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.itemDetails > span {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+.itemDetails > button {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+  .shop {
+    width: min(94vw, 440px);
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+
+  .shop button {
+    padding: 8px 10px;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+
+  .header {
+    gap: 10px;
+  }
+
+  .header h2 {
+    font-size: 18px;
+  }
+
+  .preview,
+  .itemPreview {
+    width: 30px;
+    height: 48px;
+  }
+
+  .section {
+    margin-top: 12px;
+    padding-top: 8px;
+  }
+
+  .items {
+    grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .item {
+    gap: 6px;
+    padding: 6px;
+  }
+}

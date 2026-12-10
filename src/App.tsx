@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import styles from './App.module.css'
 import { AudioClip } from './components/AudioClip'
 import { Board } from './components/Board'
@@ -8,14 +9,17 @@ import { LogoImage } from './components/LogoImage'
 import { QuestionCard } from './components/QuestionCard'
 import { RevealQuestion } from './components/RevealQuestion'
 import { SetupScreen } from './components/SetupScreen'
+import { Shop } from './components/Shop'
 import { TeamPanel } from './components/TeamPanel'
 import { TurnControls } from './components/TurnControls'
 import { TurnWheel } from './components/TurnWheel'
+import { gameConfig } from './config/game.config'
 import { LAST_TILE } from './data/board'
 import { getChallenge } from './data/challenges'
 import { MUSIC_CLIP_SECONDS } from './data/music'
 import { useT } from './i18n/useT'
-import { useGameStore } from './store/gameStore'
+import { sfx } from './lib/sfx'
+import { canShop, useGameStore, type Turn } from './store/gameStore'
 
 export default function App() {
   const t = useT()
@@ -32,10 +36,34 @@ export default function App() {
     answer,
     applyWheelSegment,
     endTurn,
+    buyCosmetic,
+    toggleCosmetic,
     resetGame,
   } = useGameStore()
   const currentTeam = teams[currentTeamIndex]
+  const [shop, setShop] = useState<{ teamId: string; turn: Turn }>()
+  const shopAvailable = canShop(phase, turn.step)
   const challenge = turn.step === 'question' ? getChallenge(turn.questionId) : undefined
+  const awaitingWheel = turn.step === 'positiveWheel' || turn.step === 'negativeWheel'
+  const wheelKind = awaitingWheel
+    ? turn.step === 'positiveWheel'
+      ? 'positive'
+      : 'negative'
+    : turn.transfer
+      ? turn.segmentId === 'steal-player'
+        ? 'positive'
+        : 'negative'
+      : undefined
+  const transferNames = turn.transfer && {
+    player: turn.transfer.player,
+    from: teams.find((team) => team.id === turn.transfer?.fromTeamId)?.name ?? '',
+    to: teams.find((team) => team.id === turn.transfer?.toTeamId)?.name ?? '',
+  }
+
+  const handleWheelResult = (segmentId: string) => {
+    applyWheelSegment(segmentId)
+    if (useGameStore.getState().turn.transfer) sfx.slide(gameConfig.animation.drawSettleMs / 1000)
+  }
 
   const handleNewGame = () => {
     if (window.confirm(t('app.newGameConfirm'))) resetGame()
@@ -67,33 +95,54 @@ export default function App() {
             move={turn.step === 'moving' ? turn.move : undefined}
             onMoveEnd={() => completeMove()}
           />
-          <aside className={styles.sidebar}>
-            <TeamPanel teams={teams} currentTeamId={currentTeam.id} />
-            <p className={styles.turn} style={{ color: currentTeam.color }}>
-              {t('app.turn', { name: currentTeam.name })}
-            </p>
-            {(turn.step === 'positiveWheel' || turn.step === 'negativeWheel') && (
-              <>
-                <p className={styles.prompt}>
-                  {t(turn.step === 'positiveWheel' ? 'turn.positiveWheel' : 'turn.negativeWheel')}
-                </p>
-                <TurnWheel
-                  key={turn.step}
-                  kind={turn.step === 'positiveWheel' ? 'positive' : 'negative'}
-                  onResult={applyWheelSegment}
-                />
-              </>
+          <aside className={`${styles.sidebar} ${wheelKind ? styles.wheelSidebar : ''}`}>
+            <TeamPanel
+              teams={teams}
+              currentTeamId={currentTeam.id}
+              compact={Boolean(wheelKind)}
+              transfer={turn.transfer}
+            />
+            {!wheelKind && (
+              <p className={styles.turn} style={{ color: currentTeam.color }}>
+                {t('app.turn', { name: currentTeam.name })}
+              </p>
             )}
-            {turn.step !== 'positiveWheel' && turn.step !== 'negativeWheel' && (
+            {awaitingWheel && (
+              <p className={styles.prompt}>
+                {t(wheelKind === 'positive' ? 'turn.positiveWheel' : 'turn.negativeWheel')}
+              </p>
+            )}
+            {wheelKind && (
+              <TurnWheel
+                key={wheelKind}
+                kind={wheelKind}
+                context={{ teams, teamIndex: currentTeamIndex }}
+                resolved={!awaitingWheel}
+                onResult={handleWheelResult}
+              />
+            )}
+            {!awaitingWheel && (
               <TurnControls
                 turn={turn}
                 team={currentTeam}
+                transferNames={transferNames}
                 onRoll={() => roll()}
                 onRollEnd={() => finishRoll()}
                 onEndTurn={endTurn}
+                onOpenShop={
+                  shopAvailable ? () => setShop({ teamId: currentTeam.id, turn }) : undefined
+                }
               />
             )}
           </aside>
+          {shopAvailable && shop?.turn === turn && shop.teamId === currentTeam.id && (
+            <Shop
+              team={currentTeam}
+              onBuy={buyCosmetic}
+              onToggle={toggleCosmetic}
+              onClose={() => setShop(undefined)}
+            />
+          )}
           {challenge?.kind === 'trivia' && (
             <QuestionCard
               key={challenge.question.id}
