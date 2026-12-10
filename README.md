@@ -17,14 +17,15 @@ npm install
 npm run dev
 ```
 
-| Script            | What it does                            |
-| ----------------- | --------------------------------------- |
-| `npm run dev`     | Dev server (also reachable on your LAN) |
-| `npm run build`   | Typecheck + production build            |
-| `npm run preview` | Serve the production build              |
-| `npm test`        | Run tests once (`test:watch` to watch)  |
-| `npm run lint`    | Lint with Oxlint                        |
-| `npm run format`  | Format with Prettier                    |
+| Script              | What it does                                                  |
+| ------------------- | ------------------------------------------------------------- |
+| `npm run dev`       | Dev server (also reachable on your LAN)                       |
+| `npm run build`     | Typecheck + production build                                  |
+| `npm run preview`   | Serve the production build                                    |
+| `npm test`          | Run tests once (`test:watch` to watch)                        |
+| `npm run lint`      | Lint with Oxlint                                              |
+| `npm run format`    | Format with Prettier                                          |
+| `npm run cut-music` | Cut the MP3s in `fullsongs/` into music fragments (see below) |
 
 ## Playing on the TV
 
@@ -34,14 +35,25 @@ npm run dev
 
 Game state is saved in the browser, so a page refresh does not lose team positions or scores.
 
-## Music fragments
+## Music questions
 
-Copyrighted music files are **not committed**. Put them in `public/audio/copyright` (gitignored).
-Sound effects in `public/audio/soundeffects` are tracked. Reference music fragments from `src/data/questions.ts`:
+Copyrighted music is **not committed** (`public/audio/copyright/` and `src/data/generated/music.json` are
+gitignored). Without it the game still works: music tiles then ask a trivia question instead.
+Sound effects in `public/audio/soundeffects` are tracked.
 
-```ts
-audio: { file: 'song.mp3', start: 30, duration: 10 } // seconds
-```
+To enable music questions:
+
+1. Put your MP3s in `public/audio/copyright/fullsongs/` (~30 recommended). Name them `Artist - Title.mp3`
+   (a number prefix like `001 - ` is fine); that is used when a file has no ID3 artist/title tags.
+2. Run `npm run cut-music` (needs no ffmpeg install). It writes 4 fragments of 15 s per song
+   (`begin`, `middle`, `end`, `reversed`) to `public/audio/copyright/fragments/`, plus the manifest
+   `src/data/generated/music.json`. Fragments carry no tags or titles, so the answer stays hidden.
+3. Start (or restart) `npm run dev`. Run `npm run build` only **after** step 2, otherwise the build has no music.
+
+Run `npm run cut-music` again whenever you add or remove songs; it recreates all fragments. Song ids follow the
+alphabetical filename order, so give new files a higher number prefix to keep existing ids stable.
+Optional: `public/audio/copyright/fullsongs/overrides.json` sets where the `middle` and `reversed` fragments start,
+e.g. at the chorus: `{ "005 - Queen - Bohemian Rhapsody.mp3": { "middleStart": 62 } }` (seconds).
 
 ## Project layout
 
