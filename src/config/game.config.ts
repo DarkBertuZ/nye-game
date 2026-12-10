@@ -49,7 +49,7 @@ export const gameConfig = defineConfig({
       'move+1': 1,
       'money+500': 1,
       'money-1000': 1,
-      bankrupt: 8,
+      bankrupt: 1,
       nothing: 1,
       'lose-player': 1,
     },

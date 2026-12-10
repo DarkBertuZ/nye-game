@@ -526,9 +526,7 @@ function BoardPawn({ team, slot, active, move, onMoveEnd }: BoardPawnProps) {
         strokeWidth={4}
         opacity={0}
       />
-      {active && (
-        <ellipse className={styles.glow} rx={22 * GROW} ry={7 * GROW} fill={team.color} />
-      )}
+      {active && <ellipse className={styles.glow} rx={22 * GROW} ry={7 * GROW} fill={team.color} />}
       <g ref={body} transform={`scale(${PAWN_SCALE})`}>
         <Pawn pawn={team.pawn} color={team.color} equipped={team.equipped} />
       </g>
