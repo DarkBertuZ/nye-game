@@ -24,10 +24,10 @@ export const gameConfig = defineConfig({
     tiles: {
       'trivia-sport': 2,
       'trivia-entertainment': 2,
-      'trivia-food': 2,
-      'trivia-world': 2,
+      'trivia-food': 3,
+      'trivia-world': 3,
       music: 3,
-      logo: 2,
+      logo: 0,
       money: 1.5,
     },
     positiveWheel: {
