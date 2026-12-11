@@ -97,7 +97,10 @@ export interface GameSetup {
 const patchTeam = (teams: Team[], index: number, patch: Partial<Team>): Team[] =>
   teams.map((team, i) => (i === index ? { ...team, ...patch } : team))
 
-type TileState = Pick<GameState, 'teams' | 'currentTeamIndex' | 'board' | 'usedQuestionIds' | 'usedDrawingWords'>
+type TileState = Pick<
+  GameState,
+  'teams' | 'currentTeamIndex' | 'board' | 'usedQuestionIds' | 'usedDrawingWords'
+>
 
 // What the tile under the current team does after a move. `questions: false` skips question tiles.
 function resolveTile(
@@ -151,12 +154,19 @@ function resolveTile(
     }
     case 'draw': {
       if (!questions) return { turn: postTile }
-      const available = drawingWords.filter(({ Onderwerp }) => !usedDrawingWords.includes(Onderwerp))
+      const available = drawingWords.filter(
+        ({ Onderwerp }) => !usedDrawingWords.includes(Onderwerp),
+      )
       if (!available.length) return { turn: postTile }
       const assignment = available[Math.floor(rng() * available.length)]
       return {
         usedDrawingWords: [...usedDrawingWords, assignment.Onderwerp],
-        turn: { step: 'draw', roll, drawCategory: assignment.Categorie, drawWord: assignment.Onderwerp },
+        turn: {
+          step: 'draw',
+          roll,
+          drawCategory: assignment.Categorie,
+          drawWord: assignment.Onderwerp,
+        },
       }
     }
     default:

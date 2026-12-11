@@ -180,7 +180,9 @@ export const sfx = {
 
   // Play the recorded thunder twice for each Viking mouth opening.
   thunder() {
-    thunderSound ??= new Howl({ src: [`${import.meta.env.BASE_URL}audio/soundeffects/thunder2.mp3`] })
+    thunderSound ??= new Howl({
+      src: [`${import.meta.env.BASE_URL}audio/soundeffects/thunder2.mp3`],
+    })
     thunderSound.stop()
     clearTimeout(thunderOverlapTimer)
     thunderSound.play()
@@ -219,4 +221,3 @@ export const sfx = {
     source.stop(start + 0.85)
   },
 }
-
