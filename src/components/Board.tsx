@@ -1,9 +1,9 @@
 import {
-    animate as animateValue,
-    motion,
-    useAnimate,
-    useMotionValue,
-    useTransform,
+  animate as animateValue,
+  motion,
+  useAnimate,
+  useMotionValue,
+  useTransform,
 } from 'motion/react'
 import { useEffect, useEffectEvent, useRef, useState, type ComponentType } from 'react'
 import { gameConfig } from '../config/game.config'

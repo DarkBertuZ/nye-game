@@ -1,4 +1,4 @@
-import { gameConfig } from '../config/game.config';
+import { gameConfig } from '../config/game.config'
 
 // Board geometry only; the tile types are generated per game (lib/board.ts).
 export const BOARD_COLUMNS = gameConfig.board.columns

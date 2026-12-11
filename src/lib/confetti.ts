@@ -1,4 +1,4 @@
-import confetti from 'canvas-confetti';
+import confetti from 'canvas-confetti'
 
 const COLORS = ['#ffd60a', '#e0a800', '#ffffff', '#8ecae6', '#e63946', '#80ed99']
 
