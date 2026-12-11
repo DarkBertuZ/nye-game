@@ -55,16 +55,31 @@ export function runCommand(
     case 'armSnakeTrap':
       return state.armSnakeTrap(command.armed)
     case 'startDrawing':
-      if (state.turn.step === 'draw') useGameStore.setState({ turn: { ...state.turn, message: 'draw.started' } })
+      if (state.turn.step === 'draw')
+        useGameStore.setState({ turn: { ...state.turn, message: 'draw.started' } })
       return
     case 'drawing':
-      if (state.turn.step === 'draw' && state.turn.message) useGameStore.setState({ turn: { ...state.turn, segmentId: `${state.turn.segmentId ?? ''}${command.strokes}`.slice(-9000) } })
+      if (state.turn.step === 'draw' && state.turn.message)
+        useGameStore.setState({
+          turn: {
+            ...state.turn,
+            segmentId: `${state.turn.segmentId ?? ''}${command.strokes}`.slice(-9000),
+          },
+        })
       return
     case 'clearDrawing':
-      if (state.turn.step === 'draw' && state.turn.message) useGameStore.setState({ turn: { ...state.turn, segmentId: '' } })
+      if (state.turn.step === 'draw' && state.turn.message)
+        useGameStore.setState({ turn: { ...state.turn, segmentId: '' } })
       return
     case 'finishDrawing':
-      if (state.turn.step === 'draw' && state.turn.message) useGameStore.setState({ turn: { ...state.turn, step: 'postTile', message: command.correct ? 'draw.correct' : 'draw.incorrect' } })
+      if (state.turn.step === 'draw' && state.turn.message)
+        useGameStore.setState({
+          turn: {
+            ...state.turn,
+            step: 'postTile',
+            message: command.correct ? 'draw.correct' : 'draw.incorrect',
+          },
+        })
       return
     case 'viking':
       handlers.onViking?.()
