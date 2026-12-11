@@ -43,7 +43,6 @@ const settle = (rng?: () => number) => {
 describe('gameStore', () => {
   beforeEach(() => {
     store().resetGame()
-    store().setLanguage('nl')
   })
 
   describe('setup', () => {
@@ -77,11 +76,9 @@ describe('gameStore', () => {
       expect(store().teams[1].name).toBe('Team 2')
     })
 
-    it('keeps the language when the game is reset', () => {
-      store().setLanguage('en')
+    it('resets to the setup phase', () => {
       store().startGame(setupTeams(2))
       store().resetGame()
-      expect(store().language).toBe('en')
       expect(store().phase).toBe('setup')
       expect(store().board).toEqual([])
     })

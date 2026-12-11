@@ -3,7 +3,6 @@ export const nl = {
   'app.newGame': 'Nieuw spel',
   'app.newGameConfirm': 'Een nieuw spel starten? De huidige voortgang gaat verloren.',
   'app.teamCountQuestion': 'Met hoeveel teams?',
-  'app.turn': 'Team {name} is aan de beurt',
   'app.wins': 'Team {name} wint!',
   'app.playAgain': 'Nog een keer',
   'setup.playersTitle': 'Wie doen er mee?',
@@ -18,6 +17,7 @@ export const nl = {
   'setup.teamName': 'Naam van team {number}',
   'setup.reshuffle': 'Opnieuw husselen',
   'setup.skip': 'Overslaan',
+  'setup.drawPlayer': 'Deel {name} in',
   'setup.pawnsTitle': 'Kies een pion',
   'setup.pawnPick': 'Team {name}, kies je pion',
   'setup.pawnsDone': 'Iedereen heeft een pion!',
@@ -39,12 +39,6 @@ export const nl = {
   'pawn.bauble': 'Kerstbal',
   'pawn.gingerbread': 'Peperkoekmannetje',
   'pawn.stocking': 'Kerstsok',
-  'language.label': 'Taal',
-  'language.nl': 'Nederlands',
-  'language.en': 'English',
-  'language.li': 'Dialect',
-  'fullscreen.enter': 'Volledig scherm',
-  'fullscreen.exit': 'Volledig scherm sluiten',
   'question.forTeam': 'Vraag voor team {name}',
   'question.continue': 'Verder',
   'question.showAnswer': 'Toon antwoord',
@@ -110,4 +104,3 @@ export const nl = {
 }
 
 export type MessageKey = keyof typeof nl
-export type Messages = Record<MessageKey, string>

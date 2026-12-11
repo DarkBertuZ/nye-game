@@ -1,7 +1,7 @@
-- Volledig scherm weg
-- Taal dropdown weg
-- Nieuw spel knop weg. Ipv op NYE game klikken voor nieuw spel
+- Volledig scherm knop weg, F11 wel
+- Taal dropdown weg, altijd alles in nederlands
+- Nieuw spel knop weg. Ipv op logo rechtsboven klikken voor nieuw spel
 - Shop button verplaatsen, label vervangen met icoontje (of label + icoontje)
 - Spelers in het team moeten zichtbaar zijn tijdns het spel
 - Legenda wellicht helemaal weg, wellicht icoontje icm kleur in het vakje?
-- Draai en Dobbel knop vervangen, klik op dobbelsteen of wheel
+- Draai en Dobbel knop vervangen, klik op dobbelsteen of wheel om te draaien.

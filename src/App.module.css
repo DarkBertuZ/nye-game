@@ -8,13 +8,21 @@
 
 .topbar {
   display: flex;
-  justify-content: space-between;
   align-items: center;
 }
 
 .title {
+  grid-area: logo;
+  justify-self: start;
   margin: 0;
   line-height: 0;
+}
+
+.logoButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
 }
 
 .logo {
@@ -23,7 +31,6 @@
   clip-path: ellipse(49.3% 45.5% at 49.9% 51.3%);
 }
 
-.actions,
 .row {
   display: flex;
   gap: 1rem;
@@ -47,12 +54,21 @@
 .game {
   display: grid;
   flex: 1;
-  grid-template-columns: 1fr 22rem;
-  gap: 1.5rem;
+  grid-template:
+    'logo sidebar' auto
+    'board sidebar' 1fr
+    / 1fr 22rem;
+  gap: 1rem 1.5rem;
+  min-height: 0;
+}
+
+.board {
+  grid-area: board;
   min-height: 0;
 }
 
 .sidebar {
+  grid-area: sidebar;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -66,13 +82,6 @@
 .wheelSidebar .prompt {
   font-size: 1.1rem;
   line-height: 1.2;
-}
-
-.turn {
-  margin: 0;
-  font-size: 1.75rem;
-  font-weight: 800;
-  text-align: center;
 }
 
 .prompt {

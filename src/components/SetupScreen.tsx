@@ -4,6 +4,7 @@ import type { PawnId } from '../config/types'
 import { PAWN_IDS } from '../data/pawns'
 import { useT } from '../i18n/useT'
 import {
+  MAX_TEAM_NAME_LENGTH,
   MIN_PLAYERS,
   MIN_TEAMS,
   TEAM_PRESETS,
@@ -188,13 +189,16 @@ export function SetupScreen({ onStart }: SetupScreenProps) {
           </div>
           <div className={styles.stage}>
             {current && (
-              <motion.span
+              <motion.button
                 key={current.player}
                 layoutId={`card-${current.player}`}
-                className={`${styles.card} ${styles.current}`}
+                className={`${styles.card} ${styles.current} ${draw.spinning ? '' : 'beckon'}`}
+                disabled={draw.spinning}
+                aria-label={t('setup.drawPlayer', { name: current.player })}
+                onClick={draw.next}
               >
                 {current.player}
-              </motion.span>
+              </motion.button>
             )}
           </div>
           <ul className={styles.teams}>
@@ -209,6 +213,7 @@ export function SetupScreen({ onStart }: SetupScreenProps) {
                 <input
                   className={styles.input}
                   value={nameOverrides[i] ?? teamNames[i]}
+                  maxLength={MAX_TEAM_NAME_LENGTH}
                   aria-label={t('setup.teamName', { number: i + 1 })}
                   disabled={draw.drawing}
                   onChange={(event) => {
@@ -232,7 +237,7 @@ export function SetupScreen({ onStart }: SetupScreenProps) {
           <div className={styles.row}>
             <button
               className="btn secondary"
-              disabled={draw.drawing}
+              disabled={draw.spinning}
               onClick={() => setStep('count')}
             >
               {t('setup.back')}

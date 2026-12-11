@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { questions } from './data/questions'
 import { useGameStore } from './store/gameStore'
@@ -16,7 +16,6 @@ const teamSetup = (count: number) => ({
 describe('App', () => {
   beforeEach(() => {
     useGameStore.getState().resetGame()
-    useGameStore.getState().setLanguage('nl')
   })
 
   it('shows the setup screen first and the game once it is started', () => {
@@ -25,7 +24,7 @@ describe('App', () => {
 
     act(() => useGameStore.getState().startGame(teamSetup(3)))
 
-    expect(screen.getByText('Team Rood is aan de beurt')).toBeInTheDocument()
+    expect(screen.getByRole('listitem', { current: true })).toHaveTextContent('Rood')
     expect(screen.getByRole('group', { name: 'Spelers: Speler 1' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Dobbel!' })).toBeEnabled()
   })
@@ -63,7 +62,7 @@ describe('App', () => {
     await waitFor(() => expect(useGameStore.getState().turn.step).toBe('postTile'))
     fireEvent.click(screen.getByRole('button', { name: 'Beëindig beurt' }))
 
-    expect(screen.getByText('Team Blauw is aan de beurt')).toBeInTheDocument()
+    expect(screen.getByRole('listitem', { current: true })).toHaveTextContent('Blauw')
     expect(screen.getByRole('button', { name: 'Dobbel!' })).toBeInTheDocument()
   })
 
@@ -117,18 +116,26 @@ describe('App', () => {
     expect(screen.getByText('Team Blauw wint!')).toBeInTheDocument()
   })
 
-  it('switches language', () => {
+  it('starts a new game by clicking the logo, after confirming', () => {
     render(<App />)
-    fireEvent.change(screen.getByRole('combobox', { name: 'Taal' }), { target: { value: 'en' } })
+    expect(screen.queryByRole('button', { name: 'Nieuw spel' })).not.toBeInTheDocument()
+    act(() => useGameStore.getState().startGame(teamSetup(2)))
 
-    expect(screen.getByText("Who's playing?")).toBeInTheDocument()
-    expect(useGameStore.getState().language).toBe('en')
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValueOnce(false)
+    fireEvent.click(screen.getByRole('button', { name: 'Nieuw spel' }))
+    expect(useGameStore.getState().phase).toBe('playing')
+
+    confirm.mockReturnValueOnce(true)
+    fireEvent.click(screen.getByRole('button', { name: 'Nieuw spel' }))
+    expect(useGameStore.getState().phase).toBe('setup')
+    confirm.mockRestore()
   })
 
-  it('falls back to Dutch for the empty dialect', () => {
+  it('only lets the die be clicked before the roll', () => {
     render(<App />)
-    fireEvent.change(screen.getByRole('combobox', { name: 'Taal' }), { target: { value: 'li' } })
-
-    expect(screen.getByText('Wie doen er mee?')).toBeInTheDocument()
+    act(() => useGameStore.getState().startGame(teamSetup(2)))
+    fireEvent.click(screen.getByRole('button', { name: 'Dobbel!' }))
+    expect(useGameStore.getState().turn.step).toBe('rolling')
+    expect(screen.queryByRole('button', { name: 'Dobbel!' })).not.toBeInTheDocument()
   })
 })

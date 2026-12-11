@@ -91,6 +91,8 @@ export interface GameConfig<S extends string = string> {
     landingDelayMs: number
     // Team draw: first hop of the spotlight over the teams (it slows down from there).
     drawHopMs: number
+    // Team draw: full rounds the spotlight makes over the teams per player.
+    drawRounds: number
     // Team draw: time for a player card to fly to its team.
     drawSettleMs: number
   }

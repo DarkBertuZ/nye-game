@@ -127,3 +127,25 @@ button {
   margin: 0;
   color: var(--muted);
 }
+
+/* Pulsing glow on something that can be clicked (die, wheel, draw card). */
+.beckon {
+  cursor: pointer;
+  animation: beckon 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes beckon {
+  from {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  to {
+    filter: drop-shadow(0 0 0.8rem var(--accent));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beckon {
+    animation: none;
+    filter: drop-shadow(0 0 0.5rem var(--accent));
+  }
+}
