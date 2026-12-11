@@ -8,6 +8,11 @@ export interface CompanionSnapshot {
   teams: { id: string; name: string; color: string; money: number }[]
   tileCount: number
   snakeTrapArmed: boolean
+  drawingActive?: boolean
+  drawingStarted?: boolean
+  drawingStrokes?: string
+  drawingCategory?: string
+  drawingWord?: string
 }
 
 // What the relay streams to the phone.
@@ -34,6 +39,7 @@ export function availability(snapshot: CompanionSnapshot | undefined) {
   const playing = snapshot?.phase === 'playing'
   const idle = playing && (snapshot.step === 'preRoll' || snapshot.step === 'postTile')
   return {
+    draw: playing && snapshot?.step === 'draw',
     rerollQuestion: playing && snapshot.step === 'question',
     fakeBankrupt: idle,
     money: playing,

@@ -15,6 +15,11 @@ export type CompanionCommand =
   | { type: 'addMoney'; teamId: string; amount: number }
   | { type: 'extendBoard' }
   | { type: 'armSnakeTrap'; armed: boolean }
+  | { type: 'startDrawing' }
+  | { type: 'drawing'; strokes: string }
+  | { type: 'clearDrawing' }
+  | { type: 'finishDrawing'; correct: boolean }
+  | { type: 'viking' }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -25,7 +30,18 @@ export function parseCommand(input: unknown): CompanionCommand | undefined {
     case 'rerollQuestion':
     case 'fakeBankrupt':
     case 'extendBoard':
+    case 'startDrawing':
+    case 'clearDrawing':
+    case 'viking':
       return { type: input.type }
+    case 'drawing':
+      return typeof input.strokes === 'string' && input.strokes.length <= 40
+        ? { type: 'drawing', strokes: input.strokes }
+        : undefined
+    case 'finishDrawing':
+      return typeof input.correct === 'boolean'
+        ? { type: 'finishDrawing', correct: input.correct }
+        : undefined
     case 'addMoney': {
       const { teamId, amount } = input
       if (typeof teamId !== 'string' || teamId.length === 0 || teamId.length > 64) return undefined

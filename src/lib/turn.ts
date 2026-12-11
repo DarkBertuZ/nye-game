@@ -29,6 +29,7 @@ export type Landing =
   | { kind: 'finish' }
   | { kind: 'jump'; to: number }
   | { kind: 'money'; amount: number }
+  | { kind: 'draw' }
   | { kind: 'question'; tileType: TileType }
   | { kind: 'none' }
 
@@ -48,6 +49,7 @@ export function resolveLanding(tile: Tile, config: GameConfig): Landing {
     return { kind: 'jump', to: tile.target }
   }
   if (tile.type === 'money') return { kind: 'money', amount: config.economy.moneyTileReward }
+  if (tile.type === 'draw') return { kind: 'draw' }
   if (QUESTION_TILES.includes(tile.type)) return { kind: 'question', tileType: tile.type }
   return { kind: 'none' }
 }

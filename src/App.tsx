@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { QRCodeSVG } from 'qrcode.react'
 import styles from './App.module.css'
 import { useCompanion } from './companion/useCompanion'
 import { AudioClip } from './components/AudioClip'
@@ -52,10 +53,51 @@ export default function App() {
   const [fakeBankrupt, setFakeBankrupt] = useState<{ teamId: string; money: number; key: number }>()
   const [fakeMoney, setFakeMoney] = useState<number>()
   const [gift, setGift] = useState<{ teamId: string; key: number }>()
+  const [viking, setViking] = useState(0)
+  const [vikingVisible, setVikingVisible] = useState(false)
+  useEffect(() => {
+    if (!viking) return
+    setVikingVisible(true)
+    const timer = window.setTimeout(() => setVikingVisible(false), 4200)
+    return () => window.clearTimeout(timer)
+  }, [viking])
   const [boardBusy, setBoardBusy] = useState(false)
+  const [seconds, setSeconds] = useState(30)
+  const [companionUrl, setCompanionUrl] = useState('http://localhost:5174')
+  useEffect(() => {
+    fetch('/api/companion/address')
+      .then((response) => response.json())
+      .then((data) => {
+        if (typeof data.url === 'string') setCompanionUrl(data.url)
+      })
+      .catch(() => {})
+  }, [])
+  useEffect(() => {
+    if (turn.step !== 'draw' || !turn.message) {
+      setSeconds(30)
+      return
+    }
+    const timer = window.setInterval(
+      () =>
+        setSeconds((value) => {
+          if (value <= 1) {
+            window.clearInterval(timer)
+            sfx.reveal()
+            useGameStore.setState({
+              turn: { ...useGameStore.getState().turn, step: 'postTile', message: 'draw.timeout' },
+            })
+            return 0
+          }
+          return value - 1
+        }),
+      1000,
+    )
+    return () => window.clearInterval(timer)
+  }, [turn.step, turn.message])
   useCompanion({
     onFakeBankrupt: (teamId, money) => setFakeBankrupt({ teamId, money, key: Date.now() }),
     onGift: (teamId) => setGift({ teamId, key: Date.now() }),
+    onViking: () => setViking((value) => value + 1),
   })
   const shopAvailable = canShop(phase, turn.step)
   const challenge = turn.step === 'question' ? getChallenge(turn.questionId) : undefined
@@ -203,6 +245,56 @@ export default function App() {
             />
           )}
           {gift && <CoinFlight key={gift.key} from="[data-board]" teamId={gift.teamId} />}
+          {vikingVisible && (
+            <div key={viking} className={styles.vikingStorm} aria-hidden="true">
+              <div className={styles.rain} />
+              <div className={styles.lightning}>
+                <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                  <g>
+                    <path
+                      className={styles.boltMain}
+                      d="M170 0 145 118 188 138 125 248 166 235 95 390 132 413 77 552 120 530 42 710 86 595 20 615 77 552"
+                    />
+                    <path
+                      className={styles.boltBranch}
+                      d="m145 118-63 37 37 9 M125 248 53 287l45-4 M132 413 61 465l51-8 M86 595 27 658 M42 710 12 820 M166 235l54 5"
+                    />
+                    <path
+                      className={styles.boltFine}
+                      d="m53 287-25 43 M61 465l-34 48 M27 658l-20 38 M12 820l18 50"
+                    />
+                    <path
+                      className={styles.boltMain}
+                      d="m625 0 58 105-42 34 86 98-59 9 105 93-72 22 91 130-65-57 96 165-103-120-35 161-27-180-86-44 66-116-102-37 74-82-49-33 42-93-35-43z"
+                    />
+                    <path
+                      className={styles.boltBranch}
+                      d="m683 105 71-45-32 74 M727 237l87-22-53 53 M803 361l96-25-63 57 M828 534l-92 45 63 3 M710 699l-92 88 40-108 M581 555l-95 34 65 17"
+                    />
+                    <path
+                      className={styles.boltFine}
+                      d="m754 60 41-34 M814 215l49-41 M899 336l50-18 M736 579l-47 63 M618 787l-33 85"
+                    />
+                    <path
+                      className={styles.boltMain}
+                      d="M925 80 854 190 900 222 816 338 861 324 795 475 842 442 778 590 807 508 748 546 795 475"
+                    />
+                    <path
+                      className={styles.boltBranch}
+                      d="m854 190-71 16 40 18 M816 338l-72 52 47-8 M842 442l70 28-54 9 M807 508l-69 42 45-4 M778 590l-20 128"
+                    />
+                    <path
+                      className={styles.boltFine}
+                      d="m744 390-44 38 M912 470l28 52 M758 718l-42 55"
+                    />
+                  </g>
+                </svg>
+              </div>
+              <div className={styles.viking} onAnimationStart={() => sfx.thunder()}>
+                <img src={`${import.meta.env.BASE_URL}img/viking.gif?run=${viking}`} alt="" />
+              </div>
+            </div>
+          )}
           {shopAvailable && shop?.turn === turn && shop.teamId === currentTeam.id && (
             <Shop
               team={currentTeam}
@@ -257,6 +349,86 @@ export default function App() {
             {t('app.playAgain')}
           </button>
         </main>
+      )}
+      {phase === 'playing' && (turn.step === 'draw' || turn.message?.startsWith('draw.')) && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 20,
+            background: 'rgba(0,0,0,.72)',
+            display: 'grid',
+            placeItems: 'center',
+            padding: '2rem',
+          }}
+        >
+          <section
+            style={{
+              width: 'min(900px, 90vw)',
+              maxHeight: '90vh',
+              overflow: 'auto',
+              borderRadius: '1.25rem',
+              padding: '2rem',
+              background: '#fff',
+              color: '#222',
+              display: 'grid',
+              justifyItems: 'center',
+              gap: '1rem',
+              textAlign: 'center',
+            }}
+          >
+            {!turn.message ? (
+              <>
+                <h1>Open de companion app om te tekenen</h1>
+                <p>Start tekenen op de companion om het spel te beginnen.</p>
+                <QRCodeSVG value={companionUrl} size={220} level="M" />
+              </>
+            ) : turn.message === 'draw.started' ? (
+              <>
+                <div style={{ fontSize: '5rem', fontWeight: 800 }}>{seconds}</div>
+                <svg
+                  viewBox="0 0 600 400"
+                  role="img"
+                  aria-label="Tekening"
+                  style={{ width: '100%', maxHeight: '55vh', background: '#eee' }}
+                >
+                  <path
+                    d={(turn.segmentId ?? '').replace(/[^ML\d, .-]/g, '')}
+                    fill="none"
+                    stroke="#222"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </>
+            ) : (
+              <h1>{t(turn.message)}</h1>
+            )}
+            {turn.step === 'draw' && (
+              <button
+                className="btn large"
+                onClick={() =>
+                  useGameStore.setState({
+                    turn: { ...turn, step: 'postTile', message: 'draw.result' },
+                  })
+                }
+              >
+                Stop tekenen
+              </button>
+            )}
+            {turn.step === 'postTile' && (
+              <div>
+                <button className="btn large" onClick={() => answer(true)}>
+                  Correct
+                </button>{' '}
+                <button className="btn large" onClick={() => answer(false)}>
+                  Incorrect
+                </button>
+              </div>
+            )}
+          </section>
+        </div>
       )}
     </div>
   )

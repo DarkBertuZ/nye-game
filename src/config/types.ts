@@ -7,6 +7,7 @@ export type TileType =
   | 'trivia-world'
   | 'music'
   | 'logo'
+  | 'draw'
   | 'money'
   | 'snake'
   | 'ladder'
@@ -84,6 +85,7 @@ export interface GameConfig<S extends string = string> {
   // Hidden companion app (phone): extra tiles per "board +10", each with new snakes/ladders
   // of `minJump`..`maxJump` tiles long.
   companion: {
+    pin: number
     extend: { tiles: number; ladders: number; snakes: number; minJump: number; maxJump: number }
   }
   // Durations in milliseconds.

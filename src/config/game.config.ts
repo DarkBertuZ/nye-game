@@ -4,8 +4,8 @@ import { defineConfig } from './types'
 export const gameConfig = defineConfig({
   testMode: true,
   board: {
-    tileCount: 50,
-    columns: 10,
+    tileCount: 70,
+    columns: 14,
     rows: 5,
     snakesAndLadders: [
       { from: 4, to: 14 },
@@ -20,7 +20,7 @@ export const gameConfig = defineConfig({
   },
   die: { min: 1, max: 6 },
   economy: { currencySymbol: 'ƒ', startMoney: 500, moneyTileReward: 1000 },
-  backgroundMusicVolume: 0.1,
+  backgroundMusicVolume: 0.0,
 
   weights: {
     tiles: {
@@ -30,6 +30,7 @@ export const gameConfig = defineConfig({
       'trivia-world': 2,
       music: 2,
       logo: 2,
+      draw: 2,
       money: 1.5,
     },
     positiveWheel: {
@@ -86,6 +87,7 @@ export const gameConfig = defineConfig({
   },
 
   companion: {
+    pin: 4567,
     extend: { tiles: 10, ladders: 1, snakes: 1, minJump: 8, maxJump: 13 },
   },
 

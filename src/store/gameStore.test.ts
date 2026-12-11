@@ -351,6 +351,13 @@ describe('gameStore', () => {
         store().finishRoll()
         settle(rng)
         if (store().turn.step === 'question') store().answer(true)
+        if (store().turn.step === 'draw') {
+          useGameStore.setState({ turn: { ...store().turn, message: 'draw.started' } })
+          useGameStore.setState({
+            turn: { ...store().turn, step: 'postTile', message: 'draw.result' },
+          })
+          store().answer(true)
+        }
         if (store().turn.step === 'positiveWheel') store().applyWheelSegment('move+1')
         settle(rng)
         store().endTurn()

@@ -19,6 +19,7 @@
     "canvas-confetti": "^1.9.4",
     "howler": "^2.2.4",
     "motion": "^15.0.0",
+    "qrcode.react": "^4.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zustand": "^5.1.0"

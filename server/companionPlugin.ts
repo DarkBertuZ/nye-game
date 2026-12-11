@@ -20,9 +20,15 @@ export function companion(): Plugin {
       const { httpServer } = server
       if (!httpServer || process.env.VITEST) return
       const relay = createRelay()
+      const port = Number(process.env.COMPANION_PORT ?? 5174)
+      server.middlewares.use('/api/companion/address', (_req, res) => {
+        const addresses = lanAddresses()
+        const address = addresses[0] ?? 'localhost'
+        res.setHeader('Content-Type', 'application/json')
+        res.end(JSON.stringify({ url: `http://${address}:${port}` }))
+      })
       server.middlewares.use(relay.tv)
 
-      const port = Number(process.env.COMPANION_PORT ?? 5174)
       const phoneServer = createServer((req, res) => {
         if (req.url === '/' || req.url?.startsWith('/?')) {
           readFile(resolve(server.config.root, 'companion.html'), 'utf8')
