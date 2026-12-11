@@ -2,11 +2,12 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { gameConfig } from '../config/game.config'
 import type { CosmeticId, EquippedCosmetics, ItemId, PawnId, Tile } from '../config/types'
-import { LAST_TILE } from '../data/board'
+import { lastTile } from '../data/board'
 import { challengePool, getChallenge } from '../data/challenges'
 import type { MessageKey } from '../i18n'
-import { generateBoard } from '../lib/board'
+import { extendBoard, generateBoard } from '../lib/board'
 import { buyCosmetic, toggleCosmetic } from '../lib/shop'
+import { moveSnakeUnder } from '../lib/snakeTrap'
 import { transferPlayer, type Transfer } from '../lib/teams'
 import {
   applyWheelEffect,
@@ -44,6 +45,11 @@ export type TurnStep =
   | 'postTile'
 
 export function canShop(phase: Phase, step: TurnStep): boolean {
+  return isIdle(phase, step)
+}
+
+// Between moves: nothing is rolling, moving or waiting for an answer.
+export function isIdle(phase: Phase, step: TurnStep): boolean {
   return phase === 'playing' && (step === 'preRoll' || step === 'postTile')
 }
 
@@ -54,6 +60,8 @@ export interface Move {
   // `landing`: the destination tile does its thing; `effects`: only money and snake/ladder
   // apply (after a jump or wheel move, no question); `postTile`: the turn just continues.
   then: 'landing' | 'effects' | 'postTile'
+  // Wait before moving (the snake trap first shows the garland crawling in).
+  delayMs?: number
 }
 
 export interface Turn {
@@ -149,6 +157,8 @@ interface GameState {
   currentTeamIndex: number
   turn: Turn
   usedQuestionIds: string[]
+  // Companion app: the next die roll moves the closest snake under the team.
+  snakeTrapArmed: boolean
   startGame: (setup: GameSetup, rng?: () => number) => void
   // preRoll -> rolling (the Die animation then calls finishRoll).
   roll: (rng?: () => number) => void
@@ -165,6 +175,11 @@ interface GameState {
   addMoney: (teamId: string, amount: number) => void
   buyCosmetic: (id: CosmeticId) => void
   toggleCosmetic: (id: CosmeticId) => void
+  // Companion app: another question of the same category (for a broken one).
+  rerollQuestion: (rng?: () => number) => void
+  // Companion app: more tiles after the finish (see lib/board.ts).
+  extendBoard: (rng?: () => number) => void
+  armSnakeTrap: (armed: boolean) => void
   resetGame: () => void
 }
 
@@ -175,6 +190,7 @@ const initialState = {
   currentTeamIndex: 0,
   turn: { step: 'preRoll' } as Turn,
   usedQuestionIds: [] as string[],
+  snakeTrapArmed: false,
 }
 
 export const useGameStore = create<GameState>()(
@@ -208,9 +224,9 @@ export const useGameStore = create<GameState>()(
       },
 
       finishRoll: () => {
-        const { phase, turn, teams, currentTeamIndex } = get()
+        const { phase, turn, teams, currentTeamIndex, board } = get()
         if (phase !== 'playing' || turn.step !== 'rolling' || turn.roll === undefined) return
-        const path = walkPath(teams[currentTeamIndex].position, turn.roll, LAST_TILE)
+        const path = walkPath(teams[currentTeamIndex].position, turn.roll, lastTile(board))
         set({
           turn: { step: 'moving', roll: turn.roll, move: { path, style: 'walk', then: 'landing' } },
         })
@@ -223,14 +239,28 @@ export const useGameStore = create<GameState>()(
         const position = turn.move.path[turn.move.path.length - 1]
         const teams = patchTeam(state.teams, currentTeamIndex, { position })
         if (turn.move.then !== 'postTile') {
-          set({
-            teams,
-            ...resolveTile({ ...state, teams }, turn, rng, turn.move.then === 'landing'),
-          })
+          let { board, snakeTrapArmed } = state
+          if (snakeTrapArmed && turn.move.then === 'landing') {
+            // A natural snake does the trap's job too; otherwise it waits for the next roll.
+            const trapped =
+              board[position].type === 'snake' ? board : moveSnakeUnder(board, position)
+            snakeTrapArmed = !trapped
+            board = trapped ?? board
+          }
+          const next = resolveTile(
+            { ...state, teams, board },
+            turn,
+            rng,
+            turn.move.then === 'landing',
+          )
+          if (board !== state.board && next.turn?.move) {
+            next.turn.move.delayMs = gameConfig.animation.snakeTrapMs
+          }
+          set({ teams, board, snakeTrapArmed, ...next })
           return
         }
         set({
-          phase: position === LAST_TILE ? 'finished' : 'playing',
+          phase: position === lastTile(state.board) ? 'finished' : 'playing',
           teams,
           turn: {
             step: 'postTile',
@@ -248,7 +278,7 @@ export const useGameStore = create<GameState>()(
       },
 
       applyWheelSegment: (segmentId, rng = Math.random) => {
-        const { phase, turn, teams, currentTeamIndex } = get()
+        const { phase, turn, teams, currentTeamIndex, board } = get()
         if (phase !== 'playing') return
         if (turn.step !== 'positiveWheel' && turn.step !== 'negativeWheel') return
         const kind: WheelKind = turn.step === 'positiveWheel' ? 'positive' : 'negative'
@@ -275,14 +305,18 @@ export const useGameStore = create<GameState>()(
         }
         // Wheel moves trigger money and snake/ladder on the destination, not questions.
         if (entry.def.type === 'move') {
-          const path = walkPath(team.position, entry.def.steps, LAST_TILE)
+          const path = walkPath(team.position, entry.def.steps, lastTile(board))
           set({
             turn: { ...result, step: 'moving', move: { path, style: 'walk', then: 'effects' } },
           })
           return
         }
         set({
-          teams: patchTeam(teams, currentTeamIndex, applyWheelEffect(entry.def, team, LAST_TILE)),
+          teams: patchTeam(
+            teams,
+            currentTeamIndex,
+            applyWheelEffect(entry.def, team, lastTile(board)),
+          ),
           turn: result,
         })
       },
@@ -317,6 +351,29 @@ export const useGameStore = create<GameState>()(
         if (!canShop(phase, turn.step) || !team || !def) return
         const equipped = toggleCosmetic(team, def)
         if (equipped) set({ teams: patchTeam(teams, currentTeamIndex, { equipped }) })
+      },
+
+      rerollQuestion: (rng = Math.random) => {
+        const { phase, turn, teams, currentTeamIndex, board, usedQuestionIds } = get()
+        if (phase !== 'playing' || turn.step !== 'question') return
+        const tile = board[teams[currentTeamIndex].position]
+        // The broken question stays in usedQuestionIds, so it does not come back.
+        const pool = challengePool(tile.type, usedQuestionIds).filter(
+          (candidate) => candidate.id !== turn.questionId,
+        )
+        if (pool.length === 0) return
+        const picked = pickQuestion(pool, usedQuestionIds, rng)
+        set({ usedQuestionIds: picked.usedIds, turn: { ...turn, questionId: picked.question.id } })
+      },
+
+      extendBoard: (rng = Math.random) => {
+        const { phase, turn, board } = get()
+        if (!isIdle(phase, turn.step)) return
+        set({ board: extendBoard(board, gameConfig, rng) })
+      },
+
+      armSnakeTrap: (armed) => {
+        if (get().phase === 'playing') set({ snakeTrapArmed: armed })
       },
 
       resetGame: () => set({ ...initialState }),

@@ -1,0 +1,55 @@
+import { readFile } from 'node:fs/promises'
+import { createServer } from 'node:http'
+import { networkInterfaces } from 'node:os'
+import { resolve } from 'node:path'
+import type { Plugin } from 'vite'
+import { createRelay } from './companionRelay.ts'
+
+const lanAddresses = () =>
+  Object.values(networkInterfaces())
+    .flat()
+    .filter((net) => net && net.family === 'IPv4' && !net.internal)
+    .map((net) => net!.address)
+
+// Dev only: serves the companion page on its own port and relays between it and the game.
+export function companion(): Plugin {
+  return {
+    name: 'companion',
+    apply: 'serve',
+    configureServer(server) {
+      const { httpServer } = server
+      if (!httpServer || process.env.VITEST) return
+      const relay = createRelay()
+      server.middlewares.use(relay.tv)
+
+      const port = Number(process.env.COMPANION_PORT ?? 5174)
+      const phoneServer = createServer((req, res) => {
+        if (req.url === '/' || req.url?.startsWith('/?')) {
+          readFile(resolve(server.config.root, 'companion.html'), 'utf8')
+            .then((html) => server.transformIndexHtml('/companion.html', html))
+            .then((html) => {
+              res.setHeader('Content-Type', 'text/html')
+              res.end(html)
+            })
+            .catch((error: unknown) => {
+              server.config.logger.error(String(error))
+              res.statusCode = 500
+              res.end()
+            })
+          return
+        }
+        relay.phone(req, res, () => server.middlewares(req, res))
+      })
+      // Vite's HMR websocket lives on the game server.
+      phoneServer.on('upgrade', (req, socket, head) =>
+        httpServer.emit('upgrade', req, socket, head),
+      )
+      phoneServer.on('error', (error) => server.config.logger.error(`Companion: ${error.message}`))
+      phoneServer.listen(port, () => {
+        const urls = ['localhost', ...lanAddresses()].map((host) => `http://${host}:${port}/`)
+        server.config.logger.info(`  ➜  Companion: ${urls.join('  ')}`)
+      })
+      httpServer.on('close', () => phoneServer.close())
+    },
+  }
+}

@@ -49,15 +49,68 @@ export function generateBoard(config: GameConfig = gameConfig, rng: Rng = Math.r
     fixed.set(from, { index: from, type: to > from ? 'ladder' : 'snake', target: to })
   }
 
-  const bag = shuffle(
-    tileCounts(config.weights.tiles, tileCount - fixed.size).flatMap(([type, count]) =>
-      Array<WeightedTileType>(count).fill(type),
-    ),
-    rng,
-  )
+  const bag = weightedBag(config, tileCount - fixed.size, rng)
   let next = 0
   return Array.from(
     { length: tileCount },
     (_, index): Tile => fixed.get(index) ?? { index, type: bag[next++] },
   )
+}
+
+function weightedBag(config: GameConfig, slots: number, rng: Rng): WeightedTileType[] {
+  return shuffle(
+    tileCounts(config.weights.tiles, slots).flatMap(([type, count]) =>
+      Array<WeightedTileType>(count).fill(type),
+    ),
+    rng,
+  )
+}
+
+// Every tile that is the start or end of a snake or ladder.
+export const jumpEndpoints = (board: Tile[]) =>
+  new Set(board.flatMap((tile) => (tile.target === undefined ? [] : [tile.index, tile.target])))
+
+// Adds `companion.extend.tiles` tiles after the finish: the old finish becomes a normal tile,
+// the finish moves to the end, and new ladders and snakes connect the new tiles to the old ones.
+export function extendBoard(
+  board: Tile[],
+  config: GameConfig = gameConfig,
+  rng: Rng = Math.random,
+): Tile[] {
+  const { tiles, ladders, snakes, minJump, maxJump } = config.companion.extend
+  const oldLast = board.length - 1
+  const last = oldLast + tiles
+  const bag = weightedBag(config, tiles, rng)
+  const next: Tile[] = [
+    ...board.slice(0, oldLast),
+    ...bag.map((type, i): Tile => ({ index: oldLast + i, type })),
+    { index: last, type: 'finish' },
+  ]
+
+  const used = jumpEndpoints(next)
+  // One end on a new tile, the other on an old one (never the start).
+  const options = () => {
+    const pairs: [low: number, high: number][] = []
+    for (let high = oldLast; high < last; high++) {
+      for (let length = minJump; length <= maxJump; length++) {
+        const low = high - length
+        if (low >= 1 && low < oldLast && !used.has(low) && !used.has(high)) pairs.push([low, high])
+      }
+    }
+    return pairs
+  }
+  const kinds = [
+    ...Array<'ladder'>(ladders).fill('ladder'),
+    ...Array<'snake'>(snakes).fill('snake'),
+  ]
+  for (const type of kinds) {
+    const pairs = options()
+    if (pairs.length === 0) break
+    const [low, high] = pairs[Math.floor(rng() * pairs.length)]
+    const [from, to] = type === 'ladder' ? [low, high] : [high, low]
+    next[from] = { index: from, type, target: to }
+    used.add(low)
+    used.add(high)
+  }
+  return next
 }

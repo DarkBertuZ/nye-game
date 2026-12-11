@@ -1,0 +1,94 @@
+import { useEffect, useEffectEvent } from 'react'
+import { isIdle, useGameStore } from '../store/gameStore'
+import { EVENTS_PATH, parseCommand, STATE_PATH, type CompanionCommand } from './protocol'
+import type { CompanionSnapshot } from './snapshot'
+
+type GameState = ReturnType<typeof useGameStore.getState>
+
+export function toSnapshot(state: GameState): CompanionSnapshot {
+  return {
+    phase: state.phase,
+    step: state.turn.step,
+    currentTeamId: state.teams[state.currentTeamIndex]?.id,
+    teams: state.teams.map(({ id, name, color, money }) => ({ id, name, color, money })),
+    tileCount: state.board.length,
+    snakeTrapArmed: state.snakeTrapArmed,
+  }
+}
+
+export interface CompanionHandlers {
+  // Show the bankrupt animation for this team without taking its money.
+  onFakeBankrupt: (teamId: string, money: number) => void
+  // Money was added to a team.
+  onGift: (teamId: string) => void
+}
+
+export function runCommand(
+  command: CompanionCommand,
+  handlers: CompanionHandlers,
+  rng: () => number = Math.random,
+) {
+  const state = useGameStore.getState()
+  if (state.phase !== 'playing') return
+  switch (command.type) {
+    case 'rerollQuestion':
+      return state.rerollQuestion()
+    case 'addMoney':
+      if (!state.teams.some((team) => team.id === command.teamId)) return
+      state.addMoney(command.teamId, command.amount)
+      if (command.amount > 0) handlers.onGift(command.teamId)
+      return
+    case 'fakeBankrupt': {
+      // Not on top of a real bankruptcy.
+      if (!isIdle(state.phase, state.turn.step) || state.turn.segmentId === 'bankrupt') return
+      const team = state.teams[Math.floor(rng() * state.teams.length)]
+      return handlers.onFakeBankrupt(team.id, team.money)
+    }
+    case 'extendBoard':
+      return state.extendBoard()
+    case 'armSnakeTrap':
+      return state.armSnakeTrap(command.armed)
+  }
+}
+
+// TV side: runs commands from the companion app and keeps it posted about the game.
+// Only in dev, where the Vite plugin in server/ provides the relay.
+export function useCompanion(handlers: CompanionHandlers) {
+  const handle = useEffectEvent((command: CompanionCommand) => runCommand(command, handlers))
+
+  useEffect(() => {
+    if (!import.meta.env.DEV || typeof EventSource === 'undefined') return
+    const source = new EventSource(EVENTS_PATH)
+    let timer: ReturnType<typeof setTimeout> | undefined
+    let unsubscribe = () => {}
+    const post = () =>
+      void fetch(STATE_PATH, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(toSnapshot(useGameStore.getState())),
+      }).catch(() => {})
+
+    source.onopen = () => {
+      post()
+      unsubscribe()
+      unsubscribe = useGameStore.subscribe(() => {
+        clearTimeout(timer)
+        timer = setTimeout(post, 100)
+      })
+    }
+    source.onmessage = (event: MessageEvent<string>) => {
+      let command: CompanionCommand | undefined
+      try {
+        command = parseCommand(JSON.parse(event.data))
+      } catch {
+        return
+      }
+      if (command) handle(command)
+    }
+    return () => {
+      source.close()
+      unsubscribe()
+      clearTimeout(timer)
+    }
+  }, [])
+}

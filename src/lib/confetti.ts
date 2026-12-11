@@ -2,11 +2,12 @@ import confetti from 'canvas-confetti'
 
 const COLORS = ['#ffd60a', '#e0a800', '#ffffff', '#8ecae6', '#e63946', '#80ed99']
 
-export function confettiBurst() {
+// `origin` as a fraction of the screen.
+export function confettiBurst(origin: { x?: number; y: number } = { y: 0.6 }, particleCount = 120) {
   void confetti({
-    particleCount: 120,
+    particleCount,
     spread: 100,
-    origin: { y: 0.6 },
+    origin,
     colors: COLORS,
     disableForReducedMotion: true,
   })

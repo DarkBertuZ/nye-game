@@ -1,0 +1,126 @@
+import { act, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { useGameStore } from '../store/gameStore'
+import { CompanionApp } from './CompanionApp'
+import { COMMAND_PATH } from './protocol'
+import type { CompanionStatus } from './snapshot'
+import { runCommand, toSnapshot } from './useCompanion'
+
+const store = () => useGameStore.getState()
+
+const startGame = () =>
+  store().startGame({
+    teams: ['Rood', 'Blauw'].map((name, i) => ({
+      name,
+      color: ['#e63946', '#4cc9f0'][i],
+      pawn: (['snowman', 'rocket'] as const)[i],
+      players: [`Speler ${i + 1}`],
+    })),
+  })
+
+describe('runCommand', () => {
+  const handlers = { onFakeBankrupt: vi.fn(), onGift: vi.fn() }
+
+  beforeEach(() => {
+    store().resetGame()
+    vi.clearAllMocks()
+  })
+
+  it('does nothing without a running game', () => {
+    runCommand({ type: 'fakeBankrupt' }, handlers)
+    runCommand({ type: 'addMoney', teamId: 'team-1', amount: 100 }, handlers)
+    expect(handlers.onFakeBankrupt).not.toHaveBeenCalled()
+    expect(handlers.onGift).not.toHaveBeenCalled()
+  })
+
+  it('shows a fake bankruptcy for a random team without taking money', () => {
+    startGame()
+    runCommand({ type: 'fakeBankrupt' }, handlers, () => 0.99)
+    expect(handlers.onFakeBankrupt).toHaveBeenCalledWith('team-2', 500)
+    expect(store().teams.map((team) => team.money)).toEqual([500, 500])
+
+    useGameStore.setState({ turn: { step: 'question' } })
+    runCommand({ type: 'fakeBankrupt' }, handlers)
+    expect(handlers.onFakeBankrupt).toHaveBeenCalledTimes(1)
+  })
+
+  it('gives and takes money, with coins only for a gift', () => {
+    startGame()
+    runCommand({ type: 'addMoney', teamId: 'team-1', amount: 1000 }, handlers)
+    runCommand({ type: 'addMoney', teamId: 'team-2', amount: -200 }, handlers)
+    runCommand({ type: 'addMoney', teamId: 'team-9', amount: 1000 }, handlers)
+    expect(store().teams.map((team) => team.money)).toEqual([1500, 300])
+    expect(handlers.onGift).toHaveBeenCalledExactlyOnceWith('team-1')
+  })
+
+  it('arms the snake trap and extends the board', () => {
+    startGame()
+    const length = store().board.length
+    runCommand({ type: 'armSnakeTrap', armed: true }, handlers)
+    runCommand({ type: 'extendBoard' }, handlers)
+    expect(toSnapshot(store())).toMatchObject({
+      phase: 'playing',
+      step: 'preRoll',
+      currentTeamId: 'team-1',
+      snakeTrapArmed: true,
+      tileCount: length + 10,
+    })
+  })
+})
+
+describe('CompanionApp', () => {
+  class FakeEventSource {
+    static current: FakeEventSource
+    onmessage?: (event: { data: string }) => void
+    onopen?: () => void
+    constructor() {
+      FakeEventSource.current = this
+    }
+    close() {}
+  }
+  const fetchMock = vi.fn(() => Promise.resolve(new Response(null, { status: 204 })))
+
+  beforeEach(() => {
+    vi.stubGlobal('EventSource', FakeEventSource)
+    vi.stubGlobal('fetch', fetchMock)
+    fetchMock.mockClear()
+  })
+
+  afterEach(() => vi.unstubAllGlobals())
+
+  const receive = (status: CompanionStatus) =>
+    act(() => {
+      FakeEventSource.current.onopen?.()
+      FakeEventSource.current.onmessage?.({ data: JSON.stringify(status) })
+    })
+
+  it('says when the tv is not connected and disables the buttons', () => {
+    render(<CompanionApp />)
+    receive({ tvConnected: false })
+    expect(screen.getByRole('status')).toHaveTextContent('Tv niet verbonden')
+    expect(screen.getByRole('button', { name: 'Bord +10' })).toBeDisabled()
+  })
+
+  it('enables the buttons that fit the game and sends commands', () => {
+    render(<CompanionApp />)
+    store().resetGame()
+    startGame()
+    receive({ tvConnected: true, snapshot: toSnapshot(store()) })
+
+    expect(screen.getByRole('status')).toHaveTextContent('Aan de beurt: Rood')
+    expect(screen.getByRole('button', { name: 'Vraag opnieuw' })).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Bord +10' }))
+    fireEvent.click(screen.getByRole('radio', { name: 'ƒ1000' }))
+    fireEvent.click(screen.getByRole('button', { name: '−ƒ1000 van Blauw' }))
+
+    const bodies = fetchMock.mock.calls.map((call) => {
+      const [url, init] = call as unknown as [string, RequestInit]
+      expect(url).toBe(COMMAND_PATH)
+      return JSON.parse(init.body as string) as unknown
+    })
+    expect(bodies).toEqual([
+      { type: 'extendBoard' },
+      { type: 'addMoney', teamId: 'team-2', amount: -1000 },
+    ])
+  })
+})

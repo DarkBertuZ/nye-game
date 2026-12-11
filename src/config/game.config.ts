@@ -85,6 +85,10 @@ export const gameConfig = defineConfig({
     items: [],
   },
 
+  companion: {
+    extend: { tiles: 10, ladders: 1, snakes: 1, minJump: 8, maxJump: 13 },
+  },
+
   animation: {
     stepMs: 280,
     slideMs: 1400,
@@ -92,5 +96,6 @@ export const gameConfig = defineConfig({
     drawHopMs: 110,
     drawRounds: 3,
     drawSettleMs: 550,
+    snakeTrapMs: 1200,
   },
 })

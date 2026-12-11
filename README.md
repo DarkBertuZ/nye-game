@@ -35,6 +35,12 @@ npm run dev
 
 Game state is saved in the browser, so a page refresh does not lose team positions or scores.
 
+## Companion app
+
+A hidden button panel for the host's phone (reroll a question, fake bankruptcy, give/take money,
+board +10, snake trap). It only runs with `npm run dev`: the terminal prints its URL on port `5174`
+(override with `COMPANION_PORT`). Open it on a phone on the same wifi. Details: `plan-companion.md`.
+
 ## Music questions
 
 Copyrighted music is **not committed** (`public/audio/copyright/` and `src/data/generated/music.json` are

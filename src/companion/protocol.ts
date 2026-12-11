@@ -1,0 +1,45 @@
+// Shared by the relay (Node, server/) and both pages, so this file has no imports.
+
+// On the game port: commands for the TV. On the companion port: status for the phone.
+export const EVENTS_PATH = '/api/companion/events'
+// Game port only: the TV posts a snapshot of the game.
+export const STATE_PATH = '/api/companion/state'
+// Companion port only: the phone posts a command.
+export const COMMAND_PATH = '/api/companion/command'
+
+export const MAX_MONEY_CHANGE = 100_000
+
+export type CompanionCommand =
+  | { type: 'rerollQuestion' }
+  | { type: 'fakeBankrupt' }
+  | { type: 'addMoney'; teamId: string; amount: number }
+  | { type: 'extendBoard' }
+  | { type: 'armSnakeTrap'; armed: boolean }
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
+
+export function parseCommand(input: unknown): CompanionCommand | undefined {
+  if (!isRecord(input)) return undefined
+  switch (input.type) {
+    case 'rerollQuestion':
+    case 'fakeBankrupt':
+    case 'extendBoard':
+      return { type: input.type }
+    case 'addMoney': {
+      const { teamId, amount } = input
+      if (typeof teamId !== 'string' || teamId.length === 0 || teamId.length > 64) return undefined
+      if (typeof amount !== 'number' || !Number.isSafeInteger(amount) || amount === 0) {
+        return undefined
+      }
+      if (Math.abs(amount) > MAX_MONEY_CHANGE) return undefined
+      return { type: 'addMoney', teamId, amount }
+    }
+    case 'armSnakeTrap':
+      return typeof input.armed === 'boolean'
+        ? { type: 'armSnakeTrap', armed: input.armed }
+        : undefined
+    default:
+      return undefined
+  }
+}

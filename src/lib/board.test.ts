@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { gameConfig } from '../config/game.config'
 import type { GameConfig, TileType, WeightedTileType } from '../config/types'
-import { generateBoard, tileCounts } from './board'
+import { extendBoard, generateBoard, jumpEndpoints, tileCounts } from './board'
 import { shuffle } from './random'
 
 // Deterministic rng (mulberry32).
@@ -98,5 +98,48 @@ describe('generateBoard', () => {
       music: 4,
       logo: 3,
     })
+  })
+})
+
+describe('extendBoard', () => {
+  const { tiles, minJump, maxJump } = gameConfig.companion.extend
+  const board = generateBoard(gameConfig, seeded(42))
+  const oldLast = board.length - 1
+  const jumps = (tiles: typeof board) => tiles.filter((tile) => tile.target !== undefined)
+
+  it('moves the finish to the end and keeps the existing board', () => {
+    const grown = extendBoard(board, gameConfig, seeded(1))
+    expect(grown).toHaveLength(board.length + tiles)
+    expect(grown.map((tile) => tile.index)).toEqual(grown.map((_, i) => i))
+    expect(grown.filter((tile) => tile.type === 'finish')).toEqual([
+      { index: oldLast + tiles, type: 'finish' },
+    ])
+    expect(grown[oldLast].target).toBeUndefined()
+    for (const tile of jumps(board)) expect(grown[tile.index]).toEqual(tile)
+  })
+
+  it('adds one ladder up into and one snake down from the new tiles', () => {
+    const grown = extendBoard(board, gameConfig, seeded(1))
+    const added = jumps(grown).filter((tile) => board[tile.index]?.target === undefined)
+    expect(added.map((tile) => tile.type).sort()).toEqual(['ladder', 'snake'])
+    for (const { index, target } of added) {
+      const [low, high] = [Math.min(index, target!), Math.max(index, target!)]
+      expect(low).toBeGreaterThanOrEqual(1)
+      expect(low).toBeLessThan(oldLast)
+      expect(high).toBeGreaterThanOrEqual(oldLast)
+      expect(high).toBeLessThan(oldLast + tiles)
+      expect(high - low).toBeGreaterThanOrEqual(minJump)
+      expect(high - low).toBeLessThanOrEqual(maxJump)
+    }
+  })
+
+  it('can grow again and again with unique snake/ladder endpoints', () => {
+    let grown = board
+    const rng = seeded(7)
+    for (let i = 0; i < 5; i++) grown = extendBoard(grown, gameConfig, rng)
+    expect(grown).toHaveLength(board.length + 5 * tiles)
+    expect(jumps(grown)).toHaveLength(jumps(board).length + 10)
+    expect(jumpEndpoints(grown).size).toBe(jumps(grown).length * 2)
+    expect(grown.filter((tile) => tile.type === 'finish')).toHaveLength(1)
   })
 })

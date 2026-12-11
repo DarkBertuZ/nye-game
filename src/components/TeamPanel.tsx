@@ -56,10 +56,11 @@ export function TeamPanel({
               <span className={styles.stats}>
                 {t('team.position', { position: team.position })}
                 {' · '}
+                {/* Keyed so switching back to the real amount pops no +/- delta. */}
                 {shownMoney?.teamId === team.id ? (
-                  <MoneyAmount amount={shownMoney.amount} quiet />
+                  <MoneyAmount key="shown" amount={shownMoney.amount} quiet />
                 ) : (
-                  <MoneyAmount amount={team.money} />
+                  <MoneyAmount key="real" amount={team.money} />
                 )}
                 {onOpenShop && team.id === currentTeamId && (
                   <button

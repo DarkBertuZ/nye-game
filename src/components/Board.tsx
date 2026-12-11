@@ -1,9 +1,16 @@
-import { animate as animateValue, useAnimate } from 'motion/react'
-import { useEffect, useEffectEvent, useRef, type ComponentType } from 'react'
+import {
+  animate as animateValue,
+  motion,
+  useAnimate,
+  useMotionValue,
+  useTransform,
+} from 'motion/react'
+import { useEffect, useEffectEvent, useRef, useState, type ComponentType } from 'react'
 import { gameConfig } from '../config/game.config'
 import type { Tile, TileType } from '../config/types'
-import { BOARD_COLUMNS, BOARD_ROWS, tilePosition } from '../data/board'
+import { BOARD_COLUMNS, boardRows, tilePosition } from '../data/board'
 import { useT } from '../i18n/useT'
+import { confettiBurst } from '../lib/confetti'
 import { sfx } from '../lib/sfx'
 import { snakeSpine, type Point } from '../lib/snake'
 import type { Move, Team } from '../store/gameStore'
@@ -18,6 +25,56 @@ const PAWN_SCALE = 1.15 * GROW
 // Pawns stand a bit below the middle of a tile.
 const FEET_OFFSET = 28
 
+// Board changes during the game (companion app), in seconds: zoom out to fit the new rows,
+// blow up the old finish, drop the new presents in one by one, then let new snakes and
+// ladders crawl in.
+const ZOOM_S = 0.8
+const SHAKE_S = 0.6
+const STAGGER_S = 0.12
+const DROP_S = 0.5
+const CRAWL_S = 1
+
+interface Arrivals {
+  id: number
+  grown: boolean
+  before: Tile[]
+  // Old finish that explodes when the board grew.
+  finish?: Tile
+  // Delay per changed tile; tiles from `firstNew` on drop in, the others pop (or fade
+  // when the board grew).
+  tiles: Map<number, number>
+  firstNew: number
+  // Delay per new snake or ladder, by its start tile.
+  jumps: Map<number, number>
+  end: number
+}
+
+function arrivals(id: number, before: Tile[], after: Tile[]): Arrivals {
+  const grown = after.length > before.length
+  // The old finish is replaced by a new tile that drops in after the explosion.
+  const firstNew = grown ? before.length - 1 : before.length
+  const dropStart = ZOOM_S + SHAKE_S + 0.3
+  const crawl = grown ? dropStart + (after.length - firstNew - 1) * STAGGER_S + DROP_S : 0
+  const tiles = new Map<number, number>()
+  for (const tile of after) {
+    const old = before[tile.index]
+    if (tile.index >= firstNew) {
+      tiles.set(tile.index, dropStart + (tile.index - firstNew) * STAGGER_S)
+    } else if (old.type !== tile.type || old.target !== tile.target) {
+      tiles.set(tile.index, crawl)
+    }
+  }
+  const jumps = new Map<number, number>()
+  for (const tile of after) {
+    if (tile.target !== undefined && before[tile.index]?.target !== tile.target) {
+      jumps.set(tile.index, crawl)
+    }
+  }
+  const end = crawl + (jumps.size > 0 ? CRAWL_S : 0)
+  const finish = grown ? before[before.length - 1] : undefined
+  return { id, grown, before, finish, tiles, firstNew, jumps, end }
+}
+
 // Stable pseudo-random value in [-1, 1] per tile and seed.
 const rand = (index: number, seed: number) => {
   const x = Math.sin(index * 12.9898 + seed * 78.233) * 43758.5453
@@ -26,13 +83,14 @@ const rand = (index: number, seed: number) => {
 
 // Top-left of a tile: grid position plus a gentle wave along the path and a little jitter.
 // Tiles at a row turn (e.g. 9 -> 10) are pulled towards each other so the path stays connected.
+// Rows go up from y = 0, so tiles added later do not move the existing ones.
 const origin = (index: number) => {
   const { col, row } = tilePosition(index)
   const turn = index % BOARD_COLUMNS
   const pull = turn === 0 && index > 0 ? 40 : turn === BOARD_COLUMNS - 1 ? -14 : 0
   return {
     x: col * TILE + rand(index, 1) * 4,
-    y: row * ROW_PITCH + Math.sin(index * 0.55) * 12 + rand(index, 2) * 6 + pull,
+    y: -row * ROW_PITCH + Math.sin(index * 0.55) * 12 + rand(index, 2) * 6 + pull,
   }
 }
 
@@ -58,6 +116,10 @@ const center = (index: number) => {
   const { x, y } = origin(index)
   return { x: x + TILE / 2, y: y + TILE / 2 }
 }
+
+// Room above the top row for the bows on the presents.
+const viewBox = (rows: number) =>
+  `0 ${-(rows - 1) * ROW_PITCH - 60} ${BOARD_COLUMNS * TILE} ${rows * ROW_PITCH + 60}`
 
 const feet = ({ x, y }: Point): Point => ({ x, y: y + FEET_OFFSET })
 
@@ -311,19 +373,25 @@ function MoneyBag() {
   )
 }
 
-function Ladder({ from, to }: { from: number; to: number }) {
+function Ladder({ from, to, delay }: { from: number; to: number; delay?: number }) {
   const { a, b, length, d, n } = lineGeometry(from, to)
   const rail = 9
   const rungs = rungCount(length)
+  const appear = delay !== undefined
   return (
     <g className={styles.overlay} stroke="#d4a373" strokeWidth={5} strokeLinecap="round">
       {[-rail, rail].map((offset) => (
-        <line
+        <motion.line
           key={offset}
           x1={a.x + n.x * offset}
           y1={a.y + n.y * offset}
           x2={b.x + n.x * offset}
           y2={b.y + n.y * offset}
+          {...(appear && {
+            initial: { pathLength: 0 },
+            animate: { pathLength: 1 },
+            transition: { delay, duration: CRAWL_S, ease: 'easeOut' },
+          })}
         />
       ))}
       {Array.from({ length: rungs }, (_, i) => {
@@ -331,13 +399,22 @@ function Ladder({ from, to }: { from: number; to: number }) {
         const x = a.x + d.x * at
         const y = a.y + d.y * at
         return (
-          <line
+          <motion.line
             key={i}
             strokeWidth={4}
             x1={x - n.x * rail}
             y1={y - n.y * rail}
             x2={x + n.x * rail}
             y2={y + n.y * rail}
+            {...(appear && {
+              initial: { opacity: 0, scale: 0 },
+              animate: { opacity: 1, scale: 1 },
+              transition: {
+                delay: delay + (CRAWL_S * (i + 0.5)) / rungs,
+                type: 'spring',
+                bounce: 0.6,
+              },
+            })}
           />
         )
       })}
@@ -346,26 +423,41 @@ function Ladder({ from, to }: { from: number; to: number }) {
 }
 
 // A string of evergreen garland follows the same path as the former snake.
-function Garland({ from, to }: { from: number; to: number }) {
+function Garland({ from, to, delay }: { from: number; to: number; delay?: number }) {
   const spine = snakeSpine(center(from), center(to))
   const path = spine.map(({ x, y }) => `${x},${y}`).join(' ')
+  const appear = delay !== undefined
+  // Crawls in from the head (`from`) to the tail.
+  const crawl = (index: number) =>
+    appear && {
+      initial: { opacity: 0, scale: 0 },
+      animate: { opacity: 1, scale: 1 },
+      transition: { delay: delay + (CRAWL_S * index) / spine.length, type: 'spring' as const },
+    }
+  const string = appear && {
+    initial: { pathLength: 0 },
+    animate: { pathLength: 1 },
+    transition: { delay, duration: CRAWL_S, ease: 'linear' as const },
+  }
   return (
     <g className={styles.overlay}>
-      <polyline
+      <motion.polyline
         points={path}
         fill="none"
         stroke="#173f26"
         strokeWidth={13}
         strokeLinecap="round"
         strokeLinejoin="round"
+        {...string}
       />
-      <polyline
+      <motion.polyline
         points={path}
         fill="none"
         stroke="#2d6a4f"
         strokeWidth={8}
         strokeLinecap="round"
         strokeLinejoin="round"
+        {...string}
       />
       {spine.map((point, index) =>
         index > 1 && index < spine.length - 2 && index % 2 === 0 ? (
@@ -373,19 +465,20 @@ function Garland({ from, to }: { from: number; to: number }) {
             key={`sprig-${index}`}
             transform={`translate(${point.x} ${point.y}) rotate(${point.angle})`}
           >
-            <path
+            <motion.path
               d="M6 0Q0 -1 -4 -9L-3 -4L-11 -7L-6 0L-11 7L-3 4L-4 9Q0 1 6 0Z"
               fill={index % 2 === 0 ? '#40916c' : '#52b788'}
               stroke="#1b4332"
               strokeWidth={0.8}
               strokeLinejoin="round"
+              {...crawl(index)}
             />
           </g>
         ) : null,
       )}
       {spine.map((point, index) =>
         index >= 5 && index < spine.length - 2 && index % 8 === 5 ? (
-          <g key={`light-${index}`}>
+          <motion.g key={`light-${index}`} {...crawl(index)}>
             <circle
               cx={point.x}
               cy={point.y}
@@ -395,7 +488,7 @@ function Garland({ from, to }: { from: number; to: number }) {
               strokeWidth={1}
             />
             <circle cx={point.x - 1} cy={point.y - 1} r={1.2} fill="#fff3b0" />
-          </g>
+          </motion.g>
         ) : null,
       )}
     </g>
@@ -434,7 +527,9 @@ function BoardPawn({ team, slot, active, move, onMoveEnd }: BoardPawnProps) {
   const placed = useRef(false)
   const moveKey = move ? `${move.style}:${move.path.join(',')}` : ''
   const arrive = useEffectEvent(onMoveEnd)
-  const route = useEffectEvent(() => (move ? { style: move.style, points: moveRoute(move) } : null))
+  const route = useEffectEvent(() =>
+    move ? { style: move.style, points: moveRoute(move), delayMs: move.delayMs } : null,
+  )
 
   useEffect(() => {
     if (moveKey) return
@@ -450,7 +545,7 @@ function BoardPawn({ team, slot, active, move, onMoveEnd }: BoardPawnProps) {
     if (!current) return
     let cancelled = false
     const { stepMs, slideMs, landingDelayMs } = gameConfig.animation
-    const { style, points } = current
+    const { style, points, delayMs } = current
 
     const hop = (from: Point, to: Point, height: number, ms: number) =>
       animate(
@@ -484,6 +579,8 @@ function BoardPawn({ team, slot, active, move, onMoveEnd }: BoardPawnProps) {
     }
 
     const run = async () => {
+      if (delayMs) await wait(delayMs)
+      if (cancelled) return
       await animate(scope.current, { x: points[0].x, y: points[0].y }, { duration: 0.15 })
       if (style === 'slide') {
         sfx.slide(slideMs / 1000)
@@ -552,21 +649,186 @@ interface BoardProps {
   // Move of the current team, animated on the board.
   move?: Move
   onMoveEnd?: () => void
+  // True while the board shows that it grew; the turn should wait for it.
+  onBusyChange?: (busy: boolean) => void
 }
 
-export function Board({ board, teams, currentTeamId, move, onMoveEnd = () => {} }: BoardProps) {
+const dropIn = (delay: number) => ({
+  initial: { y: -900 },
+  animate: { y: 0, scaleX: [1, 1.15, 1], scaleY: [1, 0.8, 1] },
+  transition: {
+    y: { delay, duration: DROP_S, ease: 'easeIn' as const },
+    scaleX: { delay: delay + DROP_S, duration: 0.3 },
+    scaleY: { delay: delay + DROP_S, duration: 0.3 },
+  },
+})
+
+const popIn = (delay: number) => ({
+  initial: { scale: 0.3, opacity: 0 },
+  animate: { scale: 1, opacity: 1 },
+  transition: { delay, type: 'spring' as const, bounce: 0.6 },
+})
+
+const fade = (delay: number, from: number) => ({
+  initial: { opacity: from },
+  animate: { opacity: 1 - from },
+  transition: { delay, duration: 0.4 },
+})
+
+const tileTransform = (index: number) => {
+  const { x, y } = origin(index)
+  return `translate(${x} ${y}) rotate(${tilt(index)} 50 50)`
+}
+
+function TileArt({ tile }: { tile: Tile }) {
   const t = useT()
+  return (
+    <>
+      <Present
+        color={TILE_STYLE[tile.type].color}
+        type={tile.type}
+        index={tile.index}
+        ribbon={tile.type === 'finish' ? '#c1121f' : '#f4d35e'}
+      />
+      {tile.type === 'money' && <MoneyBag />}
+      {tile.type === 'start' || tile.type === 'finish' ? (
+        <text x={50} y={58} textAnchor="middle" className={styles.label}>
+          {t(`tile.${tile.type}`)}
+        </text>
+      ) : (
+        <text x={10} y={34} className={styles.label}>
+          {tile.index}
+        </text>
+      )}
+    </>
+  )
+}
+
+const SHARD_COLORS = ['#e0a800', '#c1121f', '#f4d35e', '#8a6500']
+
+// The old finish shakes after `delay` seconds, then bursts into shards with a flash.
+function Explosion({ tile, delay }: { tile: Tile; delay: number }) {
+  const blast = { delay: delay + SHAKE_S }
+  return (
+    <g transform={tileTransform(tile.index)} className={styles.overlay}>
+      <motion.g
+        animate={{ x: [0, -4, 5, -6, 7, -8, 9, 0], rotate: [0, -3, 3, -4, 4, -6, 6, 0] }}
+        transition={{ delay, duration: SHAKE_S }}
+      >
+        <motion.g
+          animate={{ scale: [1, 1.35], opacity: [1, 0] }}
+          transition={{ ...blast, duration: 0.15 }}
+        >
+          <TileArt tile={tile} />
+        </motion.g>
+      </motion.g>
+      {[
+        { r: 90, fill: '#ff7b00', duration: 0.7 },
+        { r: 70, fill: '#fff3b0', duration: 0.45 },
+      ].map(({ r, fill, duration }) => (
+        <motion.circle
+          key={fill}
+          cx={50}
+          cy={50}
+          r={r}
+          fill={fill}
+          initial={{ opacity: 0, scale: 0 }}
+          animate={{ opacity: [1, 0], scale: [0.3, 1.6] }}
+          transition={{ ...blast, duration, ease: 'easeOut' }}
+        />
+      ))}
+      {Array.from({ length: 16 }, (_, i) => {
+        const angle = (i / 16) * Math.PI * 2 + rand(i, 60) * 0.3
+        const distance = 170 + rand(i, 61) * 70
+        const dx = Math.cos(angle) * distance
+        const dy = Math.sin(angle) * distance - 60
+        return (
+          <g key={i} transform={`translate(50 50) scale(${1 + rand(i, 62) * 0.4})`}>
+            <motion.polygon
+              points="-10,-7 9,-9 7,8 -8,6"
+              fill={SHARD_COLORS[i % SHARD_COLORS.length]}
+              initial={{ opacity: 0 }}
+              animate={{
+                x: [0, dx * 0.85, dx],
+                y: [0, dy, dy + 140],
+                rotate: [0, rand(i, 63) * 540],
+                opacity: [1, 1, 0],
+              }}
+              transition={{ ...blast, duration: 1.1, ease: 'easeOut' }}
+            />
+          </g>
+        )
+      })}
+    </g>
+  )
+}
+
+// Screen position of a tile as a fraction of the window, for confetti.
+function screenOrigin(index: number) {
+  const rect = document.querySelector(`[data-tile="${index}"]`)?.getBoundingClientRect()
+  if (!rect) return undefined
+  return {
+    x: (rect.left + rect.width / 2) / window.innerWidth,
+    y: (rect.top + rect.height / 2) / window.innerHeight,
+  }
+}
+
+export function Board({
+  board,
+  teams,
+  currentTeamId,
+  move,
+  onMoveEnd = () => {},
+  onBusyChange = () => {},
+}: BoardProps) {
   const resting = slots(teams)
   // The current team is drawn last, on top of the others.
   const order = teams
     .map((team, i) => ({ team, slot: resting[i] }))
     .sort((a, b) => Number(a.team.id === currentTeamId) - Number(b.team.id === currentTeamId))
+
+  // Tiles, snakes and ladders that changed since the last render animate in.
+  const [known, setKnown] = useState(board)
+  const [arrived, setArrived] = useState<Arrivals>()
+  if (board !== known) {
+    setKnown(board)
+    setArrived(arrivals((arrived?.id ?? 0) + 1, known, board))
+  }
+
+  const rows = boardRows(board.length)
+  const shownRows = useMotionValue(rows)
+  const box = useTransform(shownRows, viewBox)
+  useEffect(() => {
+    const zoom = animateValue(shownRows, rows, { duration: ZOOM_S, ease: 'easeInOut' })
+    return () => zoom.stop()
+  }, [shownRows, rows])
+
+  const busy = useEffectEvent(onBusyChange)
+  useEffect(() => {
+    if (!arrived) return
+    const timers: ReturnType<typeof setTimeout>[] = []
+    const at = (seconds: number, run: () => void) => timers.push(setTimeout(run, seconds * 1000))
+    if (arrived.grown) {
+      busy(true)
+      at(ZOOM_S + SHAKE_S, () => sfx.explosion())
+      const drops = [...arrived.tiles].filter(([index]) => index >= arrived.firstNew)
+      drops.forEach(([, delay], i) => at(delay + DROP_S, () => sfx.step(1 + i * 0.06)))
+      const [finish, delay] = drops[drops.length - 1]
+      at(delay + DROP_S, () => confettiBurst(screenOrigin(finish), 60))
+      at(arrived.end, () => busy(false))
+    }
+    if (arrived.jumps.size > 0) {
+      at(Math.max(...arrived.jumps.values()), () => sfx.whoosh())
+    }
+    return () => {
+      timers.forEach(clearTimeout)
+      if (arrived.grown) busy(false)
+    }
+  }, [arrived])
+
   return (
     <div className={styles.wrapper}>
-      <svg
-        className={styles.board}
-        viewBox={`0 -60 ${BOARD_COLUMNS * TILE} ${BOARD_ROWS * ROW_PITCH + 60}`}
-      >
+      <motion.svg className={styles.board} viewBox={box}>
         <defs>
           <linearGradient id="present-shine" x1={0} y1={0} x2={0} y2={1}>
             <stop offset={0} stopColor="#fff" stopOpacity={0.3} />
@@ -575,40 +837,49 @@ export function Board({ board, teams, currentTeamId, move, onMoveEnd = () => {} 
           </linearGradient>
         </defs>
         {board.map((tile) => {
-          const { x, y } = origin(tile.index)
-          const tileStyle = TILE_STYLE[tile.type]
+          const delay = arrived?.tiles.get(tile.index)
+          const isNew = delay !== undefined && tile.index >= arrived!.firstNew
+          // Existing tiles under a new snake or ladder change their look without leaving.
+          const replaced =
+            delay !== undefined && !isNew && arrived!.grown
+              ? arrived!.before[tile.index]
+              : undefined
+          const entrance =
+            delay === undefined
+              ? {}
+              : isNew
+                ? dropIn(delay)
+                : replaced
+                  ? fade(delay, 0)
+                  : popIn(delay)
           return (
-            <g
-              key={tile.index}
-              data-tile={tile.index}
-              transform={`translate(${x} ${y}) rotate(${tilt(tile.index)} 50 50)`}
-            >
-              <Present
-                color={tileStyle.color}
-                type={tile.type}
-                index={tile.index}
-                ribbon={tile.type === 'finish' ? '#c1121f' : '#f4d35e'}
-              />
-              {tile.type === 'money' && <MoneyBag />}
-              {tile.type === 'start' || tile.type === 'finish' ? (
-                <text x={50} y={58} textAnchor="middle" className={styles.label}>
-                  {t(`tile.${tile.type}`)}
-                </text>
-              ) : (
-                <text x={10} y={34} className={styles.label}>
-                  {tile.index}
-                </text>
+            <g key={tile.index} data-tile={tile.index} transform={tileTransform(tile.index)}>
+              {replaced && (
+                <motion.g key={`before-${arrived!.id}`} {...fade(delay!, 1)}>
+                  <TileArt tile={replaced} />
+                </motion.g>
               )}
+              <motion.g
+                key={delay === undefined ? 'still' : arrived!.id}
+                style={{ originY: 1 }}
+                {...entrance}
+              >
+                <TileArt tile={tile} />
+              </motion.g>
             </g>
           )
         })}
-        {board.map((tile) =>
-          tile.target === undefined ? null : tile.type === 'ladder' ? (
-            <Ladder key={tile.index} from={tile.index} to={tile.target} />
+        {arrived?.finish && <Explosion key={arrived.id} tile={arrived.finish} delay={ZOOM_S} />}
+        {board.map((tile) => {
+          if (tile.target === undefined) return null
+          const key = `${tile.index}-${tile.target}`
+          const delay = arrived?.jumps.get(tile.index)
+          return tile.type === 'ladder' ? (
+            <Ladder key={key} from={tile.index} to={tile.target} delay={delay} />
           ) : (
-            <Garland key={tile.index} from={tile.index} to={tile.target} />
-          ),
-        )}
+            <Garland key={key} from={tile.index} to={tile.target} delay={delay} />
+          )
+        })}
         {order.map(({ team, slot }) => (
           <BoardPawn
             key={team.id}
@@ -619,7 +890,7 @@ export function Board({ board, teams, currentTeamId, move, onMoveEnd = () => {} 
             onMoveEnd={onMoveEnd}
           />
         ))}
-      </svg>
+      </motion.svg>
     </div>
   )
 }

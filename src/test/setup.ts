@@ -9,9 +9,11 @@ MotionGlobalConfig.skipAnimations = true
 vi.mock('canvas-confetti', () => ({ default: vi.fn() }))
 
 // jsdom has no media playback; Howler falls back to HTML5 audio there.
-HTMLMediaElement.prototype.load = () => {}
-HTMLMediaElement.prototype.play = () => Promise.resolve()
-HTMLMediaElement.prototype.pause = () => {}
+if (typeof HTMLMediaElement !== 'undefined') {
+  HTMLMediaElement.prototype.load = () => {}
+  HTMLMediaElement.prototype.play = () => Promise.resolve()
+  HTMLMediaElement.prototype.pause = () => {}
+}
 
 // Tests assert on the real data, so run them with the dummy test mode off.
 vi.mock('../config/game.config', async (importOriginal) => {
@@ -21,5 +23,5 @@ vi.mock('../config/game.config', async (importOriginal) => {
 
 afterEach(() => {
   cleanup()
-  localStorage.clear()
+  globalThis.localStorage?.clear()
 })
