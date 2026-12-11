@@ -1,8 +1,12 @@
+import { Howl } from 'howler'
+
 // Sound effects synthesised with the Web Audio API: no audio files, works offline.
 // Without Web Audio (tests) every effect is a no-op.
 
 let context: AudioContext | null = null
 let noiseBuffer: AudioBuffer | null = null
+let thunderSound: Howl | undefined
+let thunderOverlapTimer: ReturnType<typeof setTimeout> | undefined
 
 function audio(): AudioContext | null {
   if (typeof AudioContext === 'undefined') return null
@@ -174,6 +178,15 @@ export const sfx = {
     chord(ctx, [48, 51, 54, 57], 0.6, 1.4)
   },
 
+  // Play the recorded thunder twice for each Viking mouth opening.
+  thunder() {
+    thunderSound ??= new Howl({ src: [`${import.meta.env.BASE_URL}audio/soundeffects/thunder2.mp3`] })
+    thunderSound.stop()
+    clearTimeout(thunderOverlapTimer)
+    thunderSound.play()
+    thunderOverlapTimer = setTimeout(() => thunderSound?.play(), 1500)
+  },
+
   // Deep boom with a crackle of debris.
   explosion() {
     const ctx = audio()
@@ -206,3 +219,4 @@ export const sfx = {
     source.stop(start + 0.85)
   },
 }
+

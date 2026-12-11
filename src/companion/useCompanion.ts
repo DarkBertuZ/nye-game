@@ -16,6 +16,8 @@ export function toSnapshot(state: GameState): CompanionSnapshot {
     drawingActive: state.turn.step === 'draw',
     drawingStarted: state.turn.step === 'draw' && Boolean(state.turn.message),
     drawingStrokes: state.turn.segmentId,
+    drawingCategory: state.turn.drawCategory,
+    drawingWord: state.turn.drawWord,
   }
 }
 
@@ -24,6 +26,7 @@ export interface CompanionHandlers {
   onFakeBankrupt: (teamId: string, money: number) => void
   // Money was added to a team.
   onGift: (teamId: string) => void
+  onViking?: () => void
 }
 
 export function runCommand(
@@ -62,6 +65,9 @@ export function runCommand(
       return
     case 'finishDrawing':
       if (state.turn.step === 'draw' && state.turn.message) useGameStore.setState({ turn: { ...state.turn, step: 'postTile', message: command.correct ? 'draw.correct' : 'draw.incorrect' } })
+      return
+    case 'viking':
+      handlers.onViking?.()
       return
   }
 }

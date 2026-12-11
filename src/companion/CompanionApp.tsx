@@ -69,10 +69,10 @@ export function CompanionApp() {
 
   return (
     <main className={styles.page}>
-      <h1 className={styles.title}>{t('companion.title')}</h1>
-      <p className={styles.status} data-online={Boolean(snapshot)} role="status">
+      <h1 className={styles.title}>{unlocked ? t('companion.title') : <img src={`${import.meta.env.BASE_URL}img/logo.png`} alt={t('app.title')} style={{ display: 'block', width: 'min(18rem, 75vw)', height: 'auto', marginInline: 'auto' }} />}</h1>
+      {unlocked && <p className={styles.status} data-online={Boolean(snapshot)} role="status">
         {statusText}
-      </p>
+      </p>}
       {error && (
         <p className={styles.error} role="alert">
           {error}
@@ -80,12 +80,13 @@ export function CompanionApp() {
       )}
 
       <section className={styles.buttons}>
-        {can.draw && <p>Woord: horse</p>}
-        {can.draw && !snapshot?.drawingStarted && <button type="button" className={styles.button} onClick={() => void send({ type: 'startDrawing' })}>Start tekenen</button>}
+        {can.draw && snapshot?.drawingStarted && snapshot.drawingWord && <div style={{ textAlign: 'center', padding: '1rem', borderRadius: '1rem', background: 'var(--panel)' }}><p style={{ margin: 0 }}>{snapshot.drawingCategory}</p><strong style={{ display: 'block', fontSize: '2rem' }}>{snapshot.drawingWord}</strong></div>}
+        {snapshot?.step === 'draw' && snapshot.drawingStarted !== true && <button type="button" className={styles.button} onClick={() => void send({ type: 'startDrawing' })}>Start tekenen</button>}
         {!unlocked && !showLogin && <button type="button" className={styles.button} onClick={() => setShowLogin(true)}>Inloggen</button>}
         {!unlocked && showLogin && <form onSubmit={event => { event.preventDefault(); if (Number(pin) === requiredPin) { setUnlocked(true); setError(undefined); setShowLogin(false) } else setError('Onjuiste pincode') }}><input aria-label="Pincode" inputMode="numeric" type="password" value={pin} onChange={event => setPin(event.target.value)} /><button className={styles.button} type="submit">Inloggen</button></form>}
         {unlocked && <>
         <button type="button" className={styles.button} onClick={() => { setUnlocked(false); setShowLogin(false); setPin('') }}>Uitloggen</button>
+        <button type="button" className={styles.button} onClick={() => void send({ type: 'viking' })}>VIKING</button>
         <button
           type="button"
           className={styles.button}

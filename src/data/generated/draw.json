@@ -1,0 +1,4002 @@
+[
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "hond"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "kat"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "paard"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "koe"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "varken"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "schaap"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "geit"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "kip"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "eend"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "gans"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "konijn"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "muis"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "rat"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "eekhoorn"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "egel"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "vos"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "wolf"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "beer"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "leeuw"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "tijger"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "olifant"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "giraf"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "zebra"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "aap"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "gorilla"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "kangoeroe"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "panda"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "ijsbeer"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "dolfijn"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "walvis"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "haai"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "octopus"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "krab"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "kreeft"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "schildpad"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "kikker"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "slang"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "krokodil"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "hagedis"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "vlinder"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "bij"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "wesp"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "mier"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "spin"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "vogel"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "uil"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "papegaai"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "pinguïn"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "flamingo"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "zwaan"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "appel"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "banaan"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "peer"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "aardbei"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "watermeloen"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "druiven"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "kers"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "ananas"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "citroen"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "sinaasappel"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "brood"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "kaas"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "ei"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "pannenkoek"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "pizza"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "hamburger"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "hotdog"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "friet"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "patatjeoorlog"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "spaghetti"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "lasagne"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "soep"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "salade"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "boterham"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "croissant"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "taart"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "cupcake"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "ijsje"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "chocolade"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "drop"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "lolly"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "popcorn"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "chips"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "koekje"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "donut"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "worst"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "gehaktbal"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "kippenpoot"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "vis"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "sushi"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "patat"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "rijst"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "noedels"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "wortel"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "tomaat"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "komkommer"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "mais"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "broccoli"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "melk"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "limonade"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "stoel"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "tafel"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "bank"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "bed"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "kussen"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "deken"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "lamp"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "klok"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "spiegel"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "kast"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "boekenkast"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "boek"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "krant"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "televisie"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "afstandsbediening"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "telefoon"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "oplader"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "computer"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "laptop"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "toetsenbord"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "muis"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "koptelefoon"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "radio"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "vaas"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "fotolijst"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "plant"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "bloempot"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "kaars"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "lucifers"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "stofzuiger"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "bezem"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "dweil"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "emmer"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "strijkijzer"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "wasmachine"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "droger"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "koelkast"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "vriezer"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "oven"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "magnetron"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "fornuis"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "pan"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "koekenpan"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "bord"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "kom"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "beker"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "glas"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "vork"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "lepel"
+  },
+  {
+    "Categorie": "Voorwerpen in huis",
+    "Onderwerp": "mes"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "potlood"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "pen"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "gum"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "liniaal"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "schaar"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "puntenslijper"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "schrift"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "schooltas"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "rugzak"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "boekentas"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "schoolbord"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "krijtje"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "whiteboard"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "stift"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "markeerstift"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "paperclip"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "nietmachine"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "perforator"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "plakband"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "lijmstift"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "envelop"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "brief"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "postzegel"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "agenda"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "kalender"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "rekenmachine"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "computer"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "printer"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "kopieerapparaat"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "bureau"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "bureaustoel"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "map"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "ordner"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "document"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "rapport"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "diploma"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "schoolbel"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "wereldbol"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "passer"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "geodriehoek"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "verfkwast"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "verf"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "tekenpapier"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "schoolbus"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "schoolplein"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "klaslokaal"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "leraar"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "leerling"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "schoolbelletje"
+  },
+  {
+    "Categorie": "School en kantoor",
+    "Onderwerp": "lunchtrommel"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "paardenwagen"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "voetbal"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "basketbal"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "tennis"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "tafeltennis"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "volleybal"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "hockey"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "golf"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "bowlen"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "zwemmen"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "duiken"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "surfen"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "skiën"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "snowboarden"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "schaatsen"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "ijshockey"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "boksen"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "worstelen"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "judo"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "karate"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "turnen"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "hardlopen"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "marathon"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "fietswedstrijd"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "paardrijden"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "roeien"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "zeilen"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "darten"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "biljarten"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "badminton"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "handbal"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "honkbal"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "softbal"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "rugby"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "cricket"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "klimmen"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "skateboarden"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "touwtjespringen"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "hoelahoep"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "frisbee"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "vliegeren"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "verstoppertje"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "tikkertje"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "schaken"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "dammen"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "mens-erger-je-niet"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "domino"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "kaartspel"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "memory"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "bowlingbal"
+  },
+  {
+    "Categorie": "Sport en spel",
+    "Onderwerp": "medaille"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "boom"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "struik"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "bloem"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "roos"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "tulp"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "zonnebloem"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "gras"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "blad"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "dennenboom"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "palmboom"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "paddenstoel"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "grasveld"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "bos"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "regenwoud"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "woestijn"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "vulkaan"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "berg"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "heuvel"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "dal"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "grot"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "waterval"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "rivier"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "beek"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "meer"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "zee"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "strand"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "eiland"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "rots"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "klif"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "zandduin"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "regen"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "sneeuw"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "hagel"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "onweer"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "bliksem"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "donder"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "regenboog"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "zon"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "maan"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "ster"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "wolk"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "mist"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "wind"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "tornado"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "orkaan"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "sneeuwpop"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "ijspegel"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "sneeuwvlok"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "kampvuur"
+  },
+  {
+    "Categorie": "Natuur en weer",
+    "Onderwerp": "vuur"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "huis"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "flat"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "appartement"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "villa"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "boerderij"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "kasteel"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "paleis"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "kerk"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "moskee"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "tempel"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "school"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "universiteit"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "ziekenhuis"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "huisartsenpraktijk"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "tandarts"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "brandweerkazerne"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "politiebureau"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "gevangenis"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "station"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "luchthaven"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "haven"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "supermarkt"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "bakkerij"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "slagerij"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "restaurant"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "café"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "hotel"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "camping"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "pretpark"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "dierentuin"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "aquarium"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "museum"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "bibliotheek"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "bioscoop"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "theater"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "stadion"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "zwembad"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "speeltuin"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "park"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "boswachtershuis"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "vuurtoren"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "windmolen"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "watertoren"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "brug"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "tunnel"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "garage"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "schuur"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "schuurdeur"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "benzinepomp"
+  },
+  {
+    "Categorie": "Gebouwen en plekken",
+    "Onderwerp": "winkelcentrum"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "dokter"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "verpleegkundige"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "tandarts"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "dierenarts"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "brandweerman"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "politieagent"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "rechter"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "advocaat"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "leraar"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "kok"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "bakker"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "slager"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "boer"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "tuinman"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "kapper"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "schilder"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "loodgieter"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "elektricien"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "timmerman"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "bouwvakker"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "chauffeur"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "piloot"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "stewardess"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "conducteur"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "postbode"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "bezorger"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "verkoper"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "caissière"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "ober"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "oberin"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "serveerster"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "zanger"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "acteur"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "danser"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "muzikant"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "fotograaf"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "journalist"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "schrijver"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "kunstenaar"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "astronaut"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "wetenschapper"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "archeoloog"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "brandweervrouw"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "vuilnisman"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "schoonmaker"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "monteur"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "visser"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "reddingswerker"
+  },
+  {
+    "Categorie": "Beroepen",
+    "Onderwerp": "modeontwerper"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "gitaar"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "piano"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "drumstel"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "viool"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "fluit"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "trompet"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "saxofoon"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "trommel"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "microfoon"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "luidspreker"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "koptelefoon"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "radio"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "disco"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "concert"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "podium"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "gordijn"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "spotlight"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "karaoke"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "dansvloer"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "zanger"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "band"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "orkest"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "dirigent"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "noot"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "bladmuziek"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "muziekdoos"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "jukebox"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "filmcamera"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "bioscoopkaartje"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "filmrol"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "clapperboard"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "popcorn"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "televisieserie"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "tekenfilm"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "poppenkast"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "marionet"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "goochelaar"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "clown"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "circus"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "acrobaat"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "ballerina"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "masker"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "pruik"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "trofee"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "rodeloper"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "festival"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "festivalbandje"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "discobal"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "feesthoed"
+  },
+  {
+    "Categorie": "Muziek en entertainment",
+    "Onderwerp": "confetti"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "pop"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "knuffelbeer"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "lego"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "bouwstenen"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "blokkendoos"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "treinbaan"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "speelgoedauto"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "racebaan"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "jojo"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "tol"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "knikker"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "springtouw"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "skateboard"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "step"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "vlieger"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "zeepbellen"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "waterpistool"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "strandbal"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "frisbee"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "bordspel"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "kaartspel"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "puzzel"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "legpuzzel"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "rubikskubus"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "kleurpotloden"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "verfdoos"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "kwast"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "kleipot"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "boetseerklei"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "naaimachine"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "breinaalden"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "wol"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "garen"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "camera"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "verrekijker"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "telescoop"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "tuinslang"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "hengel"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "kampeerstoel"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "tent"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "slaapzak"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "kompas"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "zaklamp"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "verzamelalbum"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "postzegel"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "stripboek"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "dagboek"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "gitaar"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "modelvliegtuig"
+  },
+  {
+    "Categorie": "Speelgoed en hobby",
+    "Onderwerp": "dambord"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "verjaardag"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "taartaansnijden"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "kaarsjesuitblazen"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "cadeau"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "inpakken"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "kerstboom"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "kerstman"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "rendier"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "kerstster"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "kerstbal"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "kerstcadeau"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "kerstkrans"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "paasei"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "paashaas"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "eitjeszoeken"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "koningsdag"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "oranjevlaggetje"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "carnaval"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "maskerbal"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "verkleedfeest"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "Halloween"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "pompoen"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "spook"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "heks"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "vuurwerk"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "oudejaarsavond"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "champagneglas"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "bruiloft"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "bruid"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "bruidstaart"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "bruidegom"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "trouwring"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "babyshower"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "geboorte"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "doop"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "diploma-uitreiking"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "schoolreisje"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "picknick"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "barbecue"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "familiefeest"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "parade"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "optocht"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "marathon"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "prijsuitreiking"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "vakantie"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "stranddag"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "nieuwjaarsduik"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "Sinterklaas"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "stoomboot"
+  },
+  {
+    "Categorie": "Feestdagen en gebeurtenissen",
+    "Onderwerp": "pepernoot"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "koffer"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "reistas"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "paspoort"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "vliegticket"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "boardingpass"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "reisgids"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "landkaart"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "kompas"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "tent"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "caravan"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "camper"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "hotelkamer"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "hotelbed"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "receptie"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "camping"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "strandstoel"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "badlaken"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "zonnebrandcrème"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "duikbril"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "snorkel"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "zwemband"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "strandbal"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "schepje"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "emmer"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "zandkasteel"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "bergwandeling"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "wandelstok"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "rugzak"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "wandelschoen"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "skibril"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "skipas"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "ski's"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "snowboard"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "liftkaart"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "veerboot"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "cruiseschip"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "treinreis"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "raamplaats"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "taxi"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "souvenir"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "magneet"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "ansichtkaart"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "fototoestel"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "verrekijker"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "hangmat"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "hangmatstoel"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "parasol"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "reiswekker"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "reisstekker"
+  },
+  {
+    "Categorie": "Reizen en vakantie",
+    "Onderwerp": "campinggasstel"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "koelkast"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "vriezer"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "oven"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "magnetron"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "fornuis"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "vaatwasser"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "waterkoker"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "koffiezetapparaat"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "broodrooster"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "blender"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "mixer"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "keukenmachine"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "snijplank"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "vergiet"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "rasp"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "pollepel"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "spatel"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "garde"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "soeplepel"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "maatbeker"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "weegschaal"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "keukenschort"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "ovenwant"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "afwasborstel"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "afwasmiddel"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "theedoek"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "vaatdoek"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "prullenbak"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "wasbak"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "gootsteen"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "kraan"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "douche"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "badkuip"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "badmat"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "toilet"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "wc-rol"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "toiletborstel"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "wastafel"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "spiegel"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "zeep"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "shampoo"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "tandenborstel"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "tandpasta"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "kam"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "haardroger"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "scheerapparaat"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "handdoek"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "washandje"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "badmuts"
+  },
+  {
+    "Categorie": "Keuken en badkamer",
+    "Onderwerp": "badschuim"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "tractor"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "hooivork"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "schop"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "hark"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "kruiwagen"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "gieter"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "tuinslang"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "grasmaaier"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "heggenschaar"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "snoeischaar"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "bloempot"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "tuinhek"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "tuinbank"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "tuinman"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "kas"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "moestuin"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "appelboom"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "perenboom"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "aardappel"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "wortel"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "ui"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "tomaat"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "komkommer"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "pompoen"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "mais"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "hooibaal"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "stal"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "schuur"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "wei"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "hek"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "voerbak"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "melkbus"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "melkrobot"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "kippenhok"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "vogelhuisje"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "bijenkorf"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "nestkast"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "regenworm"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "slak"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "mol"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "tuinkabouter"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "tuinkussen"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "tuinschommel"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "hangmat"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "vijver"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "fontein"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "composthoop"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "laarzen"
+  },
+  {
+    "Categorie": "Boerderij en tuin",
+    "Onderwerp": "tuinhandschoenen"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "raket"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "astronaut"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "ruimtepak"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "maanlander"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "planeet"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "aarde"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "Mars"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "Saturnus"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "maan"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "zon"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "sterrenstelsel"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "ruimtestation"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "telescoop"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "satelliet"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "ruimtesonde"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "robot"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "robotarm"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "computer"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "tablet"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "smartphone"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "camera"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "drone"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "afstandsbediening"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "joystick"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "spelcomputer"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "controller"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "virtualrealitybril"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "koptelefoon"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "3D-printer"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "printer"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "scanner"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "toetsenbord"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "computerchip"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "stekker"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "stopcontact"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "batterij"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "accu"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "zonnepaneel"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "windmolen"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "zaklamp"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "verkeerslicht"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "beveiligingscamera"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "lift"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "roltrap"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "geldautomaat"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "betaalpas"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "pinapparaat"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "wekker"
+  },
+  {
+    "Categorie": "Ruimte en techniek",
+    "Onderwerp": "thermostaat"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "piratenkapitein"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "piraat"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "prinses"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "prins"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "koning"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "koningin"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "ridder"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "draak"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "eenhoorn"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "fee"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "tovenaar"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "heks"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "spook"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "vampier"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "zombie"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "weerwolf"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "zeemeermin"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "zeemonster"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "reus"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "kabouter"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "elf"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "robot"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "superheld"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "clown"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "detective"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "cowboy"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "indiaan"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "ruimtewezen"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "alien"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "monster"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "popster"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "voetballer"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "politieagent"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "brandweerman"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "kerstman"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "paashaas"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "Sinterklaas"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "ZwartePiet"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "matroos"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "kapitein"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "circusdirecteur"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "goochelaar"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "konijnuithogehoed"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "prinsoppaard"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "schatzoeker"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "ontdekkingsreiziger"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "professor"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "koningmetkroon"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "koninginmetkroon"
+  },
+  {
+    "Categorie": "Bekende figuren en fantasie",
+    "Onderwerp": "spookjager"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "tandenpoetsen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "haar kammen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "douchen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "in bad gaan"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "slapen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "wakker worden"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "ontbijten"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "lunchen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "avondeten"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "koken"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "afwassen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "stofzuigen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "vegen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "dweilen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "strijken"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "wassen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "was ophangen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "vouwen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "lezen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "schrijven"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "tekenen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "schilderen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "telefoneren"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "typen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "fotograferen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "zingen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "dansen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "rennen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "wandelen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "fietsen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "autorijden"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "zwemmen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "vissen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "tuinieren"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "boodschappen doen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "afrekenen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "cadeau geven"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "cadeau openen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "huilen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "lachen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "niezen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "hoesten"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "geeuwen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "fluiten"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "klappen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "zwaaien"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "knuffelen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "handen wassen"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "veters strikken"
+  },
+  {
+    "Categorie": "Dagelijkse handelingen",
+    "Onderwerp": "een selfie maken"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "lama"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "alpaca"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "neushoorn"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "stokstaartje"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "wasbeer"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "otter"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "bever"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "eland"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "rendier"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "everzwijn"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "lynx"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "cheeta"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "luipaard"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "hyena"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "fluitenkikker"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "zeehond"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "zeeleeuw"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "zeepaardje"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "kwal"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "rog"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "zwaardvis"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "papegaaiduiker"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "kolibrie"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "raaf"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "ekster"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "kanarie"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "goudvis"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "karper"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "forel"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "zalm"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "goudhamster"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "chinchilla"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "vleermuis"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "libelle"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "kever"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "sprinkhaan"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "duizendpoot"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "regenboogforel"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "struisvogelkuiken"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "ezel"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "pony"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "buffel"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "bizons"
+  },
+  {
+    "Categorie": "Dieren",
+    "Onderwerp": "lama op berg"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "stroopwafel"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "poffertjes"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "oliebollen"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "appelflap"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "frikandel"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "kroket"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "kaassoufflé"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "bitterbal"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "erwtensoep"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "stamppot"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "hutspot"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "boerenkool"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "zuurkool"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "frietje met mayo"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "broodje gezond"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "broodje kroket"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "tompoes"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "vlaai"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "speculaas"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "peperkoek"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "rijstepap"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "vla"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "chocomel"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "espresso"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "cappuccino"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "theezakje"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "waterijsje"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "raketje"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "softijs"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "milkshake met rietje"
+  },
+  {
+    "Categorie": "Eten en drinken",
+    "Onderwerp": "suikerspin"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "luchtfiets"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "bakfiets met kinderen"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "treinconducteur"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "paardentrailer"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "brandweerboot"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "reddingsboot"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "olietanker"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "container schip"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "trekker met kar"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "stadsbus"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "golfkarretje"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "racewagen op circuit"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "treinstation perron"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "fietsbrug"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "tolweg"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "parkeergebouw"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "skatepark"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "roltrap op station"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "draaimolen"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "funicular"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "spoorwegovergang"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "verkeersrotonde"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "tolpoort"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "verkeersknooppunt"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "file op de snelweg"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "spitsuur"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "parkeerplaats vol"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "parkeergarage"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "tankstation"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "laadstation"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "laadpaal"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "benzinepomp"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "verkeerslicht"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "zebrapad"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "fietsenstalling"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "fietspad"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "busstation"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "treinstation"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "perron"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "stationshal"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "vertrekbord"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "aankomstbord"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "bagageband"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "bagagekarretje"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "kaartjesautomaat"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "slagboom"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "spoorwissel"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "spoorrails"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "treinrails in een bocht"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "rangeerterrein"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "seinpaal"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "spoorwegtunnel"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "snelwegviaduct"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "verkeerstunnel"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "ophaalbrug"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "tolbrug"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "sluizencomplex"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "havenkraan"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "containerterminal"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "vliegtuigslurf"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "luchthavencontrole"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "bagagecontrole"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "vertrekhal"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "landingsbaan"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "luchtverkeersleiding"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "radarscherm"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "hangar"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "vuurtoren"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "reddingsboei"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "reddingsvlot"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "verkeersbord"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "wegwerkzaamheden"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "omleiding"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "wegversmalling"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "verkeersregelaar"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "parkeerautomaat"
+  },
+  {
+    "Categorie": "Vervoer",
+    "Onderwerp": "parkeerkaartje"
+  }
+]

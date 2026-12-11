@@ -4,6 +4,7 @@ import { gameConfig } from '../config/game.config'
 import type { CosmeticId, EquippedCosmetics, ItemId, PawnId, Tile } from '../config/types'
 import { lastTile } from '../data/board'
 import { challengePool, getChallenge } from '../data/challenges'
+import { drawingWords } from '../data/draw'
 import type { MessageKey } from '../i18n'
 import { extendBoard, generateBoard } from '../lib/board'
 import { buyCosmetic, toggleCosmetic } from '../lib/shop'
@@ -69,6 +70,8 @@ export interface Turn {
   step: TurnStep
   roll?: number
   questionId?: string
+  drawCategory?: string
+  drawWord?: string
   // i18n key explaining what happened on the tile / wheel (shown in postTile).
   message?: MessageKey
   // Wheel segment that was hit, for the `turn.wheelResult` message.
@@ -94,7 +97,7 @@ export interface GameSetup {
 const patchTeam = (teams: Team[], index: number, patch: Partial<Team>): Team[] =>
   teams.map((team, i) => (i === index ? { ...team, ...patch } : team))
 
-type TileState = Pick<GameState, 'teams' | 'currentTeamIndex' | 'board' | 'usedQuestionIds'>
+type TileState = Pick<GameState, 'teams' | 'currentTeamIndex' | 'board' | 'usedQuestionIds' | 'usedDrawingWords'>
 
 // What the tile under the current team does after a move. `questions: false` skips question tiles.
 function resolveTile(
@@ -102,8 +105,8 @@ function resolveTile(
   turn: Turn,
   rng: () => number,
   questions: boolean,
-): Partial<Pick<GameState, 'phase' | 'teams' | 'turn' | 'usedQuestionIds'>> {
-  const { teams, currentTeamIndex, board, usedQuestionIds } = state
+): Partial<Pick<GameState, 'phase' | 'teams' | 'turn' | 'usedQuestionIds' | 'usedDrawingWords'>> {
+  const { teams, currentTeamIndex, board, usedQuestionIds, usedDrawingWords } = state
   const { roll } = turn
   const team = teams[currentTeamIndex]
   const tile = board[team.position]
@@ -146,8 +149,16 @@ function resolveTile(
         turn: { step: 'question', roll, questionId: picked.question.id },
       }
     }
-    case 'draw':
-      return questions ? { turn: { step: 'draw', roll } } : { turn: postTile }
+    case 'draw': {
+      if (!questions) return { turn: postTile }
+      const available = drawingWords.filter(({ Onderwerp }) => !usedDrawingWords.includes(Onderwerp))
+      if (!available.length) return { turn: postTile }
+      const assignment = available[Math.floor(rng() * available.length)]
+      return {
+        usedDrawingWords: [...usedDrawingWords, assignment.Onderwerp],
+        turn: { step: 'draw', roll, drawCategory: assignment.Categorie, drawWord: assignment.Onderwerp },
+      }
+    }
     default:
       return { turn: postTile }
   }
@@ -160,6 +171,7 @@ interface GameState {
   currentTeamIndex: number
   turn: Turn
   usedQuestionIds: string[]
+  usedDrawingWords: string[]
   // Companion app: the next die roll moves the closest snake under the team.
   snakeTrapArmed: boolean
   startGame: (setup: GameSetup, rng?: () => number) => void
@@ -193,6 +205,7 @@ const initialState = {
   currentTeamIndex: 0,
   turn: { step: 'preRoll' } as Turn,
   usedQuestionIds: [] as string[],
+  usedDrawingWords: [] as string[],
   snakeTrapArmed: false,
 }
 

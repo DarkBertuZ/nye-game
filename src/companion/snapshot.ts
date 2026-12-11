@@ -11,6 +11,8 @@ export interface CompanionSnapshot {
   drawingActive?: boolean
   drawingStarted?: boolean
   drawingStrokes?: string
+  drawingCategory?: string
+  drawingWord?: string
 }
 
 // What the relay streams to the phone.
