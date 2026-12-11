@@ -25,9 +25,10 @@ describe('tileCounts', () => {
   it('adds up to the slots and follows the weights', () => {
     const counts = Object.fromEntries(tileCounts(gameConfig.weights.tiles, 40))
     expect(Object.values(counts).reduce((a, b) => a + b, 0)).toBe(40)
-    // 40 slots * weights 2,2,2,2,2,2,1.5 / 13.5
+    // The draw tile shares weight 2 with the question categories.
     expect(counts['trivia-sport']).toBe(6)
-    expect(counts.music).toBe(6)
+    expect(counts.music).toBe(5)
+    expect(counts.draw).toBe(5)
     expect(counts.money).toBe(4)
   })
 
@@ -74,7 +75,9 @@ describe('generateBoard', () => {
     for (const type of weighted) {
       expect(counts[type]).toBeGreaterThanOrEqual(1)
     }
-    expect(weighted.reduce((sum, type) => sum + (counts[type] ?? 0), 0)).toBe(40)
+    expect(weighted.reduce((sum, type) => sum + (counts[type] ?? 0), 0)).toBe(
+      gameConfig.board.tileCount - 2 - gameConfig.board.snakesAndLadders.length,
+    )
   })
 
   it('is deterministic for a seeded rng and differs between seeds', () => {

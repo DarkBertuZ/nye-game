@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useGameStore } from '../store/gameStore'
+import { gameConfig } from '../config/game.config'
 import { CompanionApp } from './CompanionApp'
 import { COMMAND_PATH } from './protocol'
 import type { CompanionStatus } from './snapshot'
@@ -94,9 +95,19 @@ describe('CompanionApp', () => {
       FakeEventSource.current.onmessage?.({ data: JSON.stringify(status) })
     })
 
+  const login = () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Inloggen' }))
+    fireEvent.change(screen.getByLabelText('Pincode'), {
+      target: { value: String(gameConfig.companion.pin) },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Inloggen' }))
+  }
+
   it('says when the tv is not connected and disables the buttons', () => {
     render(<CompanionApp />)
     receive({ tvConnected: false })
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    login()
     expect(screen.getByRole('status')).toHaveTextContent('Tv niet verbonden')
     expect(screen.getByRole('button', { name: 'Bord +10' })).toBeDisabled()
   })
@@ -106,6 +117,7 @@ describe('CompanionApp', () => {
     store().resetGame()
     startGame()
     receive({ tvConnected: true, snapshot: toSnapshot(store()) })
+    login()
 
     expect(screen.getByRole('status')).toHaveTextContent('Aan de beurt: Rood')
     expect(screen.getByRole('button', { name: 'Vraag opnieuw' })).toBeDisabled()
