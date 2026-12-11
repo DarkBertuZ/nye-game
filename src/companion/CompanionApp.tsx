@@ -81,103 +81,161 @@ export function CompanionApp() {
 
       <section className={styles.buttons}>
         {can.draw && <p>Woord: horse</p>}
-        {can.draw && !snapshot?.drawingStarted && <button type="button" className={styles.button} onClick={() => void send({ type: 'startDrawing' })}>Start tekenen</button>}
-        {!unlocked && !showLogin && <button type="button" className={styles.button} onClick={() => setShowLogin(true)}>Inloggen</button>}
-        {!unlocked && showLogin && <form onSubmit={event => { event.preventDefault(); if (Number(pin) === requiredPin) { setUnlocked(true); setError(undefined); setShowLogin(false) } else setError('Onjuiste pincode') }}><input aria-label="Pincode" inputMode="numeric" type="password" value={pin} onChange={event => setPin(event.target.value)} /><button className={styles.button} type="submit">Inloggen</button></form>}
-        {unlocked && <>
-        <button type="button" className={styles.button} onClick={() => { setUnlocked(false); setShowLogin(false); setPin('') }}>Uitloggen</button>
-        <button
-          type="button"
-          className={styles.button}
-          disabled={!can.rerollQuestion}
-          onClick={() => void send({ type: 'rerollQuestion' })}
-        >
-          {t('companion.rerollQuestion')}
-        </button>
-        <button
-          type="button"
-          className={styles.button}
-          disabled={!can.fakeBankrupt}
-          onClick={() => void send({ type: 'fakeBankrupt' })}
-        >
-          {t('companion.fakeBankrupt')}
-        </button>
-        <button
-          type="button"
-          className={styles.button}
-          disabled={!can.extendBoard}
-          onClick={() => void send({ type: 'extendBoard' })}
-        >
-          {t('companion.extendBoard', { count: gameConfig.companion.extend.tiles })}
-        </button>
-        <button
-          type="button"
-          className={styles.button}
-          aria-pressed={snapshot?.snakeTrapArmed ?? false}
-          disabled={!can.snakeTrap}
-          onClick={() => void send({ type: 'armSnakeTrap', armed: !snapshot?.snakeTrapArmed })}
-        >
-          {t(snapshot?.snakeTrapArmed ? 'companion.disarmSnakeTrap' : 'companion.armSnakeTrap')}
-        </button>
-        </>}
-      </section>
-      {can.draw && snapshot?.drawingStarted && <Canvas send={send} strokes={snapshot.drawingStrokes ?? ''} />}
-
-      {unlocked && <section className={styles.money}>
-        <h2 className={styles.heading}>{t('companion.money')}</h2>
-        <div className={styles.amounts} role="radiogroup" aria-label={t('companion.amount')}>
-          {AMOUNTS.map((value) => (
-            <button
-              key={value}
-              type="button"
-              role="radio"
-              aria-checked={value === amount}
-              className={styles.amount}
-              onClick={() => setAmount(value)}
-            >
-              {currency}
-              {value}
+        {can.draw && !snapshot?.drawingStarted && (
+          <button
+            type="button"
+            className={styles.button}
+            onClick={() => void send({ type: 'startDrawing' })}
+          >
+            Start tekenen
+          </button>
+        )}
+        {!unlocked && !showLogin && (
+          <button type="button" className={styles.button} onClick={() => setShowLogin(true)}>
+            Inloggen
+          </button>
+        )}
+        {!unlocked && showLogin && (
+          <form
+            onSubmit={(event) => {
+              event.preventDefault()
+              if (Number(pin) === requiredPin) {
+                setUnlocked(true)
+                setError(undefined)
+                setShowLogin(false)
+              } else setError('Onjuiste pincode')
+            }}
+          >
+            <input
+              aria-label="Pincode"
+              inputMode="numeric"
+              type="password"
+              value={pin}
+              onChange={(event) => setPin(event.target.value)}
+            />
+            <button className={styles.button} type="submit">
+              Inloggen
             </button>
-          ))}
-        </div>
-        <ul className={styles.teams}>
-          {snapshot?.teams.map((team) => {
-            const params = { amount: `${currency}${amount}`, name: team.name }
-            return (
-              <li key={team.id} className={styles.team} style={{ borderColor: team.color }}>
-                <span className={styles.teamName}>{team.name}</span>
-                <span className={styles.teamMoney}>
-                  {currency}
-                  {team.money}
-                </span>
-                <button
-                  type="button"
-                  className={styles.small}
-                  aria-label={t('companion.take', params)}
-                  disabled={!can.money}
-                  onClick={() => void send({ type: 'addMoney', teamId: team.id, amount: -amount })}
-                >
-                  −
-                </button>
-                <button
-                  type="button"
-                  className={styles.small}
-                  aria-label={t('companion.give', params)}
-                  disabled={!can.money}
-                  onClick={() => void send({ type: 'addMoney', teamId: team.id, amount })}
-                >
-                  +
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-      </section>}
+          </form>
+        )}
+        {unlocked && (
+          <>
+            <button
+              type="button"
+              className={styles.button}
+              onClick={() => {
+                setUnlocked(false)
+                setShowLogin(false)
+                setPin('')
+              }}
+            >
+              Uitloggen
+            </button>
+            <button
+              type="button"
+              className={styles.button}
+              disabled={!can.rerollQuestion}
+              onClick={() => void send({ type: 'rerollQuestion' })}
+            >
+              {t('companion.rerollQuestion')}
+            </button>
+            <button
+              type="button"
+              className={styles.button}
+              disabled={!can.fakeBankrupt}
+              onClick={() => void send({ type: 'fakeBankrupt' })}
+            >
+              {t('companion.fakeBankrupt')}
+            </button>
+            <button
+              type="button"
+              className={styles.button}
+              disabled={!can.extendBoard}
+              onClick={() => void send({ type: 'extendBoard' })}
+            >
+              {t('companion.extendBoard', { count: gameConfig.companion.extend.tiles })}
+            </button>
+            <button
+              type="button"
+              className={styles.button}
+              aria-pressed={snapshot?.snakeTrapArmed ?? false}
+              disabled={!can.snakeTrap}
+              onClick={() => void send({ type: 'armSnakeTrap', armed: !snapshot?.snakeTrapArmed })}
+            >
+              {t(snapshot?.snakeTrapArmed ? 'companion.disarmSnakeTrap' : 'companion.armSnakeTrap')}
+            </button>
+          </>
+        )}
+      </section>
+      {can.draw && snapshot?.drawingStarted && (
+        <Canvas send={send} strokes={snapshot.drawingStrokes ?? ''} />
+      )}
+
+      {unlocked && (
+        <section className={styles.money}>
+          <h2 className={styles.heading}>{t('companion.money')}</h2>
+          <div className={styles.amounts} role="radiogroup" aria-label={t('companion.amount')}>
+            {AMOUNTS.map((value) => (
+              <button
+                key={value}
+                type="button"
+                role="radio"
+                aria-checked={value === amount}
+                className={styles.amount}
+                onClick={() => setAmount(value)}
+              >
+                {currency}
+                {value}
+              </button>
+            ))}
+          </div>
+          <ul className={styles.teams}>
+            {snapshot?.teams.map((team) => {
+              const params = { amount: `${currency}${amount}`, name: team.name }
+              return (
+                <li key={team.id} className={styles.team} style={{ borderColor: team.color }}>
+                  <span className={styles.teamName}>{team.name}</span>
+                  <span className={styles.teamMoney}>
+                    {currency}
+                    {team.money}
+                  </span>
+                  <button
+                    type="button"
+                    className={styles.small}
+                    aria-label={t('companion.take', params)}
+                    disabled={!can.money}
+                    onClick={() =>
+                      void send({ type: 'addMoney', teamId: team.id, amount: -amount })
+                    }
+                  >
+                    −
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.small}
+                    aria-label={t('companion.give', params)}
+                    disabled={!can.money}
+                    onClick={() => void send({ type: 'addMoney', teamId: team.id, amount })}
+                  >
+                    +
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      )}
     </main>
   )
 }
 
-function Canvas({ send, strokes }: { send: (command: CompanionCommand) => Promise<void>; strokes: string }) {
+function Canvas({
+  send,
+  strokes,
+}: {
+  send: (command: CompanionCommand) => Promise<void>
+  strokes: string
+}) {
   const ref = useRef<HTMLCanvasElement>(null)
   const drawing = useRef(false)
   const path = useRef(strokes)
@@ -189,15 +247,67 @@ function Canvas({ send, strokes }: { send: (command: CompanionCommand) => Promis
     const parts = strokes.trim().split(' ')
     ctx.beginPath()
     for (const part of parts) {
-      const [x,y] = part.slice(1).split(',').map(Number)
-      if (part[0] === 'M') ctx.moveTo(x,y); else if (part[0] === 'L') ctx.lineTo(x,y)
+      const [x, y] = part.slice(1).split(',').map(Number)
+      if (part[0] === 'M') ctx.moveTo(x, y)
+      else if (part[0] === 'L') ctx.lineTo(x, y)
     }
-    ctx.lineWidth=6; ctx.lineCap='round'; ctx.stroke()
+    ctx.lineWidth = 6
+    ctx.lineCap = 'round'
+    ctx.stroke()
   }, [strokes])
   const point = (event: PointerEvent<HTMLCanvasElement>) => {
-    const canvas = ref.current!, box = canvas.getBoundingClientRect()
-    return { x: (event.clientX - box.left) * canvas.width / box.width, y: (event.clientY - box.top) * canvas.height / box.height }
+    const canvas = ref.current!,
+      box = canvas.getBoundingClientRect()
+    return {
+      x: ((event.clientX - box.left) * canvas.width) / box.width,
+      y: ((event.clientY - box.top) * canvas.height) / box.height,
+    }
   }
-  return <><button type="button" className={styles.button} onClick={() => { path.current = ''; ref.current?.getContext('2d')?.clearRect(0,0,600,400); void send({type:'clearDrawing'}) }}>Wissen</button><canvas ref={ref} width={600} height={400} style={{ width: '100%', background: '#eee', touchAction: 'none' }} onPointerDown={e => { drawing.current = true; const p = point(e); const segment=` M${Math.round(p.x)},${Math.round(p.y)}`; path.current += segment; const ctx=ref.current!.getContext('2d')!; ctx.beginPath(); ctx.moveTo(p.x,p.y); void send({type:'drawing',strokes:segment}); ref.current!.setPointerCapture(e.pointerId) }} onPointerMove={e => { if (!drawing.current) return; const p=point(e); const segment=` L${Math.round(p.x)},${Math.round(p.y)}`; path.current += segment; const ctx=ref.current!.getContext('2d')!; ctx.lineWidth=6; ctx.lineCap='round'; ctx.lineTo(p.x,p.y); ctx.stroke(); void send({type:'drawing',strokes:segment}) }} onPointerUp={() => { drawing.current=false }} /></>
+  return (
+    <>
+      <button
+        type="button"
+        className={styles.button}
+        onClick={() => {
+          path.current = ''
+          ref.current?.getContext('2d')?.clearRect(0, 0, 600, 400)
+          void send({ type: 'clearDrawing' })
+        }}
+      >
+        Wissen
+      </button>
+      <canvas
+        ref={ref}
+        width={600}
+        height={400}
+        style={{ width: '100%', background: '#eee', touchAction: 'none' }}
+        onPointerDown={(e) => {
+          drawing.current = true
+          const p = point(e)
+          const segment = ` M${Math.round(p.x)},${Math.round(p.y)}`
+          path.current += segment
+          const ctx = ref.current!.getContext('2d')!
+          ctx.beginPath()
+          ctx.moveTo(p.x, p.y)
+          void send({ type: 'drawing', strokes: segment })
+          ref.current!.setPointerCapture(e.pointerId)
+        }}
+        onPointerMove={(e) => {
+          if (!drawing.current) return
+          const p = point(e)
+          const segment = ` L${Math.round(p.x)},${Math.round(p.y)}`
+          path.current += segment
+          const ctx = ref.current!.getContext('2d')!
+          ctx.lineWidth = 6
+          ctx.lineCap = 'round'
+          ctx.lineTo(p.x, p.y)
+          ctx.stroke()
+          void send({ type: 'drawing', strokes: segment })
+        }}
+        onPointerUp={() => {
+          drawing.current = false
+        }}
+      />
+    </>
+  )
 }
-

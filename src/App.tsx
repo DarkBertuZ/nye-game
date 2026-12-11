@@ -57,16 +57,33 @@ export default function App() {
   const [seconds, setSeconds] = useState(30)
   const [companionUrl, setCompanionUrl] = useState('http://localhost:5174')
   useEffect(() => {
-    fetch('/api/companion/address').then(response => response.json()).then(data => {
-      if (typeof data.url === 'string') setCompanionUrl(data.url)
-    }).catch(() => {})
+    fetch('/api/companion/address')
+      .then((response) => response.json())
+      .then((data) => {
+        if (typeof data.url === 'string') setCompanionUrl(data.url)
+      })
+      .catch(() => {})
   }, [])
   useEffect(() => {
-    if (turn.step !== 'draw' || !turn.message) { setSeconds(30); return }
-    const timer = window.setInterval(() => setSeconds(value => {
-      if (value <= 1) { window.clearInterval(timer); sfx.reveal(); useGameStore.setState({ turn: { ...useGameStore.getState().turn, step: 'postTile', message: 'draw.timeout' } }); return 0 }
-      return value - 1
-    }), 1000)
+    if (turn.step !== 'draw' || !turn.message) {
+      setSeconds(30)
+      return
+    }
+    const timer = window.setInterval(
+      () =>
+        setSeconds((value) => {
+          if (value <= 1) {
+            window.clearInterval(timer)
+            sfx.reveal()
+            useGameStore.setState({
+              turn: { ...useGameStore.getState().turn, step: 'postTile', message: 'draw.timeout' },
+            })
+            return 0
+          }
+          return value - 1
+        }),
+      1000,
+    )
     return () => window.clearInterval(timer)
   }, [turn.step, turn.message])
   useCompanion({
@@ -275,11 +292,82 @@ export default function App() {
         </main>
       )}
       {phase === 'playing' && (turn.step === 'draw' || turn.message?.startsWith('draw.')) && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 20, background: 'rgba(0,0,0,.72)', display: 'grid', placeItems: 'center', padding: '2rem' }}>
-          <section style={{ width: 'min(900px, 90vw)', maxHeight: '90vh', overflow: 'auto', borderRadius: '1.25rem', padding: '2rem', background: '#fff', color: '#222', display: 'grid', justifyItems: 'center', gap: '1rem', textAlign: 'center' }}>
-            {!turn.message ? <><h1>Open de companion app om te tekenen</h1><p>Start tekenen op de companion om het spel te beginnen.</p><QRCodeSVG value={companionUrl} size={220} level="M" /></> : turn.message === 'draw.started' ? <><div style={{ fontSize: '5rem', fontWeight: 800 }}>{seconds}</div><svg viewBox="0 0 600 400" role="img" aria-label="Tekening" style={{ width: '100%', maxHeight: '55vh', background: '#eee' }}><path d={(turn.segmentId ?? '').replace(/[^ML\d, .-]/g, '')} fill="none" stroke="#222" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" /></svg></> : <h1>{t(turn.message)}</h1>}
-            {turn.step === 'draw' && <button className="btn large" onClick={() => useGameStore.setState({ turn: { ...turn, step: 'postTile', message: 'draw.result' } })}>Stop tekenen</button>}
-            {turn.step === 'postTile' && <div><button className="btn large" onClick={() => answer(true)}>Correct</button> <button className="btn large" onClick={() => answer(false)}>Incorrect</button></div>}
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 20,
+            background: 'rgba(0,0,0,.72)',
+            display: 'grid',
+            placeItems: 'center',
+            padding: '2rem',
+          }}
+        >
+          <section
+            style={{
+              width: 'min(900px, 90vw)',
+              maxHeight: '90vh',
+              overflow: 'auto',
+              borderRadius: '1.25rem',
+              padding: '2rem',
+              background: '#fff',
+              color: '#222',
+              display: 'grid',
+              justifyItems: 'center',
+              gap: '1rem',
+              textAlign: 'center',
+            }}
+          >
+            {!turn.message ? (
+              <>
+                <h1>Open de companion app om te tekenen</h1>
+                <p>Start tekenen op de companion om het spel te beginnen.</p>
+                <QRCodeSVG value={companionUrl} size={220} level="M" />
+              </>
+            ) : turn.message === 'draw.started' ? (
+              <>
+                <div style={{ fontSize: '5rem', fontWeight: 800 }}>{seconds}</div>
+                <svg
+                  viewBox="0 0 600 400"
+                  role="img"
+                  aria-label="Tekening"
+                  style={{ width: '100%', maxHeight: '55vh', background: '#eee' }}
+                >
+                  <path
+                    d={(turn.segmentId ?? '').replace(/[^ML\d, .-]/g, '')}
+                    fill="none"
+                    stroke="#222"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </>
+            ) : (
+              <h1>{t(turn.message)}</h1>
+            )}
+            {turn.step === 'draw' && (
+              <button
+                className="btn large"
+                onClick={() =>
+                  useGameStore.setState({
+                    turn: { ...turn, step: 'postTile', message: 'draw.result' },
+                  })
+                }
+              >
+                Stop tekenen
+              </button>
+            )}
+            {turn.step === 'postTile' && (
+              <div>
+                <button className="btn large" onClick={() => answer(true)}>
+                  Correct
+                </button>{' '}
+                <button className="btn large" onClick={() => answer(false)}>
+                  Incorrect
+                </button>
+              </div>
+            )}
           </section>
         </div>
       )}

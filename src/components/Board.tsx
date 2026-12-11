@@ -256,7 +256,22 @@ function scatter(index: number, zones: Zone[]): Spot[] {
 // Pattern printed on the paper.
 function Paper({ type, color, index }: { type: TileType; color: string; index: number }) {
   const spots = scatter(index, type === 'money' ? MONEY_ZONES : ZONES)
-  if (type === 'draw') return <g fill="#6b3470" opacity=".7" className={styles.overlay}>{spots.map(([x,y,scale,angle]) => <text key={`${x}-${y}`} x={x} y={y} fontSize={12 * scale} transform={`rotate(${angle} ${x} ${y})`}>✏</text>)}</g>
+  if (type === 'draw')
+    return (
+      <g fill="#6b3470" opacity=".7" className={styles.overlay}>
+        {spots.map(([x, y, scale, angle]) => (
+          <text
+            key={`${x}-${y}`}
+            x={x}
+            y={y}
+            fontSize={12 * scale}
+            transform={`rotate(${angle} ${x} ${y})`}
+          >
+            ✏
+          </text>
+        ))}
+      </g>
+    )
   if (type === 'music') {
     return (
       <g fill="#3c096c" stroke="#3c096c" opacity={0.6} className={styles.overlay}>

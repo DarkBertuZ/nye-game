@@ -37,7 +37,9 @@ export function parseCommand(input: unknown): CompanionCommand | undefined {
         ? { type: 'drawing', strokes: input.strokes }
         : undefined
     case 'finishDrawing':
-      return typeof input.correct === 'boolean' ? { type: 'finishDrawing', correct: input.correct } : undefined
+      return typeof input.correct === 'boolean'
+        ? { type: 'finishDrawing', correct: input.correct }
+        : undefined
     case 'addMoney': {
       const { teamId, amount } = input
       if (typeof teamId !== 'string' || teamId.length === 0 || teamId.length > 64) return undefined
