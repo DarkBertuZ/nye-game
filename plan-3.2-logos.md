@@ -2,6 +2,8 @@
 
 > Part of Phase 3 of [plan.md](plan.md). Builds on 3.1 (namespaced ids, per-type picking). Introduces the shared **reveal question** (show answer → Correct/Wrong) that 3.3 (music) reuses.
 
+> Review update: the minimum is now 150 usable logos; answer-revealing wordmarks are excluded even when this reduces the pool below the original target of 200.
+
 ## Goal
 
 A logo tile shows a big brand logo. The host clicks **Show answer** (no text input); the brand name appears together with **GOED / FOUT** buttons (NL; "Correct / Wrong" in EN via i18n). Only logos of a curated list of ~200 well-known companies are used, and a logo never appears twice in a game.

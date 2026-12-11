@@ -23,7 +23,7 @@ export function MoneyAmount({ amount, quiet }: { amount: number; quiet?: boolean
   }
 
   return (
-    <span className={styles.money}>
+    <span className={styles.money} data-team-money>
       {currency}
       {amount}
       <span className={styles.deltas} aria-hidden="true">

@@ -1,8 +1,9 @@
 import { Howl } from 'howler'
-import { animate, motion } from 'motion/react'
+import { animate, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { useT } from '../i18n/useT'
 import { sfx } from '../lib/sfx'
+import { Coin } from './CoinFlight'
 
 const IMAGE_RATIO = 920 / 1000
 // Where the jaw starts, as a fraction of the image height (through the open mouth).
@@ -35,12 +36,15 @@ interface BankruptEaterProps {
 // A big face pops up mid-screen with a banner, then moves to the bankrupt team and "eats" its money.
 export function BankruptEater({ teamId, money, onMoney }: BankruptEaterProps) {
   const t = useT()
+  const reducedMotion = useReducedMotion()
   const [route] = useState(() => {
     const to = centerOf(`[data-team-id="${teamId}"]`)
+    const coins = centerOf(`[data-team-id="${teamId}"] [data-team-money]`)
     return (
       to && {
         from: { x: window.innerWidth / 2, y: window.innerHeight / 2 },
         to,
+        coins,
         height: window.innerHeight * 0.45,
       }
     )
@@ -82,7 +86,7 @@ export function BankruptEater({ teamId, money, onMoney }: BankruptEaterProps) {
 
   if (!route || done) return null
 
-  const { from, to, height } = route
+  const { from, to, height, coins } = route
   const width = height * IMAGE_RATIO
   const src = `${import.meta.env.BASE_URL}img/bankroet.png`
   return (
@@ -146,6 +150,26 @@ export function BankruptEater({ teamId, money, onMoney }: BankruptEaterProps) {
           }
         />
       </motion.div>
+      {eating &&
+        !reducedMotion &&
+        coins &&
+        Array.from({ length: 8 }, (_, i) => (
+          <motion.div
+            key={i}
+            style={{ position: 'absolute', left: coins.x - 16, top: coins.y - 16 }}
+            initial={{ x: 0, y: 0, scale: 0.5, opacity: 0 }}
+            animate={{
+              x: [0, (i % 2 === 0 ? -1 : 1) * (35 + i * 7)],
+              y: [0, -55 - (i % 3) * 12, 10],
+              rotate: [0, (i % 2 === 0 ? -1 : 1) * 180],
+              scale: [0.5, 1, 0.7],
+              opacity: [0, 1, 0],
+            }}
+            transition={{ duration: 0.7, delay: EAT_START + i * 0.2, ease: 'easeOut' }}
+          >
+            <Coin />
+          </motion.div>
+        ))}
       <motion.div
         style={{
           position: 'absolute',
