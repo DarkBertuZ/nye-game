@@ -106,10 +106,10 @@ describe('App', () => {
     render(<App />)
     act(() => useGameStore.getState().startGame(teamSetup(2)))
     act(() => {
-      const { teams } = useGameStore.getState()
+      const { teams, board } = useGameStore.getState()
       useGameStore.setState({
         phase: 'finished',
-        teams: teams.map((team, i) => (i === 1 ? { ...team, position: 49 } : team)),
+        teams: teams.map((team, i) => (i === 1 ? { ...team, position: board.length - 1 } : team)),
       })
     })
 
