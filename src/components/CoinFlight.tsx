@@ -16,7 +16,7 @@ function centerOf(selector: string): Point | undefined {
   return rect && { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
 }
 
-function Coin() {
+export function Coin() {
   return (
     <svg viewBox="0 0 32 32" width={SIZE} height={SIZE} aria-hidden="true">
       <circle cx={16} cy={16} r={15} fill="#f4c430" stroke="#8a6508" strokeWidth={2} />

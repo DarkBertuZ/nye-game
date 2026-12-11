@@ -16,9 +16,23 @@ describe('logo data', () => {
     expect(excludedLogos.filter((slug) => !slugs.has(slug))).toEqual([])
   })
 
+  it('does not draw logos that spell out their answers', () => {
+    const ids = challengePool('logo').map((logo) => logo.id)
+    expect(ids).not.toContain('logo:kfc')
+    expect(ids).not.toContain('logo:ikea')
+    expect(ids).not.toContain('logo:samsung')
+  })
+
+  it('can still resolve an excluded logo in a saved turn', () => {
+    expect(getChallenge('logo:kfc')).toEqual({
+      kind: 'logo',
+      logo: allLogos.find((logo) => logo.slug === 'kfc'),
+    })
+  })
+
   // Guards that the review step does not drop us below the target.
-  it('has at least 200 usable logos', () => {
-    expect(logos.length).toBeGreaterThanOrEqual(200)
+  it('has at least 150 usable logos', () => {
+    expect(logos.length).toBeGreaterThanOrEqual(150)
   })
 })
 

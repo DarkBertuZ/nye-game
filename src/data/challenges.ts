@@ -1,7 +1,7 @@
 import { gameConfig } from '../config/game.config'
 import type { TileType } from '../config/types'
 import { questionPool } from '../lib/turn'
-import { logos as realLogos, type Logo } from './logos'
+import { allLogos, logos as realLogos, type Logo } from './logos'
 import { availableClips, musicClips as realClips, type MusicClip } from './music'
 import { questions as realQuestions, type TriviaQuestion } from './questions'
 import { testClips, testLogos, testQuestions } from './testData'
@@ -19,7 +19,7 @@ export type Challenge =
 // Resolves a turn's questionId by its namespace prefix.
 export function getChallenge(id: string | undefined): Challenge | undefined {
   if (id?.startsWith('logo:')) {
-    const logo = logos.find((candidate) => candidate.id === id)
+    const logo = (testMode ? testLogos : allLogos).find((candidate) => candidate.id === id)
     return logo && { kind: 'logo', logo }
   }
   if (id?.startsWith('music:')) {

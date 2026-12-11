@@ -6,7 +6,10 @@ export function LogoImage({ logo }: { logo: Logo }) {
   return (
     <div className={styles.logo}>
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d={logo.path} fill={`#${logo.hex}`} />
+        <path
+          d={logo.path}
+          fill={logo.hex.toUpperCase() === 'FFFFFF' ? '#000000' : `#${logo.hex}`}
+        />
       </svg>
     </div>
   )
