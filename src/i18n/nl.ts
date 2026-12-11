@@ -101,6 +101,23 @@ export const nl = {
   'audio.notFound': 'Audiobestand "{file}" niet gevonden in public/audio/',
   'audio.play': '▶ Fragment afspelen',
   'audio.stop': '■ Stop',
+  'companion.title': 'Geheime knoppen',
+  'companion.tvConnected': 'Tv verbonden',
+  'companion.tvOffline': 'Tv niet verbonden',
+  'companion.serverOffline': 'Geen verbinding met de server',
+  'companion.failed': 'Versturen mislukt',
+  'companion.notPlaying': 'Er loopt geen spel',
+  'companion.turnOf': 'Aan de beurt: {name}',
+  'companion.tiles': '{count} vakjes',
+  'companion.rerollQuestion': 'Vraag opnieuw',
+  'companion.fakeBankrupt': 'Nep-bankcorrupt',
+  'companion.extendBoard': 'Bord +{count}',
+  'companion.armSnakeTrap': 'Slangenval klaarzetten',
+  'companion.disarmSnakeTrap': 'Slangenval staat klaar – annuleren',
+  'companion.money': 'Geld',
+  'companion.amount': 'Bedrag',
+  'companion.give': '+{amount} voor {name}',
+  'companion.take': '−{amount} van {name}',
 }
 
 export type MessageKey = keyof typeof nl

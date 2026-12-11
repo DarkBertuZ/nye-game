@@ -81,6 +81,11 @@ export interface GameConfig<S extends string = string> {
   }
   wheelSegments: Record<S, WheelSegmentDef>
   shop: { cosmetics: CosmeticDef[]; items: ItemDef[] }
+  // Hidden companion app (phone): extra tiles per "board +10", each with new snakes/ladders
+  // of `minJump`..`maxJump` tiles long.
+  companion: {
+    extend: { tiles: number; ladders: number; snakes: number; minJump: number; maxJump: number }
+  }
   // Durations in milliseconds.
   animation: {
     // One hop of a pawn from tile to tile (also per ladder rung).
@@ -95,6 +100,8 @@ export interface GameConfig<S extends string = string> {
     drawRounds: number
     // Team draw: time for a player card to fly to its team.
     drawSettleMs: number
+    // Snake trap: the moved garland crawls into place before the pawn slides.
+    snakeTrapMs: number
   }
 }
 

@@ -1,0 +1,131 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.status {
+  margin: 0;
+  color: var(--muted);
+}
+
+.status[data-online='true'] {
+  color: #80ed99;
+}
+
+.error {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--danger);
+}
+
+.buttons {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.button,
+.amount,
+.small {
+  border: none;
+  border-radius: 0.75rem;
+  background: var(--accent);
+  color: #1b1b2f;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.button {
+  padding: 1rem;
+  font-size: 1.15rem;
+}
+
+.button[aria-pressed='true'] {
+  background: var(--danger);
+  color: var(--text);
+}
+
+.button:disabled,
+.small:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.button:active:not(:disabled),
+.amount:active,
+.small:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.money {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.amounts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.amount {
+  padding: 0.6rem;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.amount[aria-checked='true'] {
+  background: var(--accent);
+  color: #1b1b2f;
+}
+
+.teams {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+  border-left: 0.4rem solid;
+  border-radius: 0.5rem;
+  background: var(--panel);
+}
+
+.teamName {
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.teamMoney {
+  font-variant-numeric: tabular-nums;
+}
+
+.small {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.5rem;
+}

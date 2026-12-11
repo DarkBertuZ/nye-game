@@ -1,0 +1,28 @@
+/* The phone page: normal 16px rem instead of the TV scaling in index.css. */
+:root {
+  --bg: #07201a;
+  --panel: #1d4a3a;
+  --text: #fff8f0;
+  --muted: #b8d4c8;
+  --accent: #ffd166;
+  --danger: #e63946;
+
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+button {
+  font: inherit;
+}

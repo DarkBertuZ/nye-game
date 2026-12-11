@@ -174,6 +174,18 @@ export const sfx = {
     chord(ctx, [48, 51, 54, 57], 0.6, 1.4)
   },
 
+  // Deep boom with a crackle of debris.
+  explosion() {
+    const ctx = audio()
+    if (!ctx) return
+    tone(ctx, 110, { at: 0, duration: 0.9, to: 30, volume: 0.5 })
+    noise(ctx, 0, 1, 100, 1)
+    noise(ctx, 0, 0.35, 900, 0.4)
+    for (let i = 0; i < 6; i++) {
+      noise(ctx, 0.1 + i * 0.08 + Math.random() * 0.04, 0.04, 2500 + Math.random() * 1500, 0.15)
+    }
+  },
+
   // Airy sweep for something flying past.
   whoosh() {
     const ctx = audio()

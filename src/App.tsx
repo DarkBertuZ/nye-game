@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import styles from './App.module.css'
+import { useCompanion } from './companion/useCompanion'
 import { AudioClip } from './components/AudioClip'
 import { BankruptEater } from './components/BankruptEater'
 import { Board } from './components/Board'
@@ -16,7 +17,7 @@ import { TurnWheel } from './components/TurnWheel'
 import { useBackgroundMusic } from './components/useBackgroundMusic'
 import { gameConfig } from './config/game.config'
 import type { WheelSegmentDef } from './config/types'
-import { LAST_TILE } from './data/board'
+import { lastTile } from './data/board'
 import { getChallenge } from './data/challenges'
 import { MUSIC_CLIP_SECONDS } from './data/music'
 import { useT } from './i18n/useT'
@@ -47,6 +48,15 @@ export default function App() {
   // Money of the bankrupt team before it was wiped, and what the scoreboard shows while it is eaten.
   const [eaten, setEaten] = useState(0)
   const [shownMoney, setShownMoney] = useState<number>()
+  // Companion app: a bankruptcy that only looks real, and money handed out from the phone.
+  const [fakeBankrupt, setFakeBankrupt] = useState<{ teamId: string; money: number; key: number }>()
+  const [fakeMoney, setFakeMoney] = useState<number>()
+  const [gift, setGift] = useState<{ teamId: string; key: number }>()
+  const [boardBusy, setBoardBusy] = useState(false)
+  useCompanion({
+    onFakeBankrupt: (teamId, money) => setFakeBankrupt({ teamId, money, key: Date.now() }),
+    onGift: (teamId) => setGift({ teamId, key: Date.now() }),
+  })
   const shopAvailable = canShop(phase, turn.step)
   const challenge = turn.step === 'question' ? getChallenge(turn.questionId) : undefined
   useBackgroundMusic(phase === 'playing', challenge?.kind === 'music')
@@ -126,13 +136,14 @@ export default function App() {
       {phase === 'playing' && currentTeam && (
         <main className={styles.game}>
           {title}
-          <div className={styles.board}>
+          <div className={styles.board} data-board>
             <Board
               board={board}
               teams={teams}
               currentTeamId={currentTeam.id}
               move={turn.step === 'moving' ? turn.move : undefined}
               onMoveEnd={() => completeMove()}
+              onBusyChange={setBoardBusy}
             />
           </div>
           <aside className={`${styles.sidebar} ${wheelKind ? styles.wheelSidebar : ''}`}>
@@ -142,9 +153,11 @@ export default function App() {
               compact={Boolean(wheelKind)}
               transfer={turn.transfer}
               shownMoney={
-                shownMoney === undefined
-                  ? undefined
-                  : { teamId: currentTeam.id, amount: shownMoney }
+                shownMoney !== undefined
+                  ? { teamId: currentTeam.id, amount: shownMoney }
+                  : fakeBankrupt && fakeMoney !== undefined
+                    ? { teamId: fakeBankrupt.teamId, amount: fakeMoney }
+                    : undefined
               }
               onOpenShop={
                 shopAvailable ? () => setShop({ teamId: currentTeam.id, turn }) : undefined
@@ -169,7 +182,9 @@ export default function App() {
                 turn={turn}
                 team={currentTeam}
                 transferNames={transferNames}
-                onRoll={() => roll()}
+                onRoll={() => {
+                  if (!boardBusy) roll()
+                }}
                 onRollEnd={() => finishRoll()}
                 onEndTurn={endTurn}
               />
@@ -179,6 +194,15 @@ export default function App() {
           {turn.step === 'postTile' && wheelDef?.type === 'bankrupt' && (
             <BankruptEater teamId={currentTeam.id} money={eaten} onMoney={setShownMoney} />
           )}
+          {fakeBankrupt && (
+            <BankruptEater
+              key={fakeBankrupt.key}
+              teamId={fakeBankrupt.teamId}
+              money={fakeBankrupt.money}
+              onMoney={setFakeMoney}
+            />
+          )}
+          {gift && <CoinFlight key={gift.key} from="[data-board]" teamId={gift.teamId} />}
           {shopAvailable && shop?.turn === turn && shop.teamId === currentTeam.id && (
             <Shop
               team={currentTeam}
@@ -224,7 +248,9 @@ export default function App() {
         <main className={styles.center}>
           <Celebration />
           <h2 className={styles.headline}>
-            {t('app.wins', { name: teams.find((team) => team.position === LAST_TILE)?.name ?? '' })}
+            {t('app.wins', {
+              name: teams.find((team) => team.position === lastTile(board))?.name ?? '',
+            })}
           </h2>
           <TeamPanel teams={teams} />
           <button className="btn large" onClick={resetGame}>

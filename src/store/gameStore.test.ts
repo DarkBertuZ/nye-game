@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { gameConfig } from '../config/game.config'
 import type { TileType } from '../config/types'
-import { LAST_TILE } from '../data/board'
 import { PAWN_IDS } from '../data/pawns'
 import { questions } from '../data/questions'
 import { useGameStore } from './gameStore'
 
 const store = () => useGameStore.getState()
+const LAST_TILE = gameConfig.board.tileCount - 1
 
 // With rng() = 0 the first question of the category is picked.
 const sportId = questions.find((q) => q.category === 'sport')!.id
@@ -440,6 +440,95 @@ describe('gameStore', () => {
       await useGameStore.persist.rehydrate()
       expect(store().turn).toEqual(moving)
       expect(store().teams[0].position).toBe(0)
+    })
+  })
+
+  describe('companion', () => {
+    beforeEach(() => store().startGame(setupTeams(2)))
+
+    const placeTeam = (position: number) =>
+      useGameStore.setState({
+        teams: store().teams.map((team, i) => (i === 0 ? { ...team, position } : team)),
+      })
+
+    it('rerolls a question within the same category and never brings the old one back', () => {
+      setTiles({ 2: { type: 'trivia-sport' } })
+      store().roll(ROLL[2])
+      store().finishRoll()
+      settle(() => 0)
+      const broken = store().turn.questionId
+      store().rerollQuestion(() => 0)
+      const replacement = questions.find((q) => q.id === store().turn.questionId)
+      expect(replacement?.id).not.toBe(broken)
+      expect(replacement?.category).toBe('sport')
+      expect(store().usedQuestionIds).toEqual([broken, replacement?.id])
+      expect(store().turn).toMatchObject({ step: 'question', roll: 2 })
+    })
+
+    it('only rerolls while a question is open', () => {
+      store().rerollQuestion()
+      expect(store().turn).toEqual({ step: 'preRoll' })
+      expect(store().usedQuestionIds).toEqual([])
+    })
+
+    it('extends the board between moves; the game is only won on the new finish', () => {
+      const { tiles } = gameConfig.companion.extend
+      store().extendBoard()
+      expect(store().board).toHaveLength(LAST_TILE + 1 + tiles)
+      expect(store().board[LAST_TILE].type).not.toBe('finish')
+
+      // The old finish may have become a new snake's head; make it a plain tile.
+      setTiles({ [LAST_TILE]: { type: 'trivia-sport' } })
+      placeTeam(LAST_TILE - 1)
+      setStep('positiveWheel')
+      store().applyWheelSegment('move+1')
+      settle()
+      expect(store().phase).toBe('playing')
+
+      setStep('positiveWheel')
+      store().applyWheelSegment('move+10')
+      settle()
+      expect(store().teams[0].position).toBe(LAST_TILE + tiles)
+      expect(store().phase).toBe('finished')
+    })
+
+    it('does not extend the board during a move or a question', () => {
+      setStep('rolling')
+      store().extendBoard()
+      setStep('question')
+      store().extendBoard()
+      expect(store().board).toHaveLength(LAST_TILE + 1)
+    })
+
+    it('springs the snake trap after the next roll and moves the closest snake', () => {
+      setTiles({ 3: { type: 'trivia-sport' }, 6: { type: 'snake', target: 2 } })
+      store().armSnakeTrap(true)
+      store().roll(ROLL[3])
+      store().finishRoll()
+      store().completeMove()
+      expect(store().snakeTrapArmed).toBe(false)
+      expect(store().board[3]).toEqual({ index: 3, type: 'snake', target: 1 })
+      expect(store().board[6]).toEqual({ index: 6, type: 'trivia-sport' })
+      expect(store().turn).toMatchObject({
+        step: 'moving',
+        message: 'turn.snake',
+        move: { path: [3, 1], style: 'slide', delayMs: gameConfig.animation.snakeTrapMs },
+      })
+      settle()
+      expect(store().teams[0].position).toBe(1)
+    })
+
+    it('keeps the snake trap armed after a wheel move or when it cannot be placed', () => {
+      setTiles({ 3: { type: 'ladder', target: 12 } })
+      store().armSnakeTrap(true)
+      store().roll(ROLL[3])
+      store().finishRoll()
+      settle()
+      expect(store().teams[0].position).toBe(12)
+      expect(store().snakeTrapArmed).toBe(true)
+
+      store().armSnakeTrap(false)
+      expect(store().snakeTrapArmed).toBe(false)
     })
   })
 })
