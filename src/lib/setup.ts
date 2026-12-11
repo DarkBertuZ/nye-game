@@ -10,9 +10,12 @@ export const TEAM_PRESETS: { colorKey: MessageKey; color: string }[] = [
   { colorKey: 'color.orange', color: '#fb8500' },
 ]
 
-export const MAX_TEAMS = TEAM_PRESETS.length
+// More teams no longer fit in the sidebar.
+export const MAX_TEAMS = 4
 export const MIN_TEAMS = 2
 export const MIN_PLAYERS = 2
+// Longer names are cut off in the in-game team list.
+export const MAX_TEAM_NAME_LENGTH = 16
 
 // Highest selectable team count: every team needs at least one player.
 export function maxTeamCount(playerCount: number): number {
@@ -53,33 +56,26 @@ export function dealOrder(groups: string[][], rng: () => number = Math.random): 
   )
 }
 
-export interface DrawFrame {
-  // Milliseconds after the start of the draw.
+export interface DrawHop {
+  // Milliseconds after the player's draw started.
   at: number
-  // Number of players placed in their team so far.
-  dealt: number
   // Team under the spotlight.
-  highlight: number | null
+  highlight: number
 }
 
-// Per player a spotlight hops over the teams (a full round, then on to the player's
-// team), slowing down; then the player's card flies to the team.
-export function drawTimeline(
-  order: DealtPlayer[],
+// The spotlight hops `rounds` full rounds over the teams, then on to the player's team,
+// slowing down; the last hop lands on that team.
+export function playerTimeline(
+  team: number,
   teamCount: number,
-  timing: { hopMs: number; settleMs: number },
-): DrawFrame[] {
-  const frames: DrawFrame[] = []
+  timing: { hopMs: number; rounds: number },
+): DrawHop[] {
+  const hops = timing.rounds * teamCount + team
+  const frames: DrawHop[] = []
   let at = 0
-  order.forEach(({ team }, i) => {
-    const hops = teamCount + team
-    for (let hop = 0; hop <= hops; hop++) {
-      frames.push({ at, dealt: i, highlight: hop % teamCount })
-      at += timing.hopMs * (1 + 3 * (hop / hops) ** 2)
-    }
-    frames.push({ at, dealt: i + 1, highlight: team })
-    at += timing.settleMs
-  })
-  frames.push({ at, dealt: order.length, highlight: null })
+  for (let hop = 0; hop <= hops; hop++) {
+    frames.push({ at, highlight: hop % teamCount })
+    at += timing.hopMs * (1 + 3 * (hop / hops) ** 2)
+  }
   return frames
 }

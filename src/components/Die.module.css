@@ -5,6 +5,22 @@
   margin: 1rem 0;
 }
 
+/* zoom (unlike transform) also shrinks the space the die takes up. */
+.compact {
+  zoom: 0.6;
+}
+
+.hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 1.1rem;
+  background: none;
+  cursor: pointer;
+}
+
 .shadow {
   position: absolute;
   bottom: -1.4rem;

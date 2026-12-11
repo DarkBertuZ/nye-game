@@ -15,9 +15,18 @@ interface TeamPanelProps {
   transfer?: Transfer
   // Shown instead of the team's real money while an animation counts it down.
   shownMoney?: { teamId: string; amount: number }
+  // Shown as a shop button on the current team.
+  onOpenShop?: () => void
 }
 
-export function TeamPanel({ teams, currentTeamId, compact, transfer, shownMoney }: TeamPanelProps) {
+export function TeamPanel({
+  teams,
+  currentTeamId,
+  compact,
+  transfer,
+  shownMoney,
+  onOpenShop,
+}: TeamPanelProps) {
   const t = useT()
   const reducedMotion = useReducedMotion()
   return (
@@ -28,6 +37,7 @@ export function TeamPanel({ teams, currentTeamId, compact, transfer, shownMoney 
             key={team.id}
             data-team-id={team.id}
             className={team.id === currentTeamId ? `${styles.team} ${styles.active}` : styles.team}
+            aria-current={team.id === currentTeamId ? 'true' : undefined}
             style={{ '--team-color': team.color } as CSSProperties}
           >
             <div className={styles.header}>
@@ -39,7 +49,9 @@ export function TeamPanel({ teams, currentTeamId, compact, transfer, shownMoney 
                   equipped={team.equipped}
                   label={t(`pawn.${team.pawn}`)}
                 />
-                {team.name}
+                <span className={styles.nameText} title={team.name}>
+                  {team.name}
+                </span>
               </span>
               <span className={styles.stats}>
                 {t('team.position', { position: team.position })}
@@ -48,6 +60,28 @@ export function TeamPanel({ teams, currentTeamId, compact, transfer, shownMoney 
                   <MoneyAmount amount={shownMoney.amount} quiet />
                 ) : (
                   <MoneyAmount amount={team.money} />
+                )}
+                {onOpenShop && team.id === currentTeamId && (
+                  <button
+                    type="button"
+                    className={styles.shop}
+                    aria-label={t('shop.open')}
+                    title={t('shop.open')}
+                    onClick={onOpenShop}
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={2.2}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 8h14l-1 13H6z" />
+                      <path d="M9 11V7a3 3 0 0 1 6 0v4" />
+                    </svg>
+                  </button>
                 )}
               </span>
             </div>

@@ -117,20 +117,18 @@ describe('applyWheelEffect', () => {
 })
 
 describe('segmentLabelKey', () => {
-  it.each<[WheelSegmentDef, string, string]>([
-    [{ type: 'move', steps: 3 }, '+3', '+3'],
-    [{ type: 'move', steps: -2 }, '−2', '−2'],
-    [{ type: 'money', amount: 1000 }, '+ƒ1000', '+ƒ1000'],
-    [{ type: 'money', amount: -500 }, '−ƒ500', '−ƒ500'],
-    [{ type: 'bankrupt' }, 'Bankcorrupt', 'Bankcorrupt'],
-    [{ type: 'nothing' }, 'Niks', 'Nothing'],
-    [{ type: 'steal-player' }, 'Steel speler', 'Steal player'],
-    [{ type: 'lose-player' }, 'Verlies speler', 'Lose player'],
-  ])('translates %j', (def, dutch, english) => {
+  it.each<[WheelSegmentDef, string]>([
+    [{ type: 'move', steps: 3 }, '+3'],
+    [{ type: 'move', steps: -2 }, '−2'],
+    [{ type: 'money', amount: 1000 }, '+ƒ1000'],
+    [{ type: 'money', amount: -500 }, '−ƒ500'],
+    [{ type: 'bankrupt' }, 'Bankcorrupt'],
+    [{ type: 'nothing' }, 'Niks'],
+    [{ type: 'steal-player' }, 'Steel speler'],
+    [{ type: 'lose-player' }, 'Verlies speler'],
+  ])('translates %j', (def, dutch) => {
     const { key, params } = segmentLabelKey(def, 'ƒ')
-    expect(translate('nl', key, params)).toBe(dutch)
-    expect(translate('en', key, params)).toBe(english)
-    expect(translate('li', key, params)).toBe(dutch)
+    expect(translate(key, params)).toBe(dutch)
   })
 })
 

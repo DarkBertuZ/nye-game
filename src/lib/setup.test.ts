@@ -3,9 +3,9 @@ import {
   dealOrder,
   defaultTeamCount,
   distributePlayers,
-  drawTimeline,
   MAX_TEAMS,
   maxTeamCount,
+  playerTimeline,
   rotateToStarter,
 } from './setup'
 
@@ -78,30 +78,18 @@ describe('dealOrder', () => {
   })
 })
 
-describe('drawTimeline', () => {
-  const order = [
-    { player: 'Anna', team: 2 },
-    { player: 'Bas', team: 0 },
-  ]
-  const frames = drawTimeline(order, 3, { hopMs: 50, settleMs: 400 })
+describe('playerTimeline', () => {
+  const hops = playerTimeline(2, 3, { hopMs: 50, rounds: 3 })
 
-  it('runs forward in time and ends with everyone placed and no spotlight', () => {
-    for (let i = 1; i < frames.length; i++) {
-      expect(frames[i].at).toBeGreaterThanOrEqual(frames[i - 1].at)
-    }
-    expect(frames.at(-1)).toMatchObject({ dealt: 2, highlight: null })
+  it('makes the full rounds and then lands on the team', () => {
+    expect(hops).toHaveLength(3 * 3 + 2 + 1)
+    expect(hops[0].highlight).toBe(0)
+    expect(hops.at(-1)?.highlight).toBe(2)
   })
 
-  it('stops the spotlight on the team before placing the player', () => {
-    const placeAnna = frames.findIndex((frame) => frame.dealt === 1)
-    expect(frames[placeAnna - 1]).toMatchObject({ dealt: 0, highlight: 2 })
-    expect(frames[placeAnna].highlight).toBe(2)
-    const placeBas = frames.findIndex((frame) => frame.dealt === 2)
-    expect(frames[placeBas - 1]).toMatchObject({ dealt: 1, highlight: 0 })
-  })
-
-  it('hops over every team at least once per player', () => {
-    const annaHops = frames.filter((frame) => frame.dealt === 0).map((frame) => frame.highlight)
-    expect(new Set(annaHops)).toEqual(new Set([0, 1, 2]))
+  it('runs forward in time and slows down', () => {
+    const gaps = hops.slice(1).map((hop, i) => hop.at - hops[i].at)
+    expect(hops[0].at).toBe(0)
+    for (let i = 1; i < gaps.length; i++) expect(gaps[i]).toBeGreaterThanOrEqual(gaps[i - 1])
   })
 })

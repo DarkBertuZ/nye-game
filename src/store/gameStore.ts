@@ -4,7 +4,7 @@ import { gameConfig } from '../config/game.config'
 import type { CosmeticId, EquippedCosmetics, ItemId, PawnId, Tile } from '../config/types'
 import { LAST_TILE } from '../data/board'
 import { challengePool, getChallenge } from '../data/challenges'
-import { DEFAULT_LOCALE, type Locale, type MessageKey } from '../i18n'
+import type { MessageKey } from '../i18n'
 import { generateBoard } from '../lib/board'
 import { buyCosmetic, toggleCosmetic } from '../lib/shop'
 import { transferPlayer, type Transfer } from '../lib/teams'
@@ -144,13 +144,11 @@ function resolveTile(
 
 interface GameState {
   phase: Phase
-  language: Locale
   board: Tile[]
   teams: Team[]
   currentTeamIndex: number
   turn: Turn
   usedQuestionIds: string[]
-  setLanguage: (language: Locale) => void
   startGame: (setup: GameSetup, rng?: () => number) => void
   // preRoll -> rolling (the Die animation then calls finishRoll).
   roll: (rng?: () => number) => void
@@ -183,9 +181,6 @@ export const useGameStore = create<GameState>()(
   persist(
     (set, get) => ({
       ...initialState,
-      language: DEFAULT_LOCALE,
-
-      setLanguage: (language) => set({ language }),
 
       startGame: (setup, rng = Math.random) =>
         set({
@@ -333,6 +328,8 @@ export const useGameStore = create<GameState>()(
       // A refresh during the roll animation discards the roll; a move replays from its start.
       merge: (persisted, current) => {
         const merged = { ...current, ...(persisted as Partial<GameState>) }
+        // Older saves still carry the removed language setting.
+        delete (merged as Record<string, unknown>).language
         if (merged.turn.step === 'rolling') merged.turn = { step: 'preRoll' }
         // A question that no longer exists (regenerated data) must not leave the UI stuck.
         if (merged.turn.step === 'question' && !getChallenge(merged.turn.questionId)) {

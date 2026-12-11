@@ -24,9 +24,13 @@ interface DieProps {
   value?: number
   rolling: boolean
   onRollEnd: () => void
+  // Makes the die a button that starts the roll.
+  onClick?: () => void
+  // Smaller once the roll is done, to leave room in the sidebar.
+  compact?: boolean
 }
 
-export function Die({ value, rolling, onRollEnd }: DieProps) {
+export function Die({ value, rolling, onRollEnd, onClick, compact = false }: DieProps) {
   const t = useT()
   const [rolls, setRolls] = useState(0)
   const [wasRolling, setWasRolling] = useState(rolling)
@@ -46,9 +50,10 @@ export function Die({ value, rolling, onRollEnd }: DieProps) {
 
   return (
     <div
-      className={styles.die}
-      role="img"
-      aria-label={`${t('die.label')} ${rolling ? '' : (value ?? '')}`.trim()}
+      className={`${styles.die} ${onClick ? 'beckon' : ''} ${compact ? styles.compact : ''}`}
+      // An img hides its children from assistive tech, so not while the roll button is inside.
+      role={onClick ? undefined : 'img'}
+      aria-label={onClick ? undefined : `${t('die.label')} ${rolling ? '' : (value ?? '')}`.trim()}
     >
       <div className={styles.shadow} />
       <motion.div
@@ -82,6 +87,14 @@ export function Die({ value, rolling, onRollEnd }: DieProps) {
           ))}
         </motion.div>
       </motion.div>
+      {onClick && (
+        <button
+          type="button"
+          className={styles.hit}
+          aria-label={t('turn.roll')}
+          onClick={onClick}
+        />
+      )}
     </div>
   )
 }
