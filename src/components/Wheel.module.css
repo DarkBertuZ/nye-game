@@ -28,6 +28,12 @@
   position: relative;
   width: 16rem;
   aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: inherit;
 }
 
 .wheel,

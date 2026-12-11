@@ -46,7 +46,7 @@ export function Wheel({
   const tickSound = useRef<Howl | null>(null)
   const resultTimer = useRef<number | undefined>(undefined)
   const reducedMotion = useReducedMotion()
-  const area = useRef<HTMLDivElement>(null)
+  const area = useRef<HTMLButtonElement>(null)
   // Segments with weight 0 are switched off and not shown.
   const segments = useMemo(() => allSegments.filter((s) => s.weight > 0), [allSegments])
   const weights = useMemo(() => segments.map((s) => s.weight), [segments])
@@ -144,10 +144,19 @@ export function Wheel({
 
   if (resolved && !rotation) return null
 
+  const canSpin = !resolved && !disabled && !spinning
+
   return (
     <div className={`${styles.wrapper} ${sidebar ? styles.sidebar : ''}`}>
       <div className={styles.wheelSpace}>
-        <div className={styles.wheelArea} ref={area}>
+        <button
+          type="button"
+          className={`${styles.wheelArea} ${canSpin ? 'beckon' : ''}`}
+          ref={area}
+          disabled={!canSpin}
+          aria-label={t('wheel.spin')}
+          onClick={spin}
+        >
           <svg className={styles.pointer} viewBox="0 0 20 20">
             <polygon points="0,0 20,0 10,18" />
           </svg>
@@ -196,17 +205,8 @@ export function Wheel({
               <circle r={12} fill="#fff" />
             </svg>
           </motion.div>
-        </div>
-      </div>
-      {!resolved && (
-        <button
-          className={sidebar ? 'btn' : 'btn large'}
-          disabled={disabled || spinning}
-          onClick={spin}
-        >
-          {t('wheel.spin')}
         </button>
-      )}
+      </div>
     </div>
   )
 }

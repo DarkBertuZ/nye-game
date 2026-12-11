@@ -13,7 +13,6 @@ interface TurnControlsProps {
   onRoll: () => void
   onRollEnd: () => void
   onEndTurn: () => void
-  onOpenShop?: () => void
 }
 
 export function TurnControls({
@@ -23,7 +22,6 @@ export function TurnControls({
   onRoll,
   onRollEnd,
   onEndTurn,
-  onOpenShop,
 }: TurnControlsProps) {
   const t = useT()
   const label = useSegmentLabel()
@@ -31,24 +29,17 @@ export function TurnControls({
   const def = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[
     turn.segmentId ?? ''
   ]
-  const shopButton = onOpenShop && (
-    <button className="btn secondary" onClick={onOpenShop}>
-      {t('shop.open')}
-    </button>
-  )
 
   return (
     <div className={`${styles.controls} ${turn.transfer ? styles.compact : ''}`} data-turn-controls>
       {!turn.transfer && (
-        <Die value={turn.roll} rolling={turn.step === 'rolling'} onRollEnd={onRollEnd} />
-      )}
-      {turn.step === 'preRoll' && (
-        <div className={styles.actions}>
-          <button className="btn large" onClick={onRoll}>
-            {t('turn.roll')}
-          </button>
-          {shopButton}
-        </div>
+        <Die
+          value={turn.roll}
+          rolling={turn.step === 'rolling'}
+          onRollEnd={onRollEnd}
+          onClick={turn.step === 'preRoll' ? onRoll : undefined}
+          compact={turn.step === 'question' || turn.step === 'postTile'}
+        />
       )}
       {turn.step === 'question' && <p className={styles.message}>{t('turn.question')}</p>}
       {turn.step === 'postTile' && (
@@ -63,12 +54,9 @@ export function TurnControls({
               })}
             </p>
           )}
-          <div className={styles.actions}>
-            <button className={turn.transfer ? 'btn' : 'btn large'} onClick={onEndTurn}>
-              {t('turn.endTurn')}
-            </button>
-            {shopButton}
-          </div>
+          <button className="btn" onClick={onEndTurn}>
+            {t('turn.endTurn')}
+          </button>
         </>
       )}
     </div>

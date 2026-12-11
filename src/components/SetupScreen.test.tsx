@@ -1,6 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { useGameStore } from '../store/gameStore'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { SetupScreen } from './SetupScreen'
 
 // The real wheel spins for seconds; this one lands on the second segment at once.
@@ -27,10 +26,6 @@ const addPlayer = (name: string) => {
 }
 
 describe('SetupScreen', () => {
-  beforeEach(() => {
-    useGameStore.getState().setLanguage('nl')
-  })
-
   afterEach(() => {
     vi.useRealTimers()
   })
@@ -131,26 +126,28 @@ describe('SetupScreen', () => {
     ])
   })
 
-  it('reveals the teams by itself and does not replay the draw when coming back', () => {
+  it('deals one player per click and does not replay the draw when coming back', () => {
     vi.useFakeTimers()
     render(<SetupScreen onStart={vi.fn()} />)
     ;['Anna', 'Bas', 'Cor'].forEach(addPlayer)
     fireEvent.click(screen.getByRole('button', { name: 'Volgende' }))
     fireEvent.click(screen.getByRole('button', { name: 'Volgende' }))
+
+    // Nothing happens without a click.
+    act(() => vi.advanceTimersByTime(60_000))
     expect(screen.getByRole('button', { name: 'Overslaan' })).toBeInTheDocument()
 
-    act(() => vi.advanceTimersByTime(60_000))
+    for (let i = 0; i < 3; i++) {
+      const deal = screen.getByRole('button', { name: /^Deel .+ in$/ })
+      fireEvent.click(deal)
+      expect(deal).toBeDisabled()
+      act(() => vi.advanceTimersByTime(10_000))
+    }
     expect(screen.queryByRole('button', { name: 'Overslaan' })).not.toBeInTheDocument()
     expect(screen.getByRole('textbox', { name: 'Naam van team 1' })).toBeEnabled()
 
     fireEvent.click(screen.getByRole('button', { name: 'Volgende' }))
     fireEvent.click(screen.getByRole('button', { name: 'Terug' }))
     expect(screen.getByRole('button', { name: 'Opnieuw husselen' })).toBeInTheDocument()
-  })
-
-  it('translates the screen', () => {
-    useGameStore.getState().setLanguage('en')
-    render(<SetupScreen onStart={vi.fn()} />)
-    expect(screen.getByText("Who's playing?")).toBeInTheDocument()
   })
 })

@@ -1,13 +1,10 @@
 import { useState } from 'react'
 import styles from './App.module.css'
-import type { WheelSegmentDef } from './config/types'
 import { AudioClip } from './components/AudioClip'
 import { BankruptEater } from './components/BankruptEater'
 import { Board } from './components/Board'
 import { Celebration } from './components/Celebration'
 import { CoinFlight } from './components/CoinFlight'
-import { FullscreenButton } from './components/FullscreenButton'
-import { LanguageSelect } from './components/LanguageSelect'
 import { LogoImage } from './components/LogoImage'
 import { QuestionCard } from './components/QuestionCard'
 import { RevealQuestion } from './components/RevealQuestion'
@@ -18,6 +15,7 @@ import { TurnControls } from './components/TurnControls'
 import { TurnWheel } from './components/TurnWheel'
 import { useBackgroundMusic } from './components/useBackgroundMusic'
 import { gameConfig } from './config/game.config'
+import type { WheelSegmentDef } from './config/types'
 import { LAST_TILE } from './data/board'
 import { getChallenge } from './data/challenges'
 import { MUSIC_CLIP_SECONDS } from './data/music'
@@ -94,38 +92,49 @@ export default function App() {
     if (window.confirm(t('app.newGameConfirm'))) resetGame()
   }
 
+  const logo = (
+    <img
+      className={styles.logo}
+      src={`${import.meta.env.BASE_URL}img/logo.png`}
+      alt={t('app.title')}
+    />
+  )
+  const title = (
+    <h1 className={styles.title}>
+      {phase === 'setup' ? (
+        logo
+      ) : (
+        <button
+          type="button"
+          className={styles.logoButton}
+          aria-label={t('app.newGame')}
+          title={t('app.newGame')}
+          onClick={handleNewGame}
+        >
+          {logo}
+        </button>
+      )}
+    </h1>
+  )
+
   return (
     <div className={styles.app}>
-      <header className={styles.topbar}>
-        <h1 className={styles.title}>
-          <img
-            className={styles.logo}
-            src={`${import.meta.env.BASE_URL}img/logo.png`}
-            alt={t('app.title')}
-          />
-        </h1>
-        <div className={styles.actions}>
-          {phase !== 'setup' && (
-            <button className="btn secondary" onClick={handleNewGame}>
-              {t('app.newGame')}
-            </button>
-          )}
-          <LanguageSelect />
-          <FullscreenButton />
-        </div>
-      </header>
+      {phase !== 'playing' && <header className={styles.topbar}>{title}</header>}
 
       {phase === 'setup' && <SetupScreen onStart={startGame} />}
 
       {phase === 'playing' && currentTeam && (
         <main className={styles.game}>
-          <Board
-            board={board}
-            teams={teams}
-            currentTeamId={currentTeam.id}
-            move={turn.step === 'moving' ? turn.move : undefined}
-            onMoveEnd={() => completeMove()}
-          />
+          {title}
+          <div className={styles.board}>
+            <Board
+              board={board}
+              teams={teams}
+              currentTeamId={currentTeam.id}
+              move={turn.step === 'moving' ? turn.move : undefined}
+              onMoveEnd={() => completeMove()}
+            />
+          </div>
           <aside className={`${styles.sidebar} ${wheelKind ? styles.wheelSidebar : ''}`}>
             <TeamPanel
               teams={teams}
@@ -137,12 +146,10 @@ export default function App() {
                   ? undefined
                   : { teamId: currentTeam.id, amount: shownMoney }
               }
+              onOpenShop={
+                shopAvailable ? () => setShop({ teamId: currentTeam.id, turn }) : undefined
+              }
             />
-            {!wheelKind && (
-              <p className={styles.turn} style={{ color: currentTeam.color }}>
-                {t('app.turn', { name: currentTeam.name })}
-              </p>
-            )}
             {awaitingWheel && (
               <p className={styles.prompt}>
                 {t(wheelKind === 'positive' ? 'turn.positiveWheel' : 'turn.negativeWheel')}
@@ -165,9 +172,6 @@ export default function App() {
                 onRoll={() => roll()}
                 onRollEnd={() => finishRoll()}
                 onEndTurn={endTurn}
-                onOpenShop={
-                  shopAvailable ? () => setShop({ teamId: currentTeam.id, turn }) : undefined
-                }
               />
             )}
           </aside>
