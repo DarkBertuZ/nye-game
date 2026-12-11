@@ -13,6 +13,9 @@ export function toSnapshot(state: GameState): CompanionSnapshot {
     teams: state.teams.map(({ id, name, color, money }) => ({ id, name, color, money })),
     tileCount: state.board.length,
     snakeTrapArmed: state.snakeTrapArmed,
+    drawingActive: state.turn.step === 'draw',
+    drawingStarted: state.turn.step === 'draw' && Boolean(state.turn.message),
+    drawingStrokes: state.turn.segmentId,
   }
 }
 
@@ -48,6 +51,18 @@ export function runCommand(
       return state.extendBoard()
     case 'armSnakeTrap':
       return state.armSnakeTrap(command.armed)
+    case 'startDrawing':
+      if (state.turn.step === 'draw') useGameStore.setState({ turn: { ...state.turn, message: 'draw.started' } })
+      return
+    case 'drawing':
+      if (state.turn.step === 'draw' && state.turn.message) useGameStore.setState({ turn: { ...state.turn, segmentId: `${state.turn.segmentId ?? ''}${command.strokes}`.slice(-9000) } })
+      return
+    case 'clearDrawing':
+      if (state.turn.step === 'draw' && state.turn.message) useGameStore.setState({ turn: { ...state.turn, segmentId: '' } })
+      return
+    case 'finishDrawing':
+      if (state.turn.step === 'draw' && state.turn.message) useGameStore.setState({ turn: { ...state.turn, step: 'postTile', message: command.correct ? 'draw.correct' : 'draw.incorrect' } })
+      return
   }
 }
 

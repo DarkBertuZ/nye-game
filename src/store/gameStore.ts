@@ -40,6 +40,7 @@ export type TurnStep =
   | 'rolled'
   | 'moving'
   | 'question'
+  | 'draw'
   | 'positiveWheel'
   | 'negativeWheel'
   | 'postTile'
@@ -145,6 +146,8 @@ function resolveTile(
         turn: { step: 'question', roll, questionId: picked.question.id },
       }
     }
+    case 'draw':
+      return questions ? { turn: { step: 'draw', roll } } : { turn: postTile }
     default:
       return { turn: postTile }
   }
@@ -273,7 +276,8 @@ export const useGameStore = create<GameState>()(
 
       answer: (correct) => {
         const { phase, turn } = get()
-        if (phase !== 'playing' || turn.step !== 'question') return
+        const drawResult = turn.step === 'postTile' && turn.message?.startsWith('draw.')
+        if (phase !== 'playing' || (turn.step !== 'question' && !drawResult)) return
         set({ turn: { step: correct ? 'positiveWheel' : 'negativeWheel', roll: turn.roll } })
       },
 

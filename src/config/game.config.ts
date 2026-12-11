@@ -5,7 +5,7 @@ export const gameConfig = defineConfig({
   testMode: true,
   board: {
     tileCount: 50,
-    columns: 10,
+    columns: 15,
     rows: 5,
     snakesAndLadders: [
       { from: 4, to: 14 },
@@ -30,6 +30,7 @@ export const gameConfig = defineConfig({
       'trivia-world': 2,
       music: 2,
       logo: 2,
+      draw: 20,
       money: 1.5,
     },
     positiveWheel: {
@@ -86,6 +87,7 @@ export const gameConfig = defineConfig({
   },
 
   companion: {
+    pin: 4567,
     extend: { tiles: 10, ladders: 1, snakes: 1, minJump: 8, maxJump: 13 },
   },
 
