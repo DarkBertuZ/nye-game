@@ -351,6 +351,10 @@ describe('gameStore', () => {
         store().finishRoll()
         settle(rng)
         if (store().turn.step === 'question') store().answer(true)
+        if (store().turn.step === 'chance') {
+          store().revealChanceCard()
+          store().dismissChanceCard()
+        }
         if (store().turn.step === 'draw') {
           useGameStore.setState({ turn: { ...store().turn, message: 'draw.started' } })
           useGameStore.setState({

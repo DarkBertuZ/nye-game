@@ -19,7 +19,7 @@ describe('segmentStart', () => {
 
   it('clamps every variant to 0 for songs shorter than a fragment', () => {
     for (const variant of ['begin', 'end', 'reversed'] as const) {
-      expect(segmentStart(variant, 10)).toBe(0)
+      expect(segmentStart(variant, 7)).toBe(0)
     }
   })
 })

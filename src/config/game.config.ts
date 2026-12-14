@@ -4,7 +4,7 @@ import { defineConfig } from './types'
 export const gameConfig = defineConfig({
   testMode: true,
   board: {
-    tileCount: 50,
+    tileCount: 70,
     columns: 14,
     rows: 5,
     snakesAndLadders: [
