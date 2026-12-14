@@ -108,6 +108,7 @@ const TILE_STYLE: Record<TileType, { color: string }> = {
   logo: { color: '#0b8ea8' },
   draw: { color: '#d88bda' },
   money: { color: '#a47148' },
+  chance: { color: '#44464b' },
   // The snake or ladder drawn on top already shows what these tiles do.
   snake: { color: '#8ecae6' },
   ladder: { color: '#8ecae6' },
@@ -281,16 +282,58 @@ function Paper({ type, color, index }: { type: TileType; color: string; index: n
       </g>
     )
   }
+  if (type === 'chance') {
+    return (
+      <g className={styles.overlay} textAnchor="middle">
+        <text
+          x={50}
+          y={71}
+          fontSize={62}
+          fontWeight={900}
+          fill="url(#chance-silver)"
+          stroke="#34363a"
+          strokeWidth={2}
+        >
+          ?
+        </text>
+        {[
+          [25, 27],
+          [74, 24],
+          [77, 74],
+          [26, 78],
+          [66, 45],
+        ].map(([x, y], i) => (
+          <path
+            key={i}
+            d={`M${x} ${y - 4} L${x + 1.4} ${y - 1.4} L${x + 4} ${y} L${x + 1.4} ${y + 1.4} L${x} ${y + 4} L${x - 1.4} ${y + 1.4} L${x - 4} ${y} L${x - 1.4} ${y - 1.4} Z`}
+            fill="#fff"
+            opacity={i % 2 ? 0.8 : 0.55}
+          />
+        ))}
+      </g>
+    )
+  }
   const Icon = ICONS[type]
   if (Icon) {
     return (
-      <g fill={`color-mix(in srgb, ${color} 70%, black)`} className={styles.overlay}>
-        {spots.map(([x, y, scale, angle]) => (
-          <g key={`${x}-${y}`} transform={`translate(${x} ${y}) rotate(${angle}) scale(${scale})`}>
-            <Icon cut={color} />
-          </g>
-        ))}
-      </g>
+      <>
+        <defs>
+          <clipPath id={`paper-icons-clip-${index}`}>
+            <rect x={4} y={4} width={TILE - 14} height={TILE - 14} rx={8} />
+          </clipPath>
+        </defs>
+        <g
+          fill={`color-mix(in srgb, ${color} 70%, black)`}
+          className={styles.overlay}
+          clipPath={`url(#paper-icons-clip-${index})`}
+        >
+          {spots.map(([x, y, scale, angle]) => (
+            <g key={`${x}-${y}`} transform={`translate(${x} ${y}) rotate(${angle}) scale(${scale * 2})`}>
+              <Icon cut={color} />
+            </g>
+          ))}
+        </g>
+      </>
     )
   }
   if (type !== 'snake' && type !== 'ladder') return null
@@ -350,15 +393,19 @@ function Present({
         className={styles.overlay}
       />
       <Paper type={type} color={color} index={index} />
-      <rect x={mid - 4} y={4} width={8} height={TILE - 14} fill={ribbon} />
-      <rect x={faceX} y={43} width={faceW} height={8} fill={ribbon} />
-      <rect x={left ? 4 : faceX + faceW} y={43} width={6} height={8} fill={shade(ribbon)} />
-      <rect x={mid - 4} y={TILE - 10} width={8} height={6} fill={shade(ribbon)} />
-      <g transform={`translate(${mid - 50} 0)`}>
-        <ellipse cx={42} cy={8} rx={11} ry={6} transform="rotate(-25 42 8)" fill={ribbon} />
-        <ellipse cx={58} cy={8} rx={11} ry={6} transform="rotate(25 58 8)" fill={ribbon} />
-        <circle cx={50} cy={9} r={4} fill={ribbon} stroke="rgb(0 0 0 / 0.3)" />
-      </g>
+      {type !== 'chance' && (
+        <>
+          <rect x={mid - 4} y={4} width={8} height={TILE - 14} fill={ribbon} />
+          <rect x={faceX} y={43} width={faceW} height={8} fill={ribbon} />
+          <rect x={left ? 4 : faceX + faceW} y={43} width={6} height={8} fill={shade(ribbon)} />
+          <rect x={mid - 4} y={TILE - 10} width={8} height={6} fill={shade(ribbon)} />
+          <g transform={`translate(${mid - 50} 0)`}>
+            <ellipse cx={42} cy={8} rx={11} ry={6} transform="rotate(-25 42 8)" fill={ribbon} />
+            <ellipse cx={58} cy={8} rx={11} ry={6} transform="rotate(25 58 8)" fill={ribbon} />
+            <circle cx={50} cy={9} r={4} fill={ribbon} stroke="rgb(0 0 0 / 0.3)" />
+          </g>
+        </>
+      )}
     </>
   )
 }
@@ -533,15 +580,17 @@ interface BoardPawnProps {
   active: boolean
   move?: Move
   onMoveEnd: () => void
+  hidden?: boolean
 }
 
 // A pawn that hops along `move` tile by tile, lands with a squash and a ring, waits a
 // moment and then reports the arrival.
-function BoardPawn({ team, slot, active, move, onMoveEnd }: BoardPawnProps) {
+function BoardPawn({ team, slot, active, move, onMoveEnd, hidden }: BoardPawnProps) {
   const [scope, animate] = useAnimate<SVGGElement>()
   const body = useRef<SVGGElement>(null)
   const ring = useRef<SVGEllipseElement>(null)
   const placed = useRef(false)
+  const wasHidden = useRef(hidden)
   const moveKey = move ? `${move.style}:${move.path.join(',')}` : ''
   const arrive = useEffectEvent(onMoveEnd)
   const route = useEffectEvent(() =>
@@ -550,12 +599,14 @@ function BoardPawn({ team, slot, active, move, onMoveEnd }: BoardPawnProps) {
 
   useEffect(() => {
     if (moveKey) return
-    const transition = placed.current
+    const justRevealed = wasHidden.current && !hidden
+    wasHidden.current = hidden
+    const transition = placed.current && !justRevealed
       ? { type: 'spring' as const, stiffness: 220, damping: 22 }
       : { duration: 0 }
     placed.current = true
     void animate(scope.current, { x: slot.x, y: slot.y }, transition)
-  }, [animate, scope, slot.x, slot.y, moveKey])
+  }, [animate, scope, slot.x, slot.y, moveKey, hidden])
 
   useEffect(() => {
     const current = route()
@@ -630,7 +681,7 @@ function BoardPawn({ team, slot, active, move, onMoveEnd }: BoardPawnProps) {
   }, [animate, scope, moveKey])
 
   return (
-    <g ref={scope}>
+    <g ref={scope} data-team-pawn={team.id} style={{ opacity: hidden ? 0 : 1 }}>
       <ellipse
         ref={ring}
         rx={0}
@@ -668,6 +719,8 @@ interface BoardProps {
   onMoveEnd?: () => void
   // True while the board shows that it grew; the turn should wait for it.
   onBusyChange?: (busy: boolean) => void
+  hiddenPawnTeamId?: string
+  hiddenPawnTeamIds?: string[]
 }
 
 const dropIn = (delay: number) => ({
@@ -797,6 +850,8 @@ export function Board({
   move,
   onMoveEnd = () => {},
   onBusyChange = () => {},
+  hiddenPawnTeamId,
+  hiddenPawnTeamIds,
 }: BoardProps) {
   const resting = slots(teams)
   // The current team is drawn last, on top of the others.
@@ -847,6 +902,12 @@ export function Board({
     <div className={styles.wrapper}>
       <motion.svg className={styles.board} viewBox={box}>
         <defs>
+          <linearGradient id="chance-silver" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#fff" />
+            <stop offset=".35" stopColor="#bfc4cc" />
+            <stop offset=".55" stopColor="#fff" />
+            <stop offset="1" stopColor="#8c929c" />
+          </linearGradient>
           <linearGradient id="present-shine" x1={0} y1={0} x2={0} y2={1}>
             <stop offset={0} stopColor="#fff" stopOpacity={0.3} />
             <stop offset={0.5} stopColor="#fff" stopOpacity={0} />
@@ -905,6 +966,7 @@ export function Board({
             active={team.id === currentTeamId}
             move={team.id === currentTeamId ? move : undefined}
             onMoveEnd={onMoveEnd}
+            hidden={team.id === hiddenPawnTeamId || hiddenPawnTeamIds?.includes(team.id)}
           />
         ))}
       </motion.svg>

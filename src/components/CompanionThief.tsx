@@ -1,0 +1,74 @@
+import { motion, useReducedMotion } from 'motion/react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import type { Team } from '../store/gameStore'
+import { PawnIcon } from './Pawn'
+import styles from './CompanionThief.module.css'
+
+const duration = 7
+
+interface CompanionThiefProps {
+  team: Team
+  onPickup: () => void
+  onComplete: () => void
+}
+
+export function CompanionThief({ team, onPickup, onComplete }: CompanionThiefProps) {
+  const sceneRef = useRef<HTMLDivElement>(null)
+  const [point, setPoint] = useState<{ x: number; y: number }>()
+  const [pickedUp, setPickedUp] = useState(false)
+  const reducedMotion = useReducedMotion()
+  const pickup = useEffectEvent(onPickup)
+
+  useEffect(() => {
+    let frame = 0
+    frame = window.requestAnimationFrame(() => {
+      const pawn = document.querySelector<SVGGraphicsElement>(`[data-team-pawn="${CSS.escape(team.id)}"]`)
+      const scene = sceneRef.current
+      if (!pawn || !scene) return
+      const pawnRect = pawn.getBoundingClientRect()
+      const sceneRect = scene.getBoundingClientRect()
+      setPoint({
+        x: pawnRect.left + pawnRect.width / 2 - sceneRect.left,
+        y: pawnRect.top + pawnRect.height / 2 - sceneRect.top,
+      })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [team.id])
+
+  useEffect(() => {
+    if (!point) return
+    const timer = window.setTimeout(() => {
+      setPickedUp(true)
+      pickup()
+    }, (reducedMotion ? 0 : duration * 0.34) * 1000)
+    return () => window.clearTimeout(timer)
+  }, [point, reducedMotion])
+
+  if (!point) return <div ref={sceneRef} className={styles.scene} />
+  const width = Math.min(window.innerWidth, window.innerHeight) + 100
+
+  return (
+    <div ref={sceneRef} className={styles.scene}>
+      <motion.div
+        className={styles.thief}
+        initial={{ x: -width, y: point.y }}
+        animate={{
+          x: [-width, point.x, point.x, window.innerWidth + width],
+          y: [point.y, point.y, point.y, point.y],
+        }}
+        transition={{ duration: reducedMotion ? 0.01 : duration, times: [0, 0.34, 0.58, 1], ease: ['easeOut', 'linear', 'easeIn'] }}
+        onAnimationComplete={onComplete}
+      >
+        <img src={`${import.meta.env.BASE_URL}img/thief.png`} alt="" />
+        {pickedUp && (
+          <PawnIcon
+            className={styles.pawn}
+            pawn={team.pawn}
+            color={team.color}
+            equipped={team.equipped}
+          />
+        )}
+      </motion.div>
+    </div>
+  )
+}

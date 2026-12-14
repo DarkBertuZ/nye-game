@@ -17,6 +17,11 @@ interface TeamPanelProps {
   shownMoney?: { teamId: string; amount: number }
   // Shown as a shop button on the current team.
   onOpenShop?: () => void
+  spotlight?: boolean
+  transferTargetTeamId?: string
+  transferArrived?: boolean
+  transferInFlight?: boolean
+  transferSourceTeamId?: string
 }
 
 export function TeamPanel({
@@ -26,12 +31,19 @@ export function TeamPanel({
   transfer,
   shownMoney,
   onOpenShop,
+  spotlight,
+  transferTargetTeamId,
+  transferArrived,
+  transferInFlight,
+  transferSourceTeamId,
 }: TeamPanelProps) {
   const t = useT()
   const reducedMotion = useReducedMotion()
   return (
     <LayoutGroup>
-      <ul className={`${styles.list} ${compact ? styles.compact : ''}`}>
+      <ul
+        className={`${styles.list} ${compact ? styles.compact : ''} ${spotlight ? styles.spotlight : ''}`}
+      >
         {teams.map((team) => (
           <li
             key={team.id}
@@ -54,7 +66,6 @@ export function TeamPanel({
                 </span>
               </span>
               <span className={styles.stats}>
-                {t('team.position', { position: team.position })}
                 {' · '}
                 {/* Keyed so switching back to the real amount pops no +/- delta. */}
                 {shownMoney?.teamId === team.id ? (
@@ -92,16 +103,50 @@ export function TeamPanel({
                 className={styles.players}
                 aria-label={t('team.players', { players: team.players.join(', ') })}
               >
-                {team.players.map((player) => (
-                  <motion.span
-                    key={player}
-                    layoutId={reducedMotion ? undefined : `player-${player}`}
-                    transition={{ layout: { duration: gameConfig.animation.drawSettleMs / 1000 } }}
-                    className={`${styles.player} ${transfer?.player === player && transfer.toTeamId === team.id ? styles.transferred : ''}`}
+                {team.players
+                  .filter(
+                    (player) =>
+                      !(
+                        transferTargetTeamId === team.id &&
+                        !transferArrived &&
+                        transfer?.player === player
+                      ),
+                  )
+                  .map((player) => (
+                    <motion.span
+                      key={player}
+                      data-player={player}
+                      data-transfer-source={
+                        transferSourceTeamId === team.id && transfer?.player === player
+                          ? ''
+                          : undefined
+                      }
+                      layoutId={
+                        spotlight ||
+                        reducedMotion ||
+                        (transferArrived &&
+                          transfer?.player === player &&
+                          transfer.toTeamId === team.id)
+                          ? undefined
+                          : `player-${player}`
+                      }
+                      transition={{
+                        layout: { duration: gameConfig.animation.drawSettleMs / 1000 },
+                      }}
+                      className={`${styles.player} ${transfer?.player === player && transfer.toTeamId === team.id ? styles.transferred : ''} ${transferInFlight && transfer?.player === player && transfer.fromTeamId === team.id ? styles.inFlight : ''}`}
+                    >
+                      {player}
+                    </motion.span>
+                  ))}
+                {transferTargetTeamId === team.id && !transferArrived && (
+                  <span
+                    className={`${styles.player} ${styles.arrivalTarget}`}
+                    data-transfer-target
+                    aria-hidden="true"
                   >
-                    {player}
-                  </motion.span>
-                ))}
+                    {transfer?.player}
+                  </span>
+                )}
               </div>
             )}
           </li>

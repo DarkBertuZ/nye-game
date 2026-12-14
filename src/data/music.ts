@@ -7,6 +7,8 @@ interface MusicSong {
   variants: Record<string, string>
 }
 
+const CLIP_SECONDS: Record<string, number> = { begin: 8, end: 8, reversed: 15 }
+
 export interface MusicClip {
   // Namespaced ("music:<songId>:<variant>"), so the chosen variant survives a refresh.
   id: string
@@ -14,10 +16,8 @@ export interface MusicClip {
   artist: string
   title: string
   file: string
+  duration: number
 }
-
-// Length of every fragment; keep in sync with FRAGMENT_SECONDS in scripts/music.ts.
-export const MUSIC_CLIP_SECONDS = 15
 
 const manifests = import.meta.glob<MusicSong[]>('./generated/music.json', {
   eager: true,
@@ -32,6 +32,7 @@ export const musicClips: MusicClip[] = Object.values(manifests).flatMap((songs) 
       artist: song.artist,
       title: song.title,
       file: `copyright/fragments/${name}`,
+      duration: CLIP_SECONDS[variant] ?? 15,
     })),
   ),
 )

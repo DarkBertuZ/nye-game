@@ -20,6 +20,7 @@ export type CompanionCommand =
   | { type: 'clearDrawing' }
   | { type: 'finishDrawing'; correct: boolean }
   | { type: 'viking' }
+  | { type: 'thief' }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -33,6 +34,7 @@ export function parseCommand(input: unknown): CompanionCommand | undefined {
     case 'startDrawing':
     case 'clearDrawing':
     case 'viking':
+    case 'thief':
       return { type: input.type }
     case 'drawing':
       return typeof input.strokes === 'string' && input.strokes.length <= 40

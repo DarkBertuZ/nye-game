@@ -42,6 +42,7 @@ export type TurnStep =
   | 'moving'
   | 'question'
   | 'draw'
+  | 'chance'
   | 'positiveWheel'
   | 'negativeWheel'
   | 'postTile'
@@ -76,6 +77,9 @@ export interface Turn {
   message?: MessageKey
   // Wheel segment that was hit, for the `turn.wheelResult` message.
   segmentId?: string
+  chanceCardId?: string
+  chanceRevealed?: boolean
+  chanceMessage?: MessageKey
   transfer?: Transfer
   // While `moving`: the board animates it and then calls completeMove.
   move?: Move
@@ -169,6 +173,12 @@ function resolveTile(
         },
       }
     }
+    case 'chance': {
+      const cards = gameConfig.chanceCards
+      if (cards.length === 0) return { turn: postTile }
+      const card = cards[Math.floor(rng() * cards.length)]
+      return { turn: { step: 'chance', roll, chanceCardId: card.id } }
+    }
     default:
       return { turn: postTile }
   }
@@ -193,8 +203,11 @@ interface GameState {
   completeMove: (rng?: () => number) => void
   // question -> positiveWheel / negativeWheel
   answer: (correct: boolean) => void
+  revealChanceCard: () => void
+  dismissChanceCard: () => void
   // positiveWheel / negativeWheel -> postTile (or finished)
   applyWheelSegment: (segmentId: string, rng?: () => number) => void
+  scatterTeams: (positions: number[]) => void
   // postTile -> next team's preRoll
   endTurn: () => void
   addMoney: (teamId: string, amount: number) => void
@@ -304,6 +317,51 @@ export const useGameStore = create<GameState>()(
         set({ turn: { step: correct ? 'positiveWheel' : 'negativeWheel', roll: turn.roll } })
       },
 
+      revealChanceCard: () => {
+        const { phase, turn, teams, currentTeamIndex } = get()
+        if (phase !== 'playing' || turn.step !== 'chance' || turn.chanceRevealed) return
+        const card = gameConfig.chanceCards.find(({ id }) => id === turn.chanceCardId)
+        if (!card) return
+        let nextTeams = teams
+        let message: MessageKey
+        if (card.type === 'all-money') {
+          nextTeams = teams.map((team) => ({ ...team, money: team.money + card.amount }))
+          message = 'chance.allMoney'
+        } else {
+          const current = teams[currentTeamIndex]
+          const others = teams.filter((_, index) => index !== currentTeamIndex)
+          if (others.length === 0) {
+            set({
+              turn: {
+                ...turn,
+                chanceRevealed: true,
+                chanceMessage: card.type === 'swap-last' ? 'chance.swapLast' : 'chance.swapFirst',
+              },
+            })
+            return
+          }
+          const target =
+            card.type === 'swap-last'
+              ? others.reduce((lowest, team) => (team.position < lowest.position ? team : lowest))
+              : others.reduce((highest, team) =>
+                  team.position > highest.position ? team : highest,
+                )
+          nextTeams = teams.map((team) => {
+            if (team.id === current.id) return { ...team, position: target.position }
+            if (team.id === target.id) return { ...team, position: current.position }
+            return team
+          })
+          message = card.type === 'swap-last' ? 'chance.swapLast' : 'chance.swapFirst'
+        }
+        set({ teams: nextTeams, turn: { ...turn, chanceRevealed: true, chanceMessage: message } })
+      },
+
+      dismissChanceCard: () => {
+        const { phase, turn } = get()
+        if (phase !== 'playing' || turn.step !== 'chance' || !turn.chanceRevealed) return
+        set({ turn: { step: 'postTile', roll: turn.roll, message: turn.chanceMessage } })
+      },
+
       applyWheelSegment: (segmentId, rng = Math.random) => {
         const { phase, turn, teams, currentTeamIndex, board } = get()
         if (phase !== 'playing') return
@@ -345,6 +403,17 @@ export const useGameStore = create<GameState>()(
             applyWheelEffect(entry.def, team, lastTile(board)),
           ),
           turn: result,
+        })
+      },
+
+      scatterTeams: (positions) => {
+        const { phase, teams, board } = get()
+        if (phase !== 'playing' || positions.length !== teams.length || board.length === 0) return
+        set({
+          teams: teams.map((team, index) => ({
+            ...team,
+            position: Math.min(Math.max(0, Math.floor(positions[index])), lastTile(board)),
+          })),
         })
       },
 

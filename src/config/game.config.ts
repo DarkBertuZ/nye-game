@@ -4,7 +4,7 @@ import { defineConfig } from './types'
 export const gameConfig = defineConfig({
   testMode: true,
   board: {
-    tileCount: 70,
+    tileCount: 50,
     columns: 14,
     rows: 5,
     snakesAndLadders: [
@@ -20,7 +20,12 @@ export const gameConfig = defineConfig({
   },
   die: { min: 1, max: 6 },
   economy: { currencySymbol: 'ƒ', startMoney: 500, moneyTileReward: 1000 },
-  backgroundMusicVolume: 0.0,
+  chanceCards: [
+    { id: 'everyone-gets-500', type: 'all-money', amount: 500 },
+    { id: 'swap-with-last', type: 'swap-last' },
+    { id: 'swap-with-first', type: 'swap-first' },
+  ],
+  backgroundMusicVolume: 0.1,
 
   weights: {
     tiles: {
@@ -32,6 +37,7 @@ export const gameConfig = defineConfig({
       logo: 2,
       draw: 2,
       money: 1.5,
+      chance: 2,
     },
     positiveWheel: {
       'move+1': 2,
@@ -42,6 +48,7 @@ export const gameConfig = defineConfig({
       'money+1000': 1.5,
       nothing: 1,
       'steal-player': 1,
+      tornado: 50,
     },
     negativeWheel: {
       'move-1': 2,
@@ -50,9 +57,10 @@ export const gameConfig = defineConfig({
       'move+1': 1,
       'money+500': 1,
       'money-1000': 1,
-      bankrupt: 16,
+      bankrupt: 1,
       nothing: 1,
       'lose-player': 1,
+      tornado: 50,
     },
   },
 
@@ -72,6 +80,7 @@ export const gameConfig = defineConfig({
     nothing: { type: 'nothing' },
     'steal-player': { type: 'steal-player' },
     'lose-player': { type: 'lose-player' },
+    tornado: { type: 'tornado' },
   },
 
   shop: {

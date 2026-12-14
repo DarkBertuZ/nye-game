@@ -14,7 +14,14 @@ import {
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import ffprobe from 'ffprobe-static'
-import { ffmpegArgs, segmentStart, songFromFilename, VARIANTS, FRAGMENT_SECONDS } from './music.ts'
+import {
+  ffmpegArgs,
+  fragmentDuration,
+  segmentStart,
+  songFromFilename,
+  VARIANTS,
+  FRAGMENT_SECONDS,
+} from './music.ts'
 
 // ffmpeg-static's typings describe its ESM default export, but the runtime value is the binary path.
 const ffmpegPath = createRequire(import.meta.url)('ffmpeg-static') as string | null
@@ -104,5 +111,5 @@ const bytes = readdirSync(FRAGMENTS).reduce(
   0,
 )
 console.log(
-  `${songs.length} songs, ${songs.length * VARIANTS.length} fragments, ${(bytes / 1e6).toFixed(1)} MB`,
+  `${songs.length} songs, ${songs.length * VARIANTS.length} fragments (${VARIANTS.map((variant) => `${variant}: ${fragmentDuration(variant)} s`).join(', ')}), ${(bytes / 1e6).toFixed(1)} MB`,
 )

@@ -30,6 +30,7 @@ export type Landing =
   | { kind: 'jump'; to: number }
   | { kind: 'money'; amount: number }
   | { kind: 'draw' }
+  | { kind: 'chance' }
   | { kind: 'question'; tileType: TileType }
   | { kind: 'none' }
 
@@ -50,6 +51,7 @@ export function resolveLanding(tile: Tile, config: GameConfig): Landing {
   }
   if (tile.type === 'money') return { kind: 'money', amount: config.economy.moneyTileReward }
   if (tile.type === 'draw') return { kind: 'draw' }
+  if (tile.type === 'chance') return { kind: 'chance' }
   if (QUESTION_TILES.includes(tile.type)) return { kind: 'question', tileType: tile.type }
   return { kind: 'none' }
 }
@@ -133,6 +135,8 @@ export function segmentLabelKey(
       return { key: 'wheel.stealPlayer' }
     case 'lose-player':
       return { key: 'wheel.losePlayer' }
+    case 'tornado':
+      return { key: 'wheel.tornado' }
   }
 }
 
@@ -140,6 +144,7 @@ export function segmentColor(def: WheelSegmentDef): string {
   if (def.type === 'move') return def.steps > 0 ? '#2a9d8f' : '#e63946'
   if (def.type === 'money') return def.amount > 0 ? '#52b788' : '#d62828'
   if (def.type === 'bankrupt') return '#7b2cbf'
+  if (def.type === 'tornado') return '#3867d6'
   return '#6c757d'
 }
 

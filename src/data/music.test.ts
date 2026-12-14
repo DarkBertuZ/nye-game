@@ -7,8 +7,9 @@ const clip = (songId: string, variant: string): MusicClip => ({
   artist: 'A',
   title: 'T',
   file: `${songId}-${variant}.mp3`,
+  duration: variant === 'begin' || variant === 'end' ? 8 : 15,
 })
-const variants = ['begin', 'middle', 'end', 'reversed']
+const variants = ['begin', 'end', 'reversed']
 const clips = ['s001', 's002'].flatMap((song) => variants.map((variant) => clip(song, variant)))
 
 describe('availableClips', () => {
@@ -18,7 +19,7 @@ describe('availableClips', () => {
 
   it('excludes all variants of a song once any of its variants was used', () => {
     const available = availableClips(clips, ['music:s001:end'])
-    expect(available.map((c) => c.songId)).toEqual(['s002', 's002', 's002', 's002'])
+    expect(available.map((c) => c.songId)).toEqual(['s002', 's002', 's002'])
   })
 
   it('starts over with all clips once every song was used', () => {

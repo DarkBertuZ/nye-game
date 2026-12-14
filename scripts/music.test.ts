@@ -1,23 +1,24 @@
 import { describe, expect, it } from 'vitest'
-import { ffmpegArgs, segmentStart, songFromFilename } from './music.ts'
+import { ffmpegArgs, fragmentDuration, segmentStart, songFromFilename } from './music.ts'
 
 describe('segmentStart', () => {
-  it('cuts begin, middle, end and reversed (= middle) from a normal song', () => {
+  it('cuts short begin/end clips and a full reversed middle clip from a normal song', () => {
     expect(segmentStart('begin', 200)).toBe(0)
-    expect(segmentStart('middle', 200)).toBe(92.5)
     expect(segmentStart('reversed', 200)).toBe(92.5)
-    expect(segmentStart('end', 200)).toBe(185)
+    expect(segmentStart('end', 200)).toBe(192)
+    expect(fragmentDuration('begin')).toBe(8)
+    expect(fragmentDuration('end')).toBe(8)
+    expect(fragmentDuration('reversed')).toBe(15)
   })
 
-  it('uses the middle override for middle and reversed, clamped to the song', () => {
-    expect(segmentStart('middle', 200, 62)).toBe(62)
+  it('uses the middle override for reversed, clamped to the song', () => {
     expect(segmentStart('reversed', 200, 62)).toBe(62)
-    expect(segmentStart('middle', 200, 500)).toBe(185)
+    expect(segmentStart('reversed', 200, 500)).toBe(185)
     expect(segmentStart('begin', 200, 62)).toBe(0)
   })
 
   it('clamps every variant to 0 for songs shorter than a fragment', () => {
-    for (const variant of ['begin', 'middle', 'end', 'reversed'] as const) {
+    for (const variant of ['begin', 'end', 'reversed'] as const) {
       expect(segmentStart(variant, 10)).toBe(0)
     }
   })

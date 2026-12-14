@@ -1,12 +1,14 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import styles from './App.module.css'
 import { useCompanion } from './companion/useCompanion'
 import { AudioClip } from './components/AudioClip'
 import { BankruptEater } from './components/BankruptEater'
 import { Board } from './components/Board'
+import { ChanceCard } from './components/ChanceCard'
 import { Celebration } from './components/Celebration'
 import { CoinFlight } from './components/CoinFlight'
+import { CompanionThief } from './components/CompanionThief'
 import { LogoImage } from './components/LogoImage'
 import { QuestionCard } from './components/QuestionCard'
 import { RevealQuestion } from './components/RevealQuestion'
@@ -15,12 +17,13 @@ import { Shop } from './components/Shop'
 import { TeamPanel } from './components/TeamPanel'
 import { TurnControls } from './components/TurnControls'
 import { TurnWheel } from './components/TurnWheel'
+import { TransferScene } from './components/TransferScene'
+import { TornadoWheelScene } from './components/TornadoWheelScene'
 import { useBackgroundMusic } from './components/useBackgroundMusic'
 import { gameConfig } from './config/game.config'
 import type { WheelSegmentDef } from './config/types'
 import { lastTile } from './data/board'
 import { getChallenge } from './data/challenges'
-import { MUSIC_CLIP_SECONDS } from './data/music'
 import { useT } from './i18n/useT'
 import { sfx } from './lib/sfx'
 import { canShop, useGameStore, type Turn } from './store/gameStore'
@@ -38,7 +41,10 @@ export default function App() {
     finishRoll,
     completeMove,
     answer,
+    revealChanceCard,
+    dismissChanceCard,
     applyWheelSegment,
+    scatterTeams,
     endTurn,
     buyCosmetic,
     toggleCosmetic,
@@ -53,14 +59,38 @@ export default function App() {
   const [fakeBankrupt, setFakeBankrupt] = useState<{ teamId: string; money: number; key: number }>()
   const [fakeMoney, setFakeMoney] = useState<number>()
   const [gift, setGift] = useState<{ teamId: string; key: number }>()
+  const [pawnThief, setPawnThief] = useState<{ teamId: string; key: number; pickedUp: boolean }>()
+  const [thiefSoundActive, setThiefSoundActive] = useState(false)
+  const [playerTransferReveal, setPlayerTransferReveal] = useState<{
+    segmentId: string
+    key: number
+  }>()
+  const [tornadoWheel, setTornadoWheel] = useState(false)
+  const [vikingWheel, setVikingWheel] = useState(false)
+  const [endingVikingStorm, setEndingVikingStorm] = useState(false)
   const [viking, setViking] = useState(0)
   const [vikingVisible, setVikingVisible] = useState(false)
+  const [vikingHeadVisible, setVikingHeadVisible] = useState(false)
+  const rainTailTimer = useRef<number | undefined>(undefined)
   useEffect(() => {
     if (!viking) return
+    setVikingHeadVisible(true)
+    if (vikingWheel) return
     setVikingVisible(true)
-    const timer = window.setTimeout(() => setVikingVisible(false), 4200)
+    sfx.rain()
+    const timer = window.setTimeout(() => {
+      setVikingHeadVisible(false)
+      setVikingVisible(false)
+      setVikingWheel(false)
+      sfx.stopRain()
+    }, 4200)
     return () => window.clearTimeout(timer)
   }, [viking])
+  useEffect(() => {
+    if (!tornadoWheel) return
+    const timer = window.setTimeout(() => setViking((value) => value + 1), 2000)
+    return () => window.clearTimeout(timer)
+  }, [tornadoWheel])
   const [boardBusy, setBoardBusy] = useState(false)
   const [seconds, setSeconds] = useState(30)
   const [companionUrl, setCompanionUrl] = useState('http://localhost:5174')
@@ -82,7 +112,6 @@ export default function App() {
         setSeconds((value) => {
           if (value <= 1) {
             window.clearInterval(timer)
-            sfx.reveal()
             useGameStore.setState({
               turn: { ...useGameStore.getState().turn, step: 'postTile', message: 'draw.timeout' },
             })
@@ -98,10 +127,15 @@ export default function App() {
     onFakeBankrupt: (teamId, money) => setFakeBankrupt({ teamId, money, key: Date.now() }),
     onGift: (teamId) => setGift({ teamId, key: Date.now() }),
     onViking: () => setViking((value) => value + 1),
+    onThief: (teamId) =>
+      setPawnThief((current) => ({ teamId, key: (current?.key ?? 0) + 1, pickedUp: false })),
   })
   const shopAvailable = canShop(phase, turn.step)
   const challenge = turn.step === 'question' ? getChallenge(turn.questionId) : undefined
-  useBackgroundMusic(phase === 'playing', challenge?.kind === 'music')
+  useBackgroundMusic(
+    phase === 'playing',
+    challenge?.kind === 'music' || thiefSoundActive || vikingVisible,
+  )
   const wheelDef = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[
     turn.segmentId ?? ''
   ]
@@ -132,13 +166,46 @@ export default function App() {
 
   const handleWheelResult = (segmentId: string) => {
     const def = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[segmentId]
+    if (def?.type === 'steal-player' || def?.type === 'lose-player' || def?.type === 'tornado') {
+      setPlayerTransferReveal({ segmentId, key: Date.now() })
+      sfx.reveal()
+      return
+    }
     if (def?.type === 'bankrupt') {
       setEaten(currentTeam.money)
       setShownMoney(currentTeam.money)
     }
     applyWheelSegment(segmentId)
-    if (useGameStore.getState().turn.transfer) sfx.slide(gameConfig.animation.drawSettleMs / 1000)
   }
+
+  useEffect(() => {
+    if (!playerTransferReveal) return
+    const timer = window.setTimeout(() => {
+      const { segmentId } = playerTransferReveal
+      setPlayerTransferReveal(undefined)
+      const def = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[segmentId]
+      if (def?.type === 'tornado') {
+        setTornadoWheel(true)
+        setVikingWheel(true)
+        setEndingVikingStorm(false)
+        setVikingVisible(true)
+        setVikingHeadVisible(false)
+        window.clearTimeout(rainTailTimer.current)
+        sfx.rain()
+      }
+      applyWheelSegment(segmentId)
+    }, 2200)
+    return () => window.clearTimeout(timer)
+  }, [playerTransferReveal, applyWheelSegment])
+
+  const handleTornadoComplete = useCallback(
+    (positions: number[]) => {
+      scatterTeams(positions)
+      setTornadoWheel(false)
+      setEndingVikingStorm(true)
+    },
+    [scatterTeams],
+  )
 
   const handleNewGame = () => {
     if (window.confirm(t('app.newGameConfirm'))) resetGame()
@@ -186,6 +253,8 @@ export default function App() {
               move={turn.step === 'moving' ? turn.move : undefined}
               onMoveEnd={() => completeMove()}
               onBusyChange={setBoardBusy}
+              hiddenPawnTeamId={pawnThief?.pickedUp ? pawnThief.teamId : undefined}
+              hiddenPawnTeamIds={tornadoWheel ? teams.map((team) => team.id) : undefined}
             />
           </div>
           <aside className={`${styles.sidebar} ${wheelKind ? styles.wheelSidebar : ''}`}>
@@ -236,6 +305,34 @@ export default function App() {
           {turn.step === 'postTile' && wheelDef?.type === 'bankrupt' && (
             <BankruptEater teamId={currentTeam.id} money={eaten} onMoney={setShownMoney} />
           )}
+          {turn.transfer && (
+            <TransferScene
+              key={`${turn.transfer.player}-${turn.transfer.fromTeamId}-${turn.transfer.toTeamId}`}
+              teams={teams}
+              transfer={turn.transfer}
+              onThiefSoundChange={setThiefSoundActive}
+            />
+          )}
+          {playerTransferReveal && (
+            <div key={playerTransferReveal.key} className={styles.transferReveal} role="status">
+              <h2>
+                {t(
+                  playerTransferReveal.segmentId === 'steal-player'
+                    ? 'wheel.stealPlayerReveal'
+                    : playerTransferReveal.segmentId === 'lose-player'
+                      ? 'wheel.losePlayerReveal'
+                      : 'wheel.tornadoReveal',
+                )}
+              </h2>
+            </div>
+          )}
+          {tornadoWheel && (
+            <TornadoWheelScene
+              teams={teams}
+              boardLength={board.length}
+              onComplete={handleTornadoComplete}
+            />
+          )}
           {fakeBankrupt && (
             <BankruptEater
               key={fakeBankrupt.key}
@@ -245,54 +342,94 @@ export default function App() {
             />
           )}
           {gift && <CoinFlight key={gift.key} from="[data-board]" teamId={gift.teamId} />}
+          {pawnThief && teams.find((team) => team.id === pawnThief.teamId) && (
+            <CompanionThief
+              key={pawnThief.key}
+              team={teams.find((team) => team.id === pawnThief.teamId)!}
+              onPickup={() =>
+                setPawnThief((current) =>
+                  current?.key === pawnThief.key ? { ...current, pickedUp: true } : current,
+                )
+              }
+              onComplete={() =>
+                setPawnThief((current) => (current?.key === pawnThief.key ? undefined : current))
+              }
+            />
+          )}
           {vikingVisible && (
             <div key={viking} className={styles.vikingStorm} aria-hidden="true">
               <div className={styles.rain} />
-              <div className={styles.lightning}>
-                <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
-                  <g>
-                    <path
-                      className={styles.boltMain}
-                      d="M170 0 145 118 188 138 125 248 166 235 95 390 132 413 77 552 120 530 42 710 86 595 20 615 77 552"
-                    />
-                    <path
-                      className={styles.boltBranch}
-                      d="m145 118-63 37 37 9 M125 248 53 287l45-4 M132 413 61 465l51-8 M86 595 27 658 M42 710 12 820 M166 235l54 5"
-                    />
-                    <path
-                      className={styles.boltFine}
-                      d="m53 287-25 43 M61 465l-34 48 M27 658l-20 38 M12 820l18 50"
-                    />
-                    <path
-                      className={styles.boltMain}
-                      d="m625 0 58 105-42 34 86 98-59 9 105 93-72 22 91 130-65-57 96 165-103-120-35 161-27-180-86-44 66-116-102-37 74-82-49-33 42-93-35-43z"
-                    />
-                    <path
-                      className={styles.boltBranch}
-                      d="m683 105 71-45-32 74 M727 237l87-22-53 53 M803 361l96-25-63 57 M828 534l-92 45 63 3 M710 699l-92 88 40-108 M581 555l-95 34 65 17"
-                    />
-                    <path
-                      className={styles.boltFine}
-                      d="m754 60 41-34 M814 215l49-41 M899 336l50-18 M736 579l-47 63 M618 787l-33 85"
-                    />
-                    <path
-                      className={styles.boltMain}
-                      d="M925 80 854 190 900 222 816 338 861 324 795 475 842 442 778 590 807 508 748 546 795 475"
-                    />
-                    <path
-                      className={styles.boltBranch}
-                      d="m854 190-71 16 40 18 M816 338l-72 52 47-8 M842 442l70 28-54 9 M807 508l-69 42 45-4 M778 590l-20 128"
-                    />
-                    <path
-                      className={styles.boltFine}
-                      d="m744 390-44 38 M912 470l28 52 M758 718l-42 55"
-                    />
-                  </g>
-                </svg>
-              </div>
-              <div className={styles.viking} onAnimationStart={() => sfx.thunder()}>
-                <img src={`${import.meta.env.BASE_URL}img/viking.gif?run=${viking}`} alt="" />
-              </div>
+              {!vikingWheel && (
+                <div className={styles.tornado}>
+                  <img src={`${import.meta.env.BASE_URL}img/tornado.gif?run=${viking}`} alt="" />
+                </div>
+              )}
+              {vikingHeadVisible && (
+                <>
+                  <div
+                    className={styles.lightning}
+                    onAnimationIteration={() => {
+                      if (endingVikingStorm) {
+                        setVikingHeadVisible(false)
+                        setEndingVikingStorm(false)
+                        sfx.stopThunder()
+                        sfx.fadeRainOut(2000)
+                        rainTailTimer.current = window.setTimeout(() => {
+                          setVikingVisible(false)
+                          setVikingWheel(false)
+                          rainTailTimer.current = undefined
+                        }, 2000)
+                      } else {
+                        sfx.thunder()
+                      }
+                    }}
+                  >
+                  <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                    <g>
+                      <path
+                        className={styles.boltMain}
+                        d="M170 0 145 118 188 138 125 248 166 235 95 390 132 413 77 552 120 530 42 710 86 595 20 615 77 552"
+                      />
+                      <path
+                        className={styles.boltBranch}
+                        d="m145 118-63 37 37 9 M125 248 53 287l45-4 M132 413 61 465l51-8 M86 595 27 658 M42 710 12 820 M166 235l54 5"
+                      />
+                      <path
+                        className={styles.boltFine}
+                        d="m53 287-25 43 M61 465l-34 48 M27 658l-20 38 M12 820l18 50"
+                      />
+                      <path
+                        className={styles.boltMain}
+                        d="m625 0 58 105-42 34 86 98-59 9 105 93-72 22 91 130-65-57 96 165-103-120-35 161-27-180-86-44 66-116-102-37 74-82-49-33 42-93-35-43z"
+                      />
+                      <path
+                        className={styles.boltBranch}
+                        d="m683 105 71-45-32 74 M727 237l87-22-53 53 M803 361l96-25-63 57 M828 534l-92 45 63 3 M710 699l-92 88 40-108 M581 555l-95 34 65 17"
+                      />
+                      <path
+                        className={styles.boltFine}
+                        d="m754 60 41-34 M814 215l49-41 M899 336l50-18 M736 579l-47 63 M618 787l-33 85"
+                      />
+                      <path
+                        className={styles.boltMain}
+                        d="M925 80 854 190 900 222 816 338 861 324 795 475 842 442 778 590 807 508 748 546 795 475"
+                      />
+                      <path
+                        className={styles.boltBranch}
+                        d="m854 190-71 16 40 18 M816 338l-72 52 47-8 M842 442l70 28-54 9 M807 508l-69 42 45-4 M778 590l-20 128"
+                      />
+                      <path
+                        className={styles.boltFine}
+                        d="m744 390-44 38 M912 470l28 52 M758 718l-42 55"
+                      />
+                    </g>
+                  </svg>
+                  </div>
+                  <div className={styles.viking} onAnimationStart={() => sfx.thunder()}>
+                    <img src={`${import.meta.env.BASE_URL}img/viking.gif?run=${viking}`} alt="" />
+                  </div>
+                </>
+              )}
             </div>
           )}
           {shopAvailable && shop?.turn === turn && shop.teamId === currentTeam.id && (
@@ -326,13 +463,41 @@ export default function App() {
               key={challenge.clip.id}
               prompt={t('question.whichSong')}
               media={
-                <AudioClip file={challenge.clip.file} start={0} duration={MUSIC_CLIP_SECONDS} />
+                <AudioClip
+                  file={challenge.clip.file}
+                  start={0}
+                  duration={challenge.clip.duration}
+                />
               }
               answer={`${challenge.clip.artist} – ${challenge.clip.title}`}
               teamName={currentTeam.name}
               onAnswered={answer}
             />
           )}
+          {turn.step === 'chance' &&
+            turn.chanceCardId &&
+            (() => {
+              const card = gameConfig.chanceCards.find(({ id }) => id === turn.chanceCardId)
+              if (!card) return null
+              const textKey =
+                card.type === 'all-money'
+                  ? 'chance.allMoney'
+                  : card.type === 'swap-last'
+                    ? 'chance.swapLast'
+                    : 'chance.swapFirst'
+              return (
+                <ChanceCard
+                  card={card}
+                  currencySymbol={gameConfig.economy.currencySymbol}
+                  revealed={Boolean(turn.chanceRevealed)}
+                  onReveal={revealChanceCard}
+                  onContinue={dismissChanceCard}
+                  text={t(textKey)}
+                  continueLabel={t('chance.continue')}
+                  label={t('chance.title')}
+                />
+              )
+            })()}
         </main>
       )}
 

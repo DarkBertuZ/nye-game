@@ -9,6 +9,7 @@ export type TileType =
   | 'logo'
   | 'draw'
   | 'money'
+  | 'chance'
   | 'snake'
   | 'ladder'
 
@@ -21,6 +22,11 @@ export interface Tile {
 
 // Tile types that are drawn from the shuffle bag (the others are placed explicitly).
 export type WeightedTileType = Exclude<TileType, 'start' | 'finish' | 'snake' | 'ladder'>
+
+export type ChanceCardDef =
+  | { id: string; type: 'all-money'; amount: number }
+  | { id: string; type: 'swap-last' }
+  | { id: string; type: 'swap-first' }
 
 export type CosmeticSlot = 'head' | 'face' | 'skin'
 export type CosmeticId =
@@ -40,6 +46,7 @@ export type WheelSegmentDef =
   | { type: 'nothing' }
   | { type: 'steal-player' }
   | { type: 'lose-player' }
+  | { type: 'tornado' }
 
 export interface SnakeOrLadder {
   from: number
@@ -72,6 +79,7 @@ export interface GameConfig<S extends string = string> {
   }
   die: { min: number; max: number }
   economy: { currencySymbol: string; startMoney: number; moneyTileReward: number }
+  chanceCards: ChanceCardDef[]
   // Volume of the looping background songs, from 0 (off) to 1.
   backgroundMusicVolume: number
   // The only place where probabilities live; 0 = off.
