@@ -32,5 +32,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .thief { transition-duration: 0.01ms; }
+  .thief {
+    transition-duration: 0.01ms;
+  }
 }

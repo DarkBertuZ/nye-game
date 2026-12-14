@@ -113,12 +113,7 @@ export function TornadoWheelScene({ teams, boardLength, onComplete }: TornadoWhe
               ? window.innerHeight + 260
               : tornadoSettled
                 ? tornado.y
-                : [
-                    tornado.y,
-                    tornado.y - 90,
-                    tornado.y + 90,
-                    tornado.y,
-                  ],
+                : [tornado.y, tornado.y - 90, tornado.y + 90, tornado.y],
           x: !tornadoEntered
             ? tornado.x
             : phase === 'fling'

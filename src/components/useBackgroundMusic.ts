@@ -46,5 +46,4 @@ export function useBackgroundMusic(active: boolean, paused: boolean) {
     if (paused) howl.pause()
     else if (!howl.playing()) howl.play()
   }, [paused, active])
-
 }

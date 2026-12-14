@@ -183,7 +183,9 @@ export default function App() {
     const timer = window.setTimeout(() => {
       const { segmentId } = playerTransferReveal
       setPlayerTransferReveal(undefined)
-      const def = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[segmentId]
+      const def = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[
+        segmentId
+      ]
       if (def?.type === 'tornado') {
         setTornadoWheel(true)
         setVikingWheel(true)
@@ -384,46 +386,46 @@ export default function App() {
                       }
                     }}
                   >
-                  <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
-                    <g>
-                      <path
-                        className={styles.boltMain}
-                        d="M170 0 145 118 188 138 125 248 166 235 95 390 132 413 77 552 120 530 42 710 86 595 20 615 77 552"
-                      />
-                      <path
-                        className={styles.boltBranch}
-                        d="m145 118-63 37 37 9 M125 248 53 287l45-4 M132 413 61 465l51-8 M86 595 27 658 M42 710 12 820 M166 235l54 5"
-                      />
-                      <path
-                        className={styles.boltFine}
-                        d="m53 287-25 43 M61 465l-34 48 M27 658l-20 38 M12 820l18 50"
-                      />
-                      <path
-                        className={styles.boltMain}
-                        d="m625 0 58 105-42 34 86 98-59 9 105 93-72 22 91 130-65-57 96 165-103-120-35 161-27-180-86-44 66-116-102-37 74-82-49-33 42-93-35-43z"
-                      />
-                      <path
-                        className={styles.boltBranch}
-                        d="m683 105 71-45-32 74 M727 237l87-22-53 53 M803 361l96-25-63 57 M828 534l-92 45 63 3 M710 699l-92 88 40-108 M581 555l-95 34 65 17"
-                      />
-                      <path
-                        className={styles.boltFine}
-                        d="m754 60 41-34 M814 215l49-41 M899 336l50-18 M736 579l-47 63 M618 787l-33 85"
-                      />
-                      <path
-                        className={styles.boltMain}
-                        d="M925 80 854 190 900 222 816 338 861 324 795 475 842 442 778 590 807 508 748 546 795 475"
-                      />
-                      <path
-                        className={styles.boltBranch}
-                        d="m854 190-71 16 40 18 M816 338l-72 52 47-8 M842 442l70 28-54 9 M807 508l-69 42 45-4 M778 590l-20 128"
-                      />
-                      <path
-                        className={styles.boltFine}
-                        d="m744 390-44 38 M912 470l28 52 M758 718l-42 55"
-                      />
-                    </g>
-                  </svg>
+                    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                      <g>
+                        <path
+                          className={styles.boltMain}
+                          d="M170 0 145 118 188 138 125 248 166 235 95 390 132 413 77 552 120 530 42 710 86 595 20 615 77 552"
+                        />
+                        <path
+                          className={styles.boltBranch}
+                          d="m145 118-63 37 37 9 M125 248 53 287l45-4 M132 413 61 465l51-8 M86 595 27 658 M42 710 12 820 M166 235l54 5"
+                        />
+                        <path
+                          className={styles.boltFine}
+                          d="m53 287-25 43 M61 465l-34 48 M27 658l-20 38 M12 820l18 50"
+                        />
+                        <path
+                          className={styles.boltMain}
+                          d="m625 0 58 105-42 34 86 98-59 9 105 93-72 22 91 130-65-57 96 165-103-120-35 161-27-180-86-44 66-116-102-37 74-82-49-33 42-93-35-43z"
+                        />
+                        <path
+                          className={styles.boltBranch}
+                          d="m683 105 71-45-32 74 M727 237l87-22-53 53 M803 361l96-25-63 57 M828 534l-92 45 63 3 M710 699l-92 88 40-108 M581 555l-95 34 65 17"
+                        />
+                        <path
+                          className={styles.boltFine}
+                          d="m754 60 41-34 M814 215l49-41 M899 336l50-18 M736 579l-47 63 M618 787l-33 85"
+                        />
+                        <path
+                          className={styles.boltMain}
+                          d="M925 80 854 190 900 222 816 338 861 324 795 475 842 442 778 590 807 508 748 546 795 475"
+                        />
+                        <path
+                          className={styles.boltBranch}
+                          d="m854 190-71 16 40 18 M816 338l-72 52 47-8 M842 442l70 28-54 9 M807 508l-69 42 45-4 M778 590l-20 128"
+                        />
+                        <path
+                          className={styles.boltFine}
+                          d="m744 390-44 38 M912 470l28 52 M758 718l-42 55"
+                        />
+                      </g>
+                    </svg>
                   </div>
                   <div className={styles.viking} onAnimationStart={() => sfx.thunder()}>
                     <img src={`${import.meta.env.BASE_URL}img/viking.gif?run=${viking}`} alt="" />

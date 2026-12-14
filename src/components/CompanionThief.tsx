@@ -22,7 +22,9 @@ export function CompanionThief({ team, onPickup, onComplete }: CompanionThiefPro
   useEffect(() => {
     let frame = 0
     frame = window.requestAnimationFrame(() => {
-      const pawn = document.querySelector<SVGGraphicsElement>(`[data-team-pawn="${CSS.escape(team.id)}"]`)
+      const pawn = document.querySelector<SVGGraphicsElement>(
+        `[data-team-pawn="${CSS.escape(team.id)}"]`,
+      )
       const scene = sceneRef.current
       if (!pawn || !scene) return
       const pawnRect = pawn.getBoundingClientRect()
@@ -37,10 +39,13 @@ export function CompanionThief({ team, onPickup, onComplete }: CompanionThiefPro
 
   useEffect(() => {
     if (!point) return
-    const timer = window.setTimeout(() => {
-      setPickedUp(true)
-      pickup()
-    }, (reducedMotion ? 0 : duration * 0.34) * 1000)
+    const timer = window.setTimeout(
+      () => {
+        setPickedUp(true)
+        pickup()
+      },
+      (reducedMotion ? 0 : duration * 0.34) * 1000,
+    )
     return () => window.clearTimeout(timer)
   }, [point, reducedMotion])
 
@@ -56,7 +61,11 @@ export function CompanionThief({ team, onPickup, onComplete }: CompanionThiefPro
           x: [-width, point.x, point.x, window.innerWidth + width],
           y: [point.y, point.y, point.y, point.y],
         }}
-        transition={{ duration: reducedMotion ? 0.01 : duration, times: [0, 0.34, 0.58, 1], ease: ['easeOut', 'linear', 'easeIn'] }}
+        transition={{
+          duration: reducedMotion ? 0.01 : duration,
+          times: [0, 0.34, 0.58, 1],
+          ease: ['easeOut', 'linear', 'easeIn'],
+        }}
         onAnimationComplete={onComplete}
       >
         <img src={`${import.meta.env.BASE_URL}img/thief.png`} alt="" />

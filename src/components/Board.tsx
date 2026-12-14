@@ -328,7 +328,10 @@ function Paper({ type, color, index }: { type: TileType; color: string; index: n
           clipPath={`url(#paper-icons-clip-${index})`}
         >
           {spots.map(([x, y, scale, angle]) => (
-            <g key={`${x}-${y}`} transform={`translate(${x} ${y}) rotate(${angle}) scale(${scale * 2})`}>
+            <g
+              key={`${x}-${y}`}
+              transform={`translate(${x} ${y}) rotate(${angle}) scale(${scale * 2})`}
+            >
               <Icon cut={color} />
             </g>
           ))}
@@ -601,9 +604,10 @@ function BoardPawn({ team, slot, active, move, onMoveEnd, hidden }: BoardPawnPro
     if (moveKey) return
     const justRevealed = wasHidden.current && !hidden
     wasHidden.current = hidden
-    const transition = placed.current && !justRevealed
-      ? { type: 'spring' as const, stiffness: 220, damping: 22 }
-      : { duration: 0 }
+    const transition =
+      placed.current && !justRevealed
+        ? { type: 'spring' as const, stiffness: 220, damping: 22 }
+        : { duration: 0 }
     placed.current = true
     void animate(scope.current, { x: slot.x, y: slot.y }, transition)
   }, [animate, scope, slot.x, slot.y, moveKey, hidden])
