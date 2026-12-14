@@ -216,7 +216,7 @@ export const sfx = {
   fadeRainOut(duration: number) {
     if (!rainSound || rainSoundId === undefined) return
     clearTimeout(rainFadeTimer)
-    rainSound.fade(rainSound.volume(rainSoundId), 0, duration, rainSoundId)
+    rainSound.fade(rainSound.volume(), 0, duration, rainSoundId)
     const soundId = rainSoundId
     rainFadeTimer = setTimeout(() => {
       rainSound?.stop(soundId)
@@ -254,7 +254,7 @@ export const sfx = {
       onFadeComplete?.()
       return
     }
-    thiefSound.fade(thiefSound.volume(thiefSoundId), 0, 800, thiefSoundId)
+    thiefSound.fade(thiefSound.volume(), 0, 800, thiefSoundId)
     const soundId = thiefSoundId
     thiefFadeTimer = setTimeout(() => {
       thiefSound?.stop(soundId)
