@@ -25,7 +25,7 @@ export const gameConfig = defineConfig({
     { id: 'swap-with-last', type: 'swap-last' },
     { id: 'swap-with-first', type: 'swap-first' },
   ],
-  backgroundMusicVolume: 0.1,
+  backgroundMusicVolume: 0,
 
   weights: {
     tiles: {
@@ -48,7 +48,7 @@ export const gameConfig = defineConfig({
       'money+1000': 1.5,
       nothing: 1,
       'steal-player': 1,
-      tornado: 50,
+      tornado: 1,
     },
     negativeWheel: {
       'move-1': 2,
@@ -60,7 +60,7 @@ export const gameConfig = defineConfig({
       bankrupt: 1,
       nothing: 1,
       'lose-player': 1,
-      tornado: 50,
+      tornado: 1,
     },
   },
 
