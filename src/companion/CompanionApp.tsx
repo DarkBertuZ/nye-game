@@ -170,6 +170,13 @@ export function CompanionApp() {
             <button
               type="button"
               className={styles.button}
+              onClick={() => void send({ type: 'thief' })}
+            >
+              Thief
+            </button>
+            <button
+              type="button"
+              className={styles.button}
               disabled={!can.rerollQuestion}
               onClick={() => void send({ type: 'rerollQuestion' })}
             >
@@ -275,6 +282,29 @@ function Canvas({
   const ref = useRef<HTMLCanvasElement>(null)
   const drawing = useRef(false)
   const path = useRef(strokes)
+  const pending = useRef('')
+  const flushTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const flush = () => {
+    if (flushTimer.current) clearTimeout(flushTimer.current)
+    flushTimer.current = undefined
+    if (!pending.current) return
+    const strokes = pending.current
+    pending.current = ''
+    void send({ type: 'drawing', strokes })
+  }
+  const queue = (segment: string) => {
+    // Keep each relay command under the protocol's 40 character limit.
+    if (pending.current && pending.current.length + segment.length > 36) flush()
+    pending.current += segment
+    if (pending.current.length >= 30) flush()
+    else if (!flushTimer.current) flushTimer.current = setTimeout(flush, 24)
+  }
+  useEffect(
+    () => () => {
+      if (flushTimer.current) clearTimeout(flushTimer.current)
+    },
+    [],
+  )
   useEffect(() => {
     path.current = strokes
     const ctx = ref.current?.getContext('2d')
@@ -305,6 +335,9 @@ function Canvas({
         type="button"
         className={styles.button}
         onClick={() => {
+          if (flushTimer.current) clearTimeout(flushTimer.current)
+          flushTimer.current = undefined
+          pending.current = ''
           path.current = ''
           ref.current?.getContext('2d')?.clearRect(0, 0, 600, 400)
           void send({ type: 'clearDrawing' })
@@ -325,7 +358,7 @@ function Canvas({
           const ctx = ref.current!.getContext('2d')!
           ctx.beginPath()
           ctx.moveTo(p.x, p.y)
-          void send({ type: 'drawing', strokes: segment })
+          queue(segment)
           ref.current!.setPointerCapture(e.pointerId)
         }}
         onPointerMove={(e) => {
@@ -338,10 +371,15 @@ function Canvas({
           ctx.lineCap = 'round'
           ctx.lineTo(p.x, p.y)
           ctx.stroke()
-          void send({ type: 'drawing', strokes: segment })
+          queue(segment)
         }}
         onPointerUp={() => {
           drawing.current = false
+          flush()
+        }}
+        onPointerCancel={() => {
+          drawing.current = false
+          flush()
         }}
       />
     </>

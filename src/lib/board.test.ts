@@ -26,10 +26,10 @@ describe('tileCounts', () => {
     const counts = Object.fromEntries(tileCounts(gameConfig.weights.tiles, 40))
     expect(Object.values(counts).reduce((a, b) => a + b, 0)).toBe(40)
     // The draw tile shares weight 2 with the question categories.
-    expect(counts['trivia-sport']).toBe(6)
+    expect(counts['trivia-sport']).toBe(5)
     expect(counts.music).toBe(5)
-    expect(counts.draw).toBe(5)
-    expect(counts.money).toBe(4)
+    expect(counts.draw).toBe(4)
+    expect(counts.money).toBe(3)
   })
 
   it('gives every type with weight > 0 at least one tile and skips weight 0', () => {

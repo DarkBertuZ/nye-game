@@ -1,13 +1,18 @@
 // Pure helpers of cut-music.ts (segments, ffmpeg arguments, filename parsing).
 export const FRAGMENT_SECONDS = 15
+export const SHORT_FRAGMENT_SECONDS = 8
 export const FADE_SECONDS = 0.05
-export const VARIANTS = ['begin', 'middle', 'end', 'reversed'] as const
+export const VARIANTS = ['begin', 'end', 'reversed'] as const
 export type Variant = (typeof VARIANTS)[number]
+
+export function fragmentDuration(variant: Variant): number {
+  return variant === 'begin' || variant === 'end' ? SHORT_FRAGMENT_SECONDS : FRAGMENT_SECONDS
+}
 
 // Start (seconds) of a variant's fragment, clamped so it always lies inside the song.
 // `reversed` is the middle fragment played backwards; `middleStart` is an optional per-song override.
 export function segmentStart(variant: Variant, duration: number, middleStart?: number): number {
-  const last = Math.max(0, duration - FRAGMENT_SECONDS)
+  const last = Math.max(0, duration - fragmentDuration(variant))
   const start = variant === 'begin' ? 0 : variant === 'end' ? last : (middleStart ?? last / 2)
   return Math.min(Math.max(start, 0), last)
 }
@@ -18,7 +23,8 @@ export function ffmpegArgs(
   variant: Variant,
   start: number,
 ): string[] {
-  const fades = `afade=t=in:d=${FADE_SECONDS},afade=t=out:st=${FRAGMENT_SECONDS - FADE_SECONDS}:d=${FADE_SECONDS}`
+  const seconds = fragmentDuration(variant)
+  const fades = `afade=t=in:d=${FADE_SECONDS},afade=t=out:st=${seconds - FADE_SECONDS}:d=${FADE_SECONDS}`
   return [
     '-y',
     '-v',
@@ -26,7 +32,7 @@ export function ffmpegArgs(
     '-ss',
     String(start),
     '-t',
-    String(FRAGMENT_SECONDS),
+    String(seconds),
     '-i',
     input,
     '-vn',

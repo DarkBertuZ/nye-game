@@ -6,6 +6,12 @@ import { Howl } from 'howler'
 let context: AudioContext | null = null
 let noiseBuffer: AudioBuffer | null = null
 let thunderSound: Howl | undefined
+let rainSound: Howl | undefined
+let rainSoundId: number | undefined
+let rainFadeTimer: ReturnType<typeof setTimeout> | undefined
+let thiefSound: Howl | undefined
+let thiefSoundId: number | undefined
+let thiefFadeTimer: ReturnType<typeof setTimeout> | undefined
 let thunderOverlapTimer: ReturnType<typeof setTimeout> | undefined
 
 function audio(): AudioContext | null {
@@ -187,6 +193,75 @@ export const sfx = {
     clearTimeout(thunderOverlapTimer)
     thunderSound.play()
     thunderOverlapTimer = setTimeout(() => thunderSound?.play(), 1500)
+  },
+
+  stopThunder() {
+    clearTimeout(thunderOverlapTimer)
+    thunderSound?.stop()
+  },
+
+  rain() {
+    clearTimeout(rainFadeTimer)
+    rainSound ??= new Howl({
+      src: [`${import.meta.env.BASE_URL}audio/soundeffects/rain.mp3`],
+      loop: true,
+      html5: true,
+      volume: 0.65,
+    })
+    rainSound.stop()
+    rainSound.volume(0.65)
+    rainSoundId = rainSound.play()
+  },
+
+  fadeRainOut(duration: number) {
+    if (!rainSound || rainSoundId === undefined) return
+    clearTimeout(rainFadeTimer)
+    rainSound.fade(rainSound.volume(), 0, duration, rainSoundId)
+    const soundId = rainSoundId
+    rainFadeTimer = setTimeout(() => {
+      rainSound?.stop(soundId)
+      rainSound?.unload()
+      rainSound = undefined
+      rainSoundId = undefined
+      rainFadeTimer = undefined
+    }, duration)
+  },
+
+  stopRain() {
+    clearTimeout(rainFadeTimer)
+    rainSound?.stop(rainSoundId)
+    rainSound?.unload()
+    rainSound = undefined
+    rainSoundId = undefined
+    rainFadeTimer = undefined
+  },
+
+  // Recorded sound of the thief during a player transfer.
+  thief() {
+    thiefSound ??= new Howl({
+      src: [`${import.meta.env.BASE_URL}audio/soundeffects/thief.mp3`],
+    })
+    clearTimeout(thiefFadeTimer)
+    thiefSound.stop()
+    thiefSound.volume(0)
+    thiefSoundId = thiefSound.play()
+    thiefSound.fade(0, 1, 800, thiefSoundId)
+  },
+
+  stopThief(onFadeComplete?: () => void) {
+    clearTimeout(thiefFadeTimer)
+    if (!thiefSound || thiefSoundId === undefined || !thiefSound.playing(thiefSoundId)) {
+      onFadeComplete?.()
+      return
+    }
+    thiefSound.fade(thiefSound.volume(), 0, 800, thiefSoundId)
+    const soundId = thiefSoundId
+    thiefFadeTimer = setTimeout(() => {
+      thiefSound?.stop(soundId)
+      thiefSoundId = undefined
+      thiefFadeTimer = undefined
+      onFadeComplete?.()
+    }, 800)
   },
 
   // Deep boom with a crackle of debris.

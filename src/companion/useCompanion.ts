@@ -27,6 +27,7 @@ export interface CompanionHandlers {
   // Money was added to a team.
   onGift: (teamId: string) => void
   onViking?: () => void
+  onThief?: (teamId: string) => void
 }
 
 export function runCommand(
@@ -84,6 +85,12 @@ export function runCommand(
     case 'viking':
       handlers.onViking?.()
       return
+    case 'thief': {
+      if (state.teams.length === 0) return
+      const team = state.teams[Math.floor(rng() * state.teams.length)]
+      handlers.onThief?.(team.id)
+      return
+    }
   }
 }
 

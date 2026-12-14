@@ -72,6 +72,91 @@
   font-size: 0.8rem;
 }
 
+.spotlight {
+  position: relative;
+  z-index: 1;
+  width: min(1050px, 94vw);
+  max-height: 84vh;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  align-content: center;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.spotlight .team {
+  min-width: 0;
+  min-height: 7rem;
+  justify-content: center;
+  padding: clamp(1rem, 2vw, 1.8rem);
+  border-left-width: 0.8rem;
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 35%);
+  opacity: 1 !important;
+  transform: scale(1.02);
+  animation: card-pop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.spotlight .team:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.spotlight .team:nth-child(3) {
+  animation-delay: 0.12s;
+}
+.spotlight .team:nth-child(4) {
+  animation-delay: 0.18s;
+}
+.spotlight .team:nth-child(5) {
+  animation-delay: 0.24s;
+}
+.spotlight .team:nth-child(6) {
+  animation-delay: 0.3s;
+}
+.spotlight .team > .header {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.spotlight .name {
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+}
+.spotlight .pawn {
+  width: 2rem;
+  height: 3.4rem;
+}
+.spotlight .stats {
+  font-size: clamp(1.15rem, 2.2vw, 1.7rem);
+}
+.spotlight .players {
+  gap: 0.5rem;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+}
+.spotlight .player {
+  padding: 0.2rem 0.5rem;
+}
+
+.arrivalTarget {
+  visibility: hidden;
+}
+
+.inFlight {
+  visibility: hidden;
+}
+
+@keyframes card-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.02) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight .team {
+    animation-duration: 0.01ms;
+  }
+}
+
 .active {
   outline: 0.25rem solid var(--team-color);
   background: color-mix(in srgb, var(--team-color) 30%, var(--panel));

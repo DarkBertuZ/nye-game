@@ -35,4 +35,5 @@ export const testClips: MusicClip[] = [1, 2, 3].map((n) => ({
   artist: 'Test artist',
   title: `Test song ${n}`,
   file: 'test-tone.wav',
+  duration: 8,
 }))
