@@ -28,7 +28,7 @@ describe('tileCounts', () => {
     // The draw tile shares weight 2 with the question categories.
     expect(counts['trivia-sport']).toBe(5)
     expect(counts.music).toBe(5)
-    expect(counts.draw).toBe(4)
+    expect(counts.draw).toBe(5)
     expect(counts.money).toBe(3)
   })
 
@@ -61,8 +61,12 @@ describe('generateBoard', () => {
     for (const { from, to } of gameConfig.board.snakesAndLadders) {
       expect(board[from]).toEqual({ index: from, type: to > from ? 'ladder' : 'snake', target: to })
     }
-    expect(board.filter((tile) => tile.type === 'ladder')).toHaveLength(4)
-    expect(board.filter((tile) => tile.type === 'snake')).toHaveLength(4)
+    expect(board.filter((tile) => tile.type === 'ladder')).toHaveLength(
+      gameConfig.board.snakesAndLadders.filter(({ from, to }) => to > from).length,
+    )
+    expect(board.filter((tile) => tile.type === 'snake')).toHaveLength(
+      gameConfig.board.snakesAndLadders.filter(({ from, to }) => to < from).length,
+    )
   })
 
   it('distributes the other tiles by weight with every category present', () => {
