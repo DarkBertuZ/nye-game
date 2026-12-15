@@ -356,6 +356,8 @@ describe('gameStore', () => {
       // Deterministic pseudo-random sequence (golden ratio).
       let n = 0
       const rng = () => (n++ * 0.6180339887) % 1
+      // Board generation also uses randomness, so seed it with the same sequence.
+      store().startGame(setupTeams(2), rng)
       for (let i = 0; i < 5000 && store().phase === 'playing'; i++) {
         store().roll(rng)
         store().finishRoll()
