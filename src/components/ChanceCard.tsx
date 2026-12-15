@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import type { ChanceCardDef } from '../config/types'
+import { gameConfig } from '../config/game.config'
+import { useT } from '../i18n/useT'
+import type { MessageKey } from '../i18n'
+import { sfx } from '../lib/sfx'
 import styles from './ChanceCard.module.css'
 
 interface ChanceCardProps {
@@ -12,6 +16,7 @@ interface ChanceCardProps {
   text: string
   continueLabel: string
   label: string
+  onClaimFreeCosmetic?: (id: import('../config/types').CosmeticId) => void
 }
 
 export function ChanceCard({
@@ -23,17 +28,28 @@ export function ChanceCard({
   text,
   continueLabel,
   label,
+  onClaimFreeCosmetic,
 }: ChanceCardProps) {
   const [flipping, setFlipping] = useState(false)
+  const [claimed, setClaimed] = useState(false)
+  const t = useT()
   const completed = useRef(false)
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setFlipping(true), 450)
+    const timer = window.setTimeout(() => {
+      sfx.sparkle()
+      setFlipping(true)
+    }, 450)
     return () => window.clearTimeout(timer)
   }, [])
 
   const effect =
-    card.type === 'all-money' ? text.replace('{amount}', `${currencySymbol}${card.amount}`) : text
+    card.type === 'all-money' || card.type === 'start-money' ? text.replace('{amount}', `${currencySymbol}${card.amount}`) : text
+  const effectClass = effect.length > 90
+    ? styles.effectVeryLong
+    : effect.length > 50
+      ? styles.effectLong
+      : undefined
 
   return (
     <div className={styles.overlay} role="dialog" aria-modal="true" aria-label={label}>
@@ -56,16 +72,15 @@ export function ChanceCard({
             <span className={styles.sparkleSmall}>✧</span>
           </div>
           <div className={`${styles.face} ${styles.front}`}>
-            {revealed ? (
-              <>
-                <h2>{label}</h2>
-                <p>{effect}</p>
-                <button className="btn large" onClick={onContinue}>
-                  {continueLabel}
-                </button>
-              </>
-            ) : (
-              <span className={styles.question}>?</span>
+            <h2>{label}</h2>
+            <p className={effectClass}>{effect}</p>
+            {revealed && card.type === 'free-item' && onClaimFreeCosmetic && (
+              <div className={styles.itemChoices}>{gameConfig.shop.cosmetics.map((item) => <button key={item.id} className="btn secondary" disabled={claimed} onClick={() => { onClaimFreeCosmetic(item.id); setClaimed(true) }}>{t(`cosmetic.${item.id}` as MessageKey)}</button>)}</div>
+            )}
+            {flipping && (
+              <button className="btn large" disabled={!revealed} onClick={onContinue}>
+                {continueLabel}
+              </button>
             )}
           </div>
         </motion.div>

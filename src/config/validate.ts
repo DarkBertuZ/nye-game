@@ -29,6 +29,7 @@ export function validateConfig(config: GameConfig): string[] {
 
   const allWeights: (number | undefined)[] = [
     ...Object.values(weights.tiles),
+    ...Object.values(weights.chanceCards),
     ...Object.values(weights.positiveWheel),
     ...Object.values(weights.negativeWheel),
   ]

@@ -12,10 +12,12 @@ const peekDuration = 4.2
 interface TransferSceneProps {
   teams: Team[]
   transfer: Transfer
+  deferred?: boolean
+  onComplete?: () => void
   onThiefSoundChange: (active: boolean) => void
 }
 
-export function TransferScene({ teams, transfer, onThiefSoundChange }: TransferSceneProps) {
+export function TransferScene({ teams, transfer, deferred = false, onComplete, onThiefSoundChange }: TransferSceneProps) {
   const sceneRef = useRef<HTMLDivElement>(null)
   const thiefSoundActive = useRef(false)
   const [visible, setVisible] = useState(true)
@@ -33,6 +35,15 @@ export function TransferScene({ teams, transfer, onThiefSoundChange }: TransferS
   const from = teams.find((team) => team.id === transfer.fromTeamId)
   const to = teams.find((team) => team.id === transfer.toTeamId)
   const displayTeams = teams.map((team) => {
+    if (deferred) {
+      if (team.id === transfer.toTeamId && arrived && !team.players.includes(transfer.player)) {
+        return { ...team, players: [...team.players, transfer.player] }
+      }
+      if (team.id === transfer.fromTeamId && pickedUp) {
+        return { ...team, players: team.players.filter((player) => player !== transfer.player) }
+      }
+      return team
+    }
     if (team.id === transfer.toTeamId) {
       return {
         ...team,
@@ -191,9 +202,11 @@ export function TransferScene({ teams, transfer, onThiefSoundChange }: TransferS
             ease: ['easeOut', 'linear', 'easeInOut', 'linear', 'easeIn'],
           }}
           onAnimationComplete={() => {
-            if (!thiefSoundActive.current) return
-            thiefSoundActive.current = false
-            sfx.stopThief(() => onThiefSoundChange(false))
+            if (thiefSoundActive.current) {
+              thiefSoundActive.current = false
+              sfx.stopThief(() => onThiefSoundChange(false))
+            }
+            onComplete?.()
           }}
         >
           <img src={`${import.meta.env.BASE_URL}img/thief.png`} alt="" />
