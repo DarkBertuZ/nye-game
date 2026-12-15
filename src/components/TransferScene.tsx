@@ -17,7 +17,13 @@ interface TransferSceneProps {
   onThiefSoundChange: (active: boolean) => void
 }
 
-export function TransferScene({ teams, transfer, deferred = false, onComplete, onThiefSoundChange }: TransferSceneProps) {
+export function TransferScene({
+  teams,
+  transfer,
+  deferred = false,
+  onComplete,
+  onThiefSoundChange,
+}: TransferSceneProps) {
   const sceneRef = useRef<HTMLDivElement>(null)
   const thiefSoundActive = useRef(false)
   const [visible, setVisible] = useState(true)

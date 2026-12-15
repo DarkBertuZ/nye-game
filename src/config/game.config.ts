@@ -7,8 +7,7 @@ export const gameConfig = defineConfig({
     tileCount: 70,
     columns: 14,
     rows: 5,
-    snakesAndLadders: [
-    ],
+    snakesAndLadders: [],
   },
   die: { min: 1, max: 6 },
   economy: { currencySymbol: 'ƒ', startMoney: 500, moneyTileReward: 1000 },

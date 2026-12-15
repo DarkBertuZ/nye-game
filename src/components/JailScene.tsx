@@ -57,7 +57,11 @@ export function JailScene({
         transition={{ duration: reducedMotion ? 0.4 : 2.2, ease: [0.2, 0.7, 0.3, 1] }}
         onAnimationComplete={onComplete}
       >
-        <img className={styles.officerImage} src={`${import.meta.env.BASE_URL}img/police.png`} alt="" />
+        <img
+          className={styles.officerImage}
+          src={`${import.meta.env.BASE_URL}img/police.png`}
+          alt=""
+        />
         <PawnIcon
           className={styles.carriedPawn}
           pawn={team.pawn}

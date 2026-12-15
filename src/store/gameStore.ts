@@ -176,7 +176,10 @@ function resolveTile(
       }
     }
     case 'chance': {
-      const cards = gameConfig.chanceCards.filter((card) => card.type !== 'thief' || new Set(teams.map((team) => team.players.length)).size > 1)
+      const cards = gameConfig.chanceCards.filter(
+        (card) =>
+          card.type !== 'thief' || new Set(teams.map((team) => team.players.length)).size > 1,
+      )
       if (cards.length === 0) return { turn: postTile }
       const types = [...new Set(cards.map((card) => card.type))]
         .map((type) => ({
@@ -293,7 +296,12 @@ export const useGameStore = create<GameState>()(
         let value = rollDie(gameConfig.die, rng)
         if (guaranteedLadder) {
           const position = teams[currentTeamIndex].position
-          const ladder = board.find((tile) => tile.type === 'ladder' && tile.index > position && tile.index - position <= gameConfig.die.max)
+          const ladder = board.find(
+            (tile) =>
+              tile.type === 'ladder' &&
+              tile.index > position &&
+              tile.index - position <= gameConfig.die.max,
+          )
           if (ladder) value = ladder.index - position
           set({ guaranteedLadder: false })
         }
@@ -373,7 +381,21 @@ export const useGameStore = create<GameState>()(
             turn: { ...turn, chanceRevealed: true, chanceMessage: 'chance.jail' },
           })
           return
-        } else if (card.type === 'start-money' || card.type === 'tile-33' || card.type === 'guaranteed-ladder' || card.type === 'tornado' || card.type === 'thief' || card.type === 'victory-point' || card.type === 'rename-kruujers' || card.type === 'positive-wheel' || card.type === 'negative-wheel' || card.type === 'bankrupt' || card.type === 'lose-items' || card.type === 'free-item' || card.type === 'big-pawn') {
+        } else if (
+          card.type === 'start-money' ||
+          card.type === 'tile-33' ||
+          card.type === 'guaranteed-ladder' ||
+          card.type === 'tornado' ||
+          card.type === 'thief' ||
+          card.type === 'victory-point' ||
+          card.type === 'rename-kruujers' ||
+          card.type === 'positive-wheel' ||
+          card.type === 'negative-wheel' ||
+          card.type === 'bankrupt' ||
+          card.type === 'lose-items' ||
+          card.type === 'free-item' ||
+          card.type === 'big-pawn'
+        ) {
           const current = teams[currentTeamIndex]
           let message = `chance.${card.type}` as MessageKey
           if (card.type === 'positive-wheel' || card.type === 'negative-wheel') {
@@ -382,11 +404,24 @@ export const useGameStore = create<GameState>()(
           }
           let changed = teams
           let playerTransfer: Transfer | undefined
-          if (card.type === 'start-money') changed = patchTeam(teams, currentTeamIndex, { position: 0, money: current.money + card.amount })
-          if (card.type === 'tile-33') changed = patchTeam(teams, currentTeamIndex, { position: Math.min(33, lastTile(board)) })
-          if (card.type === 'rename-kruujers') changed = patchTeam(teams, currentTeamIndex, { name: 'Kruujers' })
+          if (card.type === 'start-money')
+            changed = patchTeam(teams, currentTeamIndex, {
+              position: 0,
+              money: current.money + card.amount,
+            })
+          if (card.type === 'tile-33')
+            changed = patchTeam(teams, currentTeamIndex, {
+              position: Math.min(33, lastTile(board)),
+            })
+          if (card.type === 'rename-kruujers')
+            changed = patchTeam(teams, currentTeamIndex, { name: 'Kruujers' })
           if (card.type === 'bankrupt') changed = patchTeam(teams, currentTeamIndex, { money: 0 })
-          if (card.type === 'lose-items') changed = patchTeam(teams, currentTeamIndex, { inventory: {}, cosmetics: [], equipped: {} })
+          if (card.type === 'lose-items')
+            changed = patchTeam(teams, currentTeamIndex, {
+              inventory: {},
+              cosmetics: [],
+              equipped: {},
+            })
           if (card.type === 'guaranteed-ladder') set({ guaranteedLadder: true })
           if (card.type === 'big-pawn')
             set((state) => ({
@@ -395,10 +430,19 @@ export const useGameStore = create<GameState>()(
             }))
           if (card.type === 'thief') {
             const counts = teams.map((team) => team.players.length)
-            const high = Math.max(...counts), low = Math.min(...counts)
+            const high = Math.max(...counts),
+              low = Math.min(...counts)
             if (high !== low) {
-              const moved = transferPlayer(teams, currentTeamIndex, current.players.length === high ? 'lose-player' : 'steal-player', Math.random)
-              if (moved) { changed = moved.teams; playerTransfer = moved.transfer }
+              const moved = transferPlayer(
+                teams,
+                currentTeamIndex,
+                current.players.length === high ? 'lose-player' : 'steal-player',
+                Math.random,
+              )
+              if (moved) {
+                changed = moved.teams
+                playerTransfer = moved.transfer
+              }
             }
           }
           if (card.type === 'free-item') message = 'chance.free-item'
@@ -459,15 +503,35 @@ export const useGameStore = create<GameState>()(
         if (phase !== 'playing' || turn.step !== 'chance' || !turn.chanceRevealed) return
         const card = gameConfig.chanceCards.find(({ id }) => id === turn.chanceCardId)
         if (card?.type === 'positive-wheel' || card?.type === 'negative-wheel') {
-          set({ turn: { step: card.type === 'positive-wheel' ? 'positiveWheel' : 'negativeWheel', roll: turn.roll } })
+          set({
+            turn: {
+              step: card.type === 'positive-wheel' ? 'positiveWheel' : 'negativeWheel',
+              roll: turn.roll,
+            },
+          })
           return
         }
-        set({ turn: { step: 'postTile', roll: turn.roll, message: turn.chanceMessage, transfer: turn.transfer, ...(turn.transferPending ? { transferPending: true } : {}), ...(card?.type === 'bankrupt' ? { segmentId: 'bankrupt' } : {}) } })
+        set({
+          turn: {
+            step: 'postTile',
+            roll: turn.roll,
+            message: turn.chanceMessage,
+            transfer: turn.transfer,
+            ...(turn.transferPending ? { transferPending: true } : {}),
+            ...(card?.type === 'bankrupt' ? { segmentId: 'bankrupt' } : {}),
+          },
+        })
       },
 
       completeDeferredTransfer: () => {
         const { phase, turn, teams } = get()
-        if (phase !== 'playing' || turn.step !== 'postTile' || !turn.transferPending || !turn.transfer) return
+        if (
+          phase !== 'playing' ||
+          turn.step !== 'postTile' ||
+          !turn.transferPending ||
+          !turn.transfer
+        )
+          return
         const { player, fromTeamId, toTeamId } = turn.transfer
         const nextTeams = teams.map((team) => {
           if (team.id === fromTeamId) {
@@ -544,7 +608,15 @@ export const useGameStore = create<GameState>()(
       },
 
       endTurn: () => {
-        const { phase, turn, teams, currentTeamIndex, jailedTeamIds, bigPawnTurns, bigPawnFreshTeamIds } = get()
+        const {
+          phase,
+          turn,
+          teams,
+          currentTeamIndex,
+          jailedTeamIds,
+          bigPawnTurns,
+          bigPawnFreshTeamIds,
+        } = get()
         if (phase !== 'playing' || turn.step !== 'postTile') return
         let nextTeamIndex = (currentTeamIndex + 1) % teams.length
         const remainingJailed = new Set(jailedTeamIds)
@@ -555,7 +627,9 @@ export const useGameStore = create<GameState>()(
         }
         const remainingBigPawnTurns = { ...bigPawnTurns }
         const currentTeamId = teams[currentTeamIndex].id
-        const remainingBigPawnFreshTeamIds = bigPawnFreshTeamIds.filter((id) => id !== currentTeamId)
+        const remainingBigPawnFreshTeamIds = bigPawnFreshTeamIds.filter(
+          (id) => id !== currentTeamId,
+        )
         const pawnWasJustGrown = bigPawnFreshTeamIds.includes(currentTeamId)
         if (!pawnWasJustGrown && remainingBigPawnTurns[currentTeamId] !== undefined) {
           remainingBigPawnTurns[currentTeamId] -= 1
@@ -621,15 +695,26 @@ export const useGameStore = create<GameState>()(
       claimFreeCosmetic: (id) => {
         const { phase, turn, teams, currentTeamIndex } = get()
         const team = teams[currentTeamIndex]
-        if (phase !== 'playing' || turn.step !== 'chance' || !turn.chanceRevealed || !team || !gameConfig.shop.cosmetics.some((def) => def.id === id)) return
-        set({ teams: patchTeam(teams, currentTeamIndex, { cosmetics: [...new Set([...team.cosmetics, id])] }) })
+        if (
+          phase !== 'playing' ||
+          turn.step !== 'chance' ||
+          !turn.chanceRevealed ||
+          !team ||
+          !gameConfig.shop.cosmetics.some((def) => def.id === id)
+        )
+          return
+        set({
+          teams: patchTeam(teams, currentTeamIndex, {
+            cosmetics: [...new Set([...team.cosmetics, id])],
+          }),
+        })
       },
 
       flattenPawn: (teamId, position) => {
         const { phase, teams, board } = get()
         if (phase !== 'playing' || position < 0 || position >= board.length) return
         set({
-          teams: teams.map((team) => team.id === teamId ? { ...team, position } : team),
+          teams: teams.map((team) => (team.id === teamId ? { ...team, position } : team)),
         })
       },
 
@@ -645,9 +730,10 @@ export const useGameStore = create<GameState>()(
         merged.bigPawnFreshTeamIds ??= []
         const saved = persisted as { bigPawnTurns?: unknown; bigPawnTeamId?: string }
         if (typeof saved.bigPawnTurns === 'number') {
-          merged.bigPawnTurns = saved.bigPawnTurns > 0 && saved.bigPawnTeamId
-            ? { [saved.bigPawnTeamId]: saved.bigPawnTurns }
-            : {}
+          merged.bigPawnTurns =
+            saved.bigPawnTurns > 0 && saved.bigPawnTeamId
+              ? { [saved.bigPawnTeamId]: saved.bigPawnTurns }
+              : {}
         }
         // Older saves still carry the removed language setting.
         delete (merged as Record<string, unknown>).language

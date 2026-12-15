@@ -44,12 +44,11 @@ export function ChanceCard({
   }, [])
 
   const effect =
-    card.type === 'all-money' || card.type === 'start-money' ? text.replace('{amount}', `${currencySymbol}${card.amount}`) : text
-  const effectClass = effect.length > 90
-    ? styles.effectVeryLong
-    : effect.length > 50
-      ? styles.effectLong
-      : undefined
+    card.type === 'all-money' || card.type === 'start-money'
+      ? text.replace('{amount}', `${currencySymbol}${card.amount}`)
+      : text
+  const effectClass =
+    effect.length > 90 ? styles.effectVeryLong : effect.length > 50 ? styles.effectLong : undefined
 
   return (
     <div className={styles.overlay} role="dialog" aria-modal="true" aria-label={label}>
@@ -75,7 +74,21 @@ export function ChanceCard({
             <h2>{label}</h2>
             <p className={effectClass}>{effect}</p>
             {revealed && card.type === 'free-item' && onClaimFreeCosmetic && (
-              <div className={styles.itemChoices}>{gameConfig.shop.cosmetics.map((item) => <button key={item.id} className="btn secondary" disabled={claimed} onClick={() => { onClaimFreeCosmetic(item.id); setClaimed(true) }}>{t(`cosmetic.${item.id}` as MessageKey)}</button>)}</div>
+              <div className={styles.itemChoices}>
+                {gameConfig.shop.cosmetics.map((item) => (
+                  <button
+                    key={item.id}
+                    className="btn secondary"
+                    disabled={claimed}
+                    onClick={() => {
+                      onClaimFreeCosmetic(item.id)
+                      setClaimed(true)
+                    }}
+                  >
+                    {t(`cosmetic.${item.id}` as MessageKey)}
+                  </button>
+                ))}
+              </div>
             )}
             {flipping && (
               <button className="btn large" disabled={!revealed} onClick={onContinue}>

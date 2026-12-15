@@ -593,7 +593,19 @@ interface BoardPawnProps {
 
 // A pawn that hops along `move` tile by tile, lands with a squash and a ring, waits a
 // moment and then reports the arrival.
-function BoardPawn({ team, slot, active, move, onMoveEnd, hidden, big, flattenKey = 0, fallen = false, onGiantStep, onRecover }: BoardPawnProps) {
+function BoardPawn({
+  team,
+  slot,
+  active,
+  move,
+  onMoveEnd,
+  hidden,
+  big,
+  flattenKey = 0,
+  fallen = false,
+  onGiantStep,
+  onRecover,
+}: BoardPawnProps) {
   const [scope, animate] = useAnimate<SVGGElement>()
   const body = useRef<SVGGElement>(null)
   const ring = useRef<SVGEllipseElement>(null)
@@ -603,7 +615,9 @@ function BoardPawn({ team, slot, active, move, onMoveEnd, hidden, big, flattenKe
   const moveKey = move ? `${move.style}:${move.path.join(',')}` : ''
   const arrive = useEffectEvent(onMoveEnd)
   const route = useEffectEvent(() =>
-    move ? { style: move.style, points: moveRoute(move), path: move.path, delayMs: move.delayMs } : null,
+    move
+      ? { style: move.style, points: moveRoute(move), path: move.path, delayMs: move.delayMs }
+      : null,
   )
   const giantStep = useEffectEvent((tileIndex: number) => onGiantStep?.(tileIndex))
   const recover = useEffectEvent(() => onRecover?.())
@@ -614,7 +628,11 @@ function BoardPawn({ team, slot, active, move, onMoveEnd, hidden, big, flattenKe
     const baseScale = PAWN_SCALE
     const squash = animateValue(0, 1, {
       duration: 0.12,
-      onUpdate: (t) => body.current?.setAttribute('transform', `scale(${baseScale} ${baseScale * (1 - 0.82 * t)})`),
+      onUpdate: (t) =>
+        body.current?.setAttribute(
+          'transform',
+          `scale(${baseScale} ${baseScale * (1 - 0.82 * t)})`,
+        ),
     })
     return () => squash.stop()
   }, [flattenKey, big])
@@ -674,7 +692,10 @@ function BoardPawn({ team, slot, active, move, onMoveEnd, hidden, big, flattenKe
       await animateValue(0, 1, {
         duration: 0.22,
         onUpdate: (t) =>
-          body.current?.setAttribute('transform', `scale(${PAWN_SCALE} ${PAWN_SCALE * (0.18 + 0.82 * t)})`),
+          body.current?.setAttribute(
+            'transform',
+            `scale(${PAWN_SCALE} ${PAWN_SCALE * (0.18 + 0.82 * t)})`,
+          ),
       })
       recover()
     }
@@ -903,7 +924,8 @@ export function Board({
     .sort((a, b) => Number(a.team.id === currentTeamId) - Number(b.team.id === currentTeamId))
   const giantStep = (giantTeamId: string, tileIndex: number) => {
     const victims = teams.filter(
-      (team) => team.id !== giantTeamId && team.position === tileIndex && !bigPawnTeamIds.includes(team.id),
+      (team) =>
+        team.id !== giantTeamId && team.position === tileIndex && !bigPawnTeamIds.includes(team.id),
     )
     if (victims.length === 0) return
     setFlattenKeys((current) => {

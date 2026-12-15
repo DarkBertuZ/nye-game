@@ -98,7 +98,8 @@ export const nl = {
   'chance.jail': 'Naar de gevangenis! Je slaat je volgende beurt over',
   'chance.start-money': 'Terug naar start en ontvang {amount}',
   'chance.tile-33': 'Ga naar vakje 33',
-  'chance.guaranteed-ladder': 'Je volgende worp brengt je gegarandeerd op een ladder, als die binnen bereik is',
+  'chance.guaranteed-ladder':
+    'Je volgende worp brengt je gegarandeerd op een ladder, als die binnen bereik is',
   'chance.tornado': 'Tornado!',
   'chance.thief': 'Dief! Een speler wisselt van team',
   'chance.victory-point': 'Je krijgt een overwinningspunt!',

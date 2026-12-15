@@ -300,9 +300,7 @@ export default function App() {
         </button>
       )}
       <JailCell
-        teams={jailedTeams.filter(
-          (team) => !pendingJailReveal || team.id !== currentTeam?.id,
-        )}
+        teams={jailedTeams.filter((team) => !pendingJailReveal || team.id !== currentTeam?.id)}
         hiddenPawnTeamIds={jailScene ? [jailScene.teamId] : []}
         building={jailScene?.stage === 'building'}
         onBuilt={() =>
@@ -582,7 +580,17 @@ export default function App() {
             (() => {
               const card = gameConfig.chanceCards.find(({ id }) => id === turn.chanceCardId)
               if (!card) return null
-              const textKey = (card.type === 'all-money' ? 'chance.allMoney' : card.type === 'swap-last' ? 'chance.swapLast' : card.type === 'swap-first' ? 'chance.swapFirst' : card.type === 'start-money' ? 'chance.start-money' : `chance.${card.type}`) as MessageKey
+              const textKey = (
+                card.type === 'all-money'
+                  ? 'chance.allMoney'
+                  : card.type === 'swap-last'
+                    ? 'chance.swapLast'
+                    : card.type === 'swap-first'
+                      ? 'chance.swapFirst'
+                      : card.type === 'start-money'
+                        ? 'chance.start-money'
+                        : `chance.${card.type}`
+              ) as MessageKey
               return (
                 <ChanceCard
                   card={card}

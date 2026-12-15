@@ -189,7 +189,8 @@ export const sfx = {
   // Random metal clank as each jail piece drops into place.
   jailClank() {
     jailClanks ??= [1, 2, 3].map(
-      (number) => new Howl({ src: [`${import.meta.env.BASE_URL}audio/soundeffects/clank${number}.mp3`] }),
+      (number) =>
+        new Howl({ src: [`${import.meta.env.BASE_URL}audio/soundeffects/clank${number}.mp3`] }),
     )
     jailClanks[Math.floor(Math.random() * jailClanks.length)].play()
   },
