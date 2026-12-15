@@ -16,3 +16,13 @@ export function tilePosition(index: number): { col: number; row: number } {
   const col = row % 2 === 0 ? offset : BOARD_COLUMNS - 1 - offset
   return { col, row }
 }
+
+// Tile one board row below `index`, preserving its visual column on the serpentine path.
+export function tileBelow(index: number, tileCount: number): number {
+  const { col, row } = tilePosition(index)
+  if (row === 0) return index
+  const belowRow = row - 1
+  const offset = belowRow % 2 === 0 ? col : BOARD_COLUMNS - 1 - col
+  const below = belowRow * BOARD_COLUMNS + offset
+  return below < tileCount ? below : index
+}

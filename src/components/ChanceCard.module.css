@@ -54,20 +54,57 @@
 
 .front {
   transform: rotateY(180deg);
+  justify-content: flex-start;
+  gap: clamp(0.5rem, 2vh, 1.25rem);
+  padding: clamp(1rem, 4vw, 2rem);
 }
 
 .front h2 {
+  flex: 0 0 auto;
   margin: 0;
   color: #e4e7ec;
-  font-size: 2rem;
+  font-size: clamp(1.25rem, 3.8vw, 2rem);
   text-shadow: 0 0 0.6rem #fff8;
 }
 
 .front p {
+  display: grid;
+  flex: 1 1 auto;
+  place-items: center;
+  min-height: 0;
+  width: 100%;
   margin: 0;
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  font-size: clamp(1.1rem, 4vw, 2.5rem);
+  line-height: 1.15;
   font-weight: 800;
   text-shadow: 0 0 0.7rem #fff5;
+}
+
+.front p.effectLong {
+  font-size: clamp(1rem, 3.2vw, 1.9rem);
+}
+
+.front p.effectVeryLong {
+  font-size: clamp(0.95rem, 2.6vw, 1.5rem);
+}
+
+.itemChoices {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  max-height: 28%;
+  overflow-y: auto;
+}
+
+.front > .btn {
+  flex: 0 0 auto;
+  align-self: center;
+  margin-top: auto;
 }
 
 .question {

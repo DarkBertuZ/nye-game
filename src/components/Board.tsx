@@ -8,7 +8,7 @@ import {
 import { useEffect, useEffectEvent, useRef, useState, type ComponentType } from 'react'
 import { gameConfig } from '../config/game.config'
 import type { Tile, TileType } from '../config/types'
-import { BOARD_COLUMNS, boardRows, tilePosition } from '../data/board'
+import { BOARD_COLUMNS, boardRows, tileBelow, tilePosition } from '../data/board'
 import { useT } from '../i18n/useT'
 import { confettiBurst } from '../lib/confetti'
 import { sfx } from '../lib/sfx'
@@ -584,40 +584,78 @@ interface BoardPawnProps {
   move?: Move
   onMoveEnd: () => void
   hidden?: boolean
+  big?: boolean
+  flattenKey?: number
+  fallen?: boolean
+  onGiantStep?: (tileIndex: number) => void
+  onRecover?: () => void
 }
 
 // A pawn that hops along `move` tile by tile, lands with a squash and a ring, waits a
 // moment and then reports the arrival.
-function BoardPawn({ team, slot, active, move, onMoveEnd, hidden }: BoardPawnProps) {
+function BoardPawn({
+  team,
+  slot,
+  active,
+  move,
+  onMoveEnd,
+  hidden,
+  big,
+  flattenKey = 0,
+  fallen = false,
+  onGiantStep,
+  onRecover,
+}: BoardPawnProps) {
   const [scope, animate] = useAnimate<SVGGElement>()
   const body = useRef<SVGGElement>(null)
   const ring = useRef<SVGEllipseElement>(null)
   const placed = useRef(false)
   const wasHidden = useRef(hidden)
+  const flattenedKey = useRef(0)
   const moveKey = move ? `${move.style}:${move.path.join(',')}` : ''
   const arrive = useEffectEvent(onMoveEnd)
   const route = useEffectEvent(() =>
-    move ? { style: move.style, points: moveRoute(move), delayMs: move.delayMs } : null,
+    move
+      ? { style: move.style, points: moveRoute(move), path: move.path, delayMs: move.delayMs }
+      : null,
   )
+  const giantStep = useEffectEvent((tileIndex: number) => onGiantStep?.(tileIndex))
+  const recover = useEffectEvent(() => onRecover?.())
+
+  useEffect(() => {
+    if (!flattenKey || big || flattenKey <= flattenedKey.current) return
+    flattenedKey.current = flattenKey
+    const baseScale = PAWN_SCALE
+    const squash = animateValue(0, 1, {
+      duration: 0.12,
+      onUpdate: (t) =>
+        body.current?.setAttribute(
+          'transform',
+          `scale(${baseScale} ${baseScale * (1 - 0.82 * t)})`,
+        ),
+    })
+    return () => squash.stop()
+  }, [flattenKey, big])
 
   useEffect(() => {
     if (moveKey) return
     const justRevealed = wasHidden.current && !hidden
     wasHidden.current = hidden
-    const transition =
-      placed.current && !justRevealed
+    const transition = fallen
+      ? { duration: 0.3, ease: 'easeIn' as const }
+      : placed.current && !justRevealed
         ? { type: 'spring' as const, stiffness: 220, damping: 22 }
         : { duration: 0 }
     placed.current = true
     void animate(scope.current, { x: slot.x, y: slot.y }, transition)
-  }, [animate, scope, slot.x, slot.y, moveKey, hidden])
+  }, [animate, scope, slot.x, slot.y, moveKey, hidden, fallen])
 
   useEffect(() => {
     const current = route()
     if (!current) return
     let cancelled = false
     const { stepMs, slideMs, landingDelayMs } = gameConfig.animation
-    const { style, points, delayMs } = current
+    const { style, points, path, delayMs } = current
 
     const hop = (from: Point, to: Point, height: number, ms: number) =>
       animate(
@@ -635,7 +673,7 @@ function BoardPawn({ team, slot, active, move, onMoveEnd, hidden }: BoardPawnPro
             const s = Math.sin(t * Math.PI * 2) * (1 - t) * 0.3
             body.current?.setAttribute(
               'transform',
-              `scale(${PAWN_SCALE * (1 + s)} ${PAWN_SCALE * (1 - s)})`,
+              `scale(${PAWN_SCALE * (big ? 4 : 1) * (1 + s)} ${PAWN_SCALE * (big ? 4 : 1) * (1 - s)})`,
             )
           },
         }),
@@ -650,6 +688,18 @@ function BoardPawn({ team, slot, active, move, onMoveEnd, hidden }: BoardPawnPro
       ])
     }
 
+    const recoverFromFall = async () => {
+      await animateValue(0, 1, {
+        duration: 0.22,
+        onUpdate: (t) =>
+          body.current?.setAttribute(
+            'transform',
+            `scale(${PAWN_SCALE} ${PAWN_SCALE * (0.18 + 0.82 * t)})`,
+          ),
+      })
+      recover()
+    }
+
     const run = async () => {
       if (delayMs) await wait(delayMs)
       if (cancelled) return
@@ -661,6 +711,7 @@ function BoardPawn({ team, slot, active, move, onMoveEnd, hidden }: BoardPawnPro
           { x: points.map((p) => p.x), y: points.map((p) => p.y) },
           { duration: slideMs / 1000, ease: 'easeIn' },
         )
+        if (fallen) await recoverFromFall()
       } else {
         const climbing = style === 'climb'
         for (let i = 1; i < points.length && !cancelled; i++) {
@@ -670,8 +721,11 @@ function BoardPawn({ team, slot, active, move, onMoveEnd, hidden }: BoardPawnPro
             (climbing ? 8 : 30) * GROW,
             climbing ? stepMs * 0.6 : stepMs,
           )
-          sfx.step(climbing ? 1 + i * 0.08 : 1)
+          sfx.step(climbing ? 1 + i * 0.08 : 1, Boolean(big && !climbing))
+          if (fallen && i === 1) await recoverFromFall()
+          if (big && style === 'walk') giantStep(path[i])
         }
+        if (big && style !== 'walk') giantStep(path[path.length - 1])
       }
       if (cancelled) return
       await land()
@@ -696,7 +750,7 @@ function BoardPawn({ team, slot, active, move, onMoveEnd, hidden }: BoardPawnPro
         opacity={0}
       />
       {active && <ellipse className={styles.glow} rx={22 * GROW} ry={7 * GROW} fill={team.color} />}
-      <g ref={body} transform={`scale(${PAWN_SCALE})`}>
+      <g ref={body} transform={`scale(${PAWN_SCALE * (big ? 4 : 1)})`}>
         <Pawn pawn={team.pawn} color={team.color} equipped={team.equipped} />
       </g>
     </g>
@@ -725,6 +779,8 @@ interface BoardProps {
   onBusyChange?: (busy: boolean) => void
   hiddenPawnTeamId?: string
   hiddenPawnTeamIds?: string[]
+  bigPawnTeamIds?: string[]
+  onPawnFlatten?: (teamId: string, position: number) => void
 }
 
 const dropIn = (delay: number) => ({
@@ -856,12 +912,33 @@ export function Board({
   onBusyChange = () => {},
   hiddenPawnTeamId,
   hiddenPawnTeamIds,
+  bigPawnTeamIds = [],
+  onPawnFlatten,
 }: BoardProps) {
+  const [flattenKeys, setFlattenKeys] = useState<Record<string, number>>({})
+  const [fallenTeamIds, setFallenTeamIds] = useState<string[]>([])
   const resting = slots(teams)
   // The current team is drawn last, on top of the others.
   const order = teams
     .map((team, i) => ({ team, slot: resting[i] }))
     .sort((a, b) => Number(a.team.id === currentTeamId) - Number(b.team.id === currentTeamId))
+  const giantStep = (giantTeamId: string, tileIndex: number) => {
+    const victims = teams.filter(
+      (team) =>
+        team.id !== giantTeamId && team.position === tileIndex && !bigPawnTeamIds.includes(team.id),
+    )
+    if (victims.length === 0) return
+    setFlattenKeys((current) => {
+      const next = { ...current }
+      for (const victim of victims) next[victim.id] = (next[victim.id] ?? 0) + 1
+      return next
+    })
+    setFallenTeamIds((current) => [
+      ...current,
+      ...victims.map((victim) => victim.id).filter((id) => !current.includes(id)),
+    ])
+    for (const victim of victims) onPawnFlatten?.(victim.id, tileBelow(tileIndex, board.length))
+  }
 
   // Tiles, snakes and ladders that changed since the last render animate in.
   const [known, setKnown] = useState(board)
@@ -971,6 +1048,11 @@ export function Board({
             move={team.id === currentTeamId ? move : undefined}
             onMoveEnd={onMoveEnd}
             hidden={team.id === hiddenPawnTeamId || hiddenPawnTeamIds?.includes(team.id)}
+            big={bigPawnTeamIds.includes(team.id)}
+            flattenKey={flattenKeys[team.id]}
+            fallen={fallenTeamIds.includes(team.id)}
+            onGiantStep={(tileIndex) => giantStep(team.id, tileIndex)}
+            onRecover={() => setFallenTeamIds((current) => current.filter((id) => id !== team.id))}
           />
         ))}
       </motion.svg>

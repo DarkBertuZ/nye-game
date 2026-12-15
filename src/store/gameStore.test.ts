@@ -221,8 +221,11 @@ describe('gameStore', () => {
       expect(store().turn).toMatchObject({
         step: 'postTile',
         message: 'turn.playerMoved',
+        transferPending: true,
         transfer: { player: 'Finn', fromTeamId: 'team-3', toTeamId: 'team-1' },
       })
+      expect(store().teams.map((team) => team.players)).toEqual(players)
+      store().completeDeferredTransfer()
       expect(store().teams.map((team) => team.players)).toEqual([
         ['Ada', 'Finn'],
         ['Bo', 'Cam', 'Dee'],
@@ -237,6 +240,13 @@ describe('gameStore', () => {
         fromTeamId: 'team-2',
         toTeamId: 'team-3',
       })
+      expect(store().turn.transferPending).toBe(true)
+      expect(store().teams.map((team) => team.players)).toEqual([
+        ['Ada', 'Finn'],
+        ['Bo', 'Cam', 'Dee'],
+        ['Eve', 'Gus'],
+      ])
+      store().completeDeferredTransfer()
       expect(store().teams.map((team) => team.players)).toEqual([
         ['Ada', 'Finn'],
         ['Bo', 'Cam'],
@@ -346,6 +356,8 @@ describe('gameStore', () => {
       // Deterministic pseudo-random sequence (golden ratio).
       let n = 0
       const rng = () => (n++ * 0.6180339887) % 1
+      // Board generation also uses randomness, so seed it with the same sequence.
+      store().startGame(setupTeams(2), rng)
       for (let i = 0; i < 5000 && store().phase === 'playing'; i++) {
         store().roll(rng)
         store().finishRoll()

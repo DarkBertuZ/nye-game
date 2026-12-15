@@ -9,6 +9,8 @@ import { ChanceCard } from './components/ChanceCard'
 import { Celebration } from './components/Celebration'
 import { CoinFlight } from './components/CoinFlight'
 import { CompanionThief } from './components/CompanionThief'
+import { JailCell } from './components/JailCell'
+import { JailScene } from './components/JailScene'
 import { LogoImage } from './components/LogoImage'
 import { QuestionCard } from './components/QuestionCard'
 import { RevealQuestion } from './components/RevealQuestion'
@@ -24,6 +26,7 @@ import { gameConfig } from './config/game.config'
 import type { WheelSegmentDef } from './config/types'
 import { lastTile } from './data/board'
 import { getChallenge } from './data/challenges'
+import type { MessageKey } from './i18n'
 import { useT } from './i18n/useT'
 import { sfx } from './lib/sfx'
 import { canShop, useGameStore, type Turn } from './store/gameStore'
@@ -35,6 +38,8 @@ export default function App() {
     board,
     teams,
     currentTeamIndex,
+    bigPawnTurns,
+    jailedTeamIds,
     turn,
     startGame,
     roll,
@@ -43,14 +48,21 @@ export default function App() {
     answer,
     revealChanceCard,
     dismissChanceCard,
+    completeDeferredTransfer,
     applyWheelSegment,
     scatterTeams,
     endTurn,
     buyCosmetic,
     toggleCosmetic,
+    flattenPawn,
     resetGame,
   } = useGameStore()
   const currentTeam = teams[currentTeamIndex]
+  const jailedTeams = teams.filter((team) => jailedTeamIds.includes(team.id))
+  const pendingJailReveal =
+    turn.step === 'chance' &&
+    turn.chanceRevealed &&
+    gameConfig.chanceCards.some(({ id, type }) => id === turn.chanceCardId && type === 'jail')
   const [shop, setShop] = useState<{ teamId: string; turn: Turn }>()
   // Money of the bankrupt team before it was wiped, and what the scoreboard shows while it is eaten.
   const [eaten, setEaten] = useState(0)
@@ -60,6 +72,12 @@ export default function App() {
   const [fakeMoney, setFakeMoney] = useState<number>()
   const [gift, setGift] = useState<{ teamId: string; key: number }>()
   const [pawnThief, setPawnThief] = useState<{ teamId: string; key: number; pickedUp: boolean }>()
+  const [jailScene, setJailScene] = useState<{
+    teamId: string
+    key: number
+    stage: 'building' | 'escort'
+    pickedUp: boolean
+  }>()
   const [thiefSoundActive, setThiefSoundActive] = useState(false)
   const [playerTransferReveal, setPlayerTransferReveal] = useState<{
     segmentId: string
@@ -103,6 +121,19 @@ export default function App() {
       .catch(() => {})
   }, [])
   useEffect(() => {
+    if (phase === 'finished') {
+      sfx.boom()
+      return
+    }
+    if (
+      turn.step === 'postTile' &&
+      turn.message?.startsWith('draw.') &&
+      turn.message !== 'draw.result'
+    ) {
+      sfx.boom()
+    }
+  }, [phase, turn.step, turn.message])
+  useEffect(() => {
     if (turn.step !== 'draw' || !turn.message) {
       setSeconds(30)
       return
@@ -124,11 +155,18 @@ export default function App() {
     return () => window.clearInterval(timer)
   }, [turn.step, turn.message])
   useCompanion({
-    onFakeBankrupt: (teamId, money) => setFakeBankrupt({ teamId, money, key: Date.now() }),
-    onGift: (teamId) => setGift({ teamId, key: Date.now() }),
-    onViking: () => setViking((value) => value + 1),
-    onThief: (teamId) =>
-      setPawnThief((current) => ({ teamId, key: (current?.key ?? 0) + 1, pickedUp: false })),
+    onFakeBankrupt: (teamId, money) => {
+      setFakeBankrupt({ teamId, money, key: Date.now() })
+    },
+    onGift: (teamId) => {
+      setGift({ teamId, key: Date.now() })
+    },
+    onViking: () => {
+      setViking((value) => value + 1)
+    },
+    onThief: (teamId) => {
+      setPawnThief((current) => ({ teamId, key: (current?.key ?? 0) + 1, pickedUp: false }))
+    },
   })
   const shopAvailable = canShop(phase, turn.step)
   const challenge = turn.step === 'question' ? getChallenge(turn.questionId) : undefined
@@ -153,7 +191,7 @@ export default function App() {
     ? turn.step === 'positiveWheel'
       ? 'positive'
       : 'negative'
-    : turn.transfer
+    : turn.transfer && (turn.segmentId === 'steal-player' || turn.segmentId === 'lose-player')
       ? turn.segmentId === 'steal-player'
         ? 'positive'
         : 'negative'
@@ -168,7 +206,6 @@ export default function App() {
     const def = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[segmentId]
     if (def?.type === 'steal-player' || def?.type === 'lose-player' || def?.type === 'tornado') {
       setPlayerTransferReveal({ segmentId, key: Date.now() })
-      sfx.reveal()
       return
     }
     if (def?.type === 'bankrupt') {
@@ -180,6 +217,7 @@ export default function App() {
 
   useEffect(() => {
     if (!playerTransferReveal) return
+    sfx.boom()
     const timer = window.setTimeout(() => {
       const { segmentId } = playerTransferReveal
       setPlayerTransferReveal(undefined)
@@ -213,6 +251,32 @@ export default function App() {
     if (window.confirm(t('app.newGameConfirm'))) resetGame()
   }
 
+  const handleDismissChanceCard = () => {
+    const card = gameConfig.chanceCards.find(({ id }) => id === turn.chanceCardId)
+    if (card?.type === 'jail' && currentTeam) {
+      const prisonExists = jailedTeamIds.some((teamId) => teamId !== currentTeam.id)
+      setJailScene({
+        teamId: currentTeam.id,
+        key: Date.now(),
+        stage: prisonExists ? 'escort' : 'building',
+        pickedUp: false,
+      })
+    }
+    if (card?.type === 'tornado') {
+      setPlayerTransferReveal({ segmentId: 'tornado', key: Date.now() })
+    }
+    dismissChanceCard()
+  }
+
+  const handleRevealChanceCard = () => {
+    const card = gameConfig.chanceCards.find(({ id }) => id === turn.chanceCardId)
+    if (card?.type === 'bankrupt' && currentTeam) {
+      setEaten(currentTeam.money)
+      setShownMoney(currentTeam.money)
+    }
+    revealChanceCard()
+  }
+
   const logo = (
     <img
       className={styles.logo}
@@ -235,6 +299,16 @@ export default function App() {
           {logo}
         </button>
       )}
+      <JailCell
+        teams={jailedTeams.filter((team) => !pendingJailReveal || team.id !== currentTeam?.id)}
+        hiddenPawnTeamIds={jailScene ? [jailScene.teamId] : []}
+        building={jailScene?.stage === 'building'}
+        onBuilt={() =>
+          setJailScene((current) =>
+            current?.stage === 'building' ? { ...current, stage: 'escort' } : current,
+          )
+        }
+      />
     </h1>
   )
 
@@ -256,7 +330,16 @@ export default function App() {
               onMoveEnd={() => completeMove()}
               onBusyChange={setBoardBusy}
               hiddenPawnTeamId={pawnThief?.pickedUp ? pawnThief.teamId : undefined}
-              hiddenPawnTeamIds={tornadoWheel ? teams.map((team) => team.id) : undefined}
+              hiddenPawnTeamIds={[
+                ...jailedTeamIds.filter(
+                  (teamId) =>
+                    (teamId !== jailScene?.teamId || Boolean(jailScene?.pickedUp)) &&
+                    !(pendingJailReveal && teamId === currentTeam.id),
+                ),
+                ...(tornadoWheel ? teams.map((team) => team.id) : []),
+              ]}
+              bigPawnTeamIds={Object.keys(bigPawnTurns)}
+              onPawnFlatten={flattenPawn}
             />
           </div>
           <aside className={`${styles.sidebar} ${wheelKind ? styles.wheelSidebar : ''}`}>
@@ -307,11 +390,13 @@ export default function App() {
           {turn.step === 'postTile' && wheelDef?.type === 'bankrupt' && (
             <BankruptEater teamId={currentTeam.id} money={eaten} onMoney={setShownMoney} />
           )}
-          {turn.transfer && (
+          {turn.transfer && turn.step !== 'chance' && (
             <TransferScene
               key={`${turn.transfer.player}-${turn.transfer.fromTeamId}-${turn.transfer.toTeamId}`}
               teams={teams}
               transfer={turn.transfer}
+              deferred={Boolean(turn.transferPending)}
+              onComplete={turn.transferPending ? completeDeferredTransfer : undefined}
               onThiefSoundChange={setThiefSoundActive}
             />
           )}
@@ -355,6 +440,20 @@ export default function App() {
               }
               onComplete={() =>
                 setPawnThief((current) => (current?.key === pawnThief.key ? undefined : current))
+              }
+            />
+          )}
+          {jailScene?.stage === 'escort' && teams.find((team) => team.id === jailScene.teamId) && (
+            <JailScene
+              key={jailScene.key}
+              team={teams.find((team) => team.id === jailScene.teamId)!}
+              onPickup={() =>
+                setJailScene((current) =>
+                  current?.key === jailScene.key ? { ...current, pickedUp: true } : current,
+                )
+              }
+              onComplete={() =>
+                setJailScene((current) => (current?.key === jailScene.key ? undefined : current))
               }
             />
           )}
@@ -481,22 +580,28 @@ export default function App() {
             (() => {
               const card = gameConfig.chanceCards.find(({ id }) => id === turn.chanceCardId)
               if (!card) return null
-              const textKey =
+              const textKey = (
                 card.type === 'all-money'
                   ? 'chance.allMoney'
                   : card.type === 'swap-last'
                     ? 'chance.swapLast'
-                    : 'chance.swapFirst'
+                    : card.type === 'swap-first'
+                      ? 'chance.swapFirst'
+                      : card.type === 'start-money'
+                        ? 'chance.start-money'
+                        : `chance.${card.type}`
+              ) as MessageKey
               return (
                 <ChanceCard
                   card={card}
                   currencySymbol={gameConfig.economy.currencySymbol}
                   revealed={Boolean(turn.chanceRevealed)}
-                  onReveal={revealChanceCard}
-                  onContinue={dismissChanceCard}
+                  onReveal={handleRevealChanceCard}
+                  onContinue={handleDismissChanceCard}
                   text={t(textKey)}
                   continueLabel={t('chance.continue')}
                   label={t('chance.title')}
+                  onClaimFreeCosmetic={(id) => useGameStore.getState().claimFreeCosmetic(id)}
                 />
               )
             })()}

@@ -12,6 +12,9 @@
 }
 
 .title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
   grid-area: logo;
   justify-self: start;
   margin: 0;

@@ -13,6 +13,12 @@ let thiefSound: Howl | undefined
 let thiefSoundId: number | undefined
 let thiefFadeTimer: ReturnType<typeof setTimeout> | undefined
 let thunderOverlapTimer: ReturnType<typeof setTimeout> | undefined
+let jailClanks: Howl[] | undefined
+let policeSound: Howl | undefined
+let heavyStepSound: Howl | undefined
+let boomSound: Howl | undefined
+let sparkleSound: Howl | undefined
+const THIEF_FADE_MS = 2500
 
 function audio(): AudioContext | null {
   if (typeof AudioContext === 'undefined') return null
@@ -113,6 +119,22 @@ function sparkle(ctx: AudioContext, at: number) {
 }
 
 export const sfx = {
+  boom() {
+    boomSound ??= new Howl({
+      src: [`${import.meta.env.BASE_URL}audio/soundeffects/boom.mp3`],
+      volume: 1,
+    })
+    boomSound.play()
+  },
+
+  sparkle() {
+    sparkleSound ??= new Howl({
+      src: [`${import.meta.env.BASE_URL}audio/soundeffects/sparkle.mp3`],
+      volume: 1,
+    })
+    sparkleSound.play()
+  },
+
   // "Ta-ta-ta-taaa" after the teams are drawn.
   teamsFanfare() {
     const ctx = audio()
@@ -149,11 +171,33 @@ export const sfx = {
   },
 
   // Soft hop; `pitch` > 1 for climbing.
-  step(pitch = 1) {
+  step(pitch = 1, heavy = false) {
+    if (heavy) {
+      heavyStepSound ??= new Howl({
+        src: [`${import.meta.env.BASE_URL}audio/soundeffects/heavy.mp3`],
+        volume: 1,
+      })
+      heavyStepSound.play()
+      return
+    }
     const ctx = audio()
     if (!ctx) return
     tone(ctx, 520 * pitch, { at: 0, duration: 0.09, to: 260 * pitch, volume: 0.15 })
     noise(ctx, 0, 0.05, 1200, 0.08)
+  },
+
+  // Random metal clank as each jail piece drops into place.
+  jailClank() {
+    jailClanks ??= [1, 2, 3].map(
+      (number) =>
+        new Howl({ src: [`${import.meta.env.BASE_URL}audio/soundeffects/clank${number}.mp3`] }),
+    )
+    jailClanks[Math.floor(Math.random() * jailClanks.length)].play()
+  },
+
+  police() {
+    policeSound ??= new Howl({ src: [`${import.meta.env.BASE_URL}audio/soundeffects/police.mp3`] })
+    policeSound.play()
   },
 
   // Bell when the pawn reaches its destination.
@@ -172,16 +216,6 @@ export const sfx = {
     const ctx = audio()
     if (!ctx) return
     tone(ctx, 900, { at: 0, duration, to: 160, type: 'triangle', volume: 0.12 })
-  },
-
-  // Ominous rising sweep ending in a boom and a diminished chord.
-  reveal() {
-    const ctx = audio()
-    if (!ctx) return
-    tone(ctx, 90, { at: 0, duration: 0.6, to: 500, type: 'sawtooth', volume: 0.08 })
-    tone(ctx, 90, { at: 0.6, duration: 1.2, to: 40, volume: 0.4 })
-    noise(ctx, 0.6, 0.6, 150, 0.5)
-    chord(ctx, [48, 51, 54, 57], 0.6, 1.4)
   },
 
   // Play the recorded thunder twice for each Viking mouth opening.
@@ -254,14 +288,14 @@ export const sfx = {
       onFadeComplete?.()
       return
     }
-    thiefSound.fade(thiefSound.volume(), 0, 800, thiefSoundId)
+    thiefSound.fade(1, 0, THIEF_FADE_MS, thiefSoundId)
     const soundId = thiefSoundId
     thiefFadeTimer = setTimeout(() => {
       thiefSound?.stop(soundId)
       thiefSoundId = undefined
       thiefFadeTimer = undefined
       onFadeComplete?.()
-    }, 800)
+    }, THIEF_FADE_MS)
   },
 
   // Deep boom with a crackle of debris.

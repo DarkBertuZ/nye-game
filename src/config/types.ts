@@ -25,8 +25,26 @@ export type WeightedTileType = Exclude<TileType, 'start' | 'finish' | 'snake' | 
 
 export type ChanceCardDef =
   | { id: string; type: 'all-money'; amount: number }
+  | { id: string; type: 'start-money'; amount: number }
+  | {
+      id: string
+      type:
+        | 'tile-33'
+        | 'guaranteed-ladder'
+        | 'tornado'
+        | 'thief'
+        | 'victory-point'
+        | 'rename-kruujers'
+        | 'positive-wheel'
+        | 'negative-wheel'
+        | 'bankrupt'
+        | 'lose-items'
+        | 'free-item'
+        | 'big-pawn'
+    }
   | { id: string; type: 'swap-last' }
   | { id: string; type: 'swap-first' }
+  | { id: string; type: 'jail' }
 
 export type CosmeticSlot = 'head' | 'face' | 'skin'
 export type CosmeticId =
@@ -85,6 +103,7 @@ export interface GameConfig<S extends string = string> {
   // The only place where probabilities live; 0 = off.
   weights: {
     tiles: Partial<Record<WeightedTileType, number>>
+    chanceCards: Partial<Record<ChanceCardDef['type'], number>>
     positiveWheel: Partial<Record<NoInfer<S>, number>>
     negativeWheel: Partial<Record<NoInfer<S>, number>>
   }

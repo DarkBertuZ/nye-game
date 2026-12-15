@@ -57,7 +57,7 @@ export function BankruptEater({ teamId, money, onMoney }: BankruptEaterProps) {
       onMoney(undefined)
       return
     }
-    sfx.reveal()
+    sfx.boom()
     const timer = setTimeout(() => setEating(true), REVEAL_SECONDS * 1000)
     return () => clearTimeout(timer)
   }, [route, onMoney])

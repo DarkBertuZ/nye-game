@@ -9,10 +9,16 @@ interface Point {
   y: number
 }
 
+interface Size {
+  width: number
+  height: number
+}
+
 interface Flight {
   team: Team
   index: number
   from: Point
+  size: Size
   target: Point
   tile: number
   orbit: Point[]
@@ -58,19 +64,36 @@ export function TornadoWheelScene({ teams, boardLength, onComplete }: TornadoWhe
       const startTeams = initialTeams.current
       const next = startTeams.map((team, index) => {
         const pawn = pawnElements.find((element) => element.dataset.teamPawn === team.id)
+        const pawnArt = pawn?.querySelector<SVGGElement>(':scope > g')
         const tile = destinations.current[index]
         const tileElement = document.querySelector<SVGGElement>(`[data-tile="${tile}"]`)
-        const from = pawn ? point(pawn.getBoundingClientRect()) : center()
+        const pawnRect = pawnArt?.getBoundingClientRect()
+        const matrix = pawnArt?.getScreenCTM()
+        const scaleX = matrix ? Math.hypot(matrix.a, matrix.b) : undefined
+        const scaleY = matrix ? Math.hypot(matrix.c, matrix.d) : undefined
+        const size =
+          scaleX && scaleY
+            ? { width: 52 * scaleX, height: 92 * scaleY }
+            : { width: pawnWidth, height: pawnHeight }
+        const from =
+          matrix && scaleX && scaleY
+            ? { x: matrix.e - 26 * scaleX, y: matrix.f - 88 * scaleY }
+            : pawnRect
+              ? {
+                  x: pawnRect.left + (pawnRect.width - size.width) / 2,
+                  y: pawnRect.top + (pawnRect.height - size.height) / 2,
+                }
+              : { x: center().x - size.width / 2, y: center().y - size.height / 2 }
         const target = tileElement ? point(tileElement.getBoundingClientRect()) : center()
         const angle = (index / Math.max(startTeams.length, 1)) * Math.PI * 2
         const orbit = Array.from({ length: 5 }, (_, step) => {
           const a = angle + (step / 4) * Math.PI * 2
           return {
-            x: tornado.x + Math.cos(a) * orbitRadius - pawnWidth / 2,
-            y: tornado.y + Math.sin(a) * orbitRadius - pawnHeight / 2,
+            x: tornado.x + Math.cos(a) * orbitRadius - size.width / 2,
+            y: tornado.y + Math.sin(a) * orbitRadius - size.height / 2,
           }
         })
-        return { team, index, from, target, tile, orbit }
+        return { team, index, from, size, target, tile, orbit }
       })
       setFlights(next)
       if (next.length === 0) onComplete([])
@@ -133,13 +156,14 @@ export function TornadoWheelScene({ teams, boardLength, onComplete }: TornadoWhe
           if (tornadoEntered && !tornadoSettled && phase !== 'fling') setTornadoSettled(true)
         }}
       />
-      {flights.map(({ team, index, from, target, orbit }) => {
-        const start = { x: from.x - pawnWidth / 2, y: from.y - pawnHeight / 2 }
-        const landing = { x: target.x - pawnWidth / 2, y: target.y - pawnHeight / 2 }
+      {flights.map(({ team, index, from, size, target, orbit }) => {
+        const start = from
+        const landing = { x: target.x - size.width / 2, y: target.y - size.height / 2 }
         return (
           <motion.div
             key={team.id}
             className={styles.pawn}
+            style={{ width: size.width, height: size.height }}
             initial={{ ...start, rotate: 0, scale: 1 }}
             animate={
               phase === 'gather'
@@ -148,7 +172,7 @@ export function TornadoWheelScene({ teams, boardLength, onComplete }: TornadoWhe
                       x: orbit[0].x,
                       y: orbit[0].y,
                       rotate: 0,
-                      scale: pickedUp.has(team.id) ? 0.65 : 1,
+                      scale: 1,
                     }
                   : { ...start, rotate: 0, scale: 1 }
                 : phase === 'orbit'
@@ -167,7 +191,6 @@ export function TornadoWheelScene({ teams, boardLength, onComplete }: TornadoWhe
                       duration: 0.65,
                       delay: index * 0.65,
                       ease: 'easeIn',
-                      scale: { duration: 0.25, delay: 0 },
                     }
                   : { duration: 0 }
                 : phase === 'orbit'
