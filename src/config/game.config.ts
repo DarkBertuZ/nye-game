@@ -52,7 +52,7 @@ export const gameConfig = defineConfig({
       tornado: 1,
       thief: 1,
       'victory-point': 1,
-      'rename-kruujers': 1000,
+      'rename-kruujers': 1,
       'positive-wheel': 1,
       'negative-wheel': 1,
       bankrupt: 1,
