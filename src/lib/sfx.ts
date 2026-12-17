@@ -18,6 +18,7 @@ let policeSound: Howl | undefined
 let heavyStepSound: Howl | undefined
 let boomSound: Howl | undefined
 let sparkleSound: Howl | undefined
+let rockIntroSound: Howl | undefined
 const THIEF_FADE_MS = 2500
 
 function audio(): AudioContext | null {
@@ -143,6 +144,33 @@ export const sfx = {
     chord(ctx, [60, 64, 67, 72], 0.5, 1.1)
     noise(ctx, 0.5, 0.4, 200, 0.3)
     sparkle(ctx, 0.6)
+  },
+
+  // Rockstars' entrance track. Returns cleanup for stage changes/unmounts.
+  rockIntro(onEnd?: () => void) {
+    rockIntroSound ??= new Howl({
+      src: [`${import.meta.env.BASE_URL}audio/soundeffects/rock.mp3`],
+      volume: 1,
+    })
+    rockIntroSound.stop()
+    let notified = false
+    const finish = () => {
+      if (notified) return
+      notified = true
+      onEnd?.()
+    }
+    const soundId = rockIntroSound.play()
+    if (onEnd) {
+      rockIntroSound.once('end', finish, soundId)
+      rockIntroSound.once('loaderror', finish)
+    }
+    return () => {
+      if (onEnd) {
+        rockIntroSound?.off('end', finish, soundId)
+        rockIntroSound?.off('loaderror', finish)
+      }
+      rockIntroSound?.stop(soundId)
+    }
   },
 
   // Longer fanfare for the winning team.

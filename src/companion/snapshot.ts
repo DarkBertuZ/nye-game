@@ -1,4 +1,4 @@
-import type { Phase, TurnStep } from '../store/gameStore'
+import type { DuelStage, Phase, TurnStep } from '../store/gameStore'
 
 // What the TV tells the phone about the game.
 export interface CompanionSnapshot {
@@ -13,6 +13,21 @@ export interface CompanionSnapshot {
   drawingStrokes?: string
   drawingCategory?: string
   drawingWord?: string
+  duel?: {
+    id: string
+    stage: DuelStage
+    prompt?: string
+    unit?: string
+    teams: {
+      id: string
+      name: string
+      color: string
+      joined: boolean
+      claimed: boolean
+      claimable: boolean
+      answered: boolean
+    }[]
+  }
 }
 
 // What the relay streams to the phone.
@@ -37,6 +52,18 @@ export function parseStatus(input: unknown): CompanionStatus {
 // Which buttons make sense right now; the TV checks again before it acts.
 export function availability(snapshot: CompanionSnapshot | undefined) {
   const playing = snapshot?.phase === 'playing'
+  if (snapshot?.duel) {
+    return {
+      draw: false,
+      rerollQuestion: false,
+      fakeBankrupt: false,
+      money: false,
+      extendBoard: false,
+      snakeTrap: false,
+      viking: false,
+      thief: false,
+    }
+  }
   const idle = playing && (snapshot.step === 'preRoll' || snapshot.step === 'postTile')
   return {
     draw: playing && snapshot?.step === 'draw',
@@ -45,5 +72,7 @@ export function availability(snapshot: CompanionSnapshot | undefined) {
     money: playing,
     extendBoard: idle,
     snakeTrap: playing,
+    viking: playing,
+    thief: playing,
   }
 }

@@ -4,6 +4,7 @@ import { gameConfig } from '../config/game.config'
 import type { CosmeticId, EquippedCosmetics, ItemId, PawnId, Tile } from '../config/types'
 import { lastTile } from '../data/board'
 import { challengePool, getChallenge } from '../data/challenges'
+import { closestDuelWinners, duelQuestions, duelWheelSegments } from '../data/duel'
 import { drawingWords } from '../data/draw'
 import type { MessageKey } from '../i18n'
 import { extendBoard, generateBoard } from '../lib/board'
@@ -85,6 +86,34 @@ export interface Turn {
   transferPending?: boolean
   // While `moving`: the board animates it and then calls completeMove.
   move?: Move
+}
+
+export type DuelStage =
+  | 'announcement'
+  | 'join'
+  | 'question'
+  | 'answers'
+  | 'reveal'
+  | 'winner'
+  | 'wheelIntro'
+  | 'wheelSpin'
+  | 'wheelResult'
+
+export interface DuelState {
+  id: string
+  stage: DuelStage
+  tileIndex: number
+  landingTeamId: string
+  opponentTeamIds: string[]
+  teamIds: string[]
+  joinedTeamIds: string[]
+  clientTeams: Record<string, string>
+  answers: Record<string, number>
+  question: (typeof duelQuestions)[number]
+  winnerTeamIds: string[]
+  wheelIndex: number
+  wheelResult?: string
+  pending: { questions: boolean; roll?: number; message?: MessageKey; segmentId?: string }
 }
 
 // A team as configured on the setup screen.
@@ -221,6 +250,7 @@ interface GameState {
   guaranteedLadder: boolean
   bigPawnTurns: Record<string, number>
   bigPawnFreshTeamIds: string[]
+  duel?: DuelState
   startGame: (setup: GameSetup, rng?: () => number) => void
   // preRoll -> rolling (the Die animation then calls finishRoll).
   roll: (rng?: () => number) => void
@@ -228,6 +258,11 @@ interface GameState {
   finishRoll: () => void
   // moving -> the destination is reached (called by the board animation).
   completeMove: (rng?: () => number) => void
+  advanceDuel: () => void
+  joinDuelTeam: (clientId: string, teamId: string) => void
+  submitDuelAnswer: (clientId: string, teamId: string, answer: number) => void
+  spinDuelWheel: (segmentId: string) => void
+  continueDuel: () => void
   // question -> positiveWheel / negativeWheel
   answer: (correct: boolean) => void
   revealChanceCard: () => void
@@ -264,6 +299,7 @@ const initialState = {
   guaranteedLadder: false,
   bigPawnTurns: {} as Record<string, number>,
   bigPawnFreshTeamIds: [] as string[],
+  duel: undefined,
 }
 
 export const useGameStore = create<GameState>()(
@@ -320,7 +356,7 @@ export const useGameStore = create<GameState>()(
       completeMove: (rng = Math.random) => {
         const state = get()
         const { phase, turn, currentTeamIndex } = state
-        if (phase !== 'playing' || turn.step !== 'moving' || !turn.move) return
+        if (phase !== 'playing' || state.duel || turn.step !== 'moving' || !turn.move) return
         const position = turn.move.path[turn.move.path.length - 1]
         const teams = patchTeam(state.teams, currentTeamIndex, { position })
         if (turn.move.then !== 'postTile') {
@@ -331,6 +367,45 @@ export const useGameStore = create<GameState>()(
               board[position].type === 'snake' ? board : moveSnakeUnder(board, position)
             snakeTrapArmed = !trapped
             board = trapped ?? board
+          }
+          const opponentTeamIds = teams
+            .filter((team, index) => index !== currentTeamIndex && team.position === position)
+            .map((team) => team.id)
+          if (position !== lastTile(board) && opponentTeamIds.length > 0) {
+            const question = duelQuestions[Math.floor(rng() * duelQuestions.length)]
+            set({
+              phase: 'playing',
+              teams,
+              board,
+              snakeTrapArmed,
+              turn: {
+                step: 'postTile',
+                roll: turn.roll,
+                message: turn.message,
+                segmentId: turn.segmentId,
+              },
+              duel: {
+                id: `${Date.now()}-${Math.floor(rng() * 1_000_000_000)}`,
+                stage: 'announcement',
+                tileIndex: position,
+                landingTeamId: teams[currentTeamIndex].id,
+                opponentTeamIds,
+                teamIds: teams.map((team) => team.id),
+                joinedTeamIds: [],
+                clientTeams: {},
+                answers: {},
+                question,
+                winnerTeamIds: [],
+                wheelIndex: 0,
+                pending: {
+                  questions: turn.move.then === 'landing',
+                  roll: turn.roll,
+                  message: turn.message,
+                  segmentId: turn.segmentId,
+                },
+              },
+            })
+            return
           }
           const next = resolveTile(
             { ...state, teams, board },
@@ -354,6 +429,131 @@ export const useGameStore = create<GameState>()(
             segmentId: turn.segmentId,
           },
         })
+      },
+
+      advanceDuel: () => {
+        const duel = get().duel
+        if (!duel) return
+        if (duel.stage === 'announcement') set({ duel: { ...duel, stage: 'join' } })
+        else if (duel.stage === 'answers') set({ duel: { ...duel, stage: 'reveal' } })
+        else if (duel.stage === 'reveal')
+          set({
+            duel: {
+              ...duel,
+              stage: 'winner',
+              winnerTeamIds: closestDuelWinners(duel.answers, duel.question.answer),
+            },
+          })
+        else if (duel.stage === 'winner') set({ duel: { ...duel, stage: 'wheelIntro' } })
+        else if (duel.stage === 'wheelIntro') set({ duel: { ...duel, stage: 'wheelSpin' } })
+      },
+
+      joinDuelTeam: (clientId, teamId) => {
+        const duel = get().duel
+        const clientTeams = duel?.clientTeams ?? {}
+        const existingClientTeam = clientTeams[clientId]
+        const existingOwner = Object.entries(clientTeams).find(
+          ([owner, claimedTeamId]) => owner !== clientId && claimedTeamId === teamId,
+        )?.[0]
+        const existingOwnerTeams = existingOwner
+          ? Object.entries(clientTeams)
+              .filter(([owner]) => owner === existingOwner)
+              .map(([, ownedTeamId]) => ownedTeamId)
+          : []
+        const recoverLegacyClaim = Boolean(
+          duel &&
+          existingOwner &&
+          !Object.hasOwn(duel.answers, teamId) &&
+          existingOwnerTeams.length > 1,
+        )
+        if (
+          !duel ||
+          (duel.stage !== 'join' && duel.stage !== 'question') ||
+          !clientId ||
+          !duel.teamIds.includes(teamId) ||
+          (existingOwner && !recoverLegacyClaim) ||
+          (existingClientTeam !== undefined && existingClientTeam !== teamId) ||
+          (duel.joinedTeamIds.includes(teamId) && existingClientTeam !== teamId && existingOwner)
+        )
+          return
+        const updatedClientTeams = { ...clientTeams }
+        if (recoverLegacyClaim && existingOwner) delete updatedClientTeams[existingOwner]
+        const joinedTeamIds = duel.joinedTeamIds.includes(teamId)
+          ? duel.joinedTeamIds
+          : [...duel.joinedTeamIds, teamId]
+        set({
+          duel: {
+            ...duel,
+            joinedTeamIds,
+            clientTeams: { ...updatedClientTeams, [clientId]: teamId },
+            stage:
+              duel.stage === 'question' || joinedTeamIds.length === duel.teamIds.length
+                ? 'question'
+                : 'join',
+          },
+        })
+      },
+
+      submitDuelAnswer: (clientId, teamId, answer) => {
+        const duel = get().duel
+        if (
+          !duel ||
+          duel.stage !== 'question' ||
+          duel.clientTeams[clientId] !== teamId ||
+          !duel.joinedTeamIds.includes(teamId) ||
+          Object.hasOwn(duel.answers, teamId) ||
+          !Number.isSafeInteger(answer) ||
+          answer < 0 ||
+          answer > 1_000_000_000
+        )
+          return
+        const answers = { ...duel.answers, [teamId]: answer }
+        set({
+          duel: {
+            ...duel,
+            answers,
+            stage: Object.keys(answers).length === duel.teamIds.length ? 'answers' : 'question',
+          },
+        })
+      },
+
+      spinDuelWheel: (segmentId) => {
+        const duel = get().duel
+        if (!duel || duel.stage !== 'wheelSpin') return
+        const segment = duelWheelSegments.find((item) => item.id === segmentId)
+        const winnerId = duel.winnerTeamIds[duel.wheelIndex]
+        if (!segment || !winnerId) return
+        const teams = get().teams.map((team) =>
+          team.id === winnerId ? { ...team, money: team.money + segment.money } : team,
+        )
+        set({ teams, duel: { ...duel, stage: 'wheelResult', wheelResult: segmentId } })
+      },
+
+      continueDuel: () => {
+        const state = get()
+        const duel = state.duel
+        if (!duel || duel.stage !== 'wheelResult') return
+        const nextWheelIndex = duel.wheelIndex + 1
+        if (nextWheelIndex < duel.winnerTeamIds.length) {
+          set({
+            duel: {
+              ...duel,
+              stage: 'wheelSpin',
+              wheelIndex: nextWheelIndex,
+              wheelResult: undefined,
+            },
+          })
+          return
+        }
+        const resumedTurn: Turn = {
+          step: 'postTile',
+          roll: duel.pending.roll,
+          message: duel.pending.message,
+          segmentId: duel.pending.segmentId,
+        }
+        const next = resolveTile(state, resumedTurn, Math.random, duel.pending.questions)
+        if (next.turn?.move) next.turn.move.delayMs = gameConfig.animation.snakeTrapMs
+        set({ duel: undefined, ...next })
       },
 
       answer: (correct) => {
@@ -550,7 +750,7 @@ export const useGameStore = create<GameState>()(
 
       applyWheelSegment: (segmentId, rng = Math.random) => {
         const { phase, turn, teams, currentTeamIndex, board } = get()
-        if (phase !== 'playing') return
+        if (phase !== 'playing' || get().duel) return
         if (turn.step !== 'positiveWheel' && turn.step !== 'negativeWheel') return
         const kind: WheelKind = turn.step === 'positiveWheel' ? 'positive' : 'negative'
         const entry = wheelEntries(kind, gameConfig, { teams, teamIndex: currentTeamIndex }).find(
@@ -598,7 +798,13 @@ export const useGameStore = create<GameState>()(
 
       scatterTeams: (positions) => {
         const { phase, teams, board } = get()
-        if (phase !== 'playing' || positions.length !== teams.length || board.length === 0) return
+        if (
+          phase !== 'playing' ||
+          get().duel ||
+          positions.length !== teams.length ||
+          board.length === 0
+        )
+          return
         set({
           teams: teams.map((team, index) => ({
             ...team,
@@ -617,7 +823,7 @@ export const useGameStore = create<GameState>()(
           bigPawnTurns,
           bigPawnFreshTeamIds,
         } = get()
-        if (phase !== 'playing' || turn.step !== 'postTile') return
+        if (phase !== 'playing' || get().duel || turn.step !== 'postTile') return
         let nextTeamIndex = (currentTeamIndex + 1) % teams.length
         const remainingJailed = new Set(jailedTeamIds)
         for (let skipped = 0; skipped < teams.length; skipped++) {
@@ -646,17 +852,21 @@ export const useGameStore = create<GameState>()(
 
       // Money never drops below 0.
       addMoney: (teamId, amount) =>
-        set((state) => ({
-          teams: state.teams.map((team) =>
-            team.id === teamId ? { ...team, money: Math.max(0, team.money + amount) } : team,
-          ),
-        })),
+        set((state) =>
+          state.duel
+            ? {}
+            : {
+                teams: state.teams.map((team) =>
+                  team.id === teamId ? { ...team, money: Math.max(0, team.money + amount) } : team,
+                ),
+              },
+        ),
 
       buyCosmetic: (id) => {
         const { phase, turn, teams, currentTeamIndex } = get()
         const team = teams[currentTeamIndex]
         const def = gameConfig.shop.cosmetics.find((cosmetic) => cosmetic.id === id)
-        if (!canShop(phase, turn.step) || !team || !def) return
+        if (!canShop(phase, turn.step) || get().duel || !team || !def) return
         const purchase = buyCosmetic(team, def)
         if (purchase) set({ teams: patchTeam(teams, currentTeamIndex, purchase) })
       },
@@ -665,14 +875,14 @@ export const useGameStore = create<GameState>()(
         const { phase, turn, teams, currentTeamIndex } = get()
         const team = teams[currentTeamIndex]
         const def = gameConfig.shop.cosmetics.find((cosmetic) => cosmetic.id === id)
-        if (!canShop(phase, turn.step) || !team || !def) return
+        if (!canShop(phase, turn.step) || get().duel || !team || !def) return
         const equipped = toggleCosmetic(team, def)
         if (equipped) set({ teams: patchTeam(teams, currentTeamIndex, { equipped }) })
       },
 
       rerollQuestion: (rng = Math.random) => {
         const { phase, turn, teams, currentTeamIndex, board, usedQuestionIds } = get()
-        if (phase !== 'playing' || turn.step !== 'question') return
+        if (phase !== 'playing' || get().duel || turn.step !== 'question') return
         const tile = board[teams[currentTeamIndex].position]
         // The broken question stays in usedQuestionIds, so it does not come back.
         const pool = challengePool(tile.type, usedQuestionIds).filter(
@@ -685,12 +895,12 @@ export const useGameStore = create<GameState>()(
 
       extendBoard: (rng = Math.random) => {
         const { phase, turn, board } = get()
-        if (!isIdle(phase, turn.step)) return
+        if (!isIdle(phase, turn.step) || get().duel) return
         set({ board: extendBoard(board, gameConfig, rng) })
       },
 
       armSnakeTrap: (armed) => {
-        if (get().phase === 'playing') set({ snakeTrapArmed: armed })
+        if (get().phase === 'playing' && !get().duel) set({ snakeTrapArmed: armed })
       },
       claimFreeCosmetic: (id) => {
         const { phase, turn, teams, currentTeamIndex } = get()
@@ -727,6 +937,10 @@ export const useGameStore = create<GameState>()(
       // A refresh during the roll animation discards the roll; a move replays from its start.
       merge: (persisted, current) => {
         const merged = { ...current, ...(persisted as Partial<GameState>) }
+        if (merged.duel) {
+          merged.duel.id ??= `${Date.now()}-${merged.duel.tileIndex}`
+          merged.duel.clientTeams ??= {}
+        }
         merged.bigPawnFreshTeamIds ??= []
         const saved = persisted as { bigPawnTurns?: unknown; bigPawnTeamId?: string }
         if (typeof saved.bigPawnTurns === 'number') {

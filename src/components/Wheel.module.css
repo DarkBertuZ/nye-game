@@ -24,6 +24,11 @@
   width: min(21.5rem, 100cqw, 100cqh);
 }
 
+.large .wheelArea {
+  width: min(52rem, 75vw, 65vh);
+  filter: drop-shadow(0 0 1.2rem rgb(255 196 0 / 40%));
+}
+
 .wheelArea {
   position: relative;
   width: 16rem;
@@ -58,4 +63,64 @@
   fill: #fff;
   font-weight: 800;
   dominant-baseline: middle;
+}
+
+.outerRim,
+.innerRim {
+  fill: #20102e;
+  stroke: #ffd166;
+}
+
+.outerRim {
+  stroke-width: 2.8;
+}
+
+.innerRim {
+  fill: none;
+  stroke: #fff1a8;
+  stroke-width: 1.2;
+}
+
+.bulb {
+  fill: #fff4a8;
+  stroke: #ffb703;
+  stroke-width: 1.2;
+  filter: drop-shadow(0 0 2px #fff3a6) drop-shadow(0 0 5px #ffb703);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bulb-pulse 0.8s ease-in-out infinite alternate;
+}
+
+.bulbShine {
+  fill: #fff;
+  stroke: none;
+}
+
+.hub {
+  fill: #ffca3a;
+  stroke: #fff2b2;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 5px #ffb703);
+}
+
+.hubShine {
+  fill: #fff9db;
+}
+
+@keyframes bulb-pulse {
+  from {
+    opacity: 0.72;
+    transform: scale(0.88);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb {
+    animation: none;
+  }
 }

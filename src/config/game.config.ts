@@ -42,7 +42,7 @@ export const gameConfig = defineConfig({
       logo: 2,
       draw: 2,
       money: 1.5,
-      chance: 1,
+      chance: 1000,
     },
     chanceCards: {
       'all-money': 1,
@@ -52,7 +52,7 @@ export const gameConfig = defineConfig({
       tornado: 1,
       thief: 1,
       'victory-point': 1,
-      'rename-kruujers': 1,
+      'rename-kruujers': 1000,
       'positive-wheel': 1,
       'negative-wheel': 1,
       bankrupt: 1,

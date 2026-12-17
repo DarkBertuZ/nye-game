@@ -362,6 +362,21 @@ describe('gameStore', () => {
         store().roll(rng)
         store().finishRoll()
         settle(rng)
+        if (store().duel) {
+          store().advanceDuel() // announcement -> join
+          for (const teamId of store().duel!.teamIds) {
+            store().joinDuelTeam(`test-${teamId}`, teamId)
+          }
+          for (const teamId of store().duel!.teamIds) {
+            store().submitDuelAnswer(`test-${teamId}`, teamId, 0)
+          }
+          store().advanceDuel() // answers -> reveal
+          store().advanceDuel() // reveal -> winner
+          store().advanceDuel() // winner -> wheel intro
+          store().advanceDuel() // wheel intro -> wheel spin
+          store().spinDuelWheel('nothing')
+          store().continueDuel()
+        }
         if (store().turn.step === 'question') store().answer(true)
         if (store().turn.step === 'chance') {
           store().revealChanceCard()

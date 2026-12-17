@@ -18,6 +18,44 @@ export function toSnapshot(state: GameState): CompanionSnapshot {
     drawingStrokes: state.turn.segmentId,
     drawingCategory: state.turn.drawCategory,
     drawingWord: state.turn.drawWord,
+    ...(state.duel
+      ? {
+          duel: {
+            id: state.duel.id ?? `${state.duel.tileIndex}-${state.duel.landingTeamId}`,
+            stage: state.duel.stage,
+            ...(state.duel.stage !== 'join'
+              ? { prompt: state.duel.question.prompt, unit: state.duel.question.unit }
+              : {}),
+            teams: state.duel.teamIds.flatMap((id) => {
+              const team = state.teams.find((candidate) => candidate.id === id)
+              if (!team) return []
+              const teamOwner = Object.entries(state.duel!.clientTeams ?? {}).find(
+                ([, claimedTeamId]) => claimedTeamId === id,
+              )?.[0]
+              const ownerHasMultipleTeams = teamOwner
+                ? Object.values(state.duel!.clientTeams ?? {}).filter((claimedTeamId) => {
+                    return Object.entries(state.duel!.clientTeams ?? {}).some(
+                      ([owner, ownedTeamId]) =>
+                        owner === teamOwner && ownedTeamId === claimedTeamId,
+                    )
+                  }).length > 1
+                : false
+              const answered = Object.hasOwn(state.duel!.answers, id)
+              return [
+                {
+                  id,
+                  name: team.name,
+                  color: team.color,
+                  joined: state.duel!.joinedTeamIds.includes(id),
+                  claimed: Boolean(teamOwner),
+                  claimable: !teamOwner || (ownerHasMultipleTeams && !answered),
+                  answered,
+                },
+              ]
+            }),
+          },
+        }
+      : {}),
   }
 }
 
@@ -28,6 +66,7 @@ export interface CompanionHandlers {
   onGift: (teamId: string) => void
   onViking?: () => void
   onThief?: (teamId: string) => void
+  onMegaWheelDemo?: () => void
 }
 
 export function runCommand(
@@ -41,13 +80,19 @@ export function runCommand(
     case 'rerollQuestion':
       return state.rerollQuestion()
     case 'addMoney':
+      if (state.duel) return
       if (!state.teams.some((team) => team.id === command.teamId)) return
       state.addMoney(command.teamId, command.amount)
       if (command.amount > 0) handlers.onGift(command.teamId)
       return
     case 'fakeBankrupt': {
       // Not on top of a real bankruptcy.
-      if (!isIdle(state.phase, state.turn.step) || state.turn.segmentId === 'bankrupt') return
+      if (
+        state.duel ||
+        !isIdle(state.phase, state.turn.step) ||
+        state.turn.segmentId === 'bankrupt'
+      )
+        return
       const team = state.teams[Math.floor(rng() * state.teams.length)]
       return handlers.onFakeBankrupt(team.id, team.money)
     }
@@ -83,14 +128,24 @@ export function runCommand(
         })
       return
     case 'viking':
+      if (state.duel) return
       handlers.onViking?.()
       return
     case 'thief': {
+      if (state.duel) return
       if (state.teams.length === 0) return
       const team = state.teams[Math.floor(rng() * state.teams.length)]
       handlers.onThief?.(team.id)
       return
     }
+    case 'megaWheelDemo':
+      if (state.duel) return
+      handlers.onMegaWheelDemo?.()
+      return
+    case 'joinDuelTeam':
+      return state.joinDuelTeam(command.clientId, command.teamId)
+    case 'submitDuelAnswer':
+      return state.submitDuelAnswer(command.clientId, command.teamId, command.answer)
   }
 }
 
