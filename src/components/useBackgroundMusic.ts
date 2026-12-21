@@ -1,5 +1,5 @@
 import { Howl } from 'howler'
-import { useEffect, useRef } from 'react'
+import { useEffect, useEffectEvent, useRef } from 'react'
 import { gameConfig } from '../config/game.config'
 import { shuffle } from '../lib/random'
 
@@ -9,8 +9,9 @@ const TRACKS = [1, 2, 3, 4, 5, 6].map(
 
 // Plays the background songs in random order, endlessly, while `active`.
 // `paused` holds the current song (e.g. while a music question is playing).
-export function useBackgroundMusic(active: boolean, paused: boolean) {
+export function useBackgroundMusic(active: boolean, paused: boolean, santa = false) {
   const current = useRef<Howl | null>(null)
+  const canPlay = useEffectEvent(() => !paused && !santa)
 
   useEffect(() => {
     if (!active) return
@@ -30,7 +31,7 @@ export function useBackgroundMusic(active: boolean, paused: boolean) {
         },
       })
       current.current = howl
-      howl.play()
+      if (canPlay()) howl.play()
     }
     playNext()
     return () => {
@@ -44,6 +45,14 @@ export function useBackgroundMusic(active: boolean, paused: boolean) {
     const howl = current.current
     if (!howl) return
     if (paused) howl.pause()
-    else if (!howl.playing()) howl.play()
-  }, [paused, active])
+    else if (santa) {
+      const duration = 800
+      howl.fade(gameConfig.backgroundMusicVolume, 0, duration)
+      const timer = window.setTimeout(() => howl.pause(), duration)
+      return () => {
+        window.clearTimeout(timer)
+        howl.volume(gameConfig.backgroundMusicVolume)
+      }
+    } else if (!howl.playing()) howl.play()
+  }, [paused, active, santa])
 }

@@ -1,7 +1,9 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
+import { gameConfig } from './config/game.config'
 import { questions } from './data/questions'
+import { sfx } from './lib/sfx'
 import { useGameStore } from './store/gameStore'
 
 const teamSetup = (count: number) => ({
@@ -27,6 +29,38 @@ describe('App', () => {
     expect(screen.getByRole('listitem', { current: true })).toHaveTextContent('Rood')
     expect(screen.getByRole('group', { name: 'Spelers: Speler 1' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Dobbel!' })).toBeEnabled()
+  })
+
+  it('waits for Santa to land, then for the board and banner before unlocking the turn', () => {
+    vi.useFakeTimers()
+    const explosion = vi.spyOn(sfx, 'explosion')
+    try {
+      const store = useGameStore.getState
+      store().startGame(teamSetup(2))
+      const { turn, board } = store()
+      render(<App />)
+      for (let count = 1; count <= 2; count++) {
+        act(() => store().startSanta())
+        expect(screen.getByRole('main')).toHaveAttribute('inert')
+        const length = board.length + (count - 1) * gameConfig.companion.extend.tiles
+        act(() => vi.advanceTimersByTime(7599))
+        expect(store().board).toHaveLength(length)
+        act(() => vi.advanceTimersByTime(1))
+        expect(store().board).toHaveLength(length + gameConfig.companion.extend.tiles)
+        expect(store().santa?.stage).toBe('expanding')
+        expect(screen.queryByText('Vrolijk kerstfeest!')).not.toBeInTheDocument()
+        act(() => vi.advanceTimersByTime(5000))
+        expect(explosion).toHaveBeenCalledTimes(count)
+        expect(screen.getByText('Vrolijk kerstfeest!')).toBeInTheDocument()
+        act(() => vi.advanceTimersByTime(2000))
+        expect(screen.getByRole('main')).not.toHaveAttribute('inert')
+        expect(store().turn).toBe(turn)
+        expect(store().santa).toBeUndefined()
+      }
+    } finally {
+      explosion.mockRestore()
+      vi.useRealTimers()
+    }
   })
 
   it('plays a turn: roll, answer a question, spin the wheel, end the turn', async () => {
@@ -64,6 +98,51 @@ describe('App', () => {
 
     expect(screen.getByRole('listitem', { current: true })).toHaveTextContent('Blauw')
     expect(screen.getByRole('button', { name: 'Dobbel!' })).toBeInTheDocument()
+  })
+
+  it('shows the first roll and enables the die again before moving', async () => {
+    const store = useGameStore.getState()
+    store.startGame(teamSetup(2))
+    useGameStore.setState({ turn: { step: 'chance', chanceCardId: 'start-double-roll' } })
+    store.revealChanceCard()
+    store.dismissChanceCard()
+    store.endTurn()
+    useGameStore.setState({ turn: { step: 'postTile' } })
+    store.endTurn()
+    render(<App />)
+    expect(screen.getByText('Dubbel gooien! Beurten over: 3')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Dobbel!' }))
+    const first = useGameStore.getState().turn.roll!
+    expect(await screen.findByText(`Eerste worp: ${first}. Gooi nog eens!`)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Dobbel!' }))
+    const second = useGameStore.getState().turn.roll!
+    await waitFor(() => expect(useGameStore.getState().teams[0].position).toBe(first + second), {
+      timeout: 4000,
+    })
+  })
+
+  it('spins the swap wheel with only opponents and names the chosen team', async () => {
+    const store = useGameStore.getState()
+    store.startGame(teamSetup(3))
+    store.scatterTeams([3, 7, 11])
+    useGameStore.setState({ turn: { step: 'chance', chanceCardId: 'swap-wheel' } })
+    render(<App />)
+    expect(screen.getByText(/^Wissel van plek!/)).toBeInTheDocument()
+    const next = await screen.findByRole('button', { name: 'Verder' })
+    await waitFor(() => expect(next).toBeEnabled())
+    fireEvent.click(next)
+    const spin = screen.getByRole('button', { name: 'Draai!' })
+    expect(spin).not.toHaveTextContent('Rood')
+    expect(spin).toHaveTextContent('Blauw')
+    expect(spin).toHaveTextContent('Groen')
+    fireEvent.click(spin)
+    await waitFor(() => expect(useGameStore.getState().turn.step).toBe('postTile'))
+    const { teams } = useGameStore.getState()
+    const target = teams.find((team) => team.position === 3)!
+    expect(target.id).not.toBe(teams[0].id)
+    expect(
+      screen.getByText(`Je hebt van plek gewisseld met team ${target.name}`),
+    ).toBeInTheDocument()
   })
 
   it('buys and equips a cosmetic, reports the cost, and removes it for free', () => {

@@ -84,6 +84,137 @@ describe('gameStore', () => {
     })
   })
 
+  describe('chance cards', () => {
+    beforeEach(() => store().startGame(setupTeams(2)))
+
+    function playCard(chanceCardId: string) {
+      useGameStore.setState({ turn: { step: 'chance', chanceCardId } })
+      store().revealChanceCard()
+      store().dismissChanceCard()
+    }
+
+    function roll(value: keyof typeof ROLL) {
+      store().roll(ROLL[value])
+      store().finishRoll()
+    }
+
+    it('returns to start and adds two rolls on exactly the next three turns of that team', () => {
+      store().scatterTeams([17, 40])
+      useGameStore.setState({
+        board: store().board.map((tile) => ({ ...tile, type: 'money' })),
+      })
+      playCard('start-double-roll')
+      expect(store().teams[0]).toMatchObject({ position: 0, money: gameConfig.economy.startMoney })
+      for (const position of [0, 10, 20]) {
+        store().endTurn()
+        roll(1)
+        expect(store().turn.step).toBe('moving')
+        settle()
+        store().endTurn()
+        roll(4)
+        expect(store().turn).toMatchObject({ step: 'preRoll', firstRoll: 4 })
+        expect(store().teams[0].position).toBe(position)
+        roll(6)
+        settle()
+        expect(store().teams[0].position).toBe(position + 10)
+      }
+      const { startMoney, moneyTileReward } = gameConfig.economy
+      expect(store().teams[0].money).toBe(startMoney + 3 * moneyTileReward)
+      store().endTurn()
+      setStep('postTile')
+      store().endTurn()
+      roll(4)
+      expect(store().turn.move?.path.at(-1)).toBe(34)
+    })
+
+    it('keeps the first roll if a refresh interrupts the second roll', async () => {
+      playCard('start-double-roll')
+      store().endTurn()
+      setStep('postTile')
+      store().endTurn()
+      roll(3)
+      store().roll(ROLL[1])
+      await useGameStore.persist.rehydrate()
+      expect(store().turn).toMatchObject({ step: 'preRoll', firstRoll: 3 })
+      roll(4)
+      expect(store().turn.move?.path.at(-1)).toBe(7)
+    })
+
+    it('moves backward once, stops at start, and resumes normal forward movement', () => {
+      store().scatterTeams([3, 20])
+      setTiles({ 21: { type: 'start' } })
+      playCard('backward')
+      store().endTurn()
+      roll(1)
+      settle()
+      expect(store().teams[1].position).toBe(21)
+      store().endTurn()
+      roll(6)
+      expect(store().turn.move?.path).toEqual([3, 2, 1, 0])
+      settle()
+      store().endTurn()
+      setStep('postTile')
+      store().endTurn()
+      roll(2)
+      expect(store().turn.move?.path).toEqual([0, 1, 2])
+    })
+
+    it('grants exactly one extra turn before passing to the next team', () => {
+      playCard('extra-turn')
+      store().endTurn()
+      expect(store().turn.step).toBe('preRoll')
+      expect(store().currentTeamIndex).toBe(0)
+      setStep('postTile')
+      store().endTurn()
+      expect(store().currentTeamIndex).toBe(1)
+    })
+
+    it('walks to the first snake ahead and slides down it', () => {
+      store().scatterTeams([10, 25])
+      setTiles({
+        6: { type: 'snake', target: 2 },
+        8: { type: 'trivia-sport' },
+        11: { type: 'ladder', target: 18 },
+        13: { type: 'snake', target: 8 },
+        16: { type: 'snake', target: 4 },
+      })
+      playCard('next-snake')
+      expect(store().turn.move).toMatchObject({ path: [10, 11, 12, 13], style: 'walk' })
+      store().completeMove()
+      expect(store().turn.move).toMatchObject({ path: [13, 8], style: 'slide' })
+      store().completeMove()
+      expect(store().teams[0].position).toBe(8)
+      expect(store().turn).toMatchObject({ step: 'postTile', message: 'turn.snake' })
+    })
+
+    it('stays put when the last snake is behind the team', () => {
+      store().scatterTeams([LAST_TILE - 1, 2])
+      setTiles({ 6: { type: 'snake', target: 4 } })
+      playCard('next-snake')
+      expect(store().teams[0].position).toBe(LAST_TILE - 1)
+      expect(store().turn).toMatchObject({ step: 'postTile', message: 'chance.noSnake' })
+    })
+
+    it('swaps only positions, once, with the opponent selected by the wheel', () => {
+      store().startGame(setupTeams(3))
+      store().scatterTeams([12, 28, 19])
+      const [current, other, selected] = store().teams
+      playCard('swap-wheel')
+      store().applyWheelSegment(current.id)
+      store().applyWheelSegment('move+1')
+      expect(store().turn.step).toBe('swapWheel')
+      expect(store().teams).toEqual([current, other, selected])
+      store().applyWheelSegment(selected.id)
+      store().applyWheelSegment(other.id)
+      expect(store().teams).toEqual([
+        { ...current, position: selected.position },
+        other,
+        { ...selected, position: current.position },
+      ])
+      expect(store().turn).toMatchObject({ step: 'postTile', swappedWith: selected.name })
+    })
+  })
+
   describe('turn flow', () => {
     beforeEach(() => store().startGame(setupTeams(2)))
 
@@ -391,6 +522,9 @@ describe('gameStore', () => {
         }
         if (store().turn.step === 'positiveWheel') store().applyWheelSegment('move+1')
         if (store().turn.step === 'negativeWheel') store().applyWheelSegment('move-1')
+        if (store().turn.step === 'swapWheel') {
+          store().applyWheelSegment(store().teams[1 - store().currentTeamIndex].id)
+        }
         settle(rng)
         store().endTurn()
       }
@@ -531,10 +665,50 @@ describe('gameStore', () => {
       expect(store().phase).toBe('finished')
     })
 
+    it.each(['preRoll', 'postTile'] as const)('pauses %s for exactly one Santa gift', (step) => {
+      useGameStore.setState({ turn: { step } })
+      const { board, teams, turn, startSanta, advanceSanta } = store()
+      startSanta()
+      const intro = store().santa!
+      startSanta()
+      store().extendBoard()
+      store().roll()
+      store().endTurn()
+      expect(store().santa).toBe(intro)
+      expect(store().board).toBe(board)
+      advanceSanta(intro)
+      advanceSanta(intro)
+      expect(store().santa?.stage).toBe('expanding')
+      expect(store().board).toHaveLength(board.length + gameConfig.companion.extend.tiles)
+      advanceSanta(store().santa!)
+      expect(store().santa?.stage).toBe('outro')
+      advanceSanta(store().santa!)
+      expect(store().santa).toBeUndefined()
+      expect(store().teams).toBe(teams)
+      expect(store().turn).toBe(turn)
+      startSanta()
+      advanceSanta(intro)
+      expect(store().santa?.stage).toBe('intro')
+    })
+
+    it.each([false, true])('reloads without a Santa lock (landed: %s)', async (landed) => {
+      const { board } = store()
+      store().startSanta()
+      if (landed) store().advanceSanta(store().santa!)
+      await useGameStore.persist.rehydrate()
+      expect(store().santa).toBeUndefined()
+      expect(store().board).toHaveLength(
+        board.length + (landed ? gameConfig.companion.extend.tiles : 0),
+      )
+    })
+
     it('does not extend the board during a move or a question', () => {
       setStep('rolling')
+      store().startSanta()
       store().extendBoard()
       setStep('question')
+      store().startSanta()
+      expect(store().santa).toBeUndefined()
       store().extendBoard()
       expect(store().board).toHaveLength(LAST_TILE + 1)
     })

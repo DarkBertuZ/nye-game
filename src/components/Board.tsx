@@ -3,6 +3,7 @@ import {
   motion,
   useAnimate,
   useMotionValue,
+  useReducedMotion,
   useTransform,
 } from 'motion/react'
 import { useEffect, useEffectEvent, useRef, useState, type ComponentType } from 'react'
@@ -413,6 +414,14 @@ function Present({
   )
 }
 
+export function SantaGift() {
+  return (
+    <g transform="translate(-15 -15) scale(1.3)">
+      <Present color="#cf132e" ribbon="#ffdc60" type="finish" index={0} />
+    </g>
+  )
+}
+
 // A flat-style sack of money, standing on the tile.
 function MoneyBag() {
   return (
@@ -777,6 +786,7 @@ interface BoardProps {
   onMoveEnd?: () => void
   // True while the board shows that it grew; the turn should wait for it.
   onBusyChange?: (busy: boolean) => void
+  santaGift?: boolean
   hiddenPawnTeamId?: string
   hiddenPawnTeamIds?: string[]
   bigPawnTeamIds?: string[]
@@ -837,7 +847,7 @@ function TileArt({ tile }: { tile: Tile }) {
 const SHARD_COLORS = ['#e0a800', '#c1121f', '#f4d35e', '#8a6500']
 
 // The old finish shakes after `delay` seconds, then bursts into shards with a flash.
-function Explosion({ tile, delay }: { tile: Tile; delay: number }) {
+function Explosion({ tile, delay, gift }: { tile: Tile; delay: number; gift: boolean }) {
   const blast = { delay: delay + SHAKE_S }
   return (
     <g transform={tileTransform(tile.index)} className={styles.overlay}>
@@ -849,7 +859,7 @@ function Explosion({ tile, delay }: { tile: Tile; delay: number }) {
           animate={{ scale: [1, 1.35], opacity: [1, 0] }}
           transition={{ ...blast, duration: 0.15 }}
         >
-          <TileArt tile={tile} />
+          {gift ? <SantaGift /> : <TileArt tile={tile} />}
         </motion.g>
       </motion.g>
       {[
@@ -910,6 +920,7 @@ export function Board({
   move,
   onMoveEnd = () => {},
   onBusyChange = () => {},
+  santaGift = false,
   hiddenPawnTeamId,
   hiddenPawnTeamIds,
   bigPawnTeamIds = [],
@@ -942,27 +953,35 @@ export function Board({
 
   // Tiles, snakes and ladders that changed since the last render animate in.
   const [known, setKnown] = useState(board)
-  const [arrived, setArrived] = useState<Arrivals>()
+  const reducedMotion = useReducedMotion()
+  const [change, setChange] = useState<Arrivals>()
+  const arrived = reducedMotion && change?.grown ? undefined : change
   if (board !== known) {
     setKnown(board)
-    setArrived(arrivals((arrived?.id ?? 0) + 1, known, board))
+    setChange(arrivals((change?.id ?? 0) + 1, known, board))
   }
 
   const rows = boardRows(board.length)
   const shownRows = useMotionValue(rows)
   const box = useTransform(shownRows, viewBox)
   useEffect(() => {
+    if (reducedMotion) {
+      shownRows.set(rows)
+      return
+    }
     const zoom = animateValue(shownRows, rows, { duration: ZOOM_S, ease: 'easeInOut' })
     return () => zoom.stop()
-  }, [shownRows, rows])
+  }, [shownRows, rows, reducedMotion])
 
   const busy = useEffectEvent(onBusyChange)
   useEffect(() => {
-    if (!arrived) return
+    if (!change) return
     const timers: ReturnType<typeof setTimeout>[] = []
     const at = (seconds: number, run: () => void) => timers.push(setTimeout(run, seconds * 1000))
-    if (arrived.grown) {
-      busy(true)
+    if (change.grown) busy(true)
+    if (!arrived) {
+      at(0.25, () => busy(false))
+    } else if (arrived.grown) {
       at(ZOOM_S + SHAKE_S, () => sfx.explosion())
       const drops = [...arrived.tiles].filter(([index]) => index >= arrived.firstNew)
       drops.forEach(([, delay], i) => at(delay + DROP_S, () => sfx.step(1 + i * 0.06)))
@@ -970,14 +989,14 @@ export function Board({
       at(delay + DROP_S, () => confettiBurst(screenOrigin(finish), 60))
       at(arrived.end, () => busy(false))
     }
-    if (arrived.jumps.size > 0) {
+    if (arrived && arrived.jumps.size > 0) {
       at(Math.max(...arrived.jumps.values()), () => sfx.whoosh())
     }
     return () => {
       timers.forEach(clearTimeout)
-      if (arrived.grown) busy(false)
+      if (change.grown) busy(false)
     }
-  }, [arrived])
+  }, [arrived, change])
 
   return (
     <div className={styles.wrapper}>
@@ -1028,7 +1047,9 @@ export function Board({
             </g>
           )
         })}
-        {arrived?.finish && <Explosion key={arrived.id} tile={arrived.finish} delay={ZOOM_S} />}
+        {arrived?.finish && (
+          <Explosion key={arrived.id} tile={arrived.finish} delay={ZOOM_S} gift={santaGift} />
+        )}
         {board.map((tile) => {
           if (tile.target === undefined) return null
           const key = `${tile.index}-${tile.target}`

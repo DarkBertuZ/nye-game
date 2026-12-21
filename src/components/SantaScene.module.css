@@ -1,0 +1,108 @@
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow: inset 0 0 4rem #c3efff80;
+  transition: background 0.6s;
+}
+
+.scene > * {
+  grid-area: 1 / 1;
+}
+
+.intro {
+  animation: dim 7.6s both;
+}
+
+@keyframes dim {
+  0%,
+  100% {
+    background: transparent;
+  }
+  25%,
+  76% {
+    background: rgb(2 17 23 / 65%);
+  }
+}
+
+.snow {
+  position: absolute;
+  inset: -12rem;
+  place-self: stretch;
+  background-image:
+    radial-gradient(circle at 12% 28%, #fff 0.09rem, transparent 0.13rem),
+    radial-gradient(circle at 73% 14%, #e2f8ff 0.05rem, transparent 0.1rem),
+    radial-gradient(circle at 52% 76%, #fff 0.12rem, transparent 0.16rem);
+  background-size:
+    8rem 12rem,
+    5rem 6rem,
+    13rem 12rem;
+  opacity: 0.72;
+  animation: fall 2.8s linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(12rem);
+  }
+}
+
+.face {
+  position: relative;
+  aspect-ratio: 1584 / 2267;
+  filter: drop-shadow(0 0.45rem 0.5rem #001b20a6);
+}
+
+.face img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.spark {
+  width: 1rem;
+  height: 1rem;
+  background: #ffe36d;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+
+.gift {
+  overflow: visible;
+  filter: drop-shadow(0 0 0.5rem #ffdb5e);
+}
+
+.banner {
+  position: absolute;
+  right: 1.5rem;
+  top: 30%;
+  width: 22rem;
+  padding: 1.25rem 1.6rem;
+  border-block: 0.18rem solid #ffdc60;
+  clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%);
+  background: linear-gradient(100deg, #990c26, #c61a32 50%, #990c26);
+  color: white;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-shadow: 0 0.1rem 0.15rem #620a19;
+}
+
+.banner strong {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #ffe077;
+  font-size: 1.85rem;
+  font-weight: 900;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    animation: none;
+  }
+}
