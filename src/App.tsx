@@ -8,7 +8,9 @@ import { Board } from './components/Board'
 import { ChanceCard } from './components/ChanceCard'
 import { Celebration } from './components/Celebration'
 import { CoinFlight } from './components/CoinFlight'
+import { DuelScene } from './components/DuelScene'
 import { CompanionThief } from './components/CompanionThief'
+import { MegaWheelDemo } from './components/MegaWheelDemo'
 import { JailCell } from './components/JailCell'
 import { JailScene } from './components/JailScene'
 import { LogoImage } from './components/LogoImage'
@@ -38,6 +40,7 @@ export default function App() {
     board,
     teams,
     currentTeamIndex,
+    duel,
     bigPawnTurns,
     jailedTeamIds,
     turn,
@@ -45,6 +48,9 @@ export default function App() {
     roll,
     finishRoll,
     completeMove,
+    advanceDuel,
+    spinDuelWheel,
+    continueDuel,
     answer,
     revealChanceCard,
     dismissChanceCard,
@@ -72,6 +78,7 @@ export default function App() {
   const [fakeMoney, setFakeMoney] = useState<number>()
   const [gift, setGift] = useState<{ teamId: string; key: number }>()
   const [pawnThief, setPawnThief] = useState<{ teamId: string; key: number; pickedUp: boolean }>()
+  const [megaWheelDemoKey, setMegaWheelDemoKey] = useState(0)
   const [jailScene, setJailScene] = useState<{
     teamId: string
     key: number
@@ -167,12 +174,13 @@ export default function App() {
     onThief: (teamId) => {
       setPawnThief((current) => ({ teamId, key: (current?.key ?? 0) + 1, pickedUp: false }))
     },
+    onMegaWheelDemo: () => setMegaWheelDemoKey((key) => key + 1),
   })
-  const shopAvailable = canShop(phase, turn.step)
+  const shopAvailable = canShop(phase, turn.step) && !duel
   const challenge = turn.step === 'question' ? getChallenge(turn.questionId) : undefined
   useBackgroundMusic(
     phase === 'playing',
-    challenge?.kind === 'music' || thiefSoundActive || vikingVisible,
+    challenge?.kind === 'music' || thiefSoundActive || vikingVisible || Boolean(duel),
   )
   const wheelDef = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[
     turn.segmentId ?? ''
@@ -606,6 +614,21 @@ export default function App() {
               )
             })()}
         </main>
+      )}
+
+      {phase === 'playing' && duel && (
+        <DuelScene
+          duel={duel}
+          teams={teams}
+          companionUrl={companionUrl}
+          onAdvance={advanceDuel}
+          onSpin={spinDuelWheel}
+          onContinue={continueDuel}
+        />
+      )}
+
+      {megaWheelDemoKey > 0 && (
+        <MegaWheelDemo key={megaWheelDemoKey} onClose={() => setMegaWheelDemoKey(0)} />
       )}
 
       {phase === 'finished' && (

@@ -17,6 +17,16 @@ export function CompanionApp() {
   const [unlocked, setUnlocked] = useState(false)
   const [showLogin, setShowLogin] = useState(false)
   const [pin, setPin] = useState('')
+  const [duelTeamId, setDuelTeamId] = useState('')
+  const [duelClientId] = useState(() => {
+    const key = 'nye-duel-client-id'
+    const existing = localStorage.getItem(key)
+    if (existing) return existing
+    const id = globalThis.crypto?.randomUUID?.() ?? `client-${Date.now()}-${Math.random()}`
+    localStorage.setItem(key, id)
+    return id
+  })
+  const [duelGuess, setDuelGuess] = useState('')
   const currency = gameConfig.economy.currencySymbol
   const requiredPin = gameConfig.companion.pin
 
@@ -51,6 +61,21 @@ export function CompanionApp() {
   }
 
   const snapshot = status?.tvConnected ? status.snapshot : undefined
+  const duel = snapshot?.duel
+  const selectedDuelTeam = duel?.teams.find((team) => team.id === duelTeamId)
+  const hasAuthoritativeSnapshot = Boolean(status?.tvConnected && status.snapshot)
+  useEffect(() => {
+    if (duel?.id) {
+      setDuelTeamId(localStorage.getItem(`nye-duel-team:${duel.id}`) ?? '')
+      setDuelGuess('')
+    } else if (hasAuthoritativeSnapshot) {
+      for (const key of Object.keys(localStorage)) {
+        if (key.startsWith('nye-duel-team:')) localStorage.removeItem(key)
+      }
+      setDuelTeamId('')
+      setDuelGuess('')
+    }
+  }, [duel?.id, hasAuthoritativeSnapshot])
   const can = availability(snapshot)
   const currentTeam = snapshot?.teams.find((team) => team.id === snapshot.currentTeamId)
   const statusText = !online
@@ -152,6 +177,14 @@ export function CompanionApp() {
             <button
               type="button"
               className={styles.button}
+              disabled={!can.viking}
+              onClick={() => void send({ type: 'megaWheelDemo' })}
+            >
+              {t('companion.testMegaWheel')}
+            </button>
+            <button
+              type="button"
+              className={styles.button}
               onClick={() => {
                 setUnlocked(false)
                 setShowLogin(false)
@@ -163,6 +196,7 @@ export function CompanionApp() {
             <button
               type="button"
               className={styles.button}
+              disabled={!can.viking}
               onClick={() => void send({ type: 'viking' })}
             >
               VIKING
@@ -170,6 +204,7 @@ export function CompanionApp() {
             <button
               type="button"
               className={styles.button}
+              disabled={!can.thief}
               onClick={() => void send({ type: 'thief' })}
             >
               Thief
@@ -210,6 +245,83 @@ export function CompanionApp() {
           </>
         )}
       </section>
+      {(duel?.stage === 'join' || duel?.stage === 'question') && (
+        <section className={styles.duelPanel}>
+          <h2 className={styles.heading}>{t('duel.chooseTeam')}</h2>
+          <ul className={styles.teams}>
+            {duel.teams.map((team) => (
+              <li key={team.id} className={styles.duelTeam} style={{ borderColor: team.color }}>
+                <span className={styles.teamName}>{team.name}</span>
+                {team.id === duelTeamId && team.joined ? (
+                  <strong>{t('duel.teamJoined', { name: team.name })}</strong>
+                ) : team.claimed && !team.claimable ? (
+                  <span>{t('duel.teamUnavailable')}</span>
+                ) : duelTeamId ? (
+                  <span>{t('duel.alreadySelected')}</span>
+                ) : (
+                  <button
+                    type="button"
+                    className={styles.button}
+                    style={{ backgroundColor: team.color }}
+                    onClick={() => {
+                      const lockKey = `nye-duel-team:${duel.id}`
+                      const lockedTeamId = localStorage.getItem(lockKey)
+                      if (lockedTeamId && lockedTeamId !== team.id) return
+                      setDuelTeamId(team.id)
+                      localStorage.setItem(lockKey, team.id)
+                      void send({ type: 'joinDuelTeam', clientId: duelClientId, teamId: team.id })
+                    }}
+                  >
+                    {team.claimed ? t('duel.reclaimTeam', { name: team.name }) : team.name}
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {duel?.stage === 'question' && selectedDuelTeam?.joined && (
+        <section className={styles.duelPanel}>
+          <p>{duel.prompt}</p>
+          <label className={styles.heading} htmlFor="duel-answer">
+            {t('duel.enterGuess', { unit: duel.unit ?? '' })}
+          </label>
+          {selectedDuelTeam.answered ? (
+            <p role="status">{t('duel.answerLocked')}</p>
+          ) : (
+            <form
+              className={styles.duelForm}
+              onSubmit={(event) => {
+                event.preventDefault()
+                const answer = Number(duelGuess)
+                if (!Number.isSafeInteger(answer) || answer < 0 || answer > 1_000_000_000) return
+                void send({
+                  type: 'submitDuelAnswer',
+                  clientId: duelClientId,
+                  teamId: selectedDuelTeam.id,
+                  answer,
+                })
+                setDuelGuess('')
+              }}
+            >
+              <input
+                id="duel-answer"
+                type="number"
+                min={0}
+                max={1_000_000_000}
+                step={1}
+                inputMode="numeric"
+                value={duelGuess}
+                onChange={(event) => setDuelGuess(event.target.value)}
+                required
+              />
+              <button type="submit" className={styles.button}>
+                {t('duel.lockAnswer')}
+              </button>
+            </form>
+          )}
+        </section>
+      )}
       {can.draw && snapshot?.drawingStarted && (
         <Canvas send={send} strokes={snapshot.drawingStrokes ?? ''} />
       )}

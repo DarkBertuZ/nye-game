@@ -27,6 +27,7 @@ interface WheelProps {
   segments: WheelSegment[]
   disabled?: boolean
   sidebar?: boolean
+  large?: boolean
   resolved?: boolean
   onResult: (segment: WheelSegment) => void
 }
@@ -35,6 +36,7 @@ export function Wheel({
   segments: allSegments,
   disabled = false,
   sidebar = false,
+  large = false,
   resolved = false,
   onResult,
 }: WheelProps) {
@@ -106,13 +108,15 @@ export function Wheel({
   }, [arcs, segments])
 
   useEffect(() => {
-    const sound = new Howl({ src: [`${import.meta.env.BASE_URL}audio/soundeffects/wheeltick.mp3`] })
+    const sound = new Howl({
+      src: [`${import.meta.env.BASE_URL}audio/soundeffects/${large ? 'guitar' : 'wheeltick'}.mp3`],
+    })
     tickSound.current = sound
     return () => {
       sound.unload()
       window.clearTimeout(resultTimer.current)
     }
-  }, [])
+  }, [large])
 
   const spin = () => {
     const index = pickSegment(weights)
@@ -147,7 +151,9 @@ export function Wheel({
   const canSpin = !resolved && !disabled && !spinning
 
   return (
-    <div className={`${styles.wrapper} ${sidebar ? styles.sidebar : ''}`}>
+    <div
+      className={`${styles.wrapper} ${sidebar ? styles.sidebar : ''} ${large ? styles.large : ''}`}
+    >
       <div className={styles.wheelSpace}>
         <button
           type="button"
@@ -175,6 +181,8 @@ export function Wheel({
             onAnimationComplete={handleSpinEnd}
           >
             <svg viewBox="-100 -100 200 200">
+              <circle className={styles.outerRim} r={98.5} />
+              <circle className={styles.innerRim} r={96.6} />
               {segments.map((segment, i) => (
                 <path
                   key={segment.id}
@@ -184,6 +192,21 @@ export function Wheel({
                   strokeWidth={2}
                 />
               ))}
+              {arcs.map((arc, i) => {
+                const angle = (arc.start * Math.PI) / 180
+                const x = 95 * Math.sin(angle)
+                const y = -95 * Math.cos(angle)
+                return (
+                  <g
+                    key={`bulb-${segments[i].id}`}
+                    className={styles.bulb}
+                    style={{ animationDelay: `${i * 90}ms` }}
+                  >
+                    <circle cx={x} cy={y} r={5.2} />
+                    <circle className={styles.bulbShine} cx={x - 1.5} cy={y - 1.7} r={1.5} />
+                  </g>
+                )
+              })}
               {segments.map((segment, i) => {
                 const mid = (arcs[i].start + arcs[i].end) / 2
                 const left = mid > 180
@@ -202,7 +225,8 @@ export function Wheel({
                   </g>
                 )
               })}
-              <circle r={12} fill="#fff" />
+              <circle className={styles.hub} r={14} />
+              <circle className={styles.hubShine} r={5} />
             </svg>
           </motion.div>
         </button>

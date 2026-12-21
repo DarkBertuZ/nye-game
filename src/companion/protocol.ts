@@ -21,6 +21,9 @@ export type CompanionCommand =
   | { type: 'finishDrawing'; correct: boolean }
   | { type: 'viking' }
   | { type: 'thief' }
+  | { type: 'megaWheelDemo' }
+  | { type: 'joinDuelTeam'; clientId: string; teamId: string }
+  | { type: 'submitDuelAnswer'; clientId: string; teamId: string; answer: number }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -35,7 +38,35 @@ export function parseCommand(input: unknown): CompanionCommand | undefined {
     case 'clearDrawing':
     case 'viking':
     case 'thief':
+    case 'megaWheelDemo':
       return { type: input.type }
+    case 'joinDuelTeam':
+      return typeof input.clientId === 'string' &&
+        input.clientId.length > 0 &&
+        input.clientId.length <= 96 &&
+        typeof input.teamId === 'string' &&
+        input.teamId.length > 0 &&
+        input.teamId.length <= 64
+        ? { type: 'joinDuelTeam', clientId: input.clientId, teamId: input.teamId }
+        : undefined
+    case 'submitDuelAnswer':
+      return typeof input.clientId === 'string' &&
+        input.clientId.length > 0 &&
+        input.clientId.length <= 96 &&
+        typeof input.teamId === 'string' &&
+        input.teamId.length > 0 &&
+        input.teamId.length <= 64 &&
+        typeof input.answer === 'number' &&
+        Number.isSafeInteger(input.answer) &&
+        input.answer >= 0 &&
+        input.answer <= 1_000_000_000
+        ? {
+            type: 'submitDuelAnswer',
+            clientId: input.clientId,
+            teamId: input.teamId,
+            answer: input.answer,
+          }
+        : undefined
     case 'drawing':
       return typeof input.strokes === 'string' && input.strokes.length <= 40
         ? { type: 'drawing', strokes: input.strokes }

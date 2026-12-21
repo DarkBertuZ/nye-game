@@ -1,0 +1,426 @@
+.overlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  background: rgb(5 8 20 / 78%);
+  backdrop-filter: blur(12px);
+  color: #fff;
+}
+
+.panel {
+  display: flex;
+  width: min(74rem, 100%);
+  min-height: min(42rem, 90vh);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3vh, 2rem);
+  text-align: center;
+}
+
+.demoOverlay {
+  overflow: hidden;
+  padding: 0.75rem;
+}
+
+.demoPanel {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  gap: clamp(0.25rem, 1.5vh, 0.8rem);
+}
+
+.title,
+.heading,
+.wheelTitle,
+.question,
+.answer {
+  margin: 0;
+  font-weight: 900;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.title {
+  color: #ff334f;
+  font-size: clamp(5rem, 20vw, 15rem);
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 2rem rgb(255 30 55 / 70%);
+  animation: duel-impact 0.6s cubic-bezier(0.2, 1.8, 0.5, 1) both;
+}
+
+.heading {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+}
+
+.wheelTitle {
+  color: #ffcc33;
+  font-size: clamp(3rem, 9vw, 7rem);
+  text-shadow: 0 0.25rem 1rem #000;
+}
+
+.question {
+  max-width: 18ch;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+}
+
+.answer {
+  color: #ffcc33;
+  font-size: clamp(3rem, 10vw, 8rem);
+}
+
+.eyebrow {
+  margin: 0;
+  color: #ffd166;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 900;
+  letter-spacing: 0.18em;
+}
+
+.progress {
+  margin: 0;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+}
+
+.faceoff {
+  display: flex;
+  width: min(60rem, 100%);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 6vw, 5rem);
+}
+
+.fighter {
+  display: grid;
+  width: clamp(6rem, 13vw, 10rem);
+  justify-items: center;
+  gap: 0.5rem;
+  color: var(--team-color);
+  animation: fighter-left 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.fighter svg {
+  width: 100%;
+  height: clamp(8rem, 20vh, 13rem);
+  overflow: visible;
+  filter: drop-shadow(0 0.4rem 0.75rem rgb(0 0 0 / 60%));
+}
+
+.fighter strong {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 55%);
+  color: #fff;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+}
+
+.fighterRight {
+  animation-name: fighter-right;
+}
+
+.fighterRight svg {
+  transform: scaleX(-1);
+}
+
+.join {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  flex-wrap: wrap;
+}
+
+.join h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.join p {
+  margin: 0.5rem 0 0;
+  font-size: 1.25rem;
+}
+
+.guesses {
+  display: grid;
+  width: min(42rem, 100%);
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guesses li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 0.5rem solid;
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 12%);
+  font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+}
+
+.rockstars {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rockstar {
+  position: absolute;
+  bottom: -5%;
+  left: 0;
+  width: clamp(9rem, 24vw, 21rem);
+  height: 92%;
+  animation: rockstar-left 4.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.rockstar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 0.5rem 1rem rgb(0 0 0 / 65%));
+  animation: rockstar-dance 0.9s ease-in-out infinite;
+}
+
+.rockstarRight {
+  right: 0;
+  left: auto;
+  animation-name: rockstar-right;
+}
+
+.rockstarRight img {
+  animation-name: rockstar-dance-right;
+}
+
+.wheelStage {
+  position: relative;
+  display: grid;
+  width: min(92vw, 94vh);
+  height: min(68vh, 58rem);
+  flex: 0 0 auto;
+  place-items: center;
+  isolation: isolate;
+}
+
+.demoWheelStage {
+  width: min(92vw, 94vh, 100%);
+  height: min(58vh, calc(100dvh - 10rem));
+  min-height: 0;
+}
+
+.spotlights {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.spotlights::before,
+.spotlights::after {
+  position: absolute;
+  top: 0;
+  width: 42%;
+  height: 125%;
+  background: linear-gradient(
+    to bottom,
+    rgb(255 246 189 / 55%),
+    rgb(255 246 189 / 20%) 42%,
+    rgb(255 246 189 / 0%) 100%
+  );
+  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  content: '';
+  transform-origin: 50% 0;
+  animation: spotlight-sweep 3.2s ease-in-out infinite alternate;
+}
+
+.spotlights::before {
+  left: -4%;
+}
+
+.spotlights::after {
+  right: -4%;
+  animation-delay: -1.6s;
+}
+
+.wheel {
+  position: relative;
+  z-index: 2;
+  width: min(52rem, 75vw, 65vh);
+}
+
+.demoWheel {
+  width: min(52rem, 75vw, 55vh, 100%);
+}
+
+.wheelEntering .wheel {
+  animation: wheel-drop 1.55s cubic-bezier(0.16, 0.8, 0.25, 1) both;
+}
+
+.continue {
+  padding: 0.8rem 2rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #ffcc33;
+  color: #1b1b2f;
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@keyframes duel-impact {
+  from {
+    opacity: 0;
+    transform: scale(2.2) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes fighter-left {
+  from {
+    transform: translateX(-8vw) rotate(-12deg);
+  }
+  70% {
+    transform: translateX(1rem) rotate(5deg);
+  }
+  to {
+    transform: translateX(0) rotate(0);
+  }
+}
+
+@keyframes fighter-right {
+  from {
+    transform: translateX(8vw) rotate(12deg);
+  }
+  70% {
+    transform: translateX(-1rem) rotate(-5deg);
+  }
+  to {
+    transform: translateX(0) rotate(0);
+  }
+}
+
+@keyframes rockstar-left {
+  from {
+    transform: translateX(calc(-100vw - 100%)) rotate(-12deg);
+    opacity: 0;
+  }
+  55% {
+    transform: translateX(1.5vw) rotate(3deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(0) rotate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes rockstar-right {
+  from {
+    transform: translateX(calc(100vw + 100%)) rotate(12deg);
+    opacity: 0;
+  }
+  55% {
+    transform: translateX(-1.5vw) rotate(-3deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(0) rotate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes rockstar-dance {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0) scale(1);
+  }
+  25% {
+    transform: translateY(-2.5vh) rotate(-6deg) scale(1.04);
+  }
+  50% {
+    transform: translateY(0.5vh) rotate(5deg) scale(0.98);
+  }
+  75% {
+    transform: translateY(-1.5vh) rotate(-3deg) scale(1.02);
+  }
+}
+
+@keyframes rockstar-dance-right {
+  0%,
+  100% {
+    transform: scaleX(-1) translateY(0) rotate(0) scale(1);
+  }
+  25% {
+    transform: scaleX(-1) translateY(-2.5vh) rotate(6deg) scale(1.04);
+  }
+  50% {
+    transform: scaleX(-1) translateY(0.5vh) rotate(-5deg) scale(0.98);
+  }
+  75% {
+    transform: scaleX(-1) translateY(-1.5vh) rotate(3deg) scale(1.02);
+  }
+}
+
+@keyframes wheel-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-100vh) scale(0.56) rotate(-16deg);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(2.5vh) scale(1.03) rotate(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0);
+  }
+}
+
+@keyframes spotlight-sweep {
+  from {
+    opacity: 0.55;
+    transform: rotate(-14deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(14deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title,
+  .fighter,
+  .rockstar,
+  .rockstar img,
+  .wheelEntering .wheel,
+  .spotlights::before,
+  .spotlights::after {
+    animation-duration: 0.01ms;
+  }
+
+  .rockstar img {
+    animation: none;
+  }
+
+  .rockstarRight img {
+    transform: scaleX(-1);
+  }
+}

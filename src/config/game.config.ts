@@ -42,7 +42,7 @@ export const gameConfig = defineConfig({
       logo: 2,
       draw: 2,
       money: 1.5,
-      chance: 1,
+      chance: 1000,
     },
     chanceCards: {
       'all-money': 1,
