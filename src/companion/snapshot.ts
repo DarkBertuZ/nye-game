@@ -8,6 +8,8 @@ export interface CompanionSnapshot {
   teams: { id: string; name: string; color: string; money: number }[]
   tileCount: number
   snakeTrapArmed: boolean
+  santaActive?: boolean
+  santaBlocked?: boolean
   drawingActive?: boolean
   drawingStarted?: boolean
   drawingStrokes?: string
@@ -52,7 +54,7 @@ export function parseStatus(input: unknown): CompanionStatus {
 // Which buttons make sense right now; the TV checks again before it acts.
 export function availability(snapshot: CompanionSnapshot | undefined) {
   const playing = snapshot?.phase === 'playing'
-  if (snapshot?.duel) {
+  if (snapshot?.duel || snapshot?.santaActive) {
     return {
       draw: false,
       rerollQuestion: false,
@@ -70,7 +72,7 @@ export function availability(snapshot: CompanionSnapshot | undefined) {
     rerollQuestion: playing && snapshot.step === 'question',
     fakeBankrupt: idle,
     money: playing,
-    extendBoard: idle,
+    extendBoard: idle && !snapshot.santaBlocked,
     snakeTrap: playing,
     viking: playing,
     thief: playing,

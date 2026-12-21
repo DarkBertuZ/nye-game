@@ -1,6 +1,6 @@
 import { Howl } from 'howler'
 import { animate, motion, useReducedMotion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { useEffect, useEffectEvent, useState } from 'react'
 import { useT } from '../i18n/useT'
 import { sfx } from '../lib/sfx'
 import { Coin } from './CoinFlight'
@@ -31,10 +31,11 @@ interface BankruptEaterProps {
   // The team's money before bankruptcy; counted down to 0 while the face eats.
   money: number
   onMoney: (amount: number | undefined) => void
+  onDone?: () => void
 }
 
 // A big face pops up mid-screen with a banner, then moves to the bankrupt team and "eats" its money.
-export function BankruptEater({ teamId, money, onMoney }: BankruptEaterProps) {
+export function BankruptEater({ teamId, money, onMoney, onDone }: BankruptEaterProps) {
   const t = useT()
   const reducedMotion = useReducedMotion()
   const [route] = useState(() => {
@@ -51,6 +52,10 @@ export function BankruptEater({ teamId, money, onMoney }: BankruptEaterProps) {
   })
   const [eating, setEating] = useState(false)
   const [done, setDone] = useState(false)
+  const finish = useEffectEvent(() => onDone?.())
+  useEffect(() => {
+    if (!route || done) finish()
+  }, [route, done])
 
   useEffect(() => {
     if (!route) {

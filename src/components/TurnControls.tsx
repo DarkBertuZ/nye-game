@@ -25,6 +25,7 @@ export function TurnControls({
 }: TurnControlsProps) {
   const t = useT()
   const label = useSegmentLabel()
+  const doubleRollTurns = team.doubleRollTurns ?? 0
   const { currencySymbol, moneyTileReward } = gameConfig.economy
   const def = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[
     turn.segmentId ?? ''
@@ -34,12 +35,27 @@ export function TurnControls({
     <div className={`${styles.controls} ${turn.transfer ? styles.compact : ''}`} data-turn-controls>
       {!turn.transfer && (
         <Die
-          value={turn.roll}
+          value={turn.roll ?? turn.firstRoll}
           rolling={turn.step === 'rolling'}
           onRollEnd={onRollEnd}
           onClick={turn.step === 'preRoll' ? onRoll : undefined}
           compact={turn.step === 'question' || turn.step === 'postTile'}
         />
+      )}
+      {turn.step === 'preRoll' && team.backwardNextTurn && (
+        <p className={styles.message}>{t('turn.backward')}</p>
+      )}
+      {turn.step === 'preRoll' && doubleRollTurns > 0 && (
+        <p className={styles.message} role="status">
+          {turn.firstRoll === undefined
+            ? t('turn.doubleRoll', { turns: doubleRollTurns })
+            : t('turn.rollAgain', { first: turn.firstRoll })}
+        </p>
+      )}
+      {turn.step === 'moving' && turn.firstRoll !== undefined && turn.roll !== undefined && (
+        <p className={styles.message} role="status">
+          {turn.firstRoll} + {turn.roll} = {turn.firstRoll + turn.roll}
+        </p>
       )}
       {turn.step === 'question' && <p className={styles.message}>{t('turn.question')}</p>}
       {turn.step === 'postTile' && (
@@ -48,6 +64,7 @@ export function TurnControls({
             <p className={styles.message} role="status">
               {t(turn.message, {
                 ...transferNames,
+                team: turn.swappedWith ?? '',
                 position: team.position,
                 amount: `${currencySymbol}${moneyTileReward}`,
                 result: def ? label(def) : '',

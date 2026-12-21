@@ -1,29 +1,31 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import styles from './App.module.css'
 import { useCompanion } from './companion/useCompanion'
 import { AudioClip } from './components/AudioClip'
 import { BankruptEater } from './components/BankruptEater'
 import { Board } from './components/Board'
-import { ChanceCard } from './components/ChanceCard'
 import { Celebration } from './components/Celebration'
+import { ChanceCard } from './components/ChanceCard'
 import { CoinFlight } from './components/CoinFlight'
-import { DuelScene } from './components/DuelScene'
 import { CompanionThief } from './components/CompanionThief'
-import { MegaWheelDemo } from './components/MegaWheelDemo'
+import { DuelScene } from './components/DuelScene'
 import { JailCell } from './components/JailCell'
 import { JailScene } from './components/JailScene'
 import { LogoImage } from './components/LogoImage'
+import { MegaWheelDemo } from './components/MegaWheelDemo'
 import { QuestionCard } from './components/QuestionCard'
 import { RevealQuestion } from './components/RevealQuestion'
+import { SantaScene } from './components/SantaScene'
 import { SetupScreen } from './components/SetupScreen'
 import { Shop } from './components/Shop'
 import { TeamPanel } from './components/TeamPanel'
+import { TornadoWheelScene } from './components/TornadoWheelScene'
+import { TransferScene } from './components/TransferScene'
 import { TurnControls } from './components/TurnControls'
 import { TurnWheel } from './components/TurnWheel'
-import { TransferScene } from './components/TransferScene'
-import { TornadoWheelScene } from './components/TornadoWheelScene'
 import { useBackgroundMusic } from './components/useBackgroundMusic'
+import { Wheel } from './components/Wheel'
 import { gameConfig } from './config/game.config'
 import type { WheelSegmentDef } from './config/types'
 import { lastTile } from './data/board'
@@ -41,6 +43,8 @@ export default function App() {
     teams,
     currentTeamIndex,
     duel,
+    santa,
+    advanceSanta,
     bigPawnTurns,
     jailedTeamIds,
     turn,
@@ -162,6 +166,21 @@ export default function App() {
     return () => window.clearInterval(timer)
   }, [turn.step, turn.message])
   useCompanion({
+    santaBlocked: Boolean(
+      boardBusy ||
+      shop?.turn === turn ||
+      pawnThief ||
+      jailScene ||
+      vikingVisible ||
+      tornadoWheel ||
+      playerTransferReveal ||
+      megaWheelDemoKey ||
+      thiefSoundActive ||
+      turn.transferPending ||
+      turn.message?.startsWith('draw.') ||
+      fakeBankrupt ||
+      (turn.segmentId === 'bankrupt' && shownMoney !== undefined),
+    ),
     onFakeBankrupt: (teamId, money) => {
       setFakeBankrupt({ teamId, money, key: Date.now() })
     },
@@ -181,6 +200,7 @@ export default function App() {
   useBackgroundMusic(
     phase === 'playing',
     challenge?.kind === 'music' || thiefSoundActive || vikingVisible || Boolean(duel),
+    Boolean(santa),
   )
   const wheelDef = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[
     turn.segmentId ?? ''
@@ -204,6 +224,8 @@ export default function App() {
         ? 'positive'
         : 'negative'
       : undefined
+  const swapWheel = turn.step === 'swapWheel'
+  const wheelVisible = swapWheel || Boolean(wheelKind)
   const transferNames = turn.transfer && {
     player: turn.transfer.player,
     from: teams.find((team) => team.id === turn.transfer?.fromTeamId)?.name ?? '',
@@ -327,7 +349,7 @@ export default function App() {
       {phase === 'setup' && <SetupScreen onStart={startGame} />}
 
       {phase === 'playing' && currentTeam && (
-        <main className={styles.game}>
+        <main className={styles.game} inert={Boolean(santa)}>
           {title}
           <div className={styles.board} data-board>
             <Board
@@ -336,7 +358,11 @@ export default function App() {
               currentTeamId={currentTeam.id}
               move={turn.step === 'moving' ? turn.move : undefined}
               onMoveEnd={() => completeMove()}
-              onBusyChange={setBoardBusy}
+              santaGift={santa?.stage === 'expanding'}
+              onBusyChange={(busy) => {
+                setBoardBusy(busy)
+                if (boardBusy && !busy && santa?.stage === 'expanding') advanceSanta(santa)
+              }}
               hiddenPawnTeamId={pawnThief?.pickedUp ? pawnThief.teamId : undefined}
               hiddenPawnTeamIds={[
                 ...jailedTeamIds.filter(
@@ -350,11 +376,11 @@ export default function App() {
               onPawnFlatten={flattenPawn}
             />
           </div>
-          <aside className={`${styles.sidebar} ${wheelKind ? styles.wheelSidebar : ''}`}>
+          <aside className={`${styles.sidebar} ${wheelVisible ? styles.wheelSidebar : ''}`}>
             <TeamPanel
               teams={teams}
               currentTeamId={currentTeam.id}
-              compact={Boolean(wheelKind)}
+              compact={wheelVisible}
               transfer={turn.transfer}
               shownMoney={
                 shownMoney !== undefined
@@ -381,7 +407,24 @@ export default function App() {
                 onResult={handleWheelResult}
               />
             )}
-            {!awaitingWheel && (
+            {swapWheel && (
+              <>
+                <p className={styles.prompt}>{t('turn.swapWheel')}</p>
+                <Wheel
+                  sidebar
+                  segments={teams
+                    .filter((team) => team.id !== currentTeam.id)
+                    .map(({ id, name, color }) => ({
+                      id,
+                      label: name,
+                      color: `color-mix(in srgb, ${color} 60%, black)`,
+                      weight: 1,
+                    }))}
+                  onResult={({ id }) => applyWheelSegment(id)}
+                />
+              </>
+            )}
+            {!awaitingWheel && !swapWheel && (
               <TurnControls
                 turn={turn}
                 team={currentTeam}
@@ -434,6 +477,7 @@ export default function App() {
               teamId={fakeBankrupt.teamId}
               money={fakeBankrupt.money}
               onMoney={setFakeMoney}
+              onDone={() => setFakeBankrupt(undefined)}
             />
           )}
           {gift && <CoinFlight key={gift.key} from="[data-board]" teamId={gift.teamId} />}
@@ -615,6 +659,8 @@ export default function App() {
             })()}
         </main>
       )}
+
+      {santa && <SantaScene scene={santa} finish={lastTile(board)} onAdvance={advanceSanta} />}
 
       {phase === 'playing' && duel && (
         <DuelScene

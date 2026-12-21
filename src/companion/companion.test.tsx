@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { useGameStore } from '../store/gameStore'
 import { gameConfig } from '../config/game.config'
+import { useGameStore } from '../store/gameStore'
 import { CompanionApp } from './CompanionApp'
 import { COMMAND_PATH } from './protocol'
 import type { CompanionStatus } from './snapshot'
@@ -54,17 +54,26 @@ describe('runCommand', () => {
     expect(handlers.onGift).toHaveBeenCalledExactlyOnceWith('team-1')
   })
 
-  it('arms the snake trap and extends the board', () => {
+  it('waits for Santa and blocks stale companion commands until the gift is delivered', () => {
     startGame()
     const length = store().board.length
     runCommand({ type: 'armSnakeTrap', armed: true }, handlers)
+    runCommand({ type: 'extendBoard' }, { ...handlers, santaBlocked: true })
+    expect(store().santa).toBeUndefined()
     runCommand({ type: 'extendBoard' }, handlers)
+    const intro = store().santa!
+    runCommand({ type: 'extendBoard' }, handlers)
+    runCommand({ type: 'armSnakeTrap', armed: false }, handlers)
+    runCommand({ type: 'fakeBankrupt' }, handlers)
+    expect(handlers.onFakeBankrupt).not.toHaveBeenCalled()
+    expect(toSnapshot(store())).toMatchObject({ santaActive: true, tileCount: length })
+    store().advanceSanta(intro)
     expect(toSnapshot(store())).toMatchObject({
       phase: 'playing',
       step: 'preRoll',
       currentTeamId: 'team-1',
       snakeTrapArmed: true,
-      tileCount: length + 10,
+      tileCount: length + gameConfig.companion.extend.tiles,
     })
   })
 })
@@ -109,7 +118,7 @@ describe('CompanionApp', () => {
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
     login()
     expect(screen.getByRole('status')).toHaveTextContent('Tv niet verbonden')
-    expect(screen.getByRole('button', { name: 'Bord +10' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Santa: bord +10' })).toBeDisabled()
   })
 
   it('enables the buttons that fit the game and sends commands', () => {
@@ -121,7 +130,7 @@ describe('CompanionApp', () => {
 
     expect(screen.getByRole('status')).toHaveTextContent('Aan de beurt: Rood')
     expect(screen.getByRole('button', { name: 'Vraag opnieuw' })).toBeDisabled()
-    fireEvent.click(screen.getByRole('button', { name: 'Bord +10' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Santa: bord +10' }))
     fireEvent.click(screen.getByRole('radio', { name: 'ƒ1000' }))
     fireEvent.click(screen.getByRole('button', { name: '−ƒ1000 van Blauw' }))
 
@@ -134,5 +143,10 @@ describe('CompanionApp', () => {
       { type: 'extendBoard' },
       { type: 'addMoney', teamId: 'team-2', amount: -1000 },
     ])
+    store().startSanta()
+    receive({ tvConnected: true, snapshot: toSnapshot(store()) })
+    expect(screen.getByRole('button', { name: 'Santa: bord +10' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'VIKING' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: '−ƒ1000 van Blauw' })).toBeDisabled()
   })
 })
