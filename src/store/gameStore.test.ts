@@ -390,6 +390,7 @@ describe('gameStore', () => {
           store().answer(true)
         }
         if (store().turn.step === 'positiveWheel') store().applyWheelSegment('move+1')
+        if (store().turn.step === 'negativeWheel') store().applyWheelSegment('move-1')
         settle(rng)
         store().endTurn()
       }
