@@ -1,9 +1,10 @@
+import { geographyQuestion } from './geography'
 import type { Logo } from './logos'
 import type { MusicClip } from './music'
-import type { TriviaCategory, TriviaQuestion } from './triviaTypes'
+import type { TextCategory, TriviaQuestion } from './triviaTypes'
 
 // Spoiler-free stand-ins used when `gameConfig.testMode` is on.
-const categories: TriviaCategory[] = ['sport', 'entertainment', 'food', 'world']
+const categories: TextCategory[] = ['sport', 'entertainment', 'food', 'world']
 
 export const testQuestions: TriviaQuestion[] = categories.flatMap((category) =>
   [1, 2, 3].map((n) => ({
@@ -14,6 +15,12 @@ export const testQuestions: TriviaQuestion[] = categories.flatMap((category) =>
     choices: ['Wrong answer A', 'Correct answer', 'Wrong answer C', 'Wrong answer D'],
     answerIndex: 1,
   })),
+)
+
+testQuestions.push(
+  geographyQuestion('city', 'paris', 'easy', ['Londen', 'Parijs', 'Berlijn', 'Madrid'], 1),
+  geographyQuestion('flag', 'nl', 'easy', ['België', 'Duitsland', 'Nederland', 'Frankrijk'], 2),
+  geographyQuestion('map', 'be', 'easy', ['België', 'Spanje', 'Italië', 'Portugal'], 0),
 )
 
 const shapes = [

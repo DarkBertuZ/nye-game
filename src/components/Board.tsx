@@ -105,6 +105,7 @@ const TILE_STYLE: Record<TileType, { color: string }> = {
   'trivia-entertainment': { color: '#d6336c' },
   'trivia-food': { color: '#e8590c' },
   'trivia-world': { color: '#2b9348' },
+  'trivia-geography': { color: '#00796b' },
   music: { color: '#7b2cbf' },
   logo: { color: '#0b8ea8' },
   draw: { color: '#d88bda' },
@@ -199,6 +200,13 @@ const Earth = () => (
   </g>
 )
 
+const FoldedMap = ({ cut }: IconProps) => (
+  <>
+    <path d="M-9 -5L-3 -8L3 -5L9 -8V5L3 8L-3 5L-9 8Z" />
+    <path d="M-3 -8V5M3 -5V8" stroke={cut} strokeWidth={1.5} />
+  </>
+)
+
 const Photo = ({ cut }: IconProps) => (
   <>
     <rect x={-8} y={-6} width={16} height={12} rx={1.5} />
@@ -221,6 +229,7 @@ const ICONS: Partial<Record<TileType, ComponentType<IconProps>>> = {
   'trivia-entertainment': Clapperboard,
   'trivia-food': Burger,
   'trivia-world': Earth,
+  'trivia-geography': FoldedMap,
   logo: Photo,
   money: Bill,
 }
