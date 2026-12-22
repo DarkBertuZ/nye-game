@@ -5,7 +5,7 @@ import type { CompanionSnapshot } from './snapshot'
 
 type GameState = ReturnType<typeof useGameStore.getState>
 
-export function toSnapshot(state: GameState): CompanionSnapshot {
+export function toSnapshot(state: GameState, santaBlocked = false): CompanionSnapshot {
   return {
     phase: state.phase,
     step: state.turn.step,
@@ -13,14 +13,13 @@ export function toSnapshot(state: GameState): CompanionSnapshot {
     teams: state.teams.map(({ id, name, color, money }) => ({ id, name, color, money })),
     tileCount: state.board.length,
     snakeTrapArmed: state.snakeTrapArmed,
+    santaActive: Boolean(state.santa),
+    santaBlocked,
     drawingActive: state.turn.step === 'draw',
     drawingStarted: state.turn.step === 'draw' && Boolean(state.turn.message),
     drawingStrokes: state.turn.segmentId,
     drawingCategory: state.turn.drawCategory,
     drawingWord: state.turn.drawWord,
-    ...(state.turn.step === '30seconds' && state.turn.thirtyStage
-      ? { thirtySeconds: { stage: state.turn.thirtyStage, ...(state.turn.thirtyWords ? { words: state.turn.thirtyWords } : {}) } }
-      : {}),
     ...(state.duel
       ? {
           duel: {
@@ -63,6 +62,7 @@ export function toSnapshot(state: GameState): CompanionSnapshot {
 }
 
 export interface CompanionHandlers {
+  santaBlocked?: boolean
   // Show the bankrupt animation for this team without taking its money.
   onFakeBankrupt: (teamId: string, money: number) => void
   // Money was added to a team.
@@ -78,7 +78,7 @@ export function runCommand(
   rng: () => number = Math.random,
 ) {
   const state = useGameStore.getState()
-  if (state.phase !== 'playing') return
+  if (state.phase !== 'playing' || state.santa) return
   switch (command.type) {
     case 'rerollQuestion':
       return state.rerollQuestion()
@@ -100,7 +100,8 @@ export function runCommand(
       return handlers.onFakeBankrupt(team.id, team.money)
     }
     case 'extendBoard':
-      return state.extendBoard()
+      if (!handlers.santaBlocked) state.startSanta()
+      return
     case 'armSnakeTrap':
       return state.armSnakeTrap(command.armed)
     case 'startDrawing':
@@ -130,8 +131,6 @@ export function runCommand(
           },
         })
       return
-    case 'start30Seconds':
-      return state.start30Seconds()
     case 'viking':
       if (state.duel) return
       handlers.onViking?.()
@@ -158,39 +157,26 @@ export function runCommand(
 // Only in dev, where the Vite plugin in server/ provides the relay.
 export function useCompanion(handlers: CompanionHandlers) {
   const handle = useEffectEvent((command: CompanionCommand) => runCommand(command, handlers))
+  const state = useGameStore()
+  const { santaBlocked } = handlers
+  const post = useEffectEvent(() => {
+    void fetch(STATE_PATH, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(toSnapshot(useGameStore.getState(), santaBlocked)),
+    }).catch(() => {})
+  })
+
+  useEffect(() => {
+    if (!import.meta.env.DEV || typeof EventSource === 'undefined') return
+    const timer = setTimeout(post, 100)
+    return () => clearTimeout(timer)
+  }, [state, santaBlocked])
 
   useEffect(() => {
     if (!import.meta.env.DEV || typeof EventSource === 'undefined') return
     const source = new EventSource(EVENTS_PATH)
-    let timer: ReturnType<typeof setTimeout> | undefined
-    let unsubscribe = () => {}
-    let posting = false
-    let postAgain = false
-    const post = async () => {
-      if (posting) {
-        postAgain = true
-        return
-      }
-      posting = true
-      do {
-        postAgain = false
-        await fetch(STATE_PATH, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(toSnapshot(useGameStore.getState())),
-        }).catch(() => {})
-      } while (postAgain)
-      posting = false
-    }
-
-    source.onopen = () => {
-      post()
-      unsubscribe()
-      unsubscribe = useGameStore.subscribe(() => {
-        clearTimeout(timer)
-        timer = setTimeout(post, 100)
-      })
-    }
+    source.onopen = () => post()
     source.onmessage = (event: MessageEvent<string>) => {
       let command: CompanionCommand | undefined
       try {
@@ -200,10 +186,6 @@ export function useCompanion(handlers: CompanionHandlers) {
       }
       if (command) handle(command)
     }
-    return () => {
-      source.close()
-      unsubscribe()
-      clearTimeout(timer)
-    }
+    return () => source.close()
   }, [])
 }

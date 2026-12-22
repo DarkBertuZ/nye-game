@@ -67,6 +67,11 @@ describe('pickSegment', () => {
 })
 
 describe('segmentPath', () => {
+  it('draws both halves of the wheel when there is only one opponent', () => {
+    const [fullCircle] = segmentArcs([1])
+    expect(segmentPath(fullCircle, 95)).toBe('M0 -95 A95 95 0 0 1 0 95 A95 95 0 0 1 0 -95 Z')
+  })
+
   it('uses the large-arc flag for arcs wider than 180 degrees', () => {
     expect(segmentPath({ start: 0, end: 270 }, 95)).toContain('0 1 1')
     expect(segmentPath({ start: 0, end: 90 }, 95)).toContain('0 0 1')

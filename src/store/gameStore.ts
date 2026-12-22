@@ -4,9 +4,8 @@ import { gameConfig } from '../config/game.config'
 import type { CosmeticId, EquippedCosmetics, ItemId, PawnId, Tile } from '../config/types'
 import { lastTile } from '../data/board'
 import { challengePool, getChallenge } from '../data/challenges'
-import { closestDuelWinners, duelQuestions, duelWheelSegments } from '../data/duel'
 import { drawingWords } from '../data/draw'
-import thirtyWords from '../data/30seconds.json'
+import { closestDuelWinners, duelQuestions, duelWheelSegments } from '../data/duel'
 import type { MessageKey } from '../i18n'
 import { extendBoard, generateBoard } from '../lib/board'
 import { buyCosmetic, toggleCosmetic } from '../lib/shop'
@@ -29,6 +28,8 @@ export interface Team {
   pawn: PawnId
   players: string[]
   position: number
+  doubleRollTurns?: number
+  backwardNextTurn?: boolean
   money: number
   inventory: Partial<Record<ItemId, number>>
   cosmetics: CosmeticId[]
@@ -44,10 +45,10 @@ export type TurnStep =
   | 'moving'
   | 'question'
   | 'draw'
-  | '30seconds'
   | 'chance'
   | 'positiveWheel'
   | 'negativeWheel'
+  | 'swapWheel'
   | 'postTile'
 
 export function canShop(phase: Phase, step: TurnStep): boolean {
@@ -73,15 +74,10 @@ export interface Move {
 export interface Turn {
   step: TurnStep
   roll?: number
+  firstRoll?: number
   questionId?: string
   drawCategory?: string
   drawWord?: string
-  thirtyWords?: string[]
-  thirtyStage?: 'ready' | 'active' | 'scoring' | 'result'
-  thirtyDeadline?: number
-  thirtyCorrect?: number
-  thirtyDie?: number
-  thirtyResult?: number
   // i18n key explaining what happened on the tile / wheel (shown in postTile).
   message?: MessageKey
   // Wheel segment that was hit, for the `turn.wheelResult` message.
@@ -89,6 +85,8 @@ export interface Turn {
   chanceCardId?: string
   chanceRevealed?: boolean
   chanceMessage?: MessageKey
+  extraTurn?: boolean
+  swappedWith?: string
   transfer?: Transfer
   // Chance-card transfers wait for the thief scene to finish before changing team membership.
   transferPending?: boolean
@@ -139,6 +137,14 @@ export interface GameSetup {
 
 const patchTeam = (teams: Team[], index: number, patch: Partial<Team>): Team[] =>
   teams.map((team, i) => (i === index ? { ...team, ...patch } : team))
+
+function swapPositions(teams: Team[], current: Team, target: Team): Team[] {
+  return teams.map((team) => {
+    if (team.id === current.id) return { ...team, position: target.position }
+    if (team.id === target.id) return { ...team, position: current.position }
+    return team
+  })
+}
 
 type TileState = Pick<
   GameState,
@@ -212,13 +218,11 @@ function resolveTile(
         },
       }
     }
-    case '30seconds':
-      if (!questions) return { turn: postTile }
-      return { turn: { step: '30seconds', roll, thirtyStage: 'ready' } }
     case 'chance': {
       const cards = gameConfig.chanceCards.filter(
         (card) =>
-          card.type !== 'thief' || new Set(teams.map((team) => team.players.length)).size > 1,
+          (card.type !== 'swap-wheel' || teams.length > 1) &&
+          (card.type !== 'thief' || new Set(teams.map((team) => team.players.length)).size > 1),
       )
       if (cards.length === 0) return { turn: postTile }
       const types = [...new Set(cards.map((card) => card.type))]
@@ -247,6 +251,8 @@ function resolveTile(
   }
 }
 
+export type SantaSceneState = { stage: 'intro' | 'expanding' | 'outro' }
+
 interface GameState {
   phase: Phase
   board: Tile[]
@@ -262,15 +268,12 @@ interface GameState {
   bigPawnTurns: Record<string, number>
   bigPawnFreshTeamIds: string[]
   duel?: DuelState
+  santa?: SantaSceneState
+  startSanta: () => void
+  advanceSanta: (expected: SantaSceneState) => void
   startGame: (setup: GameSetup, rng?: () => number) => void
   // preRoll -> rolling (the Die animation then calls finishRoll).
   roll: (rng?: () => number) => void
-  start30Seconds: (rng?: () => number) => void
-  timeout30Seconds: () => void
-  stop30Seconds: () => void
-  score30Seconds: (correct: number) => void
-  set30SecondsDie: (die: number) => void
-  finish30Seconds: () => void
   // rolling -> moving along the rolled number of tiles.
   finishRoll: () => void
   // moving -> the destination is reached (called by the board animation).
@@ -317,6 +320,7 @@ const initialState = {
   bigPawnTurns: {} as Record<string, number>,
   bigPawnFreshTeamIds: [] as string[],
   duel: undefined,
+  santa: undefined,
 }
 
 export const useGameStore = create<GameState>()(
@@ -345,7 +349,7 @@ export const useGameStore = create<GameState>()(
 
       roll: (rng = Math.random) => {
         const { phase, turn, teams, currentTeamIndex, board, guaranteedLadder } = get()
-        if (phase !== 'playing' || turn.step !== 'preRoll') return
+        if (phase !== 'playing' || get().santa || turn.step !== 'preRoll') return
         let value = rollDie(gameConfig.die, rng)
         if (guaranteedLadder) {
           const position = teams[currentTeamIndex].position
@@ -358,72 +362,32 @@ export const useGameStore = create<GameState>()(
           if (ladder) value = ladder.index - position
           set({ guaranteedLadder: false })
         }
-        set({ turn: { step: 'rolling', roll: value } })
-      },
-
-      start30Seconds: (rng = Math.random) => {
-        const { phase, turn } = get()
-        if (phase !== 'playing' || turn.step !== '30seconds' || turn.thirtyStage !== 'ready') return
-        const pool = [...thirtyWords]
-        const words: string[] = []
-        while (words.length < 6 && pool.length) {
-          const index = Math.floor(rng() * pool.length)
-          words.push(pool.splice(index, 1)[0])
-        }
-        if (words.length !== 6) return
-        set({ turn: { ...turn, thirtyStage: 'active', thirtyWords: words, thirtyDeadline: Date.now() + 30_000 } })
-      },
-
-      timeout30Seconds: () => {
-        const { phase, turn } = get()
-        if (phase === 'playing' && turn.step === '30seconds' && turn.thirtyStage === 'active' && Date.now() >= (turn.thirtyDeadline ?? Infinity))
-          set({ turn: { ...turn, thirtyStage: 'scoring' } })
-      },
-
-      stop30Seconds: () => {
-        const { phase, turn } = get()
-        if (phase === 'playing' && turn.step === '30seconds' && turn.thirtyStage === 'active')
-          set({ turn: { ...turn, thirtyStage: 'scoring' } })
-      },
-
-      score30Seconds: (correct) => {
-        const { phase, turn } = get()
-        if (phase !== 'playing' || turn.step !== '30seconds' || turn.thirtyStage !== 'scoring' || !Number.isInteger(correct) || correct < 0 || correct > 6) return
-        set({
-          turn: {
-            ...turn,
-            thirtyCorrect: correct,
-            ...(turn.thirtyDie === undefined ? {} : { thirtyStage: 'result', thirtyResult: correct - turn.thirtyDie }),
-          },
-        })
-      },
-
-      set30SecondsDie: (die) => {
-        const { phase, turn } = get()
-        if (phase !== 'playing' || turn.step !== '30seconds' || turn.thirtyStage !== 'scoring' || !Number.isInteger(die) || die < 1 || die > 6) return
-        set({
-          turn: {
-            ...turn,
-            thirtyDie: die,
-            ...(turn.thirtyCorrect === undefined ? {} : { thirtyStage: 'result', thirtyResult: turn.thirtyCorrect - die }),
-          },
-        })
-      },
-
-      finish30Seconds: () => {
-        const { phase, turn, teams, currentTeamIndex, board } = get()
-        if (phase !== 'playing' || turn.step !== '30seconds' || turn.thirtyStage !== 'result' || turn.thirtyResult === undefined) return
-        const team = teams[currentTeamIndex]
-        const path = walkPath(team.position, turn.thirtyResult, lastTile(board))
-        set({ turn: { step: 'moving', roll: turn.roll, move: { path, style: 'walk', then: 'postTile' } } })
+        set({ turn: { ...turn, step: 'rolling', roll: value } })
       },
 
       finishRoll: () => {
         const { phase, turn, teams, currentTeamIndex, board } = get()
         if (phase !== 'playing' || turn.step !== 'rolling' || turn.roll === undefined) return
-        const path = walkPath(teams[currentTeamIndex].position, turn.roll, lastTile(board))
+        const team = teams[currentTeamIndex]
+        if (team.doubleRollTurns && turn.firstRoll === undefined) {
+          set({ turn: { step: 'preRoll', firstRoll: turn.roll } })
+          return
+        }
+        const steps = (turn.firstRoll ?? 0) + turn.roll
+        const path = walkPath(
+          team.position,
+          team.backwardNextTurn ? -steps : steps,
+          lastTile(board),
+        )
         set({
-          turn: { step: 'moving', roll: turn.roll, move: { path, style: 'walk', then: 'landing' } },
+          teams:
+            team.doubleRollTurns || team.backwardNextTurn
+              ? patchTeam(teams, currentTeamIndex, {
+                  doubleRollTurns: team.doubleRollTurns ? team.doubleRollTurns - 1 : 0,
+                  backwardNextTurn: false,
+                })
+              : teams,
+          turn: { ...turn, step: 'moving', move: { path, style: 'walk', then: 'landing' } },
         })
       },
 
@@ -655,29 +619,15 @@ export const useGameStore = create<GameState>()(
             turn: { ...turn, chanceRevealed: true, chanceMessage: 'chance.jail' },
           })
           return
-        } else if (
-          card.type === 'start-money' ||
-          card.type === 'tile-33' ||
-          card.type === 'guaranteed-ladder' ||
-          card.type === 'tornado' ||
-          card.type === 'thief' ||
-          card.type === 'victory-point' ||
-          card.type === 'rename-kruujers' ||
-          card.type === 'positive-wheel' ||
-          card.type === 'negative-wheel' ||
-          card.type === 'bankrupt' ||
-          card.type === 'lose-items' ||
-          card.type === 'free-item' ||
-          card.type === 'big-pawn'
-        ) {
+        } else if (card.type !== 'swap-last' && card.type !== 'swap-first') {
           const current = teams[currentTeamIndex]
-          let message = `chance.${card.type}` as MessageKey
-          if (card.type === 'positive-wheel' || card.type === 'negative-wheel') {
-            set({ turn: { ...turn, chanceRevealed: true, chanceMessage: message } })
-            return
-          }
+          const message: MessageKey = `chance.${card.type}`
           let changed = teams
           let playerTransfer: Transfer | undefined
+          if (card.type === 'start-double-roll')
+            changed = patchTeam(teams, currentTeamIndex, { position: 0, doubleRollTurns: 3 })
+          if (card.type === 'backward')
+            changed = patchTeam(teams, currentTeamIndex, { backwardNextTurn: true })
           if (card.type === 'start-money')
             changed = patchTeam(teams, currentTeamIndex, {
               position: 0,
@@ -719,7 +669,6 @@ export const useGameStore = create<GameState>()(
               }
             }
           }
-          if (card.type === 'free-item') message = 'chance.free-item'
           const transferPending = card.type === 'thief' && Boolean(playerTransfer)
           set({
             teams: transferPending ? teams : changed,
@@ -762,20 +711,39 @@ export const useGameStore = create<GameState>()(
               : others.reduce((highest, team) =>
                   team.position > highest.position ? team : highest,
                 )
-          nextTeams = teams.map((team) => {
-            if (team.id === current.id) return { ...team, position: target.position }
-            if (team.id === target.id) return { ...team, position: current.position }
-            return team
-          })
+          nextTeams = swapPositions(teams, current, target)
           message = card.type === 'swap-last' ? 'chance.swapLast' : 'chance.swapFirst'
         }
         set({ teams: nextTeams, turn: { ...turn, chanceRevealed: true, chanceMessage: message } })
       },
 
       dismissChanceCard: () => {
-        const { phase, turn } = get()
+        const { phase, turn, board, teams, currentTeamIndex } = get()
         if (phase !== 'playing' || turn.step !== 'chance' || !turn.chanceRevealed) return
         const card = gameConfig.chanceCards.find(({ id }) => id === turn.chanceCardId)
+        if (card?.type === 'next-snake') {
+          const position = teams[currentTeamIndex].position
+          const snake = board.find(
+            (tile) => tile.index > position && tile.type === 'snake' && tile.target !== undefined,
+          )
+          if (!snake) {
+            set({ turn: { step: 'postTile', roll: turn.roll, message: 'chance.noSnake' } })
+            return
+          }
+          const path = walkPath(position, snake.index - position, lastTile(board))
+          set({
+            turn: {
+              step: 'moving',
+              roll: turn.roll,
+              move: { path, style: 'walk', then: 'effects' },
+            },
+          })
+          return
+        }
+        if (card?.type === 'swap-wheel' && teams.length > 1) {
+          set({ turn: { step: 'swapWheel', roll: turn.roll } })
+          return
+        }
         if (card?.type === 'positive-wheel' || card?.type === 'negative-wheel') {
           set({
             turn: {
@@ -791,6 +759,7 @@ export const useGameStore = create<GameState>()(
             roll: turn.roll,
             message: turn.chanceMessage,
             transfer: turn.transfer,
+            ...(card?.type === 'extra-turn' ? { extraTurn: true } : {}),
             ...(turn.transferPending ? { transferPending: true } : {}),
             ...(card?.type === 'bankrupt' ? { segmentId: 'bankrupt' } : {}),
           },
@@ -825,6 +794,21 @@ export const useGameStore = create<GameState>()(
       applyWheelSegment: (segmentId, rng = Math.random) => {
         const { phase, turn, teams, currentTeamIndex, board } = get()
         if (phase !== 'playing' || get().duel) return
+        if (turn.step === 'swapWheel') {
+          const current = teams[currentTeamIndex]
+          const target = teams.find((team) => team.id === segmentId && team.id !== current.id)
+          if (!target) return
+          set({
+            teams: swapPositions(teams, current, target),
+            turn: {
+              step: 'postTile',
+              roll: turn.roll,
+              message: 'turn.swapped',
+              swappedWith: target.name,
+            },
+          })
+          return
+        }
         if (turn.step !== 'positiveWheel' && turn.step !== 'negativeWheel') return
         const kind: WheelKind = turn.step === 'positiveWheel' ? 'positive' : 'negative'
         const entry = wheelEntries(kind, gameConfig, { teams, teamIndex: currentTeamIndex }).find(
@@ -897,8 +881,10 @@ export const useGameStore = create<GameState>()(
           bigPawnTurns,
           bigPawnFreshTeamIds,
         } = get()
-        if (phase !== 'playing' || get().duel || turn.step !== 'postTile') return
-        let nextTeamIndex = (currentTeamIndex + 1) % teams.length
+        if (phase !== 'playing' || get().duel || get().santa || turn.step !== 'postTile') return
+        let nextTeamIndex = turn.extraTurn
+          ? currentTeamIndex
+          : (currentTeamIndex + 1) % teams.length
         const remainingJailed = new Set(jailedTeamIds)
         for (let skipped = 0; skipped < teams.length; skipped++) {
           const nextTeamId = teams[nextTeamIndex].id
@@ -927,7 +913,7 @@ export const useGameStore = create<GameState>()(
       // Money never drops below 0.
       addMoney: (teamId, amount) =>
         set((state) =>
-          state.duel
+          state.duel || state.santa
             ? {}
             : {
                 teams: state.teams.map((team) =>
@@ -940,7 +926,7 @@ export const useGameStore = create<GameState>()(
         const { phase, turn, teams, currentTeamIndex } = get()
         const team = teams[currentTeamIndex]
         const def = gameConfig.shop.cosmetics.find((cosmetic) => cosmetic.id === id)
-        if (!canShop(phase, turn.step) || get().duel || !team || !def) return
+        if (!canShop(phase, turn.step) || get().duel || get().santa || !team || !def) return
         const purchase = buyCosmetic(team, def)
         if (purchase) set({ teams: patchTeam(teams, currentTeamIndex, purchase) })
       },
@@ -949,7 +935,7 @@ export const useGameStore = create<GameState>()(
         const { phase, turn, teams, currentTeamIndex } = get()
         const team = teams[currentTeamIndex]
         const def = gameConfig.shop.cosmetics.find((cosmetic) => cosmetic.id === id)
-        if (!canShop(phase, turn.step) || get().duel || !team || !def) return
+        if (!canShop(phase, turn.step) || get().duel || get().santa || !team || !def) return
         const equipped = toggleCosmetic(team, def)
         if (equipped) set({ teams: patchTeam(teams, currentTeamIndex, { equipped }) })
       },
@@ -968,13 +954,29 @@ export const useGameStore = create<GameState>()(
       },
 
       extendBoard: (rng = Math.random) => {
-        const { phase, turn, board } = get()
-        if (!isIdle(phase, turn.step) || get().duel) return
+        const { phase, turn, board, duel, santa } = get()
+        if (!isIdle(phase, turn.step) || duel || santa) return
         set({ board: extendBoard(board, gameConfig, rng) })
       },
 
+      startSanta: () => {
+        const { phase, turn, duel, santa } = get()
+        if (!isIdle(phase, turn.step) || duel || santa) return
+        set({ santa: { stage: 'intro' } })
+      },
+
+      advanceSanta: (expected) => {
+        const { santa, board } = get()
+        if (!santa || santa !== expected) return
+        if (santa.stage === 'intro') {
+          set({ board: extendBoard(board), santa: { stage: 'expanding' } })
+        } else {
+          set({ santa: santa.stage === 'expanding' ? { stage: 'outro' } : undefined })
+        }
+      },
+
       armSnakeTrap: (armed) => {
-        if (get().phase === 'playing' && !get().duel) set({ snakeTrapArmed: armed })
+        if (get().phase === 'playing' && !get().duel && !get().santa) set({ snakeTrapArmed: armed })
       },
       claimFreeCosmetic: (id) => {
         const { phase, turn, teams, currentTeamIndex } = get()
@@ -1008,9 +1010,10 @@ export const useGameStore = create<GameState>()(
       name: 'nye-game-state',
       // Version 6 tracks giant pawns independently for every team.
       version: 6,
+      partialize: (state) => ({ ...state, santa: undefined }),
       // A refresh during the roll animation discards the roll; a move replays from its start.
       merge: (persisted, current) => {
-        const merged = { ...current, ...(persisted as Partial<GameState>) }
+        const merged = { ...current, ...(persisted as Partial<GameState>), santa: undefined }
         if (merged.duel) {
           merged.duel.id ??= `${Date.now()}-${merged.duel.tileIndex}`
           merged.duel.clientTeams ??= {}
@@ -1025,7 +1028,8 @@ export const useGameStore = create<GameState>()(
         }
         // Older saves still carry the removed language setting.
         delete (merged as Record<string, unknown>).language
-        if (merged.turn.step === 'rolling') merged.turn = { step: 'preRoll' }
+        if (merged.turn.step === 'rolling')
+          merged.turn = { step: 'preRoll', firstRoll: merged.turn.firstRoll }
         // A question that no longer exists (regenerated data) must not leave the UI stuck.
         if (merged.turn.step === 'question' && !getChallenge(merged.turn.questionId)) {
           merged.turn = { step: 'postTile', roll: merged.turn.roll }

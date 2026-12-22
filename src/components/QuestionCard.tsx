@@ -7,11 +7,14 @@ interface QuestionCardProps {
   question: TriviaQuestion
   teamName: string
   onAnswered: (correct: boolean) => void
+  onReplace: () => void
 }
 
-export function QuestionCard({ question, teamName, onAnswered }: QuestionCardProps) {
+export function QuestionCard({ question, teamName, onAnswered, onReplace }: QuestionCardProps) {
   const t = useT()
   const [picked, setPicked] = useState<number | null>(null)
+  const [imageFailed, setImageFailed] = useState(false)
+  const { image } = question
   const answered = picked !== null
 
   const choiceClass = (i: number) => {
@@ -22,24 +25,45 @@ export function QuestionCard({ question, teamName, onAnswered }: QuestionCardPro
 
   return (
     <div className={styles.overlay}>
-      <div className={styles.card}>
+      <div className={styles.card} data-image={image?.kind}>
         <p className="muted">{t('question.forTeam', { name: teamName })}</p>
         <p className={styles.category}>{t(`tile.trivia-${question.category}`)}</p>
         <h2 className={styles.text}>{question.text}</h2>
-        <div className={styles.choices}>
-          {question.choices.map((choice, i) => (
-            <button
-              key={choice}
-              className={choiceClass(i)}
-              disabled={answered}
-              onClick={() => setPicked(i)}
-            >
-              {choice}
+        {image && !imageFailed && (
+          <img
+            className={styles.image}
+            src={image.file}
+            alt={image.alt}
+            onError={() => setImageFailed(true)}
+          />
+        )}
+        {imageFailed ? (
+          <>
+            <p role="alert">{t('question.imageError')}</p>
+            <button className="btn large" onClick={onReplace}>
+              {t('question.another')}
             </button>
-          ))}
-        </div>
-        {answered && (
-          <button className="btn large" onClick={() => onAnswered(picked === question.answerIndex)}>
+          </>
+        ) : (
+          <div className={styles.choices}>
+            {question.choices.map((choice, i) => (
+              <button
+                key={choice}
+                className={choiceClass(i)}
+                disabled={answered}
+                onClick={() => setPicked(i)}
+              >
+                {choice}
+              </button>
+            ))}
+          </div>
+        )}
+        {(answered || image) && !imageFailed && (
+          <button
+            className="btn large"
+            disabled={!answered}
+            onClick={() => onAnswered(picked === question.answerIndex)}
+          >
             {t('question.continue')}
           </button>
         )}

@@ -3,6 +3,7 @@ import {
   motion,
   useAnimate,
   useMotionValue,
+  useReducedMotion,
   useTransform,
 } from 'motion/react'
 import { useEffect, useEffectEvent, useRef, useState, type ComponentType } from 'react'
@@ -100,15 +101,15 @@ const tilt = (index: number) => rand(index, 3) * 7
 const TILE_STYLE: Record<TileType, { color: string }> = {
   start: { color: '#e0a800' },
   finish: { color: '#e0a800' },
-  'trivia-sport': { color: '#74c6ff' },
+  'trivia-sport': { color: '#3a86ff' },
   'trivia-entertainment': { color: '#d6336c' },
   'trivia-food': { color: '#e8590c' },
   'trivia-world': { color: '#2b9348' },
+  'trivia-geography': { color: '#00796b' },
   music: { color: '#7b2cbf' },
-  logo: { color: '#a47148' },
+  logo: { color: '#0b8ea8' },
   draw: { color: '#d88bda' },
-  '30seconds': { color: '#14529a' },
-  money: { color: '#d6a800' },
+  money: { color: '#a47148' },
   chance: { color: '#44464b' },
   // The snake or ladder drawn on top already shows what these tiles do.
   snake: { color: '#8ecae6' },
@@ -199,6 +200,13 @@ const Earth = () => (
   </g>
 )
 
+const FoldedMap = ({ cut }: IconProps) => (
+  <>
+    <path d="M-9 -5L-3 -8L3 -5L9 -8V5L3 8L-3 5L-9 8Z" />
+    <path d="M-3 -8V5M3 -5V8" stroke={cut} strokeWidth={1.5} />
+  </>
+)
+
 const Photo = ({ cut }: IconProps) => (
   <>
     <rect x={-8} y={-6} width={16} height={12} rx={1.5} />
@@ -221,6 +229,7 @@ const ICONS: Partial<Record<TileType, ComponentType<IconProps>>> = {
   'trivia-entertainment': Clapperboard,
   'trivia-food': Burger,
   'trivia-world': Earth,
+  'trivia-geography': FoldedMap,
   logo: Photo,
   money: Bill,
 }
@@ -258,23 +267,6 @@ function scatter(index: number, zones: Zone[]): Spot[] {
 // Pattern printed on the paper.
 function Paper({ type, color, index }: { type: TileType; color: string; index: number }) {
   const spots = scatter(index, type === 'money' ? MONEY_ZONES : ZONES)
-  if (type === '30seconds')
-    return (
-      <g fill="#9ad9ff" opacity=".95" className={styles.overlay} textAnchor="middle">
-        {spots.map(([x, y, scale, angle], i) => (
-          <text
-            key={`${x}-${y}-${i}`}
-            x={x}
-            y={y}
-            fontSize={28 * scale}
-            fontWeight={900}
-            transform={`rotate(${angle} ${x} ${y})`}
-          >
-            30
-          </text>
-        ))}
-      </g>
-    )
   if (type === 'draw')
     return (
       <g fill="#6b3470" opacity=".7" className={styles.overlay}>
@@ -283,7 +275,7 @@ function Paper({ type, color, index }: { type: TileType; color: string; index: n
             key={`${x}-${y}`}
             x={x}
             y={y}
-            fontSize={32 * scale}
+            fontSize={12 * scale}
             transform={`rotate(${angle} ${x} ${y})`}
           >
             ✏
@@ -414,7 +406,7 @@ function Present({
         className={styles.overlay}
       />
       <Paper type={type} color={color} index={index} />
-      {type !== 'chance' && type !== 'money' && (
+      {type !== 'chance' && (
         <>
           <rect x={mid - 4} y={4} width={8} height={TILE - 14} fill={ribbon} />
           <rect x={faceX} y={43} width={faceW} height={8} fill={ribbon} />
@@ -431,19 +423,41 @@ function Present({
   )
 }
 
-// Decorative money bag asset, fit within the tile package.
-function MoneyBag() {
+export function SantaGift() {
   return (
-    <image
-      href={`${import.meta.env.BASE_URL}img/moneybag.png`}
-      x={5}
-      y={5}
-      width={90}
-      height={90}
-      preserveAspectRatio="xMidYMid meet"
-    />
+    <g transform="translate(-15 -15) scale(1.3)">
+      <Present color="#cf132e" ribbon="#ffdc60" type="finish" index={0} />
+    </g>
   )
 }
+
+// A flat-style sack of money, standing on the tile.
+function MoneyBag() {
+  return (
+    <g strokeLinecap="round" strokeLinejoin="round">
+      <path d="M34 31L40 28L44 40L41 42ZM66 31L60 28L56 40L59 42Z" fill="#008b6a" />
+      <path d="M42 39H58Q74 55 75.5 72Q77 86 60 88H40Q24 87 25 72Q27 55 42 39Z" fill="#008b6a" />
+      <path d="M42 39H57Q70 55 72 72Q72 82 50 82.5Q27 82 25.5 72Q27 55 42 39Z" fill="#5bc596" />
+      <path d="M41 24Q50 21 59 24L57 40H43Z" fill="#5bc596" />
+      <g fill="none" stroke="#f5b700" strokeWidth={2.2}>
+        <path d="M41.5 41Q50 44 58.5 41" />
+        <path d="M58 41.5Q62 45 67 45M58 42Q63 48 68 48" strokeWidth={1.8} />
+      </g>
+      <text
+        x={48}
+        y={72}
+        textAnchor="middle"
+        fontSize={28}
+        fontWeight={700}
+        fontStyle="italic"
+        fill="#eeeeee"
+      >
+        ƒ
+      </text>
+    </g>
+  )
+}
+
 function Ladder({ from, to, delay }: { from: number; to: number; delay?: number }) {
   const { a, b, length, d, n } = lineGeometry(from, to)
   const rail = 9
@@ -781,6 +795,7 @@ interface BoardProps {
   onMoveEnd?: () => void
   // True while the board shows that it grew; the turn should wait for it.
   onBusyChange?: (busy: boolean) => void
+  santaGift?: boolean
   hiddenPawnTeamId?: string
   hiddenPawnTeamIds?: string[]
   bigPawnTeamIds?: string[]
@@ -841,7 +856,7 @@ function TileArt({ tile }: { tile: Tile }) {
 const SHARD_COLORS = ['#e0a800', '#c1121f', '#f4d35e', '#8a6500']
 
 // The old finish shakes after `delay` seconds, then bursts into shards with a flash.
-function Explosion({ tile, delay }: { tile: Tile; delay: number }) {
+function Explosion({ tile, delay, gift }: { tile: Tile; delay: number; gift: boolean }) {
   const blast = { delay: delay + SHAKE_S }
   return (
     <g transform={tileTransform(tile.index)} className={styles.overlay}>
@@ -853,7 +868,7 @@ function Explosion({ tile, delay }: { tile: Tile; delay: number }) {
           animate={{ scale: [1, 1.35], opacity: [1, 0] }}
           transition={{ ...blast, duration: 0.15 }}
         >
-          <TileArt tile={tile} />
+          {gift ? <SantaGift /> : <TileArt tile={tile} />}
         </motion.g>
       </motion.g>
       {[
@@ -914,6 +929,7 @@ export function Board({
   move,
   onMoveEnd = () => {},
   onBusyChange = () => {},
+  santaGift = false,
   hiddenPawnTeamId,
   hiddenPawnTeamIds,
   bigPawnTeamIds = [],
@@ -946,27 +962,35 @@ export function Board({
 
   // Tiles, snakes and ladders that changed since the last render animate in.
   const [known, setKnown] = useState(board)
-  const [arrived, setArrived] = useState<Arrivals>()
+  const reducedMotion = useReducedMotion()
+  const [change, setChange] = useState<Arrivals>()
+  const arrived = reducedMotion && change?.grown ? undefined : change
   if (board !== known) {
     setKnown(board)
-    setArrived(arrivals((arrived?.id ?? 0) + 1, known, board))
+    setChange(arrivals((change?.id ?? 0) + 1, known, board))
   }
 
   const rows = boardRows(board.length)
   const shownRows = useMotionValue(rows)
   const box = useTransform(shownRows, viewBox)
   useEffect(() => {
+    if (reducedMotion) {
+      shownRows.set(rows)
+      return
+    }
     const zoom = animateValue(shownRows, rows, { duration: ZOOM_S, ease: 'easeInOut' })
     return () => zoom.stop()
-  }, [shownRows, rows])
+  }, [shownRows, rows, reducedMotion])
 
   const busy = useEffectEvent(onBusyChange)
   useEffect(() => {
-    if (!arrived) return
+    if (!change) return
     const timers: ReturnType<typeof setTimeout>[] = []
     const at = (seconds: number, run: () => void) => timers.push(setTimeout(run, seconds * 1000))
-    if (arrived.grown) {
-      busy(true)
+    if (change.grown) busy(true)
+    if (!arrived) {
+      at(0.25, () => busy(false))
+    } else if (arrived.grown) {
       at(ZOOM_S + SHAKE_S, () => sfx.explosion())
       const drops = [...arrived.tiles].filter(([index]) => index >= arrived.firstNew)
       drops.forEach(([, delay], i) => at(delay + DROP_S, () => sfx.step(1 + i * 0.06)))
@@ -974,14 +998,14 @@ export function Board({
       at(delay + DROP_S, () => confettiBurst(screenOrigin(finish), 60))
       at(arrived.end, () => busy(false))
     }
-    if (arrived.jumps.size > 0) {
+    if (arrived && arrived.jumps.size > 0) {
       at(Math.max(...arrived.jumps.values()), () => sfx.whoosh())
     }
     return () => {
       timers.forEach(clearTimeout)
-      if (arrived.grown) busy(false)
+      if (change.grown) busy(false)
     }
-  }, [arrived])
+  }, [arrived, change])
 
   return (
     <div className={styles.wrapper}>
@@ -1032,7 +1056,9 @@ export function Board({
             </g>
           )
         })}
-        {arrived?.finish && <Explosion key={arrived.id} tile={arrived.finish} delay={ZOOM_S} />}
+        {arrived?.finish && (
+          <Explosion key={arrived.id} tile={arrived.finish} delay={ZOOM_S} gift={santaGift} />
+        )}
         {board.map((tile) => {
           if (tile.target === undefined) return null
           const key = `${tile.index}-${tile.target}`

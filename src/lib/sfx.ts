@@ -18,8 +18,6 @@ let policeSound: Howl | undefined
 let heavyStepSound: Howl | undefined
 let boomSound: Howl | undefined
 let sparkleSound: Howl | undefined
-let swooshSound: Howl | undefined
-let popSound: Howl | undefined
 let rockIntroSound: Howl | undefined
 const THIEF_FADE_MS = 2500
 
@@ -55,6 +53,7 @@ function tone(ctx: AudioContext, freq: number, options: ToneOptions) {
   osc.connect(gain).connect(ctx.destination)
   osc.start(start)
   osc.stop(start + duration + 0.05)
+  return osc
 }
 
 // Brass-like note: two detuned saws through a low-pass filter that opens up.
@@ -121,12 +120,50 @@ function sparkle(ctx: AudioContext, at: number) {
   )
 }
 
+function sleighBells(outro: boolean) {
+  const sound = new Howl({
+    src: [`${import.meta.env.BASE_URL}audio/soundeffects/sleighbells.mp3`],
+    html5: true,
+    volume: outro ? 0.9 : 0.15,
+  })
+  const id = sound.play()
+  let fade: ReturnType<typeof setTimeout> | undefined
+  if (outro) {
+    sound.fade(0.9, 0, 1800, id)
+  } else {
+    sound.fade(0.15, 0.9, 1800, id)
+    fade = setTimeout(() => sound.fade(0.9, 0, 550, id), 2400)
+  }
+  const end = setTimeout(() => sound.unload(), outro ? 2000 : 3000)
+  return () => {
+    clearTimeout(fade)
+    clearTimeout(end)
+    sound.unload()
+  }
+}
+
 export const sfx = {
-  buzzer() {
+  santaBells(outro: boolean) {
+    const stopSleigh = sleighBells(outro)
+    if (outro) return stopSleigh
     const ctx = audio()
-    if (!ctx) return
-    tone(ctx, 210, { at: 0, duration: 0.65, type: 'sawtooth', to: 95, volume: 0.32 })
+    if (!ctx) return stopSleigh
+    const notes: OscillatorNode[] = []
+    const bell = (pitch: number, at: number, duration: number, volume: number) => {
+      for (const overtone of [1, 2.03, 3.47]) {
+        notes.push(tone(ctx, pitch * overtone, { at, duration, volume: volume / overtone }))
+      }
+    }
+    ;[48, 45, 41].forEach((note, index) => bell(midi(note), 5 + index * 0.3, 0.65, 0.25))
+    ;[84, 88, 91, 96, 100, 103].forEach((note, index) =>
+      bell(midi(note), 6.15 + index * 0.18, 0.42, 0.055),
+    )
+    return () => {
+      stopSleigh()
+      notes.forEach((note) => note.disconnect())
+    }
   },
+
   boom() {
     boomSound ??= new Howl({
       src: [`${import.meta.env.BASE_URL}audio/soundeffects/boom.mp3`],
@@ -141,22 +178,6 @@ export const sfx = {
       volume: 1,
     })
     sparkleSound.play()
-  },
-
-  swoosh() {
-    swooshSound ??= new Howl({
-      src: [`${import.meta.env.BASE_URL}audio/soundeffects/swoosh.mp3`],
-      volume: 1,
-    })
-    swooshSound.play()
-  },
-
-  pop() {
-    popSound ??= new Howl({
-      src: [`${import.meta.env.BASE_URL}audio/soundeffects/pop.mp3`],
-      volume: 1,
-    })
-    popSound.play()
   },
 
   // "Ta-ta-ta-taaa" after the teams are drawn.

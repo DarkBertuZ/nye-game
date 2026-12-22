@@ -57,7 +57,13 @@ describe('resolveLanding', () => {
       amount: gameConfig.economy.moneyTileReward,
     })
     expect(land({ index: 1, type: 'start' })).toEqual({ kind: 'none' })
-    for (const type of ['trivia-sport', 'trivia-world', 'music', 'logo'] as const) {
+    for (const type of [
+      'trivia-sport',
+      'trivia-world',
+      'trivia-geography',
+      'music',
+      'logo',
+    ] as const) {
       expect(land({ index: 2, type })).toEqual({ kind: 'question', tileType: type })
     }
   })

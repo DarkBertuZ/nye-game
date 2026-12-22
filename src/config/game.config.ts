@@ -29,8 +29,13 @@ export const gameConfig = defineConfig({
     { id: 'swap-with-last', type: 'swap-last' },
     { id: 'swap-with-first', type: 'swap-first' },
     { id: 'go-to-jail', type: 'jail' },
+    { id: 'start-double-roll', type: 'start-double-roll' },
+    { id: 'backward', type: 'backward' },
+    { id: 'extra-turn', type: 'extra-turn' },
+    { id: 'next-snake', type: 'next-snake' },
+    { id: 'swap-wheel', type: 'swap-wheel' },
   ],
-  backgroundMusicVolume: 0.05,
+  backgroundMusicVolume: 0.1,
 
   weights: {
     tiles: {
@@ -38,12 +43,12 @@ export const gameConfig = defineConfig({
       'trivia-entertainment': 2,
       'trivia-food': 2,
       'trivia-world': 2,
+      'trivia-geography': 2000,
       music: 2,
       logo: 2,
       draw: 2,
-      '30seconds': 1000,
       money: 1.5,
-      chance: 1,
+      chance: 2,
     },
     chanceCards: {
       'all-money': 1,
@@ -63,6 +68,11 @@ export const gameConfig = defineConfig({
       'swap-last': 1,
       'swap-first': 1,
       jail: 1,
+      'start-double-roll': 1,
+      backward: 1,
+      'extra-turn': 1,
+      'next-snake': 1,
+      'swap-wheel': 1,
     },
     positiveWheel: {
       'move+1': 2,

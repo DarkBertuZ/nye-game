@@ -75,6 +75,10 @@ function point(angle: number, radius: number): string {
 }
 
 export function segmentPath({ start, end }: Arc, radius: number): string {
+  if (end - start === 360) {
+    const arc = `A${radius} ${radius} 0 0 1`
+    return `M0 ${-radius} ${arc} 0 ${radius} ${arc} 0 ${-radius} Z`
+  }
   const largeArc = end - start > 180 ? 1 : 0
   return `M0 0 L${point(start, radius)} A${radius} ${radius} 0 ${largeArc} 1 ${point(end, radius)} Z`
 }

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { pickQuestion } from '../lib/turn'
 import { challengePool, getChallenge } from './challenges'
 import { excludedLogos } from './logo-excluded'
 import { allLogos, logos } from './logos'
@@ -37,6 +38,24 @@ describe('logo data', () => {
 })
 
 describe('getChallenge / challengePool', () => {
+  it('draws only image questions without repeats and keeps world text-only', () => {
+    const pool = challengePool('trivia-geography')
+    expect(pool).toHaveLength(150)
+    let used: string[] = []
+    for (const _question of pool) {
+      const { question, usedIds } = pickQuestion(pool, used, () => 0)
+      expect(used).not.toContain(question.id)
+      expect(getChallenge(question.id)).toMatchObject({
+        kind: 'trivia',
+        question: { category: 'geography', image: expect.anything() },
+      })
+      used = usedIds
+    }
+    expect(challengePool('trivia-world')).toEqual(
+      questions.filter((question) => question.category === 'world'),
+    )
+  })
+
   it('resolves ids by prefix', () => {
     expect(getChallenge(logos[0].id)).toEqual({ kind: 'logo', logo: logos[0] })
     expect(getChallenge(questions[0].id)).toEqual({ kind: 'trivia', question: questions[0] })

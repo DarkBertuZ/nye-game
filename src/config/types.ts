@@ -5,6 +5,7 @@ export type TileType =
   | 'trivia-entertainment'
   | 'trivia-food'
   | 'trivia-world'
+  | 'trivia-geography'
   | 'music'
   | 'logo'
   | 'draw'
@@ -42,6 +43,11 @@ export type ChanceCardDef =
         | 'lose-items'
         | 'free-item'
         | 'big-pawn'
+        | 'start-double-roll'
+        | 'backward'
+        | 'extra-turn'
+        | 'next-snake'
+        | 'swap-wheel'
     }
   | { id: string; type: 'swap-last' }
   | { id: string; type: 'swap-first' }

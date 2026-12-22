@@ -40,6 +40,7 @@ const QUESTION_TILES: TileType[] = [
   'trivia-entertainment',
   'trivia-food',
   'trivia-world',
+  'trivia-geography',
   'music',
   'logo',
 ]

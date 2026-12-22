@@ -1,7 +1,7 @@
-import type { TriviaCategory, TriviaQuestion } from '../src/data/triviaTypes.ts'
+import type { TextCategory, TriviaQuestion } from '../src/data/triviaTypes.ts'
 
 // Our tile category -> The Trivia API category (world has two).
-export const API_CATEGORIES: [TriviaCategory, string][] = [
+export const API_CATEGORIES: [TextCategory, string][] = [
   ['sport', 'sport_and_leisure'],
   ['entertainment', 'film_and_tv'],
   ['food', 'food_and_drink'],
@@ -21,7 +21,7 @@ export interface ApiQuestion {
 // Shuffles the choices once, so the button order stays stable on every render.
 export function mapApiQuestion(
   api: ApiQuestion,
-  category: TriviaCategory,
+  category: TextCategory,
   rng: () => number = Math.random,
 ): TriviaQuestion | null {
   if (api.type !== 'text_choice') return null
