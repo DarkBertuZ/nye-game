@@ -1,0 +1,266 @@
+Aardrijkskunde in beeld
+
+Vlaggen: Flagpedia.net / David Krmela (publiek domein).
+https://flagpedia.net/terms
+flag-jp.svg: https://flagcdn.com/jp.svg
+flag-ca.svg: https://flagcdn.com/ca.svg
+flag-br.svg: https://flagcdn.com/br.svg
+flag-in.svg: https://flagcdn.com/in.svg
+flag-au.svg: https://flagcdn.com/au.svg
+flag-za.svg: https://flagcdn.com/za.svg
+flag-kr.svg: https://flagcdn.com/kr.svg
+flag-se.svg: https://flagcdn.com/se.svg
+flag-ch.svg: https://flagcdn.com/ch.svg
+flag-gr.svg: https://flagcdn.com/gr.svg
+flag-mx.svg: https://flagcdn.com/mx.svg
+flag-vn.svg: https://flagcdn.com/vn.svg
+flag-tr.svg: https://flagcdn.com/tr.svg
+flag-ke.svg: https://flagcdn.com/ke.svg
+flag-jm.svg: https://flagcdn.com/jm.svg
+flag-ng.svg: https://flagcdn.com/ng.svg
+flag-ar.svg: https://flagcdn.com/ar.svg
+flag-es.svg: https://flagcdn.com/es.svg
+flag-gb.svg: https://flagcdn.com/gb.svg
+flag-de.svg: https://flagcdn.com/de.svg
+flag-nl.svg: https://flagcdn.com/nl.svg
+flag-us.svg: https://flagcdn.com/us.svg
+flag-fr.svg: https://flagcdn.com/fr.svg
+flag-it.svg: https://flagcdn.com/it.svg
+flag-be.svg: https://flagcdn.com/be.svg
+flag-pt.svg: https://flagcdn.com/pt.svg
+flag-dk.svg: https://flagcdn.com/dk.svg
+flag-no.svg: https://flagcdn.com/no.svg
+flag-fi.svg: https://flagcdn.com/fi.svg
+flag-is.svg: https://flagcdn.com/is.svg
+flag-pl.svg: https://flagcdn.com/pl.svg
+flag-at.svg: https://flagcdn.com/at.svg
+flag-ie.svg: https://flagcdn.com/ie.svg
+flag-cn.svg: https://flagcdn.com/cn.svg
+flag-th.svg: https://flagcdn.com/th.svg
+flag-ph.svg: https://flagcdn.com/ph.svg
+flag-np.svg: https://flagcdn.com/np.svg
+flag-il.svg: https://flagcdn.com/il.svg
+flag-pk.svg: https://flagcdn.com/pk.svg
+flag-nz.svg: https://flagcdn.com/nz.svg
+flag-ma.svg: https://flagcdn.com/ma.svg
+flag-eg.svg: https://flagcdn.com/eg.svg
+flag-gh.svg: https://flagcdn.com/gh.svg
+flag-cm.svg: https://flagcdn.com/cm.svg
+flag-et.svg: https://flagcdn.com/et.svg
+flag-cl.svg: https://flagcdn.com/cl.svg
+flag-pe.svg: https://flagcdn.com/pe.svg
+flag-co.svg: https://flagcdn.com/co.svg
+flag-cu.svg: https://flagcdn.com/cu.svg
+flag-bs.svg: https://flagcdn.com/bs.svg
+flag-uy.svg: https://flagcdn.com/uy.svg
+
+Kaarten: Natural Earth 1:50m, Tom Patterson, Nathaniel Vaughn Kelso en andere bijdragers (publiek domein).
+https://www.naturalearthdata.com/about/terms-of-use/
+https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson
+Mercatorprojectie, uitsnede en markering met d3-geo.
+
+Foto’s: verkleind en omgezet naar WebP. De vermelde licentie geldt ook voor de bewerkte foto.
+
+landmark-rome.webp: File:Colosseo 2020.jpg - FeaturedPics
+https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+landmark-london.webp: File:Elizabeth Tower and the north front of the Palace of Westminster, London.jpg - Christian David
+https://commons.wikimedia.org/wiki/File:Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster,_London.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+landmark-sydney.webp: File:Sydney opera house side view.jpg - Mfield, Matthew Field, http://www.photography.mattfield.com
+https://commons.wikimedia.org/wiki/File:Sydney_opera_house_side_view.jpg
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+
+landmark-barcelona.webp: File:Fachada de la Sagrada Familia - 2026 - a.jpg - ProtoplasmaKid
+https://commons.wikimedia.org/wiki/File:Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0
+
+landmark-newyork.webp: File:Front view of Statue of Liberty (cropped).jpg - AskALotl
+https://commons.wikimedia.org/wiki/File:Front_view_of_Statue_of_Liberty_(cropped).jpg
+CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+landmark-berlin.webp: File:Brandenburger Tor abends.jpg - Thomas Wolf, www.foto-tw.de
+https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_abends.jpg
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+
+landmark-istanbul.webp: File:Hagia Sophia (228968325).jpeg - Adli Wahid
+https://commons.wikimedia.org/wiki/File:Hagia_Sophia_(228968325).jpeg
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+
+landmark-sf.webp: File:Golden Gate Bridge as seen from Battery East.jpg - © Frank Schulenburg
+https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+landmark-giza.webp: File:Great Pyramid of Giza - Pyramid of Khufu.jpg - Douwe C. van der Zee
+https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+landmark-taj.webp: File:Taj Mahal in March 2004.jpg - Dhirad
+https://commons.wikimedia.org/wiki/File:Taj_Mahal_in_March_2004.jpg
+CC BY-SA 3.0 http://creativecommons.org/licenses/by-sa/3.0/
+
+landmark-machu.webp: File:Machu Picchu, 2023 (012).jpg - Draceane
+https://commons.wikimedia.org/wiki/File:Machu_Picchu,_2023_(012).jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+landmark-wall.webp: File:The Great Wall of China at Jinshanling-edit.jpg - Severin.stalder
+https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China_at_Jinshanling-edit.jpg
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+
+landmark-petra.webp: File:Al Deir Petra.JPG - Azurfrog
+https://commons.wikimedia.org/wiki/File:Al_Deir_Petra.JPG
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+
+landmark-fuji.webp: File:View of Mount Fuji from Ōwakudani 20211202.jpg - Suicasmo
+https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+landmark-canyon.webp: File:Canyon River Tree (165872763).jpeg - Lennart Sikkema
+https://commons.wikimedia.org/wiki/File:Canyon_River_Tree_(165872763).jpeg
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0
+
+landmark-stonehenge.webp: File:Stonehenge2007 07 30.jpg - garethwiscombe
+https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg
+CC BY 2.0 https://creativecommons.org/licenses/by/2.0
+
+landmark-angkor.webp: File:Angkor Wat.jpg - Bjørn Christian Tørrissen
+https://commons.wikimedia.org/wiki/File:Angkor_Wat.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+landmark-niagara.webp: File:3Falls Niagara.jpg - Saffron Blaze
+https://commons.wikimedia.org/wiki/File:3Falls_Niagara.jpg
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+
+landmark-easter.webp: File:AhuTongariki.JPG - Ian Sewell
+https://commons.wikimedia.org/wiki/File:AhuTongariki.JPG
+CC BY 2.5 https://creativecommons.org/licenses/by/2.5
+
+landmark-chichen.webp: File:Chichen Itza 3.jpg - Daniel Schwen
+https://commons.wikimedia.org/wiki/File:Chichen_Itza_3.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+landmark-paris.webp: File:Tour Eiffel Wikimedia Commons.jpg - Benh LIEU SONG
+https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg
+Public domain
+
+landmark-athens.webp: File:The Parthenon in Athens.jpg - Steve Swayne
+https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg
+CC BY 2.0 https://creativecommons.org/licenses/by/2.0
+
+landmark-brussels.webp: File:The Atomium during civil twilight (DSCF1135).jpg - Trougnouf (Benoit Brummer)
+https://commons.wikimedia.org/wiki/File:The_Atomium_during_civil_twilight_(DSCF1135).jpg
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0
+
+landmark-rotterdam.webp: File:Erasmusbrug, September 2019.jpg - Martin Falbisoner
+https://commons.wikimedia.org/wiki/File:Erasmusbrug,_September_2019.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+landmark-budapest.webp: File:Hungarian Parliament Building from across the Danube, 2025-01-11.jpg - Kilyann Le Hen
+https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_from_across_the_Danube,_2025-01-11.jpg
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0
+
+landmark-venice.webp: File:Rialto 2025 4.jpg - kallerna
+https://commons.wikimedia.org/wiki/File:Rialto_2025_4.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+landmark-lisbon.webp: File:Torre Belém April 2009-4a.jpg - Alvesgaspar
+https://commons.wikimedia.org/wiki/File:Torre_Bel%C3%A9m_April_2009-4a.jpg
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+
+landmark-moscow.webp: File:Saint Basil's Cathedral in Moscow.jpg - Tsy1980
+https://commons.wikimedia.org/wiki/File:Saint_Basil%27s_Cathedral_in_Moscow.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+landmark-dubai.webp: File:Burj Khalifa (worlds tallest building) and the Dubai skyline (25781049892).jpg - imran shahabuddin
+https://commons.wikimedia.org/wiki/File:Burj_Khalifa_(worlds_tallest_building)_and_the_Dubai_skyline_(25781049892).jpg
+CC BY 2.0 https://creativecommons.org/licenses/by/2.0
+
+landmark-beijing.webp: File:The Forbidden City - View from Coal Hill.jpg - Pixelflake
+https://commons.wikimedia.org/wiki/File:The_Forbidden_City_-_View_from_Coal_Hill.jpg
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+
+landmark-tokyo.webp: File:Tokyo Tower 2023.jpg - Akonnchiroll
+https://commons.wikimedia.org/wiki/File:Tokyo_Tower_2023.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+landmark-rio.webp: File:Christ the Redeemer - Cristo Redentor.jpg - Arne Müseler / www.arne-mueseler.com
+https://commons.wikimedia.org/wiki/File:Christ_the_Redeemer_-_Cristo_Redentor.jpg
+CC BY-SA 3.0 de https://creativecommons.org/licenses/by-sa/3.0/de/deed.en
+
+landmark-capetown.webp: File:Table Mountain DanieVDM.jpg - Danie van der Merwe from Cape Town, South Africa
+https://commons.wikimedia.org/wiki/File:Table_Mountain_DanieVDM.jpg
+CC BY 2.0 https://creativecommons.org/licenses/by/2.0
+
+landmark-rushmore.webp: File:Mount Rushmore detail view (100MP).jpg - Thomas Wolf, www.foto-tw.de
+https://commons.wikimedia.org/wiki/File:Mount_Rushmore_detail_view_(100MP).jpg
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+
+landmark-uluru.webp: File:ULURU.jpg - Ek2030372672
+https://commons.wikimedia.org/wiki/File:ULURU.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+landmark-kilimanjaro.webp: File:Kilimanjaro from Amboseli.jpg - © Sergey Pesterev / Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Kilimanjaro_from_Amboseli.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+landmark-bled.webp: File:Lake Bled from the Mountain.jpg - Canadianhockey91
+https://commons.wikimedia.org/wiki/File:Lake_Bled_from_the_Mountain.jpg
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+
+landmark-neuschwanstein.webp: File:Schloss Neuschwanstein (45 mm).jpg - AuHaidhausen
+https://commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_(45_mm).jpg
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0
+
+landmark-halong.webp: File:Ha Long Bay in 2019.jpg - Taewangkorea
+https://commons.wikimedia.org/wiki/File:Ha_Long_Bay_in_2019.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+landmark-pamukkale.webp: File:Pamukkale, Denizli 2026 68.jpg - Biologg
+https://commons.wikimedia.org/wiki/File:Pamukkale,_Denizli_2026_68.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+landmark-borobudur.webp: File:Pradaksina.jpg - Heri nugroho
+https://commons.wikimedia.org/wiki/File:Pradaksina.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+landmark-montsaintmichel.webp: File:Mont-Saint-Michel vu du ciel.jpg - Amaustan
+https://commons.wikimedia.org/wiki/File:Mont-Saint-Michel_vu_du_ciel.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+landmark-giant.webp: File:Causeway-code poet-4.jpg - code poet on flickr.
+https://commons.wikimedia.org/wiki/File:Causeway-code_poet-4.jpg
+CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0
+
+landmark-chefchaouen.webp: File:Chefchaouen-the-blue-city-of-morocco-with-palm-trees-and-the-mountain-view-in-the-backrgound.jpg - Badr Rachadi
+https://commons.wikimedia.org/wiki/File:Chefchaouen-the-blue-city-of-morocco-with-palm-trees-and-the-mountain-view-in-the-backrgound.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+landmark-banff.webp: File:Moraine Lake 17092005.jpg - Gorgo
+https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg
+Public domain
+
+landmark-osaka.webp: File:Osaka Castle 03bs3200.jpg - 663highland
+https://commons.wikimedia.org/wiki/File:Osaka_Castle_03bs3200.jpg
+CC BY 2.5 https://creativecommons.org/licenses/by/2.5
+
+landmark-porto.webp: File:Puente Don Luis I, Oporto, Portugal, 2012-05-09, DD 02.JPG - Diego Delso
+https://commons.wikimedia.org/wiki/File:Puente_Don_Luis_I,_Oporto,_Portugal,_2012-05-09,_DD_02.JPG
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+
+landmark-dubrovnik.webp: File:The walls of the fortress and View of the old city. panorama.jpg - Zysko serhii
+https://commons.wikimedia.org/wiki/File:The_walls_of_the_fortress_and_View_of_the_old_city._panorama.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+landmark-cappadocia.webp: File:Cappadocia balloon trip, Ortahisar Castle (11893715185).jpg - Arian Zwegers from Brussels, Belgium
+https://commons.wikimedia.org/wiki/File:Cappadocia_balloon_trip,_Ortahisar_Castle_(11893715185).jpg
+CC BY 2.0 https://creativecommons.org/licenses/by/2.0
+
+landmark-bagan.webp: File:Bagan, Burma.jpg - Corto Maltese 1999
+https://commons.wikimedia.org/wiki/File:Bagan,_Burma.jpg
+CC BY 2.0 https://creativecommons.org/licenses/by/2.0
+
+landmark-baobab.webp: File:Adansonia grandidieri Pat Hooper.jpg - Pat Hooper from Chicago, IL, USA
+https://commons.wikimedia.org/wiki/File:Adansonia_grandidieri_Pat_Hooper.jpg
+CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0

@@ -5,6 +5,7 @@ export type TileType =
   | 'trivia-entertainment'
   | 'trivia-food'
   | 'trivia-world'
+  | 'trivia-geography'
   | 'music'
   | 'logo'
   | 'draw'

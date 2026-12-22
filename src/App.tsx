@@ -56,6 +56,7 @@ export default function App() {
     spinDuelWheel,
     continueDuel,
     answer,
+    rerollQuestion,
     revealChanceCard,
     dismissChanceCard,
     completeDeferredTransfer,
@@ -599,6 +600,7 @@ export default function App() {
               question={challenge.question}
               teamName={currentTeam.name}
               onAnswered={answer}
+              onReplace={() => rerollQuestion()}
             />
           )}
           {challenge?.kind === 'logo' && (
