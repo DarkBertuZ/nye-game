@@ -13,6 +13,7 @@ export interface CompanionSnapshot {
   drawingStrokes?: string
   drawingCategory?: string
   drawingWord?: string
+  thirtySeconds?: { stage: 'ready' | 'active' | 'scoring' | 'result'; words?: string[] }
   duel?: {
     id: string
     stage: DuelStage
@@ -62,6 +63,7 @@ export function availability(snapshot: CompanionSnapshot | undefined) {
       snakeTrap: false,
       viking: false,
       thief: false,
+      start30Seconds: false,
     }
   }
   const idle = playing && (snapshot.step === 'preRoll' || snapshot.step === 'postTile')
@@ -74,5 +76,6 @@ export function availability(snapshot: CompanionSnapshot | undefined) {
     snakeTrap: playing,
     viking: playing,
     thief: playing,
+    start30Seconds: playing && snapshot.step === '30seconds' && snapshot.thirtySeconds?.stage === 'ready',
   }
 }

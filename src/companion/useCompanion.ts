@@ -18,6 +18,9 @@ export function toSnapshot(state: GameState): CompanionSnapshot {
     drawingStrokes: state.turn.segmentId,
     drawingCategory: state.turn.drawCategory,
     drawingWord: state.turn.drawWord,
+    ...(state.turn.step === '30seconds' && state.turn.thirtyStage
+      ? { thirtySeconds: { stage: state.turn.thirtyStage, ...(state.turn.thirtyWords ? { words: state.turn.thirtyWords } : {}) } }
+      : {}),
     ...(state.duel
       ? {
           duel: {
@@ -127,6 +130,8 @@ export function runCommand(
           },
         })
       return
+    case 'start30Seconds':
+      return state.start30Seconds()
     case 'viking':
       if (state.duel) return
       handlers.onViking?.()
@@ -159,12 +164,24 @@ export function useCompanion(handlers: CompanionHandlers) {
     const source = new EventSource(EVENTS_PATH)
     let timer: ReturnType<typeof setTimeout> | undefined
     let unsubscribe = () => {}
-    const post = () =>
-      void fetch(STATE_PATH, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(toSnapshot(useGameStore.getState())),
-      }).catch(() => {})
+    let posting = false
+    let postAgain = false
+    const post = async () => {
+      if (posting) {
+        postAgain = true
+        return
+      }
+      posting = true
+      do {
+        postAgain = false
+        await fetch(STATE_PATH, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(toSnapshot(useGameStore.getState())),
+        }).catch(() => {})
+      } while (postAgain)
+      posting = false
+    }
 
     source.onopen = () => {
       post()

@@ -30,7 +30,7 @@ export const gameConfig = defineConfig({
     { id: 'swap-with-first', type: 'swap-first' },
     { id: 'go-to-jail', type: 'jail' },
   ],
-  backgroundMusicVolume: 0.1,
+  backgroundMusicVolume: 0.05,
 
   weights: {
     tiles: {
@@ -41,8 +41,9 @@ export const gameConfig = defineConfig({
       music: 2,
       logo: 2,
       draw: 2,
+      '30seconds': 1000,
       money: 1.5,
-      chance: 1000,
+      chance: 1,
     },
     chanceCards: {
       'all-money': 1,

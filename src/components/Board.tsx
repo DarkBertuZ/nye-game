@@ -100,14 +100,15 @@ const tilt = (index: number) => rand(index, 3) * 7
 const TILE_STYLE: Record<TileType, { color: string }> = {
   start: { color: '#e0a800' },
   finish: { color: '#e0a800' },
-  'trivia-sport': { color: '#3a86ff' },
+  'trivia-sport': { color: '#74c6ff' },
   'trivia-entertainment': { color: '#d6336c' },
   'trivia-food': { color: '#e8590c' },
   'trivia-world': { color: '#2b9348' },
   music: { color: '#7b2cbf' },
-  logo: { color: '#0b8ea8' },
+  logo: { color: '#a47148' },
   draw: { color: '#d88bda' },
-  money: { color: '#a47148' },
+  '30seconds': { color: '#14529a' },
+  money: { color: '#d6a800' },
   chance: { color: '#44464b' },
   // The snake or ladder drawn on top already shows what these tiles do.
   snake: { color: '#8ecae6' },
@@ -257,6 +258,23 @@ function scatter(index: number, zones: Zone[]): Spot[] {
 // Pattern printed on the paper.
 function Paper({ type, color, index }: { type: TileType; color: string; index: number }) {
   const spots = scatter(index, type === 'money' ? MONEY_ZONES : ZONES)
+  if (type === '30seconds')
+    return (
+      <g fill="#9ad9ff" opacity=".95" className={styles.overlay} textAnchor="middle">
+        {spots.map(([x, y, scale, angle], i) => (
+          <text
+            key={`${x}-${y}-${i}`}
+            x={x}
+            y={y}
+            fontSize={28 * scale}
+            fontWeight={900}
+            transform={`rotate(${angle} ${x} ${y})`}
+          >
+            30
+          </text>
+        ))}
+      </g>
+    )
   if (type === 'draw')
     return (
       <g fill="#6b3470" opacity=".7" className={styles.overlay}>
@@ -265,7 +283,7 @@ function Paper({ type, color, index }: { type: TileType; color: string; index: n
             key={`${x}-${y}`}
             x={x}
             y={y}
-            fontSize={12 * scale}
+            fontSize={32 * scale}
             transform={`rotate(${angle} ${x} ${y})`}
           >
             ✏
@@ -396,7 +414,7 @@ function Present({
         className={styles.overlay}
       />
       <Paper type={type} color={color} index={index} />
-      {type !== 'chance' && (
+      {type !== 'chance' && type !== 'money' && (
         <>
           <rect x={mid - 4} y={4} width={8} height={TILE - 14} fill={ribbon} />
           <rect x={faceX} y={43} width={faceW} height={8} fill={ribbon} />
@@ -413,33 +431,19 @@ function Present({
   )
 }
 
-// A flat-style sack of money, standing on the tile.
+// Decorative money bag asset, fit within the tile package.
 function MoneyBag() {
   return (
-    <g strokeLinecap="round" strokeLinejoin="round">
-      <path d="M34 31L40 28L44 40L41 42ZM66 31L60 28L56 40L59 42Z" fill="#008b6a" />
-      <path d="M42 39H58Q74 55 75.5 72Q77 86 60 88H40Q24 87 25 72Q27 55 42 39Z" fill="#008b6a" />
-      <path d="M42 39H57Q70 55 72 72Q72 82 50 82.5Q27 82 25.5 72Q27 55 42 39Z" fill="#5bc596" />
-      <path d="M41 24Q50 21 59 24L57 40H43Z" fill="#5bc596" />
-      <g fill="none" stroke="#f5b700" strokeWidth={2.2}>
-        <path d="M41.5 41Q50 44 58.5 41" />
-        <path d="M58 41.5Q62 45 67 45M58 42Q63 48 68 48" strokeWidth={1.8} />
-      </g>
-      <text
-        x={48}
-        y={72}
-        textAnchor="middle"
-        fontSize={28}
-        fontWeight={700}
-        fontStyle="italic"
-        fill="#eeeeee"
-      >
-        ƒ
-      </text>
-    </g>
+    <image
+      href={`${import.meta.env.BASE_URL}img/moneybag.png`}
+      x={5}
+      y={5}
+      width={90}
+      height={90}
+      preserveAspectRatio="xMidYMid meet"
+    />
   )
 }
-
 function Ladder({ from, to, delay }: { from: number; to: number; delay?: number }) {
   const { a, b, length, d, n } = lineGeometry(from, to)
   const rail = 9

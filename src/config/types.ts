@@ -8,6 +8,7 @@ export type TileType =
   | 'music'
   | 'logo'
   | 'draw'
+  | '30seconds'
   | 'money'
   | 'chance'
   | 'snake'
