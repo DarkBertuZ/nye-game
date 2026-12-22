@@ -7,7 +7,7 @@
   --accent: #ffd166;
   --danger: #e63946;
 
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Nunito Variable', 'Trebuchet MS', sans-serif;
   color: var(--text);
   color-scheme: dark;
 }

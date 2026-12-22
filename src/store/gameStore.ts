@@ -5,6 +5,7 @@ import type { CosmeticId, EquippedCosmetics, ItemId, PawnId, Tile } from '../con
 import { lastTile } from '../data/board'
 import { challengePool, getChallenge } from '../data/challenges'
 import { drawingWords } from '../data/draw'
+import thirtyWords from '../data/30seconds.json'
 import { closestDuelWinners, duelQuestions, duelWheelSegments } from '../data/duel'
 import type { MessageKey } from '../i18n'
 import { extendBoard, generateBoard } from '../lib/board'
@@ -45,6 +46,7 @@ export type TurnStep =
   | 'moving'
   | 'question'
   | 'draw'
+  | '30seconds'
   | 'chance'
   | 'positiveWheel'
   | 'negativeWheel'
@@ -78,6 +80,12 @@ export interface Turn {
   questionId?: string
   drawCategory?: string
   drawWord?: string
+  thirtyWords?: string[]
+  thirtyStage?: 'ready' | 'active' | 'scoring' | 'result'
+  thirtyDeadline?: number
+  thirtyCorrect?: number
+  thirtyDie?: number
+  thirtyResult?: number
   // i18n key explaining what happened on the tile / wheel (shown in postTile).
   message?: MessageKey
   // Wheel segment that was hit, for the `turn.wheelResult` message.
@@ -218,6 +226,9 @@ function resolveTile(
         },
       }
     }
+    case '30seconds':
+      if (!questions) return { turn: postTile }
+      return { turn: { step: '30seconds', roll, thirtyStage: 'ready' } }
     case 'chance': {
       const cards = gameConfig.chanceCards.filter(
         (card) =>
@@ -274,6 +285,12 @@ interface GameState {
   startGame: (setup: GameSetup, rng?: () => number) => void
   // preRoll -> rolling (the Die animation then calls finishRoll).
   roll: (rng?: () => number) => void
+  start30Seconds: (rng?: () => number) => void
+  timeout30Seconds: () => void
+  stop30Seconds: () => void
+  score30Seconds: (correct: number) => void
+  set30SecondsDie: (die: number) => void
+  finish30Seconds: () => void
   // rolling -> moving along the rolled number of tiles.
   finishRoll: () => void
   // moving -> the destination is reached (called by the board animation).
@@ -363,6 +380,112 @@ export const useGameStore = create<GameState>()(
           set({ guaranteedLadder: false })
         }
         set({ turn: { ...turn, step: 'rolling', roll: value } })
+      },
+
+      start30Seconds: (rng = Math.random) => {
+        const { phase, turn } = get()
+        if (phase !== 'playing' || turn.step !== '30seconds' || turn.thirtyStage !== 'ready') return
+        const pool = [...thirtyWords]
+        const words: string[] = []
+        while (words.length < 6 && pool.length) {
+          const index = Math.floor(rng() * pool.length)
+          words.push(pool.splice(index, 1)[0])
+        }
+        if (words.length !== 6) return
+        set({
+          turn: {
+            ...turn,
+            thirtyStage: 'active',
+            thirtyWords: words,
+            thirtyDeadline: Date.now() + 30_000,
+          },
+        })
+      },
+
+      timeout30Seconds: () => {
+        const { phase, turn } = get()
+        if (
+          phase === 'playing' &&
+          turn.step === '30seconds' &&
+          turn.thirtyStage === 'active' &&
+          Date.now() >= (turn.thirtyDeadline ?? Infinity)
+        ) {
+          set({ turn: { ...turn, thirtyStage: 'scoring' } })
+        }
+      },
+
+      stop30Seconds: () => {
+        const { phase, turn } = get()
+        if (phase === 'playing' && turn.step === '30seconds' && turn.thirtyStage === 'active') {
+          set({ turn: { ...turn, thirtyStage: 'scoring' } })
+        }
+      },
+
+      score30Seconds: (correct) => {
+        const { phase, turn } = get()
+        if (
+          phase !== 'playing' ||
+          turn.step !== '30seconds' ||
+          turn.thirtyStage !== 'scoring' ||
+          !Number.isInteger(correct) ||
+          correct < 0 ||
+          correct > 6
+        ) {
+          return
+        }
+        set({
+          turn: {
+            ...turn,
+            thirtyCorrect: correct,
+            ...(turn.thirtyDie === undefined
+              ? {}
+              : { thirtyStage: 'result', thirtyResult: correct - turn.thirtyDie }),
+          },
+        })
+      },
+
+      set30SecondsDie: (die) => {
+        const { phase, turn } = get()
+        if (
+          phase !== 'playing' ||
+          turn.step !== '30seconds' ||
+          turn.thirtyStage !== 'scoring' ||
+          !Number.isInteger(die) ||
+          die < 1 ||
+          die > 6
+        ) {
+          return
+        }
+        set({
+          turn: {
+            ...turn,
+            thirtyDie: die,
+            ...(turn.thirtyCorrect === undefined
+              ? {}
+              : { thirtyStage: 'result', thirtyResult: turn.thirtyCorrect - die }),
+          },
+        })
+      },
+
+      finish30Seconds: () => {
+        const { phase, turn, teams, currentTeamIndex, board } = get()
+        if (
+          phase !== 'playing' ||
+          turn.step !== '30seconds' ||
+          turn.thirtyStage !== 'result' ||
+          turn.thirtyResult === undefined
+        ) {
+          return
+        }
+        const team = teams[currentTeamIndex]
+        const path = walkPath(team.position, turn.thirtyResult, lastTile(board))
+        set({
+          turn: {
+            step: 'moving',
+            roll: turn.roll,
+            move: { path, style: 'walk', then: 'postTile' },
+          },
+        })
       },
 
       finishRoll: () => {

@@ -30,6 +30,7 @@ export type Landing =
   | { kind: 'jump'; to: number }
   | { kind: 'money'; amount: number }
   | { kind: 'draw' }
+  | { kind: '30seconds' }
   | { kind: 'chance' }
   | { kind: 'question'; tileType: TileType }
   | { kind: 'none' }
@@ -52,6 +53,7 @@ export function resolveLanding(tile: Tile, config: GameConfig): Landing {
   }
   if (tile.type === 'money') return { kind: 'money', amount: config.economy.moneyTileReward }
   if (tile.type === 'draw') return { kind: 'draw' }
+  if (tile.type === '30seconds') return { kind: '30seconds' }
   if (tile.type === 'chance') return { kind: 'chance' }
   if (QUESTION_TILES.includes(tile.type)) return { kind: 'question', tileType: tile.type }
   return { kind: 'none' }

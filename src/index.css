@@ -8,7 +8,7 @@
 
   /* Scales everything with the screen: 24px on a 1920x1080 TV. */
   font-size: min(100vw / 80, 100vh / 45);
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Nunito Variable', 'Trebuchet MS', sans-serif;
   color: var(--text);
   color-scheme: dark;
 }

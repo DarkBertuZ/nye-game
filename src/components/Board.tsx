@@ -109,6 +109,7 @@ const TILE_STYLE: Record<TileType, { color: string }> = {
   music: { color: '#7b2cbf' },
   logo: { color: '#0b8ea8' },
   draw: { color: '#d88bda' },
+  '30seconds': { color: '#14529a' },
   money: { color: '#a47148' },
   chance: { color: '#44464b' },
   // The snake or ladder drawn on top already shows what these tiles do.
@@ -267,6 +268,23 @@ function scatter(index: number, zones: Zone[]): Spot[] {
 // Pattern printed on the paper.
 function Paper({ type, color, index }: { type: TileType; color: string; index: number }) {
   const spots = scatter(index, type === 'money' ? MONEY_ZONES : ZONES)
+  if (type === '30seconds')
+    return (
+      <g fill="#9ad9ff" opacity=".95" className={styles.overlay} textAnchor="middle">
+        {spots.map(([x, y, scale, angle], i) => (
+          <text
+            key={`${x}-${y}-${i}`}
+            x={x}
+            y={y}
+            fontSize={28 * scale}
+            fontWeight={900}
+            transform={`rotate(${angle} ${x} ${y})`}
+          >
+            30
+          </text>
+        ))}
+      </g>
+    )
   if (type === 'draw')
     return (
       <g fill="#6b3470" opacity=".7" className={styles.overlay}>

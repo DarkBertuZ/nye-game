@@ -19,6 +19,7 @@ export type CompanionCommand =
   | { type: 'drawing'; strokes: string }
   | { type: 'clearDrawing' }
   | { type: 'finishDrawing'; correct: boolean }
+  | { type: 'start30Seconds' }
   | { type: 'viking' }
   | { type: 'thief' }
   | { type: 'megaWheelDemo' }
@@ -39,6 +40,7 @@ export function parseCommand(input: unknown): CompanionCommand | undefined {
     case 'viking':
     case 'thief':
     case 'megaWheelDemo':
+    case 'start30Seconds':
       return { type: input.type }
     case 'joinDuelTeam':
       return typeof input.clientId === 'string' &&

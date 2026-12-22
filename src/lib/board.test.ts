@@ -27,7 +27,7 @@ describe('tileCounts', () => {
     const counts = Object.fromEntries(tileCounts(weights, 40))
     expect(Object.values(counts).reduce((a, b) => a + b, 0)).toBe(40)
     // The draw tile shares weight 2 with the question categories.
-    expect(counts['trivia-sport']).toBe(5)
+    expect(counts['trivia-sport']).toBe(4)
     expect(counts['trivia-geography']).toBe(4)
     expect(counts.music).toBe(4)
     expect(counts.draw).toBe(4)

@@ -26,7 +26,6 @@ interface Flight {
 
 interface TornadoWheelSceneProps {
   teams: Team[]
-  boardLength: number
   onComplete: (positions: number[]) => void
 }
 
@@ -35,7 +34,16 @@ const pawnHeight = 88
 const orbitRadius = 150
 const center = () => ({ x: window.innerWidth / 2, y: window.innerHeight / 2 })
 
-export function TornadoWheelScene({ teams, boardLength, onComplete }: TornadoWheelSceneProps) {
+function shuffledPositions(teams: Team[]) {
+  const positions = teams.map(({ position }) => position)
+  for (let index = positions.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1))
+    ;[positions[index], positions[other]] = [positions[other], positions[index]]
+  }
+  return positions
+}
+
+export function TornadoWheelScene({ teams, onComplete }: TornadoWheelSceneProps) {
   const [flights, setFlights] = useState<Flight[]>([])
   const [phase, setPhase] = useState<'gather' | 'orbit' | 'fling'>('gather')
   const [tornadoEntered, setTornadoEntered] = useState(false)
@@ -46,7 +54,7 @@ export function TornadoWheelScene({ teams, boardLength, onComplete }: TornadoWhe
   const timer = useRef<number | undefined>(undefined)
   const initialTeams = useRef(teams)
   const tornado = center()
-  const destinations = useRef(teams.map(() => Math.floor(Math.random() * boardLength)))
+  const destinations = useRef(shuffledPositions(teams))
 
   useEffect(() => {
     const entranceTimer = window.setTimeout(() => setTornadoEntered(true), 4000)
