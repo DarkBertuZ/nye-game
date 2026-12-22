@@ -467,12 +467,7 @@ export default function App() {
               </h2>
             </div>
           )}
-          {tornadoWheel && (
-            <TornadoWheelScene
-              teams={teams}
-              onComplete={handleTornadoComplete}
-            />
-          )}
+          {tornadoWheel && <TornadoWheelScene teams={teams} onComplete={handleTornadoComplete} />}
           {fakeBankrupt && (
             <BankruptEater
               key={fakeBankrupt.key}

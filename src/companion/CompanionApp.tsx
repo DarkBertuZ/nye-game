@@ -122,9 +122,18 @@ export function CompanionApp() {
       )}
 
       <section className={styles.buttons}>
-        {snapshot?.thirtySeconds && ['active', 'scoring', 'result'].includes(snapshot.thirtySeconds.stage) && snapshot.thirtySeconds.words && (
-          <div className={styles.duelPanel}><h2>30 seconds</h2><ol>{snapshot.thirtySeconds.words.map((word) => <li key={word}>{word}</li>)}</ol></div>
-        )}
+        {snapshot?.thirtySeconds &&
+          ['active', 'scoring', 'result'].includes(snapshot.thirtySeconds.stage) &&
+          snapshot.thirtySeconds.words && (
+            <div className={styles.duelPanel}>
+              <h2>30 seconds</h2>
+              <ol>
+                {snapshot.thirtySeconds.words.map((word) => (
+                  <li key={word}>{word}</li>
+                ))}
+              </ol>
+            </div>
+          )}
         {can.draw && snapshot?.drawingStarted && snapshot.drawingWord && (
           <div
             style={{

@@ -78,6 +78,7 @@ export function availability(snapshot: CompanionSnapshot | undefined) {
     snakeTrap: playing,
     viking: playing,
     thief: playing,
-    start30Seconds: playing && snapshot.step === '30seconds' && snapshot.thirtySeconds?.stage === 'ready',
+    start30Seconds:
+      playing && snapshot.step === '30seconds' && snapshot.thirtySeconds?.stage === 'ready',
   }
 }

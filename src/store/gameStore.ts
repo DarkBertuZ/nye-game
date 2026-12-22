@@ -479,7 +479,13 @@ export const useGameStore = create<GameState>()(
         }
         const team = teams[currentTeamIndex]
         const path = walkPath(team.position, turn.thirtyResult, lastTile(board))
-        set({ turn: { step: 'moving', roll: turn.roll, move: { path, style: 'walk', then: 'postTile' } } })
+        set({
+          turn: {
+            step: 'moving',
+            roll: turn.roll,
+            move: { path, style: 'walk', then: 'postTile' },
+          },
+        })
       },
 
       finishRoll: () => {

@@ -520,6 +520,13 @@ describe('gameStore', () => {
           })
           store().answer(true)
         }
+        if (store().turn.step === '30seconds') {
+          store().start30Seconds(rng)
+          store().stop30Seconds()
+          store().score30Seconds(0)
+          store().set30SecondsDie(1)
+          store().finish30Seconds()
+        }
         if (store().turn.step === 'positiveWheel') store().applyWheelSegment('move+1')
         if (store().turn.step === 'negativeWheel') store().applyWheelSegment('move-1')
         if (store().turn.step === 'swapWheel') {
