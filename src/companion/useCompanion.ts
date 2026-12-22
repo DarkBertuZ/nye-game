@@ -20,6 +20,14 @@ export function toSnapshot(state: GameState, santaBlocked = false): CompanionSna
     drawingStrokes: state.turn.segmentId,
     drawingCategory: state.turn.drawCategory,
     drawingWord: state.turn.drawWord,
+    ...(state.turn.step === '30seconds' && state.turn.thirtyStage
+      ? {
+          thirtySeconds: {
+            stage: state.turn.thirtyStage,
+            ...(state.turn.thirtyWords ? { words: state.turn.thirtyWords } : {}),
+          },
+        }
+      : {}),
     ...(state.duel
       ? {
           duel: {
@@ -131,6 +139,8 @@ export function runCommand(
           },
         })
       return
+    case 'start30Seconds':
+      return state.start30Seconds()
     case 'viking':
       if (state.duel) return
       handlers.onViking?.()

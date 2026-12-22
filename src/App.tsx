@@ -24,6 +24,7 @@ import { TornadoWheelScene } from './components/TornadoWheelScene'
 import { TransferScene } from './components/TransferScene'
 import { TurnControls } from './components/TurnControls'
 import { TurnWheel } from './components/TurnWheel'
+import { ThirtySecondsScene } from './components/ThirtySecondsScene'
 import { useBackgroundMusic } from './components/useBackgroundMusic'
 import { Wheel } from './components/Wheel'
 import { gameConfig } from './config/game.config'
@@ -439,6 +440,7 @@ export default function App() {
             )}
           </aside>
           {coinSource && <CoinFlight from={coinSource} teamId={currentTeam.id} />}
+          <ThirtySecondsScene />
           {turn.step === 'postTile' && wheelDef?.type === 'bankrupt' && (
             <BankruptEater teamId={currentTeam.id} money={eaten} onMoney={setShownMoney} />
           )}
@@ -468,7 +470,6 @@ export default function App() {
           {tornadoWheel && (
             <TornadoWheelScene
               teams={teams}
-              boardLength={board.length}
               onComplete={handleTornadoComplete}
             />
           )}
