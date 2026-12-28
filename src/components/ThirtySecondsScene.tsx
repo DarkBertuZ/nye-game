@@ -11,10 +11,12 @@ import styles from './ThirtySecondsScene.module.css'
 
 // The die of a normal turn, rolled once.
 function ScoreDie({ value, onRolled }: { value?: number; onRolled: (die: number) => void }) {
+  const color = useGameStore((state) => state.teams[state.currentTeamIndex].color)
   const [rolled, setRolled] = useState(value)
   return (
     <Die
       value={rolled}
+      color={color}
       rolling={rolled !== undefined && value === undefined}
       onRollEnd={() => rolled !== undefined && onRolled(rolled)}
       onClick={rolled === undefined ? () => setRolled(rollDie(gameConfig.die)) : undefined}
