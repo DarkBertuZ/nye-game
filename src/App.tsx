@@ -177,6 +177,20 @@ export default function App() {
     }, 1000)
     return () => window.clearInterval(timer)
   }, [turn.step, turn.message])
+  const challenge = turn.step === 'question' ? getChallenge(turn.questionId) : undefined
+  const thirtySecondsActive = turn.step === '30seconds' && turn.thirtyStage === 'active'
+  const duelBeforeWheel = Boolean(
+    duel &&
+    duel.stage !== 'wheelIntro' &&
+    duel.stage !== 'wheelSpin' &&
+    duel.stage !== 'wheelResult',
+  )
+  const skipSong = useBackgroundMusic(
+    phase === 'playing',
+    challenge?.kind === 'music' || thiefSoundActive || vikingVisible || Boolean(duel),
+    Boolean(santa),
+    thirtySecondsActive || duelBeforeWheel,
+  )
   useCompanion({
     santaBlocked: Boolean(
       boardBusy ||
@@ -210,22 +224,11 @@ export default function App() {
     onMegaWheelDemo: () => setMegaWheelDemoKey((key) => key + 1),
     onVerdubbelinda: (value) => setFakeVerdubbelinda({ value, key: Date.now() }),
     onShield: (teamName) => setFakeShield({ teamName, key: Date.now() }),
+    onSkipSong: skipSong,
+    // Also drops running scenes, sounds and timers, which live outside the store.
+    onReset: () => window.location.reload(),
   })
   const shopAvailable = canShop(phase, turn.step) && !duel
-  const challenge = turn.step === 'question' ? getChallenge(turn.questionId) : undefined
-  const thirtySecondsActive = turn.step === '30seconds' && turn.thirtyStage === 'active'
-  const duelBeforeWheel = Boolean(
-    duel &&
-    duel.stage !== 'wheelIntro' &&
-    duel.stage !== 'wheelSpin' &&
-    duel.stage !== 'wheelResult',
-  )
-  useBackgroundMusic(
-    phase === 'playing',
-    challenge?.kind === 'music' || thiefSoundActive || vikingVisible || Boolean(duel),
-    Boolean(santa),
-    thirtySecondsActive || duelBeforeWheel,
-  )
   const wheelDef = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[
     turn.segmentId ?? ''
   ]

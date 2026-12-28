@@ -62,6 +62,7 @@ export function CompanionApp() {
 
   const snapshot = status?.tvConnected ? status.snapshot : undefined
   const duel = snapshot?.duel
+  const music = snapshot?.music
   const selectedDuelTeam = duel?.teams.find((team) => team.id === duelTeamId)
   const hasAuthoritativeSnapshot = Boolean(status?.tvConnected && status.snapshot)
   useEffect(() => {
@@ -405,6 +406,72 @@ export function CompanionApp() {
             })}
           </ul>
         </section>
+      )}
+      {unlocked && (
+        <section className={styles.music}>
+          <h2 className={styles.heading}>
+            {t('companion.music')}{' '}
+            {music && (
+              <span className={styles.musicLevel}>
+                {music.muted
+                  ? t('companion.musicMuted')
+                  : t('companion.musicVolume', { volume: Math.round(music.volume * 100) })}
+              </span>
+            )}
+          </h2>
+          <button
+            type="button"
+            className={styles.button}
+            disabled={snapshot?.phase !== 'playing'}
+            onClick={() => void send({ type: 'skipSong', direction: 'previous' })}
+          >
+            {t('companion.previousSong')}
+          </button>
+          <button
+            type="button"
+            className={styles.button}
+            disabled={snapshot?.phase !== 'playing'}
+            onClick={() => void send({ type: 'skipSong', direction: 'next' })}
+          >
+            {t('companion.nextSong')}
+          </button>
+          <button
+            type="button"
+            className={styles.button}
+            disabled={!music}
+            onClick={() => void send({ type: 'changeMusicVolume', direction: 'down' })}
+          >
+            {t('companion.volumeDown')}
+          </button>
+          <button
+            type="button"
+            className={styles.button}
+            disabled={!music}
+            onClick={() => void send({ type: 'changeMusicVolume', direction: 'up' })}
+          >
+            {t('companion.volumeUp')}
+          </button>
+          <button
+            type="button"
+            className={`${styles.button} ${styles.mute}`}
+            disabled={!music}
+            onClick={() => void send({ type: 'muteMusic', muted: !music?.muted })}
+          >
+            {t(music?.muted ? 'companion.unmute' : 'companion.mute')}
+          </button>
+        </section>
+      )}
+      {unlocked && (
+        <button
+          type="button"
+          className={`${styles.button} ${styles.danger}`}
+          disabled={!snapshot}
+          onClick={() => {
+            if (window.confirm(t('companion.resetGameConfirm'))) void send({ type: 'resetGame' })
+          }}
+        >
+          {t('companion.resetGame')}
+        </button>
       )}
       {unlocked && (
         <button

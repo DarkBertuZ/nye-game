@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent } from 'react'
+import { gameConfig } from '../config/game.config'
 import { isIdle, useGameStore } from '../store/gameStore'
 import { EVENTS_PATH, parseCommand, STATE_PATH, type CompanionCommand } from './protocol'
 import type { CompanionSnapshot } from './snapshot'
@@ -13,6 +14,10 @@ export function toSnapshot(state: GameState, santaBlocked = false): CompanionSna
     teams: state.teams.map(({ id, name, color, money }) => ({ id, name, color, money })),
     tileCount: state.board.length,
     snakeTrapArmed: state.snakeTrapArmed,
+    music: {
+      volume: state.musicVolume ?? gameConfig.backgroundMusicVolume,
+      muted: state.musicMuted,
+    },
     santaActive: Boolean(state.santa),
     santaBlocked,
     drawingActive: state.turn.step === 'draw',
@@ -82,6 +87,8 @@ export interface CompanionHandlers {
   onVerdubbelinda?: (value: number) => void
   // Show the shield animation for this team without using up a shield.
   onShield?: (teamName: string) => void
+  onSkipSong?: (direction: 'next' | 'previous') => void
+  onReset?: () => void
 }
 
 export function runCommand(
@@ -90,6 +97,18 @@ export function runCommand(
   rng: () => number = Math.random,
 ) {
   const state = useGameStore.getState()
+  // These also work outside a running game and during scenes.
+  switch (command.type) {
+    case 'skipSong':
+      return handlers.onSkipSong?.(command.direction)
+    case 'changeMusicVolume':
+      return state.changeMusicVolume(command.direction)
+    case 'muteMusic':
+      return state.muteMusic(command.muted)
+    case 'resetGame':
+      state.resetGame()
+      return handlers.onReset?.()
+  }
   if (state.phase !== 'playing' || state.santa) return
   switch (command.type) {
     case 'rerollQuestion':
