@@ -20,6 +20,7 @@ let boomSound: Howl | undefined
 let sparkleSound: Howl | undefined
 let swooshSound: Howl | undefined
 let popSound: Howl | undefined
+let shieldBreakSound: Howl | undefined
 let rockIntroSound: Howl | undefined
 const THIEF_FADE_MS = 2500
 
@@ -201,6 +202,14 @@ export const sfx = {
       volume: 1,
     })
     popSound.play()
+  },
+
+  shieldBreak() {
+    shieldBreakSound ??= new Howl({
+      src: [`${import.meta.env.BASE_URL}audio/soundeffects/shield-break.mp3`],
+      volume: 1,
+    })
+    shieldBreakSound.play()
   },
 
   // "Ta-ta-ta-taaa" after the teams are drawn.

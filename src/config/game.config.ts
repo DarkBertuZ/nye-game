@@ -145,7 +145,10 @@ export const gameConfig = defineConfig({
       { id: 'mustache', slot: 'face', price: 300 },
       { id: 'golden-pawn', slot: 'skin', price: 2000 },
     ],
-    items: [],
+    items: [
+      { id: 'verdubbelinda', price: 1000 },
+      { id: 'shield', price: 750 },
+    ],
   },
 
   companion: {
@@ -162,5 +165,6 @@ export const gameConfig = defineConfig({
     drawSettleMs: 550,
     snakeTrapMs: 1200,
     verdubbelindaMs: 3600,
+    shieldMs: 3600,
   },
 })

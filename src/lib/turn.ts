@@ -141,6 +141,13 @@ export function applyWheelEffect(def: WheelSegmentDef, wallet: Wallet, lastTile:
   }
 }
 
+// Whether the segment would cost the team tiles or money it actually has.
+export function isSetback(def: WheelSegmentDef, { position, money }: Wallet): boolean {
+  if (def.type === 'move') return def.steps < 0 && position > 0
+  if (def.type === 'money') return def.amount < 0 && money > 0
+  return def.type === 'bankrupt' && money > 0
+}
+
 export function segmentLabelKey(
   def: WheelSegmentDef,
   currencySymbol: string,

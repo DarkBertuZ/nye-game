@@ -63,6 +63,15 @@ describe('runCommand', () => {
     expect(store()).toBe(before)
   })
 
+  it('shows the shield without changing the game', () => {
+    startGame()
+    const before = store()
+    const onShield = vi.fn()
+    runCommand({ type: 'shield' }, { ...handlers, onShield })
+    expect(onShield).toHaveBeenCalledExactlyOnceWith('Rood')
+    expect(store()).toBe(before)
+  })
+
   it('waits for Santa and blocks stale companion commands until the gift is delivered', () => {
     startGame()
     const length = store().board.length

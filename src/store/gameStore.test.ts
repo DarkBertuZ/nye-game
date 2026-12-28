@@ -777,6 +777,92 @@ describe('gameStore', () => {
     })
   })
 
+  describe('shop items', () => {
+    const { startMoney } = gameConfig.economy
+    const price = (id: string) => gameConfig.shop.items.find((item) => item.id === id)!.price
+
+    beforeEach(() => {
+      store().startGame(setupTeams(2))
+      store().scatterTeams([10, 20])
+    })
+
+    const giveShield = (index: number) =>
+      useGameStore.setState({
+        teams: store().teams.map((team, i) =>
+          i === index ? { ...team, inventory: { shield: 1 } } : team,
+        ),
+      })
+
+    it('sells Verdubbelinda once and doubles the next roll', () => {
+      store().buyItem('verdubbelinda')
+      expect(store().teams[0].doubleNextRoll).toBeFalsy()
+      store().addMoney('team-1', 5000)
+      store().buyItem('verdubbelinda')
+      store().buyItem('verdubbelinda')
+      expect(store().teams[0].money).toBe(startMoney + 5000 - price('verdubbelinda'))
+      store().roll(ROLL[4])
+      store().finishRoll()
+      expect(store().turn).toMatchObject({ doubled: true })
+      expect(store().turn.move?.path.at(-1)).toBe(18)
+    })
+
+    it.each(['move-2', 'money-1000', 'bankrupt'])('blocks %s exactly once', (segmentId) => {
+      store().addMoney('team-1', 5000)
+      store().buyItem('shield')
+      store().buyItem('shield')
+      const money = startMoney + 5000 - price('shield')
+      setStep('negativeWheel')
+      store().applyWheelSegment(segmentId)
+      expect(store().turn).toMatchObject({
+        step: 'postTile',
+        message: 'turn.shieldBlocked',
+        shieldBlock: { teamId: 'team-1', segmentId },
+      })
+      expect(store().teams[0]).toMatchObject({ position: 10, money, inventory: { shield: 0 } })
+
+      setStep('negativeWheel')
+      store().applyWheelSegment(segmentId)
+      expect(store().turn.shieldBlock).toBeUndefined()
+    })
+
+    it('keeps the shield when the result costs nothing', () => {
+      giveShield(0)
+      store().addMoney('team-1', -startMoney)
+      for (const segmentId of ['nothing', 'money+500', 'bankrupt']) {
+        setStep('negativeWheel')
+        if (segmentId === 'bankrupt') store().addMoney('team-1', -startMoney)
+        store().applyWheelSegment(segmentId)
+        expect(store().turn.shieldBlock).toBeUndefined()
+      }
+      expect(store().teams[0].inventory.shield).toBe(1)
+    })
+
+    it('stops another team from stealing a player', () => {
+      useGameStore.setState({
+        teams: store().teams.map((team, i) => (i === 0 ? { ...team, players: ['Ada'] } : team)),
+      })
+      giveShield(1)
+      setStep('positiveWheel')
+      store().applyWheelSegment('steal-player', () => 0)
+      expect(store().turn).toMatchObject({ shieldBlock: { teamId: 'team-2' } })
+      expect(store().turn.transfer).toBeUndefined()
+      expect(store().teams[1].players).toHaveLength(2)
+    })
+
+    it('blocks a swap only for the team that would move back', () => {
+      giveShield(0)
+      useGameStore.setState({ turn: { step: 'swapWheel' } })
+      store().applyWheelSegment('team-2')
+      expect(store().teams.map(({ position }) => position)).toEqual([20, 10])
+      expect(store().teams[0].inventory.shield).toBe(1)
+
+      useGameStore.setState({ turn: { step: 'swapWheel' } })
+      store().applyWheelSegment('team-2')
+      expect(store().teams.map(({ position }) => position)).toEqual([20, 10])
+      expect(store().turn.shieldBlock?.teamId).toBe('team-1')
+    })
+  })
+
   describe('persistence', () => {
     it('falls back from rolling to preRoll on rehydrate and keeps other steps', async () => {
       store().startGame(setupTeams(2))

@@ -80,6 +80,8 @@ export interface CompanionHandlers {
   onMegaWheelDemo?: () => void
   // Show the Verdubbelinda animation for this roll without doubling anything.
   onVerdubbelinda?: (value: number) => void
+  // Show the shield animation for this team without using up a shield.
+  onShield?: (teamName: string) => void
 }
 
 export function runCommand(
@@ -161,6 +163,10 @@ export function runCommand(
     case 'verdubbelinda':
       if (state.duel) return
       handlers.onVerdubbelinda?.(1 + Math.floor(rng() * 6))
+      return
+    case 'shield':
+      if (state.duel) return
+      handlers.onShield?.(state.teams[state.currentTeamIndex].name)
       return
     case 'joinDuelTeam':
       return state.joinDuelTeam(command.clientId, command.teamId)

@@ -1,5 +1,5 @@
 .shop {
-  width: min(42rem, 94vw);
+  width: min(48rem, 94vw);
   max-height: 92dvh;
   padding: 1.25rem 1.5rem;
   overflow: auto;
@@ -26,7 +26,8 @@
 
 .header h2,
 .header p,
-.section h3 {
+.section h3,
+.section h4 {
   margin: 0;
   overflow-wrap: anywhere;
 }
@@ -51,6 +52,57 @@
   margin-top: 0.75rem;
   padding-top: 0.75rem;
   border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.section h4 {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.powerups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.powerup {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.powerupActive {
+  border-color: var(--accent);
+}
+
+.powerup > img {
+  flex: none;
+  width: 6.5rem;
+  height: 6.5rem;
+  object-fit: contain;
+}
+
+.powerup strong {
+  font-size: 1.25em;
+}
+
+/* Head gets a full row; face and skin share the next one. */
+.looks {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0.6rem 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.head {
+  grid-column: 1 / -1;
 }
 
 .items {
@@ -126,6 +178,15 @@
     grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
     gap: 6px;
     margin-top: 6px;
+  }
+
+  .looks {
+    grid-template-columns: 1fr;
+  }
+
+  .powerup > img {
+    width: 72px;
+    height: 72px;
   }
 
   .item {
