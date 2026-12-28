@@ -81,6 +81,7 @@ export type WheelSegmentDef =
   // Mega wheel only: Beena stings another team.
   | { type: 'beena' }
   | { type: 'knockback' }
+  | { type: 'shield' }
 
 export interface SnakeOrLadder {
   from: number

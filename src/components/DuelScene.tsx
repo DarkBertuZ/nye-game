@@ -34,7 +34,11 @@ export function DuelScene({
   onContinue,
 }: DuelSceneProps) {
   const t = useT()
-  const megaWheelSegments = useMegaWheelSegments(duel.wheelUpgraded, duel.jackpotWon)
+  const megaWheelSegments = useMegaWheelSegments(
+    duel.wheelUpgraded,
+    duel.jackpotWon,
+    duel.wheelIndex,
+  )
   const teamById = new Map(teams.map((team) => [team.id, team]))
   const timers = timedStages[duel.stage]
 

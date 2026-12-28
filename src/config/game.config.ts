@@ -38,7 +38,7 @@ export const gameConfig = defineConfig({
     { id: 'next-snake', type: 'next-snake' },
     { id: 'swap-wheel', type: 'swap-wheel' },
   ],
-  backgroundMusicVolume: 0.1,
+  backgroundMusicVolume: 0.2,
 
   weights: {
     tiles: {
@@ -51,7 +51,7 @@ export const gameConfig = defineConfig({
       logo: 2,
       draw: 2,
       '30seconds': 2,
-      money: 1500,
+      money: 1.5,
     },
     chanceCards: {
       'all-money': 1,
@@ -111,6 +111,7 @@ export const gameConfig = defineConfig({
       verdubbelinda: 1,
       beena: 1,
       knockback: 1,
+      shield: 1,
     },
   },
 
@@ -139,6 +140,7 @@ export const gameConfig = defineConfig({
     verdubbelinda: { type: 'verdubbelinda' },
     beena: { type: 'beena' },
     knockback: { type: 'knockback' },
+    shield: { type: 'shield' },
   },
 
   shop: {

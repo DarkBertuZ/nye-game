@@ -198,6 +198,8 @@ export function segmentLabelKey(
       return { key: 'wheel.beena' }
     case 'knockback':
       return { key: 'item.knockback.info' }
+    case 'shield':
+      return { key: 'item.shield' }
   }
 }
 
@@ -207,6 +209,7 @@ export function segmentColor(def: WheelSegmentDef): string {
   if (def.type === 'bankrupt') return '#7b2cbf'
   if (def.type === 'tornado') return '#3867d6'
   if (def.type === 'knockback') return '#c91e50'
+  if (def.type === 'shield') return '#4cc9f0'
   if (def.type === 'jackpot') return '#b8860b'
   return '#6c757d'
 }

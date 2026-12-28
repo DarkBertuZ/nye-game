@@ -241,12 +241,13 @@ function blockWithShield(
   }
 }
 
-// Every team takes part, whoever caused the duel.
+// Ribbon duels include every team; landing duels include only the teams on that tile.
 function createDuel(
   teams: Team[],
   landingTeam: Team,
   opponentTeamIds: string[],
   rng: () => number,
+  allTeams = false,
 ): Omit<DuelState, 'pending'> {
   const question = duelQuestions[Math.floor(rng() * duelQuestions.length)]
   return {
@@ -255,7 +256,9 @@ function createDuel(
     tileIndex: landingTeam.position,
     landingTeamId: landingTeam.id,
     opponentTeamIds,
-    teamIds: teams.map((team) => team.id),
+    teamIds: allTeams
+      ? teams.map((team) => team.id)
+      : [landingTeam.id, ...opponentTeamIds],
     joinedTeamIds: [],
     clientTeams: {},
     answers: {},
@@ -748,7 +751,7 @@ export const useGameStore = create<GameState>()(
             ),
             turn: { step: 'postTile', roll: turn.roll },
             duel: {
-              ...createDuel(teams, team, others, rng),
+              ...createDuel(teams, team, others, rng, true),
               pending: {
                 resume: {
                   ...turn,
@@ -957,6 +960,7 @@ export const useGameStore = create<GameState>()(
           teams = teams.map((team) => {
             if (team.id !== winnerId) return team
             if (def.type === 'verdubbelinda') return { ...team, doubleNextRoll: true }
+            if (def.type === 'shield') return { ...team, inventory: { ...team.inventory, shield: 1 } }
             if (jackpotWon !== undefined) return { ...team, money: team.money + jackpotWon }
             return { ...team, ...applyWheelEffect(def, team, lastTile(board)) }
           })

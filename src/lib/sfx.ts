@@ -239,8 +239,9 @@ export const sfx = {
   rockIntro(onEnd?: () => void) {
     rockIntroSound ??= new Howl({
       src: [`${import.meta.env.BASE_URL}audio/soundeffects/rock.mp3`],
-      volume: 1,
+      volume: 0.5,
     })
+    rockIntroSound.volume(0.5)
     rockIntroSound.stop()
     let notified = false
     const finish = () => {
