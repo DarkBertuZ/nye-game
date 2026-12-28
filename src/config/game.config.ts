@@ -113,6 +113,7 @@ export const gameConfig = defineConfig({
       knockback: 1,
       shield: 1,
     },
+    musicVariants: { intro: 40, outro: 40, reversed: 20 },
   },
 
   // What each wheel segment does; its weight is configured above.

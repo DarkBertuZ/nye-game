@@ -2,7 +2,12 @@ import { gameConfig } from '../config/game.config'
 import type { TileType } from '../config/types'
 import { questionPool } from '../lib/turn'
 import { allLogos, logos as realLogos, type Logo } from './logos'
-import { availableClips, musicClips as realClips, type MusicClip } from './music'
+import {
+  availableClips,
+  musicClips as realClips,
+  type MusicClip,
+  weightMusicVariants,
+} from './music'
 import { questions as realQuestions, type TriviaQuestion } from './questions'
 import { testClips, testLogos, testQuestions } from './testData'
 
@@ -33,6 +38,11 @@ export function getChallenge(id: string | undefined): Challenge | undefined {
 // Logo and music tiles draw from their own pool; an empty pool falls back to trivia.
 export function challengePool(tileType: TileType, usedIds: string[] = []): { id: string }[] {
   if (tileType === 'logo' && logos.length > 0) return logos
-  if (tileType === 'music' && musicClips.length > 0) return availableClips(musicClips, usedIds)
+  if (tileType === 'music' && musicClips.length > 0) {
+    return weightMusicVariants(
+      availableClips(musicClips, usedIds),
+      gameConfig.weights.musicVariants,
+    )
+  }
   return questionPool(tileType, questions)
 }
