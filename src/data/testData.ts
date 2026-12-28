@@ -14,6 +14,10 @@ export const testQuestions: TriviaQuestion[] = categories.flatMap((category) =>
     text: `Test question ${n} (${category}). Which answer is correct?`,
     choices: ['Wrong answer A', 'Correct answer', 'Wrong answer C', 'Wrong answer D'],
     answerIndex: 1,
+    nl: {
+      text: `Testvraag ${n} (${category}). Welk antwoord is goed?`,
+      choices: ['Fout antwoord A', 'Goed antwoord', 'Fout antwoord C', 'Fout antwoord D'],
+    },
   })),
 )
 

@@ -956,10 +956,11 @@ export function Board({
   const [flattenKeys, setFlattenKeys] = useState<Record<string, number>>({})
   const [fallenTeamIds, setFallenTeamIds] = useState<string[]>([])
   const resting = slots(teams)
-  // The current team is drawn last, on top of the others.
+  const movingTeamId = move?.teamId ?? currentTeamId
+  // The moving or current team is drawn last, on top of the others.
   const order = teams
     .map((team, i) => ({ team, slot: resting[i] }))
-    .sort((a, b) => Number(a.team.id === currentTeamId) - Number(b.team.id === currentTeamId))
+    .sort((a, b) => Number(a.team.id === movingTeamId) - Number(b.team.id === movingTeamId))
   const giantStep = (giantTeamId: string, tileIndex: number) => {
     const victims = teams.filter(
       (team) =>
@@ -1093,7 +1094,7 @@ export function Board({
             team={team}
             slot={slot}
             active={team.id === currentTeamId}
-            move={team.id === currentTeamId ? move : undefined}
+            move={team.id === movingTeamId ? move : undefined}
             onMoveEnd={onMoveEnd}
             hidden={team.id === hiddenPawnTeamId || hiddenPawnTeamIds?.includes(team.id)}
             big={bigPawnTeamIds.includes(team.id)}

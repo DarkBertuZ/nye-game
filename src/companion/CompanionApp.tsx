@@ -198,6 +198,14 @@ export function CompanionApp() {
             <button
               type="button"
               className={styles.button}
+              disabled={!can.rerollQuestion}
+              onClick={() => void send({ type: 'rerollQuestion' })}
+            >
+              {t('companion.rerollQuestion')}
+            </button>
+            <button
+              type="button"
+              className={styles.button}
               disabled={!can.viking}
               onClick={() => void send({ type: 'megaWheelDemo' })}
             >
@@ -206,21 +214,10 @@ export function CompanionApp() {
             <button
               type="button"
               className={styles.button}
-              onClick={() => {
-                setUnlocked(false)
-                setShowLogin(false)
-                setPin('')
-              }}
-            >
-              Uitloggen
-            </button>
-            <button
-              type="button"
-              className={styles.button}
               disabled={!can.viking}
               onClick={() => void send({ type: 'viking' })}
             >
-              VIKING
+              Tornado
             </button>
             <button
               type="button"
@@ -229,14 +226,6 @@ export function CompanionApp() {
               onClick={() => void send({ type: 'thief' })}
             >
               Thief
-            </button>
-            <button
-              type="button"
-              className={styles.button}
-              disabled={!can.rerollQuestion}
-              onClick={() => void send({ type: 'rerollQuestion' })}
-            >
-              {t('companion.rerollQuestion')}
             </button>
             <button
               type="button"
@@ -253,6 +242,14 @@ export function CompanionApp() {
               onClick={() => void send({ type: 'extendBoard' })}
             >
               {t('companion.extendBoard', { count: gameConfig.companion.extend.tiles })}
+            </button>
+            <button
+              type="button"
+              className={styles.button}
+              disabled={!can.viking}
+              onClick={() => void send({ type: 'verdubbelinda' })}
+            >
+              {t('wheel.verdubbelinda')}
             </button>
             <button
               type="button"
@@ -400,6 +397,19 @@ export function CompanionApp() {
             })}
           </ul>
         </section>
+      )}
+      {unlocked && (
+        <button
+          type="button"
+          className={styles.button}
+          onClick={() => {
+            setUnlocked(false)
+            setShowLogin(false)
+            setPin('')
+          }}
+        >
+          Uitloggen
+        </button>
       )}
     </main>
   )

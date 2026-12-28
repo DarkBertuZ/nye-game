@@ -20,12 +20,13 @@ import { SantaScene } from './components/SantaScene'
 import { SetupScreen } from './components/SetupScreen'
 import { Shop } from './components/Shop'
 import { TeamPanel } from './components/TeamPanel'
+import { ThirtySecondsScene } from './components/ThirtySecondsScene'
 import { TornadoWheelScene } from './components/TornadoWheelScene'
 import { TransferScene } from './components/TransferScene'
 import { TurnControls } from './components/TurnControls'
 import { TurnWheel } from './components/TurnWheel'
-import { ThirtySecondsScene } from './components/ThirtySecondsScene'
 import { useBackgroundMusic } from './components/useBackgroundMusic'
+import { VerdubbelindaScene } from './components/VerdubbelindaScene'
 import { Wheel } from './components/Wheel'
 import { gameConfig } from './config/game.config'
 import type { WheelSegmentDef } from './config/types'
@@ -85,6 +86,7 @@ export default function App() {
   const [gift, setGift] = useState<{ teamId: string; key: number }>()
   const [pawnThief, setPawnThief] = useState<{ teamId: string; key: number; pickedUp: boolean }>()
   const [megaWheelDemoKey, setMegaWheelDemoKey] = useState(0)
+  const [fakeVerdubbelinda, setFakeVerdubbelinda] = useState<{ value: number; key: number }>()
   const [jailScene, setJailScene] = useState<{
     teamId: string
     key: number
@@ -177,6 +179,7 @@ export default function App() {
       tornadoWheel ||
       playerTransferReveal ||
       megaWheelDemoKey ||
+      fakeVerdubbelinda ||
       thiefSoundActive ||
       turn.transferPending ||
       turn.message?.startsWith('draw.') ||
@@ -196,6 +199,7 @@ export default function App() {
       setPawnThief((current) => ({ teamId, key: (current?.key ?? 0) + 1, pickedUp: false }))
     },
     onMegaWheelDemo: () => setMegaWheelDemoKey((key) => key + 1),
+    onVerdubbelinda: (value) => setFakeVerdubbelinda({ value, key: Date.now() }),
   })
   const shopAvailable = canShop(phase, turn.step) && !duel
   const challenge = turn.step === 'question' ? getChallenge(turn.questionId) : undefined
@@ -207,7 +211,8 @@ export default function App() {
   const wheelDef = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[
     turn.segmentId ?? ''
   ]
-  const earnedOnWheel = wheelDef?.type === 'money' && wheelDef.amount > 0
+  const earnedOnWheel =
+    wheelDef?.type === 'jackpot' || (wheelDef?.type === 'money' && wheelDef.amount > 0)
   const coinSource =
     turn.step !== 'postTile'
       ? undefined
@@ -246,6 +251,12 @@ export default function App() {
     }
     applyWheelSegment(segmentId)
   }
+
+  useEffect(() => {
+    if (turn.step === 'tornado') {
+      setPlayerTransferReveal({ segmentId: 'tornado', key: Date.now() })
+    }
+  }, [turn])
 
   useEffect(() => {
     if (!playerTransferReveal) return
@@ -441,6 +452,16 @@ export default function App() {
           </aside>
           {coinSource && <CoinFlight from={coinSource} teamId={currentTeam.id} />}
           <ThirtySecondsScene />
+          {turn.step === 'moving' && turn.doubled && turn.roll !== undefined && (
+            <VerdubbelindaScene value={(turn.firstRoll ?? 0) + turn.roll} />
+          )}
+          {fakeVerdubbelinda && (
+            <VerdubbelindaScene
+              key={fakeVerdubbelinda.key}
+              value={fakeVerdubbelinda.value}
+              onDone={() => setFakeVerdubbelinda(undefined)}
+            />
+          )}
           {turn.step === 'postTile' && wheelDef?.type === 'bankrupt' && (
             <BankruptEater teamId={currentTeam.id} money={eaten} onMoney={setShownMoney} />
           )}

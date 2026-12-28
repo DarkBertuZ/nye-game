@@ -13,6 +13,13 @@ describe('generated trivia data', () => {
     }
   })
 
+  it('has a Dutch translation for every English question', () => {
+    for (const q of questions.filter((question) => question.category !== 'geography')) {
+      expect(q.nl?.text, q.id).toBeTruthy()
+      expect(new Set(q.nl?.choices).size, q.id).toBe(4)
+    }
+  })
+
   it('has at least 50 questions per category', () => {
     for (const category of ['sport', 'entertainment', 'food', 'world', 'geography']) {
       expect(questions.filter((q) => q.category === category).length).toBeGreaterThanOrEqual(50)

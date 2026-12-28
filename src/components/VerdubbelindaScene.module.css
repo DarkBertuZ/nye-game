@@ -1,0 +1,36 @@
+.scene {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rem;
+  background: rgb(8 10 20 / 78%);
+  pointer-events: none;
+}
+
+.image {
+  height: 30rem;
+  filter: drop-shadow(0 0.5rem 1rem rgb(0 0 0 / 65%));
+}
+
+.numbers {
+  display: grid;
+  width: 22rem;
+  place-items: center;
+}
+
+.number {
+  grid-area: 1 / 1;
+  color: #fff;
+  font-size: 11rem;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0.25rem 1rem rgb(0 0 0 / 65%);
+}
+
+.doubled {
+  color: #ffd166;
+  text-shadow: 0 0 2rem rgb(255 209 102 / 70%);
+}

@@ -215,6 +215,173 @@ describe('gameStore', () => {
     })
   })
 
+  describe('mega wheel', () => {
+    beforeEach(() => {
+      store().startGame(setupTeams(3))
+      store().scatterTeams([10, 10, 30])
+      setTiles({ 10: { type: 'trivia-sport' } })
+    })
+
+    // Team 1 landed on team 2 at tile 10.
+    function startWheel(...winnerTeamIds: string[]) {
+      useGameStore.setState({
+        turn: { step: 'postTile', roll: 4 },
+        duel: {
+          id: 'duel',
+          stage: 'wheelSpin',
+          tileIndex: 10,
+          landingTeamId: 'team-1',
+          opponentTeamIds: ['team-2'],
+          teamIds: ['team-1', 'team-2', 'team-3'],
+          joinedTeamIds: [],
+          clientTeams: {},
+          answers: {},
+          question: { id: 'q', prompt: '', answer: 1, unit: '' },
+          winnerTeamIds,
+          wheelIndex: 0,
+          pending: { questions: true, roll: 4 },
+        },
+      })
+    }
+
+    function spin(segmentId: string) {
+      store().spinDuelWheel(segmentId)
+      store().continueDuel()
+    }
+
+    it('spins again with doubled values after a wheel upgrade', () => {
+      startWheel('team-2')
+      spin('wheel-upgrade')
+      expect(store().duel).toMatchObject({ stage: 'wheelSpin', wheelUpgraded: true })
+      store().spinDuelWheel('wheel-upgrade')
+      expect(store().duel?.stage).toBe('wheelSpin')
+      spin('money+5000')
+      expect(store().teams[1].money).toBe(gameConfig.economy.startMoney + 10_000)
+      expect(store().duel).toBeUndefined()
+      expect(store().turn.step).toBe('question')
+    })
+
+    it('shares one jackpot with the positive wheel', () => {
+      const { base, increase } = gameConfig.jackpot
+      const { startMoney } = gameConfig.economy
+      setStep('positiveWheel')
+      store().applyWheelSegment('nothing')
+      expect(store().jackpot).toBe(base + increase)
+
+      startWheel('team-2', 'team-3')
+      spin('wheel-upgrade')
+      expect(store().jackpot).toBe(base + 2 * increase)
+      store().spinDuelWheel('jackpot')
+      expect(store().duel?.jackpotWon).toBe(base + 2 * increase)
+      expect(store().teams[1].money).toBe(startMoney + base + 2 * increase)
+      expect(store().jackpot).toBe(base)
+      store().continueDuel()
+      expect(store().duel?.jackpotWon).toBeUndefined()
+      spin('money+3000')
+      expect(store().jackpot).toBe(base + increase)
+
+      setStep('positiveWheel')
+      store().applyWheelSegment('jackpot')
+      expect(store().teams[0].money).toBe(startMoney + base + increase)
+      expect(store().turn).toMatchObject({ step: 'postTile', jackpotWon: base + increase })
+      expect(store().jackpot).toBe(base)
+    })
+
+    it('does not carry an upgrade over to the next winner', () => {
+      startWheel('team-2', 'team-3')
+      spin('wheel-upgrade')
+      spin('money+3000')
+      spin('money+3000')
+      const { startMoney } = gameConfig.economy
+      expect(store().teams.map(({ money }) => money)).toEqual([
+        startMoney,
+        startMoney + 6000,
+        startMoney + 3000,
+      ])
+    })
+
+    it('moves a winner that is not on turn, then resumes the interrupted turn', () => {
+      setTiles({ 15: { type: 'ladder', target: 22 }, 22: { type: 'money' } })
+      startWheel('team-2')
+      spin('move+5')
+      expect(store().turn.move).toMatchObject({ path: [10, 11, 12, 13, 14, 15], teamId: 'team-2' })
+      store().completeMove()
+      expect(store().turn.move).toMatchObject({ path: [15, 22], style: 'climb', teamId: 'team-2' })
+      store().completeMove()
+      expect(store().teams.map(({ position }) => position)).toEqual([10, 22, 30])
+      expect(store().teams[1].money).toBe(
+        gameConfig.economy.startMoney + gameConfig.economy.moneyTileReward,
+      )
+      expect(store().currentTeamIndex).toBe(0)
+      expect(store().turn.step).toBe('question')
+    })
+
+    it('moves the team on turn as a wheel move, without the question it left behind', () => {
+      setTiles({ 20: { type: 'trivia-sport' } })
+      startWheel('team-1')
+      spin('move+10')
+      settle()
+      expect(store().teams[0].position).toBe(20)
+      expect(store().turn.step).toBe('postTile')
+    })
+
+    it('finishes the game when a winner that is not on turn reaches the last tile', () => {
+      store().scatterTeams([10, LAST_TILE - 3, 30])
+      startWheel('team-2')
+      spin('move+5')
+      settle()
+      expect(store().phase).toBe('finished')
+      expect(store().teams[1].position).toBe(LAST_TILE)
+    })
+
+    it('plays the tornado after the duel and skips the tile a team was blown off', () => {
+      startWheel('team-2')
+      spin('tornado')
+      expect(store().duel).toBeUndefined()
+      expect(store().turn.step).toBe('tornado')
+      store().endTurn()
+      expect(store().currentTeamIndex).toBe(0)
+      store().scatterTeams([30, 10, 10])
+      expect(store().teams.map(({ position }) => position)).toEqual([30, 10, 10])
+      expect(store().turn.step).toBe('postTile')
+    })
+
+    it('doubles exactly the next roll of the team that won Verdubbelinda', () => {
+      startWheel('team-2')
+      spin('verdubbelinda')
+      setStep('postTile')
+      store().endTurn()
+      store().roll(ROLL[4])
+      store().finishRoll()
+      expect(store().turn).toMatchObject({
+        step: 'moving',
+        roll: 4,
+        doubled: true,
+        move: { delayMs: gameConfig.animation.verdubbelindaMs },
+      })
+      expect(store().turn.move?.path.at(-1)).toBe(18)
+      expect(store().teams[1].doubleNextRoll).toBe(false)
+
+      useGameStore.setState({ turn: { step: 'rolling', roll: 4 } })
+      store().finishRoll()
+      expect(store().turn.doubled).toBeUndefined()
+      expect(store().turn.move?.path.at(-1)).toBe(14)
+    })
+
+    it('still reaches a guaranteed ladder with a doubled roll', () => {
+      useGameStore.setState({
+        board: store().board.map(({ index }) => ({ index, type: 'start' })),
+        guaranteedLadder: true,
+        teams: store().teams.map((team) => ({ ...team, doubleNextRoll: true })),
+        turn: { step: 'preRoll' },
+      })
+      setTiles({ 13: { type: 'ladder', target: 25 }, 18: { type: 'ladder', target: 28 } })
+      store().roll(ROLL[1])
+      store().finishRoll()
+      expect(store().turn.move?.path.at(-1)).toBe(18)
+    })
+  })
+
   describe('turn flow', () => {
     beforeEach(() => store().startGame(setupTeams(2)))
 
@@ -286,6 +453,18 @@ describe('gameStore', () => {
       settle()
       expect(store().teams[0].position).toBe(2)
       expect(store().turn).toMatchObject({ step: 'postTile', message: 'turn.snake' })
+    })
+
+    it('grows the jackpot on a positive wheel move but not on the negative wheel', () => {
+      const { base, increase } = gameConfig.jackpot
+      setStep('positiveWheel')
+      store().applyWheelSegment('move+1')
+      expect(store().jackpot).toBe(base + increase)
+      setStep('negativeWheel')
+      store().applyWheelSegment('nothing')
+      expect(store().jackpot).toBe(base + increase)
+      store().startGame(setupTeams(2))
+      expect(store().jackpot).toBe(base)
     })
 
     it('only completes a move while moving', () => {
@@ -505,7 +684,7 @@ describe('gameStore', () => {
           store().advanceDuel() // reveal -> winner
           store().advanceDuel() // winner -> wheel intro
           store().advanceDuel() // wheel intro -> wheel spin
-          store().spinDuelWheel('nothing')
+          store().spinDuelWheel('money+3000')
           store().continueDuel()
         }
         if (store().turn.step === 'question') store().answer(true)

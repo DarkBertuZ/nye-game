@@ -11,6 +11,7 @@ export const gameConfig = defineConfig({
   },
   die: { min: 1, max: 6 },
   economy: { currencySymbol: 'ƒ', startMoney: 500, moneyTileReward: 1000 },
+  jackpot: { base: 2500, increase: 500 },
   chanceCards: [
     { id: 'start-with-5000', type: 'start-money', amount: 5000 },
     { id: 'go-to-33', type: 'tile-33' },
@@ -82,9 +83,9 @@ export const gameConfig = defineConfig({
       'move+10': 0.5,
       'move-1': 1,
       'money+1000': 1.5,
+      jackpot: 1,
       nothing: 1,
       'steal-player': 1,
-      tornado: 1,
     },
     negativeWheel: {
       'move-1': 2,
@@ -96,7 +97,17 @@ export const gameConfig = defineConfig({
       bankrupt: 1,
       nothing: 1,
       'lose-player': 1,
+    },
+    // Spun by the winner of a duel.
+    megaWheel: {
+      'move+5': 1,
+      'move+10': 1,
       tornado: 1,
+      'money+3000': 1,
+      jackpot: 1,
+      'money+5000': 1,
+      'wheel-upgrade': 1,
+      verdubbelinda: 1,
     },
   },
 
@@ -105,18 +116,24 @@ export const gameConfig = defineConfig({
     'move+1': { type: 'move', steps: 1 },
     'move+2': { type: 'move', steps: 2 },
     'move+3': { type: 'move', steps: 3 },
+    'move+5': { type: 'move', steps: 5 },
     'move+10': { type: 'move', steps: 10 },
     'move-1': { type: 'move', steps: -1 },
     'move-2': { type: 'move', steps: -2 },
     'move-3': { type: 'move', steps: -3 },
     'money+500': { type: 'money', amount: 500 },
     'money+1000': { type: 'money', amount: 1000 },
+    'money+3000': { type: 'money', amount: 3000 },
+    'money+5000': { type: 'money', amount: 5000 },
     'money-1000': { type: 'money', amount: -1000 },
     bankrupt: { type: 'bankrupt' },
     nothing: { type: 'nothing' },
     'steal-player': { type: 'steal-player' },
     'lose-player': { type: 'lose-player' },
     tornado: { type: 'tornado' },
+    jackpot: { type: 'jackpot' },
+    'wheel-upgrade': { type: 'wheel-upgrade' },
+    verdubbelinda: { type: 'verdubbelinda' },
   },
 
   shop: {
@@ -144,5 +161,6 @@ export const gameConfig = defineConfig({
     drawRounds: 3,
     drawSettleMs: 550,
     snakeTrapMs: 1200,
+    verdubbelindaMs: 3600,
   },
 })

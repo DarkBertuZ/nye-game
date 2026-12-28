@@ -9,6 +9,8 @@ interface Question {
   text: string
   choices: string[]
   answerIndex: number
+  // Only on English questions; choices are in the same order, so answerIndex is shared.
+  nl?: { text: string; choices: string[] }
 }
 
 export interface GeographyQuestion extends Question {

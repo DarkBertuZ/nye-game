@@ -18,6 +18,15 @@ export interface ApiQuestion {
   question: { text: string }
 }
 
+export function withDutch(question: TriviaQuestion, [text, ...choices]: string[]): TriviaQuestion {
+  if (!text || choices.length !== question.choices.length) {
+    throw new Error(`Incomplete translation for ${question.id}`)
+  }
+  // Two answers can translate to the same Dutch word; then the English ones stay.
+  const distinct = new Set(choices).size === choices.length
+  return { ...question, nl: { text, choices: distinct ? choices : question.choices } }
+}
+
 // Shuffles the choices once, so the button order stays stable on every render.
 export function mapApiQuestion(
   api: ApiQuestion,

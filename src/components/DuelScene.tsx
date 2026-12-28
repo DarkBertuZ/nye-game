@@ -1,13 +1,13 @@
-import { useEffect, type CSSProperties } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
-import { duelWheelSegments } from '../data/duel'
+import { useEffect, type CSSProperties } from 'react'
 import { useT } from '../i18n/useT'
 import { confettiBurst } from '../lib/confetti'
 import { sfx } from '../lib/sfx'
-import { PawnIcon } from './Pawn'
-import { Wheel } from './Wheel'
 import type { DuelState, Team } from '../store/gameStore'
 import styles from './DuelScene.module.css'
+import { PawnIcon } from './Pawn'
+import { useMegaWheelSegments } from './useMegaWheelSegments'
+import { Wheel } from './Wheel'
 
 interface DuelSceneProps {
   duel: DuelState
@@ -34,6 +34,7 @@ export function DuelScene({
   onContinue,
 }: DuelSceneProps) {
   const t = useT()
+  const megaWheelSegments = useMegaWheelSegments(duel.wheelUpgraded, duel.jackpotWon)
   const teamById = new Map(teams.map((team) => [team.id, team]))
   const timers = timedStages[duel.stage]
 
@@ -79,7 +80,7 @@ export function DuelScene({
     .map((id) => teamById.get(id))
     .filter((team): team is Team => Boolean(team))
   const wheelWinner = teamById.get(duel.winnerTeamIds[duel.wheelIndex])
-  const wheelResult = duelWheelSegments.find((segment) => segment.id === duel.wheelResult)
+  const wheelResult = megaWheelSegments.find((segment) => segment.id === duel.wheelResult)
 
   return (
     <div className={styles.overlay} role="dialog" aria-modal="true" aria-live="polite">
@@ -162,7 +163,9 @@ export function DuelScene({
             <p className={styles.progress}>
               {duel.stage === 'wheelIntro'
                 ? t('duel.rockstars')
-                : t('duel.spinFor', { name: wheelWinner?.name ?? '' })}
+                : t(duel.wheelUpgraded ? 'duel.spinUpgraded' : 'duel.spinFor', {
+                    name: wheelWinner?.name ?? '',
+                  })}
             </p>
             <div
               className={`${styles.wheelStage} ${duel.stage === 'wheelIntro' ? styles.wheelEntering : ''}`}
@@ -180,10 +183,10 @@ export function DuelScene({
               )}
               <div className={styles.wheel}>
                 <Wheel
-                  key={`${duel.wheelIndex}-${duel.winnerTeamIds[duel.wheelIndex]}`}
+                  key={`${duel.wheelIndex}-${duel.winnerTeamIds[duel.wheelIndex]}-${Boolean(duel.wheelUpgraded)}`}
                   large
                   disabled={duel.stage === 'wheelIntro'}
-                  segments={duelWheelSegments}
+                  segments={megaWheelSegments}
                   onResult={(segment) => onSpin(segment.id)}
                 />
               </div>
@@ -195,9 +198,18 @@ export function DuelScene({
           <>
             <p className={styles.eyebrow}>{t('duel.wheelTitle')}</p>
             <h1 className={styles.heading}>{t('duel.gets', { name: wheelWinner?.name ?? '' })}</h1>
+            {wheelResult?.image && (
+              <img className={styles.resultImage} src={wheelResult.image} alt="" />
+            )}
             <p className={styles.answer}>{wheelResult?.label ?? 'Niks'}</p>
+            {wheelResult?.type === 'wheel-upgrade' && (
+              <p className={styles.progress}>{t('duel.upgradeWon')}</p>
+            )}
+            {wheelResult?.type === 'verdubbelinda' && (
+              <p className={styles.progress}>{t('duel.verdubbelindaWon')}</p>
+            )}
             <button type="button" className={styles.continue} onClick={onContinue}>
-              {t('duel.continue')}
+              {t(wheelResult?.type === 'wheel-upgrade' ? 'duel.spinAgain' : 'duel.continue')}
             </button>
           </>
         )}
