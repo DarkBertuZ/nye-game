@@ -35,6 +35,13 @@ npm run dev
 
 Game state is saved in the browser, so a page refresh does not lose team positions or scores.
 
+## Finish-line ribbons
+
+The first pawn to pass a ribbon breaks it and finishes its move. Then all teams duel, and only after
+that comes the question or card of the tile the pawn is on by then. Set `board.ribbonAfterTiles` in `src/config/game.config.ts`, e.g. `[15, 'halfway', 55]`:
+a number hangs a ribbon between that tile and the next, `'halfway'` in the middle of the board and
+`[]` means no ribbons. The positions are fixed when a game starts.
+
 ## Companion app
 
 A hidden button panel for the host's phone (reroll a question, fake bankruptcy, give/take money,

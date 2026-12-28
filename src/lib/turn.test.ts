@@ -5,6 +5,7 @@ import type { TriviaCategory } from '../data/questions'
 import { translate } from '../i18n'
 import {
   applyWheelEffect,
+  crossedRibbons,
   megaWheelEntries,
   movePosition,
   pickQuestion,
@@ -34,6 +35,23 @@ describe('walkPath', () => {
     expect(walkPath(47, 6, 49)).toEqual([47, 48, 49])
     expect(walkPath(1, -3, 49)).toEqual([1, 0])
     expect(walkPath(0, -1, 49)).toEqual([0])
+  })
+})
+
+describe('crossedRibbons', () => {
+  const ribbon = { after: 34, broken: false }
+  const next = { after: 36, broken: false }
+
+  it('finds every ribbon a move passes, in both directions', () => {
+    expect(crossedRibbons(33, 36, [ribbon, next])).toEqual([ribbon])
+    expect(crossedRibbons(35, 34, [ribbon, next])).toEqual([ribbon])
+    expect(crossedRibbons(30, 41, [ribbon, next])).toEqual([ribbon, next])
+  })
+
+  it('ignores moves next to the ribbon and broken ribbons', () => {
+    expect(crossedRibbons(32, 34, [ribbon])).toEqual([])
+    expect(crossedRibbons(35, 36, [ribbon])).toEqual([])
+    expect(crossedRibbons(34, 35, [{ ...ribbon, broken: true }])).toEqual([])
   })
 })
 
