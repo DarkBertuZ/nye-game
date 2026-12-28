@@ -48,6 +48,7 @@ export default function App() {
     teams,
     currentTeamIndex,
     duel,
+    ribbons,
     santa,
     advanceSanta,
     bigPawnTurns,
@@ -131,6 +132,7 @@ export default function App() {
   }, [tornadoWheel])
   const [boardBusy, setBoardBusy] = useState(false)
   const [seconds, setSeconds] = useState(30)
+  const drawSeconds = useRef(30)
   const [companionUrl, setCompanionUrl] = useState('http://localhost:5174')
   useEffect(() => {
     fetch('/api/companion/address')
@@ -155,23 +157,24 @@ export default function App() {
   }, [phase, turn.step, turn.message])
   useEffect(() => {
     if (turn.step !== 'draw' || !turn.message) {
+      drawSeconds.current = 30
       setSeconds(30)
       return
     }
-    const timer = window.setInterval(
-      () =>
-        setSeconds((value) => {
-          if (value <= 1) {
-            window.clearInterval(timer)
-            useGameStore.setState({
-              turn: { ...useGameStore.getState().turn, step: 'postTile', message: 'draw.timeout' },
-            })
-            return 0
-          }
-          return value - 1
-        }),
-      1000,
-    )
+    drawSeconds.current = 30
+    setSeconds(30)
+    const timer = window.setInterval(() => {
+      const next = Math.max(0, drawSeconds.current - 1)
+      drawSeconds.current = next
+      setSeconds(next)
+      if (next === 0) {
+        window.clearInterval(timer)
+        sfx.buzzer()
+        useGameStore.setState({
+          turn: { ...useGameStore.getState().turn, step: 'postTile', message: 'draw.timeout' },
+        })
+      }
+    }, 1000)
     return () => window.clearInterval(timer)
   }, [turn.step, turn.message])
   useCompanion({
@@ -210,10 +213,18 @@ export default function App() {
   })
   const shopAvailable = canShop(phase, turn.step) && !duel
   const challenge = turn.step === 'question' ? getChallenge(turn.questionId) : undefined
+  const thirtySecondsActive = turn.step === '30seconds' && turn.thirtyStage === 'active'
+  const duelBeforeWheel = Boolean(
+    duel &&
+    duel.stage !== 'wheelIntro' &&
+    duel.stage !== 'wheelSpin' &&
+    duel.stage !== 'wheelResult',
+  )
   useBackgroundMusic(
     phase === 'playing',
     challenge?.kind === 'music' || thiefSoundActive || vikingVisible || Boolean(duel),
     Boolean(santa),
+    thirtySecondsActive || duelBeforeWheel,
   )
   const wheelDef = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[
     turn.segmentId ?? ''
@@ -384,6 +395,7 @@ export default function App() {
               teams={teams}
               currentTeamId={currentTeam.id}
               move={turn.step === 'moving' ? turn.move : undefined}
+              ribbons={ribbons}
               onMoveEnd={() => completeMove()}
               santaGift={santa?.stage === 'expanding'}
               onBusyChange={(busy) => {

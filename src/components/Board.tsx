@@ -14,6 +14,7 @@ import { useT } from '../i18n/useT'
 import { confettiBurst } from '../lib/confetti'
 import { sfx } from '../lib/sfx'
 import { snakeSpine, type Point } from '../lib/snake'
+import { crossedRibbons, type Ribbon } from '../lib/turn'
 import type { Move, Team } from '../store/gameStore'
 import styles from './Board.module.css'
 import { Pawn } from './Pawn'
@@ -101,16 +102,16 @@ const tilt = (index: number) => rand(index, 3) * 7
 const TILE_STYLE: Record<TileType, { color: string }> = {
   start: { color: '#e0a800' },
   finish: { color: '#e0a800' },
-  'trivia-sport': { color: '#3a86ff' },
+  'trivia-sport': { color: '#74c6ff' },
   'trivia-entertainment': { color: '#d6336c' },
   'trivia-food': { color: '#e8590c' },
   'trivia-world': { color: '#2b9348' },
   'trivia-geography': { color: '#00796b' },
   music: { color: '#7b2cbf' },
-  logo: { color: '#0b8ea8' },
+  logo: { color: '#a47148' },
   draw: { color: '#d88bda' },
   '30seconds': { color: '#14529a' },
-  money: { color: '#a47148' },
+  money: { color: '#d6a800' },
   chance: { color: '#44464b' },
   // The snake or ladder drawn on top already shows what these tiles do.
   snake: { color: '#8ecae6' },
@@ -293,7 +294,7 @@ function Paper({ type, color, index }: { type: TileType; color: string; index: n
             key={`${x}-${y}`}
             x={x}
             y={y}
-            fontSize={12 * scale}
+            fontSize={32 * scale}
             transform={`rotate(${angle} ${x} ${y})`}
           >
             ✏
@@ -424,7 +425,7 @@ function Present({
         className={styles.overlay}
       />
       <Paper type={type} color={color} index={index} />
-      {type !== 'chance' && (
+      {type !== 'chance' && type !== 'money' && (
         <>
           <rect x={mid - 4} y={4} width={8} height={TILE - 14} fill={ribbon} />
           <rect x={faceX} y={43} width={faceW} height={8} fill={ribbon} />
@@ -449,30 +450,17 @@ export function SantaGift() {
   )
 }
 
-// A flat-style sack of money, standing on the tile.
+// Decorative money bag asset, fit within the tile package.
 function MoneyBag() {
   return (
-    <g strokeLinecap="round" strokeLinejoin="round">
-      <path d="M34 31L40 28L44 40L41 42ZM66 31L60 28L56 40L59 42Z" fill="#008b6a" />
-      <path d="M42 39H58Q74 55 75.5 72Q77 86 60 88H40Q24 87 25 72Q27 55 42 39Z" fill="#008b6a" />
-      <path d="M42 39H57Q70 55 72 72Q72 82 50 82.5Q27 82 25.5 72Q27 55 42 39Z" fill="#5bc596" />
-      <path d="M41 24Q50 21 59 24L57 40H43Z" fill="#5bc596" />
-      <g fill="none" stroke="#f5b700" strokeWidth={2.2}>
-        <path d="M41.5 41Q50 44 58.5 41" />
-        <path d="M58 41.5Q62 45 67 45M58 42Q63 48 68 48" strokeWidth={1.8} />
-      </g>
-      <text
-        x={48}
-        y={72}
-        textAnchor="middle"
-        fontSize={28}
-        fontWeight={700}
-        fontStyle="italic"
-        fill="#eeeeee"
-      >
-        ƒ
-      </text>
-    </g>
+    <image
+      href={`${import.meta.env.BASE_URL}img/moneybag.png`}
+      x={5}
+      y={5}
+      width={90}
+      height={90}
+      preserveAspectRatio="xMidYMid meet"
+    />
   )
 }
 
@@ -598,6 +586,45 @@ function Garland({ from, to, delay }: { from: number; to: number; delay?: number
   )
 }
 
+const RIBBON_HALF = 66
+
+// Finish-line tape across the path, between two posts. Broken, both halves swing from their post.
+function FinishRibbon({ after, broken }: Ribbon) {
+  const reducedMotion = useReducedMotion()
+  const { a, b, d } = lineGeometry(after, after + 1)
+  const angle = (Math.atan2(d.y, d.x) * 180) / Math.PI
+  return (
+    <g
+      className={styles.overlay}
+      data-ribbon={after}
+      data-broken={broken}
+      transform={`translate(${(a.x + b.x) / 2} ${(a.y + b.y) / 2}) rotate(${angle})`}
+    >
+      {[1, -1].map((side) => (
+        <g key={side} transform={`scale(1 ${side}) translate(0 ${-RIBBON_HALF})`}>
+          <motion.g
+            style={{ originX: 0.5, originY: 0 }}
+            initial={false}
+            animate={{ rotate: broken ? -65 : 0, scaleY: broken ? 0.75 : 1 }}
+            transition={reducedMotion ? { duration: 0 } : { type: 'spring', bounce: 0.6 }}
+          >
+            <path
+              d={`M-9 0H9V${RIBBON_HALF}${broken ? 'L4 58L0 68L-5 59' : ''}L-9 ${RIBBON_HALF}Z`}
+              fill="#d90429"
+              stroke="#fff"
+              strokeWidth={2.5}
+            />
+            {[10, 26, 42].map((y) => (
+              <path key={y} d={`M-7 ${y}H0V${y + 8}H7V${y + 16}H0V${y + 8}H-7Z`} fill="#fff" />
+            ))}
+          </motion.g>
+          <circle r={9} fill="#ffd60a" stroke="#8a6500" strokeWidth={2.5} />
+        </g>
+      ))}
+    </g>
+  )
+}
+
 // Points a pawn passes during a move, in order.
 function moveRoute({ path, style }: Move): Point[] {
   if (style === 'walk') return path.map((index) => feet(center(index)))
@@ -619,6 +646,8 @@ interface BoardPawnProps {
   active: boolean
   move?: Move
   onMoveEnd: () => void
+  // The pawn is on its way between two tiles of `move`.
+  onPass: (from: number, to: number) => void
   hidden?: boolean
   big?: boolean
   flattenKey?: number
@@ -635,6 +664,7 @@ function BoardPawn({
   active,
   move,
   onMoveEnd,
+  onPass,
   hidden,
   big,
   flattenKey = 0,
@@ -655,6 +685,7 @@ function BoardPawn({
       ? { style: move.style, points: moveRoute(move), path: move.path, delayMs: move.delayMs }
       : null,
   )
+  const pass = useEffectEvent((from: number, to: number) => onPass(from, to))
   const giantStep = useEffectEvent((tileIndex: number) => onGiantStep?.(tileIndex))
   const recover = useEffectEvent(() => onRecover?.())
 
@@ -751,6 +782,10 @@ function BoardPawn({
       } else {
         const climbing = style === 'climb'
         for (let i = 1; i < points.length && !cancelled; i++) {
+          // A ribbon hangs halfway the hop between its two tiles.
+          if (!climbing) {
+            void wait(stepMs / 2).then(() => !cancelled && pass(path[i - 1], path[i]))
+          }
           await hop(
             points[i - 1],
             points[i],
@@ -764,6 +799,7 @@ function BoardPawn({
         if (big && style !== 'walk') giantStep(path[path.length - 1])
       }
       if (cancelled) return
+      if (style !== 'walk') pass(path[0], path[1])
       await land()
       await wait(landingDelayMs)
       if (!cancelled) arrive()
@@ -811,6 +847,7 @@ interface BoardProps {
   // Move of the current team, animated on the board.
   move?: Move
   onMoveEnd?: () => void
+  ribbons?: Ribbon[]
   // True while the board shows that it grew; the turn should wait for it.
   onBusyChange?: (busy: boolean) => void
   santaGift?: boolean
@@ -946,6 +983,7 @@ export function Board({
   currentTeamId,
   move,
   onMoveEnd = () => {},
+  ribbons = [],
   onBusyChange = () => {},
   santaGift = false,
   hiddenPawnTeamId,
@@ -977,6 +1015,18 @@ export function Board({
       ...victims.map((victim) => victim.id).filter((id) => !current.includes(id)),
     ])
     for (const victim of victims) onPawnFlatten?.(victim.id, tileBelow(tileIndex, board.length))
+  }
+
+  // Ribbons snap as the pawn passes, before the store hears about the arrival.
+  const [snapped, setSnapped] = useState<number[]>([])
+  const snapRibbons = (from: number, to: number) => {
+    const tiles = crossedRibbons(from, to, ribbons)
+      .map(({ after }) => after)
+      .filter((after) => !snapped.includes(after))
+    if (tiles.length === 0) return
+    setSnapped([...snapped, ...tiles])
+    sfx.pop()
+    for (const after of tiles) confettiBurst(screenOrigin(after + 1), 60)
   }
 
   // Tiles, snakes and ladders that changed since the last render animate in.
@@ -1088,6 +1138,9 @@ export function Board({
             <Garland key={key} from={tile.index} to={tile.target} delay={delay} />
           )
         })}
+        {ribbons.map(({ after, broken }) => (
+          <FinishRibbon key={after} after={after} broken={broken || snapped.includes(after)} />
+        ))}
         {order.map(({ team, slot }) => (
           <BoardPawn
             key={team.id}
@@ -1096,6 +1149,7 @@ export function Board({
             active={team.id === currentTeamId}
             move={team.id === movingTeamId ? move : undefined}
             onMoveEnd={onMoveEnd}
+            onPass={snapRibbons}
             hidden={team.id === hiddenPawnTeamId || hiddenPawnTeamIds?.includes(team.id)}
             big={bigPawnTeamIds.includes(team.id)}
             flattenKey={flattenKeys[team.id]}

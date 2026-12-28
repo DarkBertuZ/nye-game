@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { gameConfig } from '../config/game.config'
 import type { TileType } from '../config/types'
 import { PAWN_IDS } from '../data/pawns'
@@ -7,6 +7,9 @@ import { useGameStore } from './gameStore'
 
 const store = () => useGameStore.getState()
 const LAST_TILE = gameConfig.board.tileCount - 1
+
+// Keeps the configured ribbons out of the way of tests that are not about them.
+gameConfig.board.ribbonAfterTiles = []
 
 // With rng() = 0 the first question of the category is picked.
 const sportId = questions.find((q) => q.category === 'sport')!.id
@@ -38,6 +41,23 @@ const setStep = (step: 'postTile' | 'positiveWheel' | 'negativeWheel' | 'questio
 // Plays out the board animations: every move (and the jump after it) completes.
 const settle = (rng?: () => number) => {
   for (let i = 0; i < 5 && store().turn.step === 'moving'; i++) store().completeMove(rng)
+}
+
+// Plays the running duel with one phone per team, up to and including the last wheel. Everybody
+// wins unless a `winner` is given; the default prize only affects a later roll.
+function playDuel(segmentId = 'verdubbelinda', winner?: string) {
+  store().advanceDuel() // announcement -> join
+  const { teamIds, question } = store().duel!
+  for (const teamId of teamIds) store().joinDuelTeam(`test-${teamId}`, teamId)
+  for (const teamId of teamIds) {
+    store().submitDuelAnswer(`test-${teamId}`, teamId, teamId === winner ? question.answer : 0)
+  }
+  // answers -> reveal -> winner -> wheel intro -> wheel spin
+  for (let i = 0; i < 4; i++) store().advanceDuel()
+  for (let i = store().duel!.winnerTeamIds.length; i > 0; i--) {
+    store().spinDuelWheel(segmentId)
+    store().continueDuel()
+  }
 }
 
 describe('gameStore', () => {
@@ -672,21 +692,7 @@ describe('gameStore', () => {
         store().roll(rng)
         store().finishRoll()
         settle(rng)
-        if (store().duel) {
-          store().advanceDuel() // announcement -> join
-          for (const teamId of store().duel!.teamIds) {
-            store().joinDuelTeam(`test-${teamId}`, teamId)
-          }
-          for (const teamId of store().duel!.teamIds) {
-            store().submitDuelAnswer(`test-${teamId}`, teamId, 0)
-          }
-          store().advanceDuel() // answers -> reveal
-          store().advanceDuel() // reveal -> winner
-          store().advanceDuel() // winner -> wheel intro
-          store().advanceDuel() // wheel intro -> wheel spin
-          store().spinDuelWheel('money+3000')
-          store().continueDuel()
-        }
+        if (store().duel) playDuel('money+3000')
         if (store().turn.step === 'question') store().answer(true)
         if (store().turn.step === 'chance') {
           store().revealChanceCard()
@@ -725,6 +731,172 @@ describe('gameStore', () => {
       settle(() => 0)
       expect(store().teams[0].position).toBe(3)
       expect(store().turn.step).toBe('postTile')
+    })
+  })
+
+  describe('ribbon', () => {
+    const HALF = gameConfig.board.tileCount / 2 - 1
+
+    afterEach(() => {
+      gameConfig.board.ribbonAfterTiles = []
+    })
+
+    beforeEach(() => {
+      gameConfig.board.ribbonAfterTiles = ['halfway']
+      store().startGame(setupTeams(4))
+      setTiles({
+        [HALF - 1]: { type: 'start' },
+        [HALF]: { type: 'start' },
+        [HALF + 1]: { type: 'money' },
+        [HALF + 2]: { type: 'money' },
+        [HALF + 3]: { type: 'money' },
+      })
+    })
+
+    const rollFrom = (position: number, value: keyof typeof ROLL) => {
+      store().scatterTeams([position, 1, 2, 3])
+      store().roll(ROLL[value])
+      store().finishRoll()
+      store().completeMove()
+    }
+    const reward = gameConfig.economy.startMoney + gameConfig.economy.moneyTileReward
+
+    it('finishes the move, duels with all teams and only then plays the tile, once', () => {
+      rollFrom(HALF - 1, 4)
+      expect(store().ribbons).toEqual([{ after: HALF, broken: true }])
+      expect(store().teams[0]).toMatchObject({
+        position: HALF + 3,
+        money: gameConfig.economy.startMoney,
+      })
+      expect(store().duel).toMatchObject({
+        stage: 'announcement',
+        tileIndex: HALF + 3,
+        teamIds: ['team-1', 'team-2', 'team-3', 'team-4'],
+        opponentTeamIds: ['team-2', 'team-3', 'team-4'],
+      })
+      playDuel()
+      settle()
+      expect(store().duel).toBeUndefined()
+      expect(store().teams[0]).toMatchObject({ position: HALF + 3, money: reward })
+      expect(store().turn).toMatchObject({ step: 'postTile', roll: 4, message: 'turn.money' })
+    })
+
+    it.each([
+      ['trivia-sport', 'question'],
+      ['chance', 'chance'],
+      ['draw', 'draw'],
+      ['30seconds', '30seconds'],
+    ] as const)('holds back a %s tile until the duel is over', (type, step) => {
+      setTiles({ [HALF + 2]: { type } })
+      rollFrom(HALF, 2)
+      expect(store().turn.step).toBe('postTile')
+      expect(store().usedQuestionIds).toEqual([])
+      playDuel()
+      settle()
+      expect(store().turn).toMatchObject({ step, roll: 2 })
+    })
+
+    it('breaks on a backward move too, and only once per game', () => {
+      store().scatterTeams([HALF + 1, 1, 2, 3])
+      setStep('negativeWheel')
+      store().applyWheelSegment('move-2')
+      store().completeMove()
+      expect(store().duel).toBeDefined()
+      playDuel()
+      settle()
+      expect(store().teams[0].position).toBe(HALF - 1)
+
+      setStep('positiveWheel')
+      store().applyWheelSegment('move+3')
+      settle()
+      expect(store().duel).toBeUndefined()
+      expect(store().teams[0].position).toBe(HALF + 2)
+    })
+
+    it('holds one duel for all ribbons and the pawn on the destination of one move', () => {
+      useGameStore.setState({
+        ribbons: [HALF, HALF + 2].map((after) => ({ after, broken: false })),
+      })
+      store().scatterTeams([HALF, HALF + 3, 2, 3])
+      store().roll(ROLL[3])
+      store().finishRoll()
+      store().completeMove()
+      expect(store().ribbons.every(({ broken }) => broken)).toBe(true)
+      playDuel()
+      settle()
+      expect(store().duel).toBeUndefined()
+      expect(store().teams[0]).toMatchObject({ position: HALF + 3, money: reward })
+    })
+
+    it('plays the new tile when a duel prize or a tornado moved the pawn', () => {
+      setTiles({ [HALF + 7]: { type: 'trivia-sport' } })
+      rollFrom(HALF, 2)
+      playDuel('move+5', 'team-1')
+      expect(store().turn.move).toMatchObject({ then: 'landing' })
+      settle()
+      expect(store().teams[0]).toMatchObject({
+        position: HALF + 7,
+        money: gameConfig.economy.startMoney,
+      })
+      expect(store().turn.step).toBe('question')
+
+      store().startGame(setupTeams(4))
+      setTiles({ 10: { type: 'chance' } })
+      rollFrom(HALF, 2)
+      playDuel('tornado', 'team-2')
+      expect(store().turn.step).toBe('tornado')
+      store().scatterTeams([10, 20, 21, 22])
+      settle()
+      expect(store().turn.step).toBe('chance')
+    })
+
+    it('starts a new duel when a prize move breaks another ribbon, then unwinds both', () => {
+      useGameStore.setState({
+        ribbons: [5, HALF].map((after) => ({ after, broken: false })),
+      })
+      setTiles({ 9: { type: 'money' } })
+      store().scatterTeams([HALF - 1, 4, 20, 21])
+      store().roll(ROLL[4])
+      store().finishRoll()
+      store().completeMove()
+      playDuel('move+5', 'team-2')
+      store().completeMove()
+      expect(store().duel).toMatchObject({ landingTeamId: 'team-2', tileIndex: 9 })
+      playDuel()
+      settle()
+      expect(store().teams.map(({ position }) => position)).toEqual([HALF + 3, 9, 20, 21])
+      const { startMoney } = gameConfig.economy
+      expect(store().teams.map(({ money }) => money)).toEqual([
+        reward,
+        reward,
+        startMoney,
+        startMoney,
+      ])
+      expect(store().currentTeamIndex).toBe(0)
+      expect(store().turn.step).toBe('postTile')
+    })
+
+    it('wins on the finish without a duel', () => {
+      useGameStore.setState({ ribbons: [{ after: LAST_TILE - 1, broken: false }] })
+      rollFrom(LAST_TILE - 2, 4)
+      expect(store().duel).toBeUndefined()
+      expect(store().phase).toBe('finished')
+    })
+
+    it('stays put when the board grows and is whole again in a new game', () => {
+      store().extendBoard()
+      expect(store().ribbons).toEqual([{ after: HALF, broken: false }])
+      rollFrom(HALF, 1)
+      store().startGame(setupTeams(2))
+      expect(store().ribbons).toEqual([{ after: HALF, broken: false }])
+    })
+
+    it('still plays the tile when the page is refreshed during the duel', async () => {
+      rollFrom(HALF - 1, 4)
+      await useGameStore.persist.rehydrate()
+      playDuel()
+      settle()
+      expect(store().teams[0]).toMatchObject({ position: HALF + 3, money: reward })
     })
   })
 

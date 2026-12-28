@@ -23,11 +23,11 @@ const countTypes = (types: TileType[]) =>
 
 describe('tileCounts', () => {
   it('adds up to the slots and follows the weights', () => {
-    const weights = { ...gameConfig.weights.tiles, 'trivia-geography': 2, chance: 1 }
+    const weights = { ...gameConfig.weights.tiles, 'trivia-geography': 2 }
     const counts = Object.fromEntries(tileCounts(weights, 40))
     expect(Object.values(counts).reduce((a, b) => a + b, 0)).toBe(40)
     // The draw tile shares weight 2 with the question categories.
-    expect(counts['trivia-sport']).toBe(4)
+    expect(counts['trivia-sport']).toBe(5)
     expect(counts['trivia-geography']).toBe(4)
     expect(counts.music).toBe(4)
     expect(counts.draw).toBe(4)
@@ -82,8 +82,12 @@ describe('generateBoard', () => {
       expect(counts[type]).toBeGreaterThanOrEqual(1)
     }
     expect(weighted.reduce((sum, type) => sum + (counts[type] ?? 0), 0)).toBe(
-      gameConfig.board.tileCount - 2 - gameConfig.board.snakesAndLadders.length,
+      gameConfig.board.tileCount -
+        2 -
+        gameConfig.board.snakesAndLadders.length -
+        gameConfig.board.chanceTiles.length,
     )
+    for (const index of gameConfig.board.chanceTiles) expect(board[index].type).toBe('chance')
   })
 
   it('is deterministic for a seeded rng and differs between seeds', () => {
@@ -94,17 +98,26 @@ describe('generateBoard', () => {
   it('respects a custom config', () => {
     const config: GameConfig = {
       ...gameConfig,
-      board: { tileCount: 10, columns: 5, rows: 2, snakesAndLadders: [{ from: 3, to: 6 }] },
+      board: {
+        tileCount: 10,
+        columns: 5,
+        rows: 2,
+        snakesAndLadders: [{ from: 3, to: 6 }],
+        chanceTiles: [5],
+        ribbonAfterTiles: ['halfway'],
+      },
       weights: { ...gameConfig.weights, tiles: { music: 1, logo: 1 } },
     }
     const small = generateBoard(config, seeded(1))
     expect(small).toHaveLength(10)
     expect(small[3]).toEqual({ index: 3, type: 'ladder', target: 6 })
+    expect(small[5]).toEqual({ index: 5, type: 'chance' })
     expect(countTypes(small.map((tile) => tile.type))).toEqual({
       start: 1,
       finish: 1,
       ladder: 1,
-      music: 4,
+      chance: 1,
+      music: 3,
       logo: 3,
     })
   })

@@ -1,3 +1,4 @@
+import { ribbonTiles } from '../lib/turn'
 import type { GameConfig } from './types'
 
 // Returns a list of human-readable problems; empty means the config is valid.
@@ -19,6 +20,25 @@ export function validateConfig(config: GameConfig): string[] {
       used.add(index)
     }
     if (from === to) errors.push(`snake/ladder ${from} points to itself`)
+  }
+
+  const chanceTiles = new Set<number>()
+  for (const index of board.chanceTiles) {
+    if (!Number.isInteger(index) || index <= 0 || index >= board.tileCount - 1) {
+      errors.push(`chance tile ${index} outside 1..${board.tileCount - 2}`)
+    }
+    if (chanceTiles.has(index)) errors.push(`chance tile ${index} used twice`)
+    if (used.has(index)) errors.push(`chance tile ${index} overlaps a snake/ladder endpoint`)
+    chanceTiles.add(index)
+  }
+
+  const ribbons = new Set<number>()
+  for (const index of ribbonTiles(board)) {
+    if (!Number.isInteger(index) || index < 0 || index > board.tileCount - 2) {
+      errors.push(`ribbon after tile ${index} outside 0..${board.tileCount - 2}`)
+    }
+    if (ribbons.has(index)) errors.push(`ribbon after tile ${index} used twice`)
+    ribbons.add(index)
   }
 
   for (const wheel of ['positiveWheel', 'negativeWheel', 'megaWheel'] as const) {

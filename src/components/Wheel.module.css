@@ -24,8 +24,16 @@
   width: min(21.5rem, 100cqw, 100cqh);
 }
 
+.large {
+  width: 100%;
+}
+
+.large .wheelSpace {
+  width: 100%;
+}
+
 .large .wheelArea {
-  width: min(52rem, 75vw, 65vh);
+  width: min(52rem, 75vw, 65vh, 100%);
   filter: drop-shadow(0 0 1.2rem rgb(255 196 0 / 40%));
 }
 

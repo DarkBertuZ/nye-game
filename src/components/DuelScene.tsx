@@ -83,7 +83,14 @@ export function DuelScene({
   const wheelResult = megaWheelSegments.find((segment) => segment.id === duel.wheelResult)
 
   return (
-    <div className={styles.overlay} role="dialog" aria-modal="true" aria-live="polite">
+    <div
+      className={`${styles.overlay} ${
+        duel.stage === 'wheelIntro' || duel.stage === 'wheelSpin' ? styles.wheelOverlay : ''
+      }`}
+      role="dialog"
+      aria-modal="true"
+      aria-live="polite"
+    >
       <section className={styles.panel}>
         {duel.stage === 'announcement' && (
           <>

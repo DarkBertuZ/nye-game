@@ -21,6 +21,12 @@
   height: auto;
 }
 
+.peekThief {
+  left: 0;
+  width: clamp(30rem, 60vw, 50rem);
+  translate: -50% -82%;
+}
+
 .pawn {
   position: absolute;
   top: 78%;

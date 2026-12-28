@@ -14,14 +14,17 @@ import { moveSnakeUnder } from '../lib/snakeTrap'
 import { transferPlayer, type Transfer } from '../lib/teams'
 import {
   applyWheelEffect,
+  crossedRibbons,
   isSetback,
   megaWheelEntries,
   pickQuestion,
   resolveLanding,
+  ribbonTiles,
   rollDie,
   spinJackpot,
   walkPath,
   wheelEntries,
+  type Ribbon,
   type WheelKind,
 } from '../lib/turn'
 
@@ -79,17 +82,25 @@ export interface Move {
   then: 'landing' | 'effects' | 'postTile' | 'duelReward'
   // Moves this team instead of the current one.
   teamId?: string
+  // The ribbon duel of this move is over; only its tile still has to do its thing.
+  dueled?: boolean
   // Wait before moving (the snake trap first shows the garland crawling in).
   delayMs?: number
 }
 
 export type DuelReward = { type: 'tornado' } | { type: 'move'; teamId: string; steps: number }
 
+// What a duel interrupted: a tile that still has to do its thing, or a move that broke a ribbon
+// and still has to play the tile the pawn is on after the duel.
+type PendingTurn =
+  | { questions: boolean; roll?: number; message?: MessageKey; segmentId?: string }
+  | { resume: Turn & { move: Move } }
+
 // Mega wheel results that play on the board once the duel is over, and the turn it interrupted.
 interface DuelRewards {
   queue: DuelReward[]
   tileIndex: number
-  pending: DuelState['pending']
+  pending: PendingTurn
 }
 
 export interface Turn {
@@ -156,7 +167,7 @@ export interface DuelState {
   // The current winner spins the doubled wheel.
   wheelUpgraded?: boolean
   rewards?: DuelReward[]
-  pending: { questions: boolean; roll?: number; message?: MessageKey; segmentId?: string }
+  pending: PendingTurn
 }
 
 // A team as configured on the setup screen.
@@ -201,6 +212,30 @@ function blockWithShield(
       message: 'turn.shieldBlocked',
       shieldBlock: { teamId, segmentId },
     },
+  }
+}
+
+// Every team takes part, whoever caused the duel.
+function createDuel(
+  teams: Team[],
+  landingTeam: Team,
+  opponentTeamIds: string[],
+  rng: () => number,
+): Omit<DuelState, 'pending'> {
+  const question = duelQuestions[Math.floor(rng() * duelQuestions.length)]
+  return {
+    id: `${Date.now()}-${Math.floor(rng() * 1_000_000_000)}`,
+    stage: 'announcement',
+    tileIndex: landingTeam.position,
+    landingTeamId: landingTeam.id,
+    opponentTeamIds,
+    teamIds: teams.map((team) => team.id),
+    joinedTeamIds: [],
+    clientTeams: {},
+    answers: {},
+    question,
+    winnerTeamIds: [],
+    wheelIndex: 0,
   }
 }
 
@@ -319,9 +354,16 @@ function playDuelRewards(
   rng: () => number,
 ): ReturnType<typeof resolveTile> {
   const { teams, currentTeamIndex, board } = state
-  const { questions, ...resumed } = pending
+  const resume = 'resume' in pending ? pending.resume : undefined
+  const resumeTeamId = resume?.move.teamId ?? teams[currentTeamIndex].id
   const [reward, ...rest] = queue
   if (!reward) {
+    if ('resume' in pending) {
+      const { move } = pending.resume
+      const path = teams.filter(({ id }) => id === resumeTeamId).map(({ position }) => position)
+      return { turn: { ...pending.resume, move: { ...move, path } } }
+    }
+    const { questions, ...resumed } = pending
     const turn: Turn = { step: 'postTile', ...resumed }
     // A team that was blown off the duel tile no longer plays it.
     if (teams[currentTeamIndex].position !== tileIndex) return { turn }
@@ -330,22 +372,26 @@ function playDuelRewards(
     return next
   }
   const duelRewards = { queue: rest, tileIndex, pending }
+  const { roll } = 'resume' in pending ? pending.resume : pending
   if (reward.type === 'tornado') {
-    return { turn: { step: 'tornado', roll: pending.roll, duelRewards } }
+    return { turn: { step: 'tornado', roll, duelRewards } }
   }
   const team = teams.find(({ id }) => id === reward.teamId)
   if (!team) return playDuelRewards(state, duelRewards, rng)
   const path = walkPath(team.position, reward.steps, lastTile(board))
+  // The team that broke a ribbon moves last; the new tile replaces the one it was on.
+  if (resume && team.id === resumeTeamId) {
+    const then = resume.move.then === 'postTile' ? 'effects' : resume.move.then
+    return { turn: { ...resume, move: { ...resume.move, path, then, dueled: false } } }
+  }
   // The current team moves last, as an ordinary wheel move.
-  if (team.id === teams[currentTeamIndex].id) {
-    return {
-      turn: { step: 'moving', roll: pending.roll, move: { path, style: 'walk', then: 'effects' } },
-    }
+  if (!resume && team.id === teams[currentTeamIndex].id) {
+    return { turn: { step: 'moving', roll, move: { path, style: 'walk', then: 'effects' } } }
   }
   return {
     turn: {
       step: 'moving',
-      roll: pending.roll,
+      roll,
       move: { path, style: 'walk', then: 'duelReward', teamId: team.id },
       duelRewards,
     },
@@ -371,6 +417,8 @@ interface GameState {
   bigPawnTurns: Record<string, number>
   bigPawnFreshTeamIds: string[]
   duel?: DuelState
+  // Fixed at the start of the game, so it stays put when the board grows.
+  ribbons: Ribbon[]
   santa?: SantaSceneState
   startSanta: () => void
   advanceSanta: (expected: SantaSceneState) => void
@@ -431,6 +479,7 @@ const initialState = {
   bigPawnTurns: {} as Record<string, number>,
   bigPawnFreshTeamIds: [] as string[],
   duel: undefined,
+  ribbons: [] as Ribbon[],
   santa: undefined,
 }
 
@@ -443,6 +492,7 @@ export const useGameStore = create<GameState>()(
         set({
           ...initialState,
           phase: 'playing',
+          ribbons: ribbonTiles(gameConfig.board).map((after) => ({ after, broken: false })),
           board: generateBoard(gameConfig, rng),
           teams: setup.teams.map((team, i) => ({
             id: `team-${i + 1}`,
@@ -626,7 +676,41 @@ export const useGameStore = create<GameState>()(
         const state = get()
         const { phase, turn, currentTeamIndex } = state
         if (phase !== 'playing' || state.duel || turn.step !== 'moving' || !turn.move) return
-        const position = turn.move.path[turn.move.path.length - 1]
+        const { path } = turn.move
+        const position = path[path.length - 1]
+        const crossed = crossedRibbons(path[0], position, state.ribbons)
+        // Reaching the finish wins the game right away.
+        if (crossed.length > 0 && position !== lastTile(state.board)) {
+          const teamId = turn.move.teamId ?? state.teams[currentTeamIndex].id
+          const teamIndex = state.teams.findIndex(({ id }) => id === teamId)
+          const teams = patchTeam(state.teams, teamIndex, { position })
+          const team = teams[teamIndex]
+          const others = teams.filter(({ id }) => id !== team.id).map(({ id }) => id)
+          set({
+            teams,
+            ribbons: state.ribbons.map((ribbon) =>
+              crossed.includes(ribbon) ? { ...ribbon, broken: true } : ribbon,
+            ),
+            turn: { step: 'postTile', roll: turn.roll },
+            duel: {
+              ...createDuel(teams, team, others, rng),
+              pending: {
+                resume: {
+                  ...turn,
+                  doubled: undefined,
+                  move: {
+                    ...turn.move,
+                    path: [position],
+                    style: 'walk',
+                    delayMs: undefined,
+                    dueled: true,
+                  },
+                },
+              },
+            },
+          })
+          return
+        }
         if (turn.move.then === 'duelReward' && turn.duelRewards) {
           const { move, duelRewards } = turn
           const tile = state.board[position]
@@ -664,8 +748,7 @@ export const useGameStore = create<GameState>()(
           const opponentTeamIds = teams
             .filter((team, index) => index !== currentTeamIndex && team.position === position)
             .map((team) => team.id)
-          if (position !== lastTile(board) && opponentTeamIds.length > 0) {
-            const question = duelQuestions[Math.floor(rng() * duelQuestions.length)]
+          if (!turn.move.dueled && position !== lastTile(board) && opponentTeamIds.length > 0) {
             set({
               phase: 'playing',
               teams,
@@ -678,18 +761,7 @@ export const useGameStore = create<GameState>()(
                 segmentId: turn.segmentId,
               },
               duel: {
-                id: `${Date.now()}-${Math.floor(rng() * 1_000_000_000)}`,
-                stage: 'announcement',
-                tileIndex: position,
-                landingTeamId: teams[currentTeamIndex].id,
-                opponentTeamIds,
-                teamIds: teams.map((team) => team.id),
-                joinedTeamIds: [],
-                clientTeams: {},
-                answers: {},
-                question,
-                winnerTeamIds: [],
-                wheelIndex: 0,
+                ...createDuel(teams, teams[currentTeamIndex], opponentTeamIds, rng),
                 pending: {
                   questions: turn.move.then === 'landing',
                   roll: turn.roll,

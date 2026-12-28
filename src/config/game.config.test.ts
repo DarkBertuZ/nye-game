@@ -23,6 +23,17 @@ describe('gameConfig', () => {
     expect(endpoints.every((i) => i > 0 && i < gameConfig.board.tileCount - 1)).toBe(true)
   })
 
+  it('has unique chance tiles inside the board without overlapping snakes or ladders', () => {
+    const chanceTiles = gameConfig.board.chanceTiles
+    expect(new Set(chanceTiles).size).toBe(chanceTiles.length)
+    expect(chanceTiles.every((i) => i > 0 && i < gameConfig.board.tileCount - 1)).toBe(true)
+    expect(
+      chanceTiles.some((i) =>
+        gameConfig.board.snakesAndLadders.some(({ from, to }) => i === from || i === to),
+      ),
+    ).toBe(false)
+  })
+
   it('has tileCount = columns * rows', () => {
     expect(gameConfig.board.tileCount).toBe(gameConfig.board.columns * gameConfig.board.rows)
   })
@@ -33,6 +44,8 @@ describe('gameConfig', () => {
       board: {
         ...gameConfig.board,
         tileCount: 49,
+        chanceTiles: [0, 14, 14],
+        ribbonAfterTiles: [48, 'halfway' as const, 23],
         snakesAndLadders: [
           { from: 4, to: 14 },
           { from: 14, to: 60 },
@@ -51,6 +64,10 @@ describe('gameConfig', () => {
       expect.arrayContaining([
         expect.stringContaining('tileCount'),
         expect.stringContaining('used twice'),
+        expect.stringContaining('chance tile 0 outside'),
+        expect.stringContaining('chance tile 14 overlaps'),
+        expect.stringContaining('ribbon after tile 48 outside'),
+        expect.stringContaining('ribbon after tile 23 used twice'),
         expect.stringContaining('outside'),
         expect.stringContaining('"unknown"'),
         expect.stringContaining('positiveWheel does not support "verdubbelinda"'),

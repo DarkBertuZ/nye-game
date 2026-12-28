@@ -1,6 +1,6 @@
 import { defineConfig } from './types'
 
-// Everything that needs tuning lives here. Probabilities: `weights` only.
+// Board positions and the other tuning values live in one place.
 export const gameConfig = defineConfig({
   testMode: true,
   board: {
@@ -8,6 +8,8 @@ export const gameConfig = defineConfig({
     columns: 14,
     rows: 5,
     snakesAndLadders: [],
+    chanceTiles: [10, 22, 34, 46, 58, 65],
+    ribbonAfterTiles: [2, 'halfway'],
   },
   die: { min: 1, max: 6 },
   economy: { currencySymbol: 'ƒ', startMoney: 500, moneyTileReward: 1000 },
@@ -50,7 +52,6 @@ export const gameConfig = defineConfig({
       draw: 2,
       '30seconds': 2,
       money: 1.5,
-      chance: 2,
     },
     chanceCards: {
       'all-money': 1,

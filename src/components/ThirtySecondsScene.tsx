@@ -18,6 +18,7 @@ export function ThirtySecondsScene() {
   const [showResultDie, setShowResultDie] = useState(false)
   const playedCollisionSound = useRef(false)
   const playedPopSound = useRef(false)
+  const buzzedDeadline = useRef<number | null>(null)
   const popTimer = useRef<number | undefined>(undefined)
   const playResultPop = () => {
     if (playedPopSound.current) return
@@ -28,7 +29,14 @@ export function ThirtySecondsScene() {
     if (turn.step !== '30seconds' || turn.thirtyStage !== 'active') return
     const timer = window.setInterval(() => {
       setNow(Date.now())
-      if (Date.now() >= (turn.thirtyDeadline ?? Infinity)) timeout()
+      const deadline = turn.thirtyDeadline ?? Infinity
+      if (Date.now() >= deadline) {
+        if (buzzedDeadline.current !== deadline) {
+          buzzedDeadline.current = deadline
+          sfx.buzzer()
+        }
+        timeout()
+      }
     }, 100)
     return () => window.clearInterval(timer)
   }, [turn, timeout])

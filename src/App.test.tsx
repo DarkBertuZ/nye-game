@@ -15,6 +15,9 @@ const teamSetup = (count: number) => ({
   })),
 })
 
+// Keeps the configured ribbons out of the way of the turns played here.
+gameConfig.board.ribbonAfterTiles = []
+
 describe('App', () => {
   beforeEach(() => {
     useGameStore.getState().resetGame()

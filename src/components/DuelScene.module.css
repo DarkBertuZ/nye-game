@@ -22,6 +22,27 @@
   text-align: center;
 }
 
+.wheelOverlay {
+  overflow: hidden;
+  padding: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.wheelOverlay .panel {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  gap: clamp(0.25rem, 1.5vh, 0.8rem);
+}
+
+.wheelOverlay .wheelStage {
+  width: min(92vw, 88vh);
+  height: min(68vh, calc(100dvh - 12rem), 58rem);
+}
+
+.wheelOverlay .wheel {
+  width: min(52rem, 75vw, 65vh);
+}
+
 .demoOverlay {
   overflow: hidden;
   padding: 0.75rem;

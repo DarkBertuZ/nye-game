@@ -39,12 +39,13 @@ export function tileCounts(
   return entries.map(([type], i) => [type, counts[i]])
 }
 
-// Start, finish and the snake/ladder tiles are fixed; the rest is a shuffled bag.
+// Start, finish, chance, snake and ladder tiles are fixed; the rest is a shuffled bag.
 export function generateBoard(config: GameConfig = gameConfig, rng: Rng = Math.random): Tile[] {
-  const { tileCount, snakesAndLadders } = config.board
+  const { tileCount, snakesAndLadders, chanceTiles } = config.board
   const fixed = new Map<number, Tile>()
   fixed.set(0, { index: 0, type: 'start' })
   fixed.set(tileCount - 1, { index: tileCount - 1, type: 'finish' })
+  for (const index of chanceTiles) fixed.set(index, { index, type: 'chance' })
   for (const { from, to } of snakesAndLadders) {
     fixed.set(from, { index: from, type: to > from ? 'ladder' : 'snake', target: to })
   }

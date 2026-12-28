@@ -23,7 +23,7 @@ export interface Tile {
 }
 
 // Tile types that are drawn from the shuffle bag (the others are placed explicitly).
-export type WeightedTileType = Exclude<TileType, 'start' | 'finish' | 'snake' | 'ladder'>
+export type WeightedTileType = Exclude<TileType, 'start' | 'finish' | 'snake' | 'ladder' | 'chance'>
 
 export type ChanceCardDef =
   | { id: string; type: 'all-money'; amount: number }
@@ -107,6 +107,10 @@ export interface GameConfig<S extends string = string> {
     columns: number
     rows: number
     snakesAndLadders: SnakeOrLadder[]
+    chanceTiles: number[]
+    // Each finish-line ribbon hangs between this tile and the next one; 'halfway' puts it in the
+    // middle of the board a game starts with. Empty = no ribbons.
+    ribbonAfterTiles: (number | 'halfway')[]
   }
   die: { min: number; max: number }
   economy: { currencySymbol: string; startMoney: number; moneyTileReward: number }

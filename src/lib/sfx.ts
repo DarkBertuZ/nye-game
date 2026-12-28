@@ -20,6 +20,7 @@ let boomSound: Howl | undefined
 let sparkleSound: Howl | undefined
 let swooshSound: Howl | undefined
 let popSound: Howl | undefined
+let buzzerSound: Howl | undefined
 let shieldBreakSound: Howl | undefined
 let rockIntroSound: Howl | undefined
 const THIEF_FADE_MS = 2500
@@ -147,9 +148,12 @@ function sleighBells(outro: boolean) {
 
 export const sfx = {
   buzzer() {
-    const ctx = audio()
-    if (!ctx) return
-    tone(ctx, 210, { at: 0, duration: 0.65, type: 'sawtooth', to: 95, volume: 0.32 })
+    buzzerSound ??= new Howl({
+      src: [`${import.meta.env.BASE_URL}audio/soundeffects/buzzer.mp3`],
+      volume: 1,
+    })
+    buzzerSound.stop()
+    buzzerSound.play()
   },
   santaBells(outro: boolean) {
     const stopSleigh = sleighBells(outro)

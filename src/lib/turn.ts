@@ -21,6 +21,20 @@ export function walkPath(position: number, steps: number, lastTile: number): num
   return Array.from({ length: Math.abs(end - position) + 1 }, (_, i) => position + i * direction)
 }
 
+// Finish-line ribbon between tile `after` and the next one.
+export interface Ribbon {
+  after: number
+  broken: boolean
+}
+
+// The tiles after which the configured ribbons hang.
+export const ribbonTiles = ({ ribbonAfterTiles, tileCount }: GameConfig['board']): number[] =>
+  ribbonAfterTiles.map((tile) => (tile === 'halfway' ? Math.floor(tileCount / 2) - 1 : tile))
+
+// Whole ribbons between two tiles of a move, in either direction.
+export const crossedRibbons = (from: number, to: number, ribbons: Ribbon[]): Ribbon[] =>
+  ribbons.filter(({ after, broken }) => !broken && from <= after !== to <= after)
+
 export function rollDie(die: GameConfig['die'], rng: Rng = Math.random): number {
   return die.min + Math.floor(rng() * (die.max - die.min + 1))
 }

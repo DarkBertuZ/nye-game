@@ -9,9 +9,14 @@ const TRACKS = [1, 2, 3, 4, 5, 6].map(
 
 // Plays the background songs in random order, endlessly, while `active`.
 // `paused` holds the current song (e.g. while a music question is playing).
-export function useBackgroundMusic(active: boolean, paused: boolean, santa = false) {
+export function useBackgroundMusic(
+  active: boolean,
+  paused: boolean,
+  santa = false,
+  specialTrack = false,
+) {
   const current = useRef<Howl | null>(null)
-  const canPlay = useEffectEvent(() => !paused && !santa)
+  const canPlay = useEffectEvent(() => !paused && !santa && !specialTrack)
 
   useEffect(() => {
     if (!active) return
@@ -42,9 +47,24 @@ export function useBackgroundMusic(active: boolean, paused: boolean, santa = fal
   }, [active])
 
   useEffect(() => {
+    if (!active || !specialTrack) return
+    const howl = new Howl({
+      src: [`${import.meta.env.BASE_URL}audio/soundeffects/30s-bg.mp3`],
+      html5: true,
+      loop: true,
+      volume: Math.min(1, gameConfig.backgroundMusicVolume * 2),
+    })
+    howl.play()
+    return () => {
+      howl.stop()
+      howl.unload()
+    }
+  }, [active, specialTrack])
+
+  useEffect(() => {
     const howl = current.current
     if (!howl) return
-    if (paused) howl.pause()
+    if (paused || specialTrack) howl.pause()
     else if (santa) {
       const duration = 800
       howl.fade(gameConfig.backgroundMusicVolume, 0, duration)
@@ -54,5 +74,5 @@ export function useBackgroundMusic(active: boolean, paused: boolean, santa = fal
         howl.volume(gameConfig.backgroundMusicVolume)
       }
     } else if (!howl.playing()) howl.play()
-  }, [paused, active, santa])
+  }, [paused, active, santa, specialTrack])
 }
