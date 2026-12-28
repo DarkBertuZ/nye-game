@@ -42,12 +42,12 @@ export const gameConfig = defineConfig({
 
   weights: {
     tiles: {
-      'trivia-sport': 200,
-      'trivia-entertainment': 200,
-      'trivia-food': 200,
-      'trivia-world': 200,
+      'trivia-sport': 2,
+      'trivia-entertainment': 2,
+      'trivia-food': 2,
+      'trivia-world': 2,
       'trivia-geography': 0,
-      music: 200,
+      music: 2000,
       logo: 2,
       draw: 2,
       '30seconds': 2,

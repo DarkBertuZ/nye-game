@@ -130,7 +130,7 @@ export const nl = {
   'chance.rename-kruujers': 'Jullie team heet nu Kruujers',
   'chance.positive-wheel': 'Je mag aan het positieve wiel draaien',
   'chance.negative-wheel': 'Je mag aan het negatieve wiel draaien',
-  'chance.bankrupt': 'Bankroet!',
+  'chance.bankrupt': 'Bankcorrupt!',
   'chance.lose-items': 'Je verliest al je items',
   'chance.free-item': 'Kies gratis een item uit de winkel',
   'chance.big-pawn': 'Je pion is de komende drie beurten twee keer zo groot',
