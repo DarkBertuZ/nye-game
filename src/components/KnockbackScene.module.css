@@ -1,0 +1,187 @@
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: rgb(8 10 20 / 78%);
+  animation: fade linear both;
+}
+
+.stage {
+  width: min(100vw, 118dvh);
+  overflow: visible;
+  animation-name: enter;
+}
+
+.scene * {
+  animation-duration: inherit;
+  animation-fill-mode: both;
+}
+
+.stride {
+  animation-name: stride;
+}
+.other {
+  animation-name: other;
+}
+.torso {
+  animation-name: lean;
+}
+.resting {
+  animation-name: resting;
+}
+.twirl {
+  animation-name: tilt;
+}
+.bat {
+  animation-name: spin;
+  animation-timing-function: linear;
+}
+.target {
+  animation-name: fly;
+}
+.burst {
+  animation-name: flash;
+}
+
+@keyframes fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  8%,
+  94% {
+    opacity: 1;
+  }
+}
+
+@keyframes enter {
+  0% {
+    transform: translateX(75vw);
+  }
+  55% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes stride {
+  0%,
+  26%,
+  52% {
+    transform: none;
+  }
+  6.5%,
+  32.5% {
+    transform: translateY(-55px) rotate(8deg);
+  }
+  19.5%,
+  45.5% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes other {
+  0%,
+  26%,
+  52% {
+    transform: none;
+  }
+  6.5%,
+  32.5% {
+    transform: rotate(-8deg);
+  }
+  19.5%,
+  45.5% {
+    transform: translateY(-55px) rotate(12deg);
+  }
+}
+
+@keyframes lean {
+  6.5%,
+  32.5% {
+    transform: translateY(-18px) rotate(3deg);
+  }
+  19.5%,
+  45.5% {
+    transform: translateY(-18px) rotate(-3deg);
+  }
+  55% {
+    transform: none;
+  }
+}
+
+@keyframes resting {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  55.1%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes tilt {
+  55%,
+  100% {
+    transform: none;
+  }
+  60%,
+  95% {
+    transform: scaleY(0.62);
+  }
+}
+
+@keyframes spin {
+  0%,
+  55% {
+    transform: rotate(-10deg);
+    opacity: 0;
+  }
+  55.1% {
+    transform: rotate(-10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(-730deg);
+  }
+}
+
+@keyframes fly {
+  0% {
+    opacity: 0;
+    transform: translate(-200px, 390px) scale(0.3);
+  }
+  37% {
+    opacity: 1;
+    transform: translateY(-28px);
+  }
+  49%,
+  55.56% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: translate(1900px, var(--rise)) rotate(580deg);
+    opacity: 0;
+  }
+}
+
+@keyframes flash {
+  0%,
+  55.56% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  62% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  85%,
+  100% {
+    opacity: 0;
+    transform: scale(1.4) rotate(14deg);
+  }
+}

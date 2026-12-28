@@ -263,6 +263,14 @@ export function CompanionApp() {
             <button
               type="button"
               className={styles.button}
+              disabled={!can.viking}
+              onClick={() => void send({ type: 'knockback' })}
+            >
+              {t('item.knockback')}
+            </button>
+            <button
+              type="button"
+              className={styles.button}
               aria-pressed={snapshot?.snakeTrapArmed ?? false}
               disabled={!can.snakeTrap}
               onClick={() => void send({ type: 'armSnakeTrap', armed: !snapshot?.snakeTrapArmed })}

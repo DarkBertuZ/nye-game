@@ -62,7 +62,7 @@ export type EquippedCosmetics = Partial<Record<CosmeticSlot, CosmeticId>>
 export type PawnId =
   'oliebol' | 'champagne' | 'rocket' | 'clock' | 'snowman' | 'bauble' | 'gingerbread' | 'stocking'
 // Shop items that affect the game; each has an image public/img/<id>.png.
-export type ItemId = 'verdubbelinda' | 'shield'
+export type ItemId = 'verdubbelinda' | 'shield' | 'knockback'
 
 export type WheelSegmentDef =
   | { type: 'move'; steps: number }
@@ -78,6 +78,7 @@ export type WheelSegmentDef =
   | { type: 'wheel-upgrade' }
   // Mega wheel only: the team's next die roll counts double.
   | { type: 'verdubbelinda' }
+  | { type: 'knockback' }
 
 export interface SnakeOrLadder {
   from: number

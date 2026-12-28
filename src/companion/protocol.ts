@@ -25,6 +25,7 @@ export type CompanionCommand =
   | { type: 'megaWheelDemo' }
   | { type: 'verdubbelinda' }
   | { type: 'shield' }
+  | { type: 'knockback' }
   | { type: 'skipSong'; direction: 'next' | 'previous' }
   | { type: 'changeMusicVolume'; direction: 'up' | 'down' }
   | { type: 'muteMusic'; muted: boolean }
@@ -48,6 +49,7 @@ export function parseCommand(input: unknown): CompanionCommand | undefined {
     case 'megaWheelDemo':
     case 'verdubbelinda':
     case 'shield':
+    case 'knockback':
     case 'start30Seconds':
     case 'resetGame':
       return { type: input.type }
