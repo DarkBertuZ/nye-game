@@ -6,6 +6,7 @@ describe('parseCommand', () => {
     expect(parseCommand({ type: 'rerollQuestion' })).toEqual({ type: 'rerollQuestion' })
     expect(parseCommand({ type: 'fakeBankrupt' })).toEqual({ type: 'fakeBankrupt' })
     expect(parseCommand({ type: 'extendBoard' })).toEqual({ type: 'extendBoard' })
+    expect(parseCommand({ type: 'verdubbelinda' })).toEqual({ type: 'verdubbelinda' })
     expect(parseCommand({ type: 'addMoney', teamId: 'team-1', amount: -500 })).toEqual({
       type: 'addMoney',
       teamId: 'team-1',

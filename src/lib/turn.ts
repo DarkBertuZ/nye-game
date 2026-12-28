@@ -71,7 +71,7 @@ export function questionPool<T extends { category: TriviaCategory }>(
   return category ? all.filter((question) => question.category === category) : all
 }
 
-export type WheelKind = 'positive' | 'negative'
+export type WheelKind = 'positive' | 'negative' | 'mega'
 
 export interface WheelEntry {
   id: string
@@ -84,8 +84,7 @@ export function wheelEntries(
   config: GameConfig,
   context?: TransferContext,
 ): WheelEntry[] {
-  const weights: Partial<Record<string, number>> =
-    kind === 'positive' ? config.weights.positiveWheel : config.weights.negativeWheel
+  const weights: Partial<Record<string, number>> = config.weights[`${kind}Wheel`]
   return Object.entries(weights).flatMap(([id, weight = 0]) => {
     const def = (config.wheelSegments as Record<string, WheelSegmentDef | undefined>)[id]
     if (!def || weight <= 0) return []
@@ -94,6 +93,33 @@ export function wheelEntries(
     }
     return [{ id, def, weight }]
   })
+}
+
+function doubleSegment(def: WheelSegmentDef): WheelSegmentDef {
+  if (def.type === 'move') return { ...def, steps: def.steps * 2 }
+  if (def.type === 'money') return { ...def, amount: def.amount * 2 }
+  return def
+}
+
+// The upgraded wheel offers no second upgrade.
+export function megaWheelEntries(config: GameConfig, upgraded = false): WheelEntry[] {
+  const entries = wheelEntries('mega', config)
+  if (!upgraded) return entries
+  return entries
+    .filter(({ def }) => def.type !== 'wheel-upgrade')
+    .map((entry) => ({ ...entry, def: doubleSegment(entry.def) }))
+}
+
+// The jackpot after a spin; only wheels that offer the jackpot make it grow.
+export function spinJackpot(
+  entries: WheelEntry[],
+  hit: WheelEntry,
+  jackpot: number,
+  config: GameConfig,
+): { jackpot: number; jackpotWon?: number } {
+  if (hit.def.type === 'jackpot') return { jackpot: config.jackpot.base, jackpotWon: jackpot }
+  const offered = entries.some(({ def }) => def.type === 'jackpot')
+  return { jackpot: offered ? jackpot + config.jackpot.increase : jackpot }
 }
 
 export interface Wallet {
@@ -118,6 +144,7 @@ export function applyWheelEffect(def: WheelSegmentDef, wallet: Wallet, lastTile:
 export function segmentLabelKey(
   def: WheelSegmentDef,
   currencySymbol: string,
+  jackpot: number,
 ): { key: MessageKey; params?: Params } {
   switch (def.type) {
     case 'move':
@@ -140,6 +167,12 @@ export function segmentLabelKey(
       return { key: 'wheel.losePlayer' }
     case 'tornado':
       return { key: 'wheel.tornado' }
+    case 'jackpot':
+      return { key: 'wheel.jackpot', params: { symbol: currencySymbol, amount: jackpot } }
+    case 'wheel-upgrade':
+      return { key: 'wheel.upgrade' }
+    case 'verdubbelinda':
+      return { key: 'wheel.verdubbelinda' }
   }
 }
 
@@ -148,6 +181,7 @@ export function segmentColor(def: WheelSegmentDef): string {
   if (def.type === 'money') return def.amount > 0 ? '#52b788' : '#d62828'
   if (def.type === 'bankrupt') return '#7b2cbf'
   if (def.type === 'tornado') return '#3867d6'
+  if (def.type === 'jackpot') return '#b8860b'
   return '#6c757d'
 }
 

@@ -19,6 +19,13 @@
   box-sizing: border-box;
 }
 
+/* !important: also replaces the pointer/default cursors set by components. */
+* {
+  cursor:
+    url('/img/cursor-sparkler.svg') 33 33,
+    auto !important;
+}
+
 body {
   margin: 0;
   overflow: hidden;

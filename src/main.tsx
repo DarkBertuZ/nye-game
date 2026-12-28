@@ -1,7 +1,8 @@
+import '@fontsource-variable/nunito'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.tsx'
-import '@fontsource-variable/nunito'
+import { CursorTrail } from './components/CursorTrail'
 import './index.css'
 
 const root = createRoot(document.getElementById('root')!)
@@ -28,6 +29,7 @@ if (preview === 'pawns') {
   root.render(
     <StrictMode>
       <App />
+      <CursorTrail />
     </StrictMode>,
   )
 }

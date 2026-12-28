@@ -50,12 +50,25 @@ export function companion(): Plugin {
       phoneServer.on('upgrade', (req, socket, head) =>
         httpServer.emit('upgrade', req, socket, head),
       )
-      phoneServer.on('error', (error) => server.config.logger.error(`Companion: ${error.message}`))
-      phoneServer.listen(port, () => {
+      let retry: ReturnType<typeof setTimeout> | undefined
+      let warned = false
+      phoneServer.on('error', (error: NodeJS.ErrnoException) => {
+        // On a restart, Vite creates the new server before it closes the old one.
+        if (error.code === 'EADDRINUSE') retry = setTimeout(() => phoneServer.listen(port), 250)
+        if (!warned) server.config.logger.warn(`Companion: ${error.message}`)
+        warned = true
+      })
+      phoneServer.on('listening', () => {
         const urls = ['localhost', ...lanAddresses()].map((host) => `http://${host}:${port}/`)
         server.config.logger.info(`  ➜  Companion: ${urls.join('  ')}`)
       })
-      httpServer.on('close', () => phoneServer.close())
+      phoneServer.listen(port)
+      httpServer.on('close', () => {
+        clearTimeout(retry)
+        phoneServer.close()
+        // Open event streams would keep phones on the old relay.
+        phoneServer.closeAllConnections()
+      })
     },
   }
 }

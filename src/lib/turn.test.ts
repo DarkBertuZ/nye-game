@@ -5,6 +5,7 @@ import type { TriviaCategory } from '../data/questions'
 import { translate } from '../i18n'
 import {
   applyWheelEffect,
+  megaWheelEntries,
   movePosition,
   pickQuestion,
   questionPool,
@@ -79,6 +80,27 @@ describe('wheelEntries', () => {
     expect(negative).not.toContain('lose-player')
   })
 
+  it('builds the mega wheel from its own weights', () => {
+    const mega = wheelEntries('mega', gameConfig)
+    expect(Object.fromEntries(mega.map(({ id, weight }) => [id, weight]))).toEqual(
+      gameConfig.weights.megaWheel,
+    )
+  })
+
+  it('doubles only moves and money on the upgraded mega wheel, without a second upgrade', () => {
+    const upgraded = megaWheelEntries(gameConfig, true)
+    const defs = Object.fromEntries(upgraded.map(({ id, def }) => [id, def]))
+    expect(defs).toEqual({
+      'move+5': { type: 'move', steps: 10 },
+      'move+10': { type: 'move', steps: 20 },
+      tornado: { type: 'tornado' },
+      jackpot: { type: 'jackpot' },
+      'money+3000': { type: 'money', amount: 6000 },
+      'money+5000': { type: 'money', amount: 10000 },
+      verdubbelinda: { type: 'verdubbelinda' },
+    })
+  })
+
   it('drops segments with weight 0', () => {
     const config = {
       ...gameConfig,
@@ -132,8 +154,9 @@ describe('segmentLabelKey', () => {
     [{ type: 'nothing' }, 'Niks'],
     [{ type: 'steal-player' }, 'Steel speler'],
     [{ type: 'lose-player' }, 'Verlies speler'],
+    [{ type: 'jackpot' }, 'Jackpot ƒ3000'],
   ])('translates %j', (def, dutch) => {
-    const { key, params } = segmentLabelKey(def, 'ƒ')
+    const { key, params } = segmentLabelKey(def, 'ƒ', 3000)
     expect(translate(key, params)).toBe(dutch)
   })
 })

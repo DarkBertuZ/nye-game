@@ -23,6 +23,7 @@ export type CompanionCommand =
   | { type: 'viking' }
   | { type: 'thief' }
   | { type: 'megaWheelDemo' }
+  | { type: 'verdubbelinda' }
   | { type: 'joinDuelTeam'; clientId: string; teamId: string }
   | { type: 'submitDuelAnswer'; clientId: string; teamId: string; answer: number }
 
@@ -40,6 +41,7 @@ export function parseCommand(input: unknown): CompanionCommand | undefined {
     case 'viking':
     case 'thief':
     case 'megaWheelDemo':
+    case 'verdubbelinda':
     case 'start30Seconds':
       return { type: input.type }
     case 'joinDuelTeam':

@@ -41,6 +41,21 @@ A hidden button panel for the host's phone (reroll a question, fake bankruptcy, 
 board +10, snake trap). It only runs with `npm run dev`: the terminal prints its URL on port `5174`
 (override with `COMPANION_PORT`). Open it on a phone on the same wifi. Details: `plan-companion.md`.
 
+## Trivia questions
+
+The trivia is English, with a Dutch translation behind the flag button on the question card. Both are
+committed in `src/data/generated/trivia.json`, so the game needs no key or internet.
+
+To fetch a new set, put a [DeepL API](https://www.deepl.com/pro-api) key (the free plan is enough) in
+`.env.local` (gitignored) as `DEEPL_API_KEY=...` and run:
+
+```bash
+node --env-file=.env.local scripts/fetch-trivia.ts
+```
+
+This replaces the current set; questions that were already translated keep their translation.
+Add `--preview` to print a sample without translating or writing anything.
+
 ## Music questions
 
 Copyrighted music is **not committed** (`public/audio/copyright/` and `src/data/generated/music.json` are

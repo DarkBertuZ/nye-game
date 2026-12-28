@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { duelWheelSegments } from '../data/duel'
 import { useT } from '../i18n/useT'
 import { sfx } from '../lib/sfx'
-import { Wheel } from './Wheel'
 import styles from './DuelScene.module.css'
+import { useMegaWheelSegments } from './useMegaWheelSegments'
+import { Wheel } from './Wheel'
 
 interface MegaWheelDemoProps {
   onClose: () => void
@@ -11,6 +11,8 @@ interface MegaWheelDemoProps {
 
 export function MegaWheelDemo({ onClose }: MegaWheelDemoProps) {
   const t = useT()
+  const [upgraded, setUpgraded] = useState(false)
+  const megaWheelSegments = useMegaWheelSegments(upgraded)
   const [introFinished, setIntroFinished] = useState(false)
   const [result, setResult] = useState<string>()
 
@@ -66,10 +68,14 @@ export function MegaWheelDemo({ onClose }: MegaWheelDemoProps) {
           )}
           <div className={`${styles.wheel} ${styles.demoWheel}`}>
             <Wheel
+              key={String(upgraded)}
               large
               disabled={!introFinished}
-              segments={duelWheelSegments}
-              onResult={(segment) => setResult(segment.label)}
+              segments={megaWheelSegments}
+              onResult={({ id, label }) => {
+                setResult(label)
+                if (id === 'wheel-upgrade') setUpgraded(true)
+              }}
             />
           </div>
         </div>

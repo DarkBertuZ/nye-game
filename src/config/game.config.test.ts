@@ -12,6 +12,7 @@ describe('gameConfig', () => {
     const keys = [
       ...Object.keys(gameConfig.weights.positiveWheel),
       ...Object.keys(gameConfig.weights.negativeWheel),
+      ...Object.keys(gameConfig.weights.megaWheel),
     ]
     for (const key of keys) expect(gameConfig.wheelSegments).toHaveProperty(key)
   })
@@ -37,7 +38,12 @@ describe('gameConfig', () => {
           { from: 14, to: 60 },
         ],
       },
-      weights: { ...gameConfig.weights, positiveWheel: { unknown: 1, nothing: -1 } },
+      weights: {
+        ...gameConfig.weights,
+        positiveWheel: { unknown: 1, nothing: -1, verdubbelinda: 1 },
+        megaWheel: { 'steal-player': 1 },
+      },
+      jackpot: { base: 1000, increase: -1 },
       backgroundMusicVolume: 1.5,
     }
     const errors = validateConfig(broken)
@@ -47,7 +53,10 @@ describe('gameConfig', () => {
         expect.stringContaining('used twice'),
         expect.stringContaining('outside'),
         expect.stringContaining('"unknown"'),
-        expect.stringContaining('>= 0'),
+        expect.stringContaining('positiveWheel does not support "verdubbelinda"'),
+        expect.stringContaining('megaWheel does not support "steal-player"'),
+        expect.stringContaining('weights must be'),
+        expect.stringContaining('jackpot'),
         expect.stringContaining('backgroundMusicVolume'),
       ]),
     )

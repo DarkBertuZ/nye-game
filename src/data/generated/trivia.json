@@ -10,7 +10,16 @@
       "Badminton",
       "Tennis"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Met welke sport wordt Roger Federer geassocieerd?",
+      "choices": [
+        "Zwemmen",
+        "Wielrennen",
+        "Badminton",
+        "Tennis"
+      ]
+    }
   },
   {
     "id": "trivia:64e6fd5e0b79e5bedd55c87f",
@@ -23,7 +32,16 @@
       "A Discus",
       "A Flying Saucer"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Wat is de merknaam van een holle plastic werpschijf die vaak voor recreatie wordt gebruikt?",
+      "choices": [
+        "Een frisbee",
+        "Een boemerang",
+        "Een discus",
+        "Een vliegende schotel"
+      ]
+    }
   },
   {
     "id": "trivia:694074b01f8f53a6d4021a22",
@@ -36,7 +54,16 @@
       "Kubb",
       "Cornhole"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Bij welk traditioneel Zweeds gazonspel gooi je houten blokken om met werpstokken, en wordt het ook wel 'Vikingschaak' genoemd?",
+      "choices": [
+        "Mölkky",
+        "Jeu de boules",
+        "Kubb",
+        "Cornhole"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f9500b2",
@@ -49,7 +76,16 @@
       "Long jump",
       "Shot put"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Welk onderdeel komt als eerste bij de tienkamp?",
+      "choices": [
+        "100 meter",
+        "400 meter",
+        "Verspringen",
+        "Kogelstoten"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c347cc59eab6f94f865",
@@ -62,7 +98,16 @@
       "Tennis",
       "Rugby union"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Met welke sport wordt Margaret Smith Court geassocieerd?",
+      "choices": [
+        "Snooker",
+        "Volleybal",
+        "Tennis",
+        "Rugby union"
+      ]
+    }
   },
   {
     "id": "trivia:6b0d141bea2a98719673dbcc",
@@ -75,7 +120,16 @@
       "Mo Farah",
       "Kenenisa Bekele"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Welke Keniaanse hardloper liep in 2019 in Wenen een marathon in minder dan twee uur, tijdens een evenement dat niet meetelde voor records?",
+      "choices": [
+        "Eliud Kipchoge",
+        "Haile Gebrselassie",
+        "Mo Farah",
+        "Kenenisa Bekele"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f950046",
@@ -88,7 +142,16 @@
       "Jesse Owens",
       "Carl Lewis"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Wie was in 1935 de eerste atleet die verder dan acht meter sprong bij het verspringen?",
+      "choices": [
+        "Bruce Jenner",
+        "Bob Beamon",
+        "Jesse Owens",
+        "Carl Lewis"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f950075",
@@ -101,7 +164,16 @@
       "Greece",
       "Italy"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welk land organiseerde de Olympische Zomerspelen van 2004?",
+      "choices": [
+        "Australië",
+        "China",
+        "Griekenland",
+        "Italië"
+      ]
+    }
   },
   {
     "id": "trivia:64824e287778562fd76a9602",
@@ -114,7 +186,16 @@
       "Shadowboxing",
       "Make-believe boxing"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Hoe heet het als een bokser oefent tegen een denkbeeldige tegenstander?",
+      "choices": [
+        "Spookboksen",
+        "Doxing",
+        "Schaduwboksen",
+        "Doe-alsof-boksen"
+      ]
+    }
   },
   {
     "id": "trivia:65056def7a97013de78b522f",
@@ -127,7 +208,16 @@
       "Blackjack",
       "Baccarat"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welk spel kent varianten met de namen Texas hold'em en Omaha?",
+      "choices": [
+        "Roulette",
+        "Poker",
+        "Blackjack",
+        "Baccarat"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f95008e",
@@ -140,7 +230,16 @@
       "Orthodox",
       "Counterpuncher"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Hoe noem je een bokser die met de rechterhand en rechtervoet voor staat?",
+      "choices": [
+        "Slugger",
+        "Southpaw",
+        "Orthodox",
+        "Counterpuncher"
+      ]
+    }
   },
   {
     "id": "trivia:65056e117a97013de78b525e",
@@ -153,7 +252,16 @@
       "3",
       "5"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Uit hoeveel ringen bestaat de olympische vlag?",
+      "choices": [
+        "4",
+        "6",
+        "3",
+        "5"
+      ]
+    }
   },
   {
     "id": "trivia:6ac490e8a19933666c44d9a2",
@@ -166,7 +274,16 @@
       "Calgary",
       "Lake Placid"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welke stad organiseerde de Olympische Winterspelen van 1984?",
+      "choices": [
+        "Sapporo",
+        "Sarajevo",
+        "Calgary",
+        "Lake Placid"
+      ]
+    }
   },
   {
     "id": "trivia:64626286ab138b829b81ea07",
@@ -179,7 +296,16 @@
       "Shot put",
       "Javelin"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Bij welke olympische sport werp je een soort lans?",
+      "choices": [
+        "Kogelslingeren",
+        "Discuswerpen",
+        "Kogelstoten",
+        "Speerwerpen"
+      ]
+    }
   },
   {
     "id": "trivia:63f39523989356ef48370c29",
@@ -192,7 +318,16 @@
       "Aikido",
       "Kendo"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Hoe heet de traditionele Japanse vechtkunst met zwaarden?",
+      "choices": [
+        "Judo",
+        "Karate",
+        "Aikido",
+        "Kendo"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c347cc59eab6f94f8b3",
@@ -205,7 +340,16 @@
       "Athletics",
       "Cycling"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Met welke sport wordt Jesse Owens geassocieerd?",
+      "choices": [
+        "Volleybal",
+        "Cricket",
+        "Atletiek",
+        "Wielrennen"
+      ]
+    }
   },
   {
     "id": "trivia:646339ce01d576cfac3aa3be",
@@ -218,7 +362,16 @@
       "Jack Nicklaus",
       "Phil Mickelson"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Wie heeft in totaal het meeste prijzengeld verdiend op de Amerikaanse PGA Tour?",
+      "choices": [
+        "Arnold Palmer",
+        "Tiger Woods",
+        "Jack Nicklaus",
+        "Phil Mickelson"
+      ]
+    }
   },
   {
     "id": "trivia:6ae5a18aaadee662775e8e64",
@@ -231,7 +384,16 @@
       "Verbier",
       "St. Moritz"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welk Zwitsers skioord organiseerde de Olympische Winterspelen van zowel 1928 als 1948?",
+      "choices": [
+        "Davos",
+        "Zermatt",
+        "Verbier",
+        "St. Moritz"
+      ]
+    }
   },
   {
     "id": "trivia:63b0694a4799123c67712f75",
@@ -244,7 +406,16 @@
       "Judo",
       "Muay Thai"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Welke van deze is een Koreaanse vechtsport?",
+      "choices": [
+        "Taekwondo",
+        "Karate",
+        "Judo",
+        "Thaiboksen"
+      ]
+    }
   },
   {
     "id": "trivia:6ae5a190aadee662775e8e66",
@@ -257,7 +428,16 @@
       "Bobsleigh",
       "Snowboarding"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welke wintersport ontstond uit een stuk speelgoed uit de jaren 60 dat de Snurfer heette?",
+      "choices": [
+        "Schaatsen",
+        "Skiën",
+        "Bobsleeën",
+        "Snowboarden"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c357cc59eab6f95001e",
@@ -270,7 +450,16 @@
       "Rugby",
       "Golf"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Met welke sport wordt Colin Montgomerie geassocieerd?",
+      "choices": [
+        "Tennis",
+        "Snooker",
+        "Rugby",
+        "Golf"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f9500e1",
@@ -283,7 +472,16 @@
       "Robotic Operating Buddy",
       "Random Object Builder"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Waar stonden de letters ROB (het oude NES-accessoire) voor?",
+      "choices": [
+        "Routed Oval Beam",
+        "Realistic Orbital Belt",
+        "Robotic Operating Buddy",
+        "Random Object Builder"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f9500bf",
@@ -296,7 +494,16 @@
       "Four",
       "Six"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Hoeveel zwembanen worden er gebruikt in een olympische finale?",
+      "choices": [
+        "Acht",
+        "Tien",
+        "Vier",
+        "Zes"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c347cc59eab6f94f86c",
@@ -309,7 +516,16 @@
       "Badminton",
       "Motor racing"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Met welke sport wordt Andy Murray geassocieerd?",
+      "choices": [
+        "Surfen",
+        "Tennis",
+        "Badminton",
+        "Autosport"
+      ]
+    }
   },
   {
     "id": "trivia:6aeec07ac08d94fc732de263",
@@ -322,7 +538,16 @@
       "Henri de Baillet-Latour",
       "Avery Brundage"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welke Franse baron stichtte de moderne Olympische Spelen?",
+      "choices": [
+        "Demetrios Vikelas",
+        "Pierre de Coubertin",
+        "Henri de Baillet-Latour",
+        "Avery Brundage"
+      ]
+    }
   },
   {
     "id": "trivia:6477bad7550bc819ad646b32",
@@ -335,7 +560,16 @@
       "Three of a kind",
       "A straight"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Hoe heet de pokerhand die bestaat uit drie kaarten van dezelfde waarde en twee kaarten van een andere waarde?",
+      "choices": [
+        "Een full house",
+        "Een flush",
+        "Three of a kind",
+        "Een straight"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f9500c4",
@@ -348,7 +582,16 @@
       "32",
       "12"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Hoeveel stukken staan er op het bord aan het begin van een potje Engels dammen (checkers)?",
+      "choices": [
+        "24",
+        "40",
+        "32",
+        "12"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c347cc59eab6f94f88e",
@@ -361,7 +604,16 @@
       "Tennis",
       "Hockey"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Met welke sport wordt John McEnroe geassocieerd?",
+      "choices": [
+        "Wielrennen",
+        "Snooker",
+        "Tennis",
+        "Hockey"
+      ]
+    }
   },
   {
     "id": "trivia:6b179f7badafb2d5272e9715",
@@ -374,7 +626,16 @@
       "Guy's",
       "Great Ormond Street"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Welk Engels ziekenhuis organiseerde in 1948 de spelen die leidden tot de Paralympische Spelen?",
+      "choices": [
+        "Stoke Mandeville",
+        "Addenbrooke's",
+        "Guy's",
+        "Great Ormond Street"
+      ]
+    }
   },
   {
     "id": "trivia:6b0fb735ea2a98719673dd63",
@@ -387,7 +648,16 @@
       "Monaco Grand Prix",
       "Daytona 500"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Bij welke beroemde Amerikaanse autorace drinkt de winnaar traditioneel melk na de overwinning?",
+      "choices": [
+        "24 uur van Le Mans",
+        "Indianapolis 500",
+        "Grand Prix van Monaco",
+        "Daytona 500"
+      ]
+    }
   },
   {
     "id": "trivia:6384b45783dddfb71ee5e373",
@@ -400,7 +670,16 @@
       "The F1 Grand Prix",
       "The Africa Cup of Nations"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke van deze is een autosportcompetitie?",
+      "choices": [
+        "De Hopman Cup",
+        "Het WK voetbal",
+        "De Formule 1 Grand Prix",
+        "De Afrika Cup"
+      ]
+    }
   },
   {
     "id": "trivia:645bc4634638d58091b1b9d6",
@@ -413,7 +692,16 @@
       "Gladiator",
       "Pugilist"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welk woord, afgeleid van het Latijn, betekent bokser of prijsvechter?",
+      "choices": [
+        "Vechtman",
+        "Bokseriet",
+        "Gladiator",
+        "Pugilist"
+      ]
+    }
   },
   {
     "id": "trivia:6aa24894ee4e8e02638ed330",
@@ -426,7 +714,16 @@
       "He won despite having never run a marathon before",
       "He ran the marathon in traditional sandals"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Wat was er bijzonder aan de olympische marathonzege van Abebe Bikila in 1960?",
+      "choices": [
+        "Hij stopte om een gevallen deelnemer te helpen en won toch",
+        "Hij liep de marathon op blote voeten",
+        "Hij won terwijl hij nog nooit een marathon had gelopen",
+        "Hij liep de marathon op traditionele sandalen"
+      ]
+    }
   },
   {
     "id": "trivia:65056fa17a97013de78b548c",
@@ -439,7 +736,16 @@
       "Bronze",
       "Silver"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Welke van deze medailles wordt NIET uitgereikt op de Olympische Spelen?",
+      "choices": [
+        "Koper",
+        "Goud",
+        "Brons",
+        "Zilver"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f950092",
@@ -452,7 +758,16 @@
       "Yellow",
       "Red"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Welke kleur heeft bal 8 bij poolbiljart?",
+      "choices": [
+        "Zwart",
+        "Wit",
+        "Geel",
+        "Rood"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c347cc59eab6f94f8b1",
@@ -465,7 +780,16 @@
       "Badminton",
       "Volleyball"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Met welke sport wordt Billie Jean King geassocieerd?",
+      "choices": [
+        "Tennis",
+        "Wielrennen",
+        "Badminton",
+        "Volleybal"
+      ]
+    }
   },
   {
     "id": "trivia:6384b43883dddfb71ee5e366",
@@ -478,7 +802,16 @@
       "Golf",
       "Cycling"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke sport wordt gespeeld op The Masters?",
+      "choices": [
+        "Voetbal",
+        "American football",
+        "Golf",
+        "Wielrennen"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c3c7cc59eab6f951999",
@@ -491,7 +824,16 @@
       "The 5 founding countries of the modern Olympics",
       "The 5 Continents"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Wat stellen de vijf ringen op de olympische vlag voor?",
+      "choices": [
+        "De 5 onderdelen van de Spelen in de oudheid",
+        "De 5 stadstaten van het oude Griekenland",
+        "De 5 oprichtende landen van de moderne Spelen",
+        "De 5 continenten"
+      ]
+    }
   },
   {
     "id": "trivia:63b058654799123c67712f1b",
@@ -504,7 +846,16 @@
       "Tennis",
       "Cricket"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Van welke sport wordt Schotland algemeen als de bakermat beschouwd?",
+      "choices": [
+        "Golf",
+        "Rugby",
+        "Tennis",
+        "Cricket"
+      ]
+    }
   },
   {
     "id": "trivia:65056e157a97013de78b5263",
@@ -517,7 +868,16 @@
       "Crowbar",
       "Rope"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welk voorwerp wordt NIET gebruikt bij ritmische gymnastiek?",
+      "choices": [
+        "Hoepel",
+        "Lint",
+        "Koevoet",
+        "Touw"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c347cc59eab6f94f88b",
@@ -530,7 +890,16 @@
       "Badminton",
       "Cycling"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Met welke sport wordt Steffi Graf geassocieerd?",
+      "choices": [
+        "Basketbal",
+        "Tennis",
+        "Badminton",
+        "Wielrennen"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f95003a",
@@ -543,7 +912,16 @@
       "Larry Holmes",
       "Sugar Ray Robinson"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke bokser was de enige die Muhammad Ali voortijdig versloeg, in 1980?",
+      "choices": [
+        "George Foreman",
+        "Mike Tyson",
+        "Larry Holmes",
+        "Sugar Ray Robinson"
+      ]
+    }
   },
   {
     "id": "trivia:63a03992c7d86251f9b65c83",
@@ -556,7 +934,16 @@
       "Scrabble",
       "Go"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Hoe heet het klassieke spel waarbij spelers om de beurt zwarte en witte stenen plaatsen om gebieden op het bord te veroveren?",
+      "choices": [
+        "Schaken",
+        "Cluedo",
+        "Scrabble",
+        "Go"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f9500d5",
@@ -569,7 +956,16 @@
       "Brands Hatch",
       "Donington Park"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Op welk circuit wordt sinds 1987 de Britse Grand Prix gehouden?",
+      "choices": [
+        "Silverstone",
+        "Snetterton",
+        "Brands Hatch",
+        "Donington Park"
+      ]
+    }
   },
   {
     "id": "trivia:6463398801d576cfac3aa368",
@@ -582,7 +978,16 @@
       "Swimming",
       "Track and Field"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "De 100 meter vlinderslag en de 100 meter vrije slag zijn onderdelen van welke olympische sport?",
+      "choices": [
+        "Kunstschaatsen",
+        "Turnen",
+        "Zwemmen",
+        "Atletiek"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c347cc59eab6f94f875",
@@ -595,7 +1000,16 @@
       "Swimming",
       "Tennis"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Met welke sport wordt Rafael Nadal geassocieerd?",
+      "choices": [
+        "Turnen",
+        "Wielrennen",
+        "Zwemmen",
+        "Tennis"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c347cc59eab6f94f8a0",
@@ -608,7 +1022,16 @@
       "Boxing",
       "Cricket"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Met welke sport wordt Manny Pacquiao geassocieerd?",
+      "choices": [
+        "Rugby union",
+        "IJshockey",
+        "Boksen",
+        "Cricket"
+      ]
+    }
   },
   {
     "id": "trivia:65056df17a97013de78b5231",
@@ -621,7 +1044,16 @@
       "Gallop",
       "Trot"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welk van deze woorden wordt NIET gebruikt om te beschrijven hoe een paard beweegt?",
+      "choices": [
+        "Handgalop",
+        "Lijster",
+        "Galop",
+        "Draf"
+      ]
+    }
   },
   {
     "id": "trivia:647f9df73a4302a719271695",
@@ -634,7 +1066,16 @@
       "Rooks",
       "Pawns"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welk schaakstuk komt het meest voor?",
+      "choices": [
+        "Lopers",
+        "Paarden",
+        "Torens",
+        "Pionnen"
+      ]
+    }
   },
   {
     "id": "trivia:6b067ce7d97460b02c71ae2c",
@@ -647,7 +1088,16 @@
       "Skateboarding",
       "Karate"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Welke sport op de golven maakte zijn olympisch debuut op de Spelen van Tokio in 2021?",
+      "choices": [
+        "Surfen",
+        "Sportklimmen",
+        "Skateboarden",
+        "Karate"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c347cc59eab6f94f8bb",
@@ -660,7 +1110,16 @@
       "Harrison Ford",
       "Marlon Brando"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke acteur speelde Indiana Jones in Raiders of the Lost Ark?",
+      "choices": [
+        "Al Pacino",
+        "Samuel L. Jackson",
+        "Harrison Ford",
+        "Marlon Brando"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c377cc59eab6f950792",
@@ -673,7 +1132,16 @@
       "James Franco",
       "Sean Connery"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke acteur speelde in films als Spider-Man en Milk?",
+      "choices": [
+        "Gary Oldman",
+        "Donald Sutherland",
+        "James Franco",
+        "Sean Connery"
+      ]
+    }
   },
   {
     "id": "trivia:64e6fca90b79e5bedd55c7fb",
@@ -686,7 +1154,16 @@
       "Taxi",
       "Friends"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "In welke sitcom is de Sunshine Cab Company de belangrijkste locatie?",
+      "choices": [
+        "The Office",
+        "Seinfeld",
+        "Taxi",
+        "Friends"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c347cc59eab6f94fbdb",
@@ -699,7 +1176,16 @@
       "\"Keep your friends close, but your enemies closer.\"",
       "\"This is the day you will always remember as the day you almost caught Captain Jack Sparrow!\""
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welk van deze citaten komt uit de film 'Pirates of the Caribbean: The Curse of the Black Pearl'?",
+      "choices": [
+        "\"Mijn lieveling.\"",
+        "\"Ik krijg je wel, schatje, en je hondje ook!\"",
+        "\"Houd je vrienden dichtbij, maar je vijanden nog dichterbij.\"",
+        "\"Dit is de dag die je je altijd zult herinneren als de dag waarop je bijna kapitein Jack Sparrow ving!\""
+      ]
+    }
   },
   {
     "id": "trivia:65056eb27a97013de78b533e",
@@ -712,7 +1198,16 @@
       "Billy Wilder",
       "Howard Hawks"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Wie was de regisseur van de film \"Citizen Kane\"?",
+      "choices": [
+        "Carol Reed",
+        "Orson Welles",
+        "Billy Wilder",
+        "Howard Hawks"
+      ]
+    }
   },
   {
     "id": "trivia:6af58eb704b1c90efe25b105",
@@ -725,7 +1220,16 @@
       "Jet Li",
       "Jackie Chan"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Het gele trainingspak van Uma Thurman in Kill Bill is een eerbetoon aan welke vechtsportlegende?",
+      "choices": [
+        "Bruce Lee",
+        "Chuck Norris",
+        "Jet Li",
+        "Jackie Chan"
+      ]
+    }
   },
   {
     "id": "trivia:6af794e4034e45b04e31bcd6",
@@ -738,7 +1242,16 @@
       "Groucho",
       "Chico"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welke van de Marx Brothers sprak nooit in hun films?",
+      "choices": [
+        "Zeppo",
+        "Harpo",
+        "Groucho",
+        "Chico"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c3c7cc59eab6f951a46",
@@ -751,7 +1264,16 @@
       "Jaws",
       "Carrie"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "De zin \"Ze gaan je allemaal uitlachen\" komt uit welke film uit de jaren 70?",
+      "choices": [
+        "Star Wars",
+        "The Godfather",
+        "Jaws",
+        "Carrie"
+      ]
+    }
   },
   {
     "id": "trivia:6a9a5f30e0b97b1653496bcd",
@@ -764,7 +1286,16 @@
       "Jeopardy!",
       "Family Feud"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Van welke Amerikaanse spelshow nam Drew Carey in 2007 de presentatie over van Bob Barker?",
+      "choices": [
+        "The Price Is Right",
+        "Wheel of Fortune",
+        "Jeopardy!",
+        "Family Feud"
+      ]
+    }
   },
   {
     "id": "trivia:63a03992c7d86251f9b65c82",
@@ -777,7 +1308,16 @@
       "King Louie",
       "Baloo"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Hoe heet de slang in de Disneyfilm Jungle Boek?",
+      "choices": [
+        "Shere Khan",
+        "Kaa",
+        "King Louie",
+        "Baloo"
+      ]
+    }
   },
   {
     "id": "trivia:63d9530f168979b94b2e4f8c",
@@ -790,7 +1330,16 @@
       "Pretty Woman",
       "Runaway Bride"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Hoe heet de iconische film uit de jaren 90 waarin Julia Roberts een prostituee speelt die wordt ingehuurd door een rijke ondernemer?",
+      "choices": [
+        "Maid in Manhattan",
+        "My Best Friend's Wedding",
+        "Pretty Woman",
+        "Runaway Bride"
+      ]
+    }
   },
   {
     "id": "trivia:625fd72fdc0dd3b72da64d29",
@@ -803,7 +1352,16 @@
       "2001",
       "2004"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "In welk jaar kwam The Big Lebowski uit?",
+      "choices": [
+        "1998",
+        "1995",
+        "2001",
+        "2004"
+      ]
+    }
   },
   {
     "id": "trivia:625fd74bdc0dd3b72da64d31",
@@ -816,7 +1374,16 @@
       "2003",
       "2009"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "In welk jaar kwam Pirates of the Caribbean: The Curse of the Black Pearl voor het eerst in de bioscoop?",
+      "choices": [
+        "2006",
+        "2000",
+        "2003",
+        "2009"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c347cc59eab6f94fbe6",
@@ -829,7 +1396,16 @@
       "\"I want to be alone.\"",
       "\"Release the Kraken!\""
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welk van deze citaten komt uit de film 'Shutter Island'?",
+      "choices": [
+        "\"Een martini. Geschud, niet geroerd.\"",
+        "\"Wat zou erger zijn: leven als een monster of sterven als een goed mens?\"",
+        "\"Ik wil alleen zijn.\"",
+        "\"Laat de Kraken los!\""
+      ]
+    }
   },
   {
     "id": "trivia:622a1c347cc59eab6f94f910",
@@ -842,7 +1418,16 @@
       "Jack Nicholson",
       "Peter O'Toole"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke acteur speelde Jack Torrance in The Shining?",
+      "choices": [
+        "Samuel L. Jackson",
+        "Bruce Willis",
+        "Jack Nicholson",
+        "Peter O'Toole"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c347cc59eab6f94f90b",
@@ -855,7 +1440,16 @@
       "It's A Wonderful Life",
       "National Lampoon's Animal House"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "In welke film komt het personage 'Charles Foster Kane' voor?",
+      "choices": [
+        "Citizen Kane",
+        "Ghost",
+        "It's A Wonderful Life",
+        "National Lampoon's Animal House"
+      ]
+    }
   },
   {
     "id": "trivia:625740db9da29df7b05f73fd",
@@ -868,7 +1462,16 @@
       "Into the Wild",
       "The Green Mile"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welke film hoort bij deze samenvatting: 'Om de stad van energie te voorzien, moeten beesten kinderen bang maken zodat ze gillen.'",
+      "choices": [
+        "Metropolis",
+        "Monsters en Co.",
+        "Into the Wild",
+        "The Green Mile"
+      ]
+    }
   },
   {
     "id": "trivia:625fd752dc0dd3b72da64d33",
@@ -881,7 +1484,16 @@
       "1996",
       "1992"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "In welk jaar kwam Aladdin uit?",
+      "choices": [
+        "2000",
+        "1988",
+        "1996",
+        "1992"
+      ]
+    }
   },
   {
     "id": "trivia:625740249da29df7b05f73c7",
@@ -894,7 +1506,16 @@
       "After two male musicians witness a murder, they flee in an all-female band disguised as women.",
       "A girl with her own sense of justice decides to help those around her and discovers love."
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Waar gaat de film Some Like It Hot over?",
+      "choices": [
+        "Een scholier wordt in een tijdreizende auto dertig jaar terug in de tijd gestuurd.",
+        "Een bevrijde slaaf gaat op pad om zijn vrouw te redden van een wrede plantage-eigenaar.",
+        "Nadat twee muzikanten getuige zijn van een moord, vluchten ze vermomd als vrouwen met een damesorkest.",
+        "Een meisje met een eigen gevoel voor rechtvaardigheid besluit de mensen om haar heen te helpen en ontdekt de liefde."
+      ]
+    }
   },
   {
     "id": "trivia:625698eb9da29df7b05f72a6",
@@ -907,7 +1528,16 @@
       "Hayley Atwell",
       "Zoe Saldana"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Door wie wordt Captain Marvel gespeeld in het Marvel Cinematic Universe?",
+      "choices": [
+        "Brie Larson",
+        "Karen Gillan",
+        "Hayley Atwell",
+        "Zoe Saldana"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c347cc59eab6f94fac4",
@@ -920,7 +1550,16 @@
       "Leonardo DiCaprio",
       "Bryan Cranston"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Wie won in 2016 de Oscar voor beste acteur voor zijn rol als Hugh Glass in The Revenant (2015)?",
+      "choices": [
+        "Matt Damon",
+        "Michael Fassbender",
+        "Leonardo DiCaprio",
+        "Bryan Cranston"
+      ]
+    }
   },
   {
     "id": "trivia:64824ee77778562fd76a96ba",
@@ -933,7 +1572,16 @@
       "Finding Nemo",
       "Toy Story"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Uit welke animatiefilm komt het citaat \"Dynaguy, bleef haken bij het opstijgen! Splashdown, in een draaikolk gezogen... geen capes!\"?",
+      "choices": [
+        "The Incredibles",
+        "Cars",
+        "Finding Nemo",
+        "Toy Story"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c3d7cc59eab6f951c96",
@@ -946,7 +1594,16 @@
       "Christopher Lee",
       "Michael Caine"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welke Oscarwinnende acteur speelde Scrooge in 'The Muppet Christmas Carol'?",
+      "choices": [
+        "Patrick Stewart",
+        "Daniel Day-Lewis",
+        "Christopher Lee",
+        "Michael Caine"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c347cc59eab6f94fa88",
@@ -959,7 +1616,16 @@
       "Michael V. Gazzo",
       "Jeff Bridges"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Wie won de Oscar voor beste mannelijke bijrol voor zijn rol als Vito Corleone in The Godfather Part II?",
+      "choices": [
+        "Robert De Niro",
+        "Fred Astaire",
+        "Michael V. Gazzo",
+        "Jeff Bridges"
+      ]
+    }
   },
   {
     "id": "trivia:6256991c9da29df7b05f72b2",
@@ -972,7 +1638,16 @@
       "Odin",
       "Karl Mordo"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welk personage speelt Chiwetel Ejiofor in het Marvel Cinematic Universe?",
+      "choices": [
+        "Tony Stark",
+        "Thor",
+        "Odin",
+        "Karl Mordo"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c347cc59eab6f94f8e0",
@@ -985,7 +1660,16 @@
       "Humphrey Bogart",
       "Peter O'Toole"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke acteur speelde Rick Blaine in Casablanca?",
+      "choices": [
+        "Gregory Peck",
+        "John Travolta",
+        "Humphrey Bogart",
+        "Peter O'Toole"
+      ]
+    }
   },
   {
     "id": "trivia:648891c14cd3f064f443dc4e",
@@ -998,7 +1682,16 @@
       "Redemption Stone",
       "The Departed"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "In welke film uit 2006 speelde Leonardo DiCaprio een Zuid-Afrikaanse smokkelaar?",
+      "choices": [
+        "Blood Diamond",
+        "Titanic",
+        "Redemption Stone",
+        "The Departed"
+      ]
+    }
   },
   {
     "id": "trivia:6477bada550bc819ad646b4d",
@@ -1011,7 +1704,16 @@
       "Beauty and the Beast",
       "Snow White and the Seven Dwarfs"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Wat was de eerste lange animatiefilm van Disney, uitgebracht in 1937?",
+      "choices": [
+        "De Kleine Zeemeermin",
+        "Aladdin",
+        "Belle en het Beest",
+        "Sneeuwwitje en de Zeven Dwergen"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f9501fe",
@@ -1024,7 +1726,16 @@
       "Woody Allen",
       "Martin Scorsese"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welke regisseur maakte Pulp Fiction?",
+      "choices": [
+        "Steven Spielberg",
+        "Quentin Tarantino",
+        "Woody Allen",
+        "Martin Scorsese"
+      ]
+    }
   },
   {
     "id": "trivia:625740359da29df7b05f73cc",
@@ -1037,7 +1748,16 @@
       "After a mathematician accepts secret work in cryptography, his life takes a turn for the nightmarish.",
       "The final secretary for Adolf Hitler tells of the Nazi dictator's final days."
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Waar gaat de film A Beautiful Mind over?",
+      "choices": [
+        "Krijgsgevangenen moeten een spoorlijn aanleggen, zonder te weten dat de geallieerden die willen vernietigen.",
+        "De zoon van een oud-bokser wordt door zijn vader getraind voor een MMA-toernooi.",
+        "Nadat een wiskundige geheim werk in de cryptografie aanneemt, verandert zijn leven in een nachtmerrie.",
+        "De laatste secretaresse van Adolf Hitler vertelt over de laatste dagen van de nazidictator."
+      ]
+    }
   },
   {
     "id": "trivia:622a1c377cc59eab6f9507c5",
@@ -1050,7 +1770,16 @@
       "Michael Fassbender",
       "Brad Pitt"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welke acteur speelde in films als Star Wars en Blade Runner?",
+      "choices": [
+        "John Cusack",
+        "Harrison Ford",
+        "Michael Fassbender",
+        "Brad Pitt"
+      ]
+    }
   },
   {
     "id": "trivia:6256988c9da29df7b05f728e",
@@ -1063,7 +1792,16 @@
       "Don Cheadle",
       "Jeremy Renner"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Wie speelt Hawkeye in het Marvel Cinematic Universe?",
+      "choices": [
+        "Benedict Wong",
+        "Chris Hemsworth",
+        "Don Cheadle",
+        "Jeremy Renner"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f9501fd",
@@ -1076,7 +1814,16 @@
       "Steven Spielberg",
       "Quentin Tarantino"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welke regisseur maakte Inglourious Basterds?",
+      "choices": [
+        "Martin Scorsese",
+        "Woody Allen",
+        "Steven Spielberg",
+        "Quentin Tarantino"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c3c7cc59eab6f951799",
@@ -1089,7 +1836,16 @@
       "Vertigo",
       "Nausea"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke van deze films is geregisseerd door Alfred Hitchcock?",
+      "choices": [
+        "Headache",
+        "Insomnia",
+        "Vertigo",
+        "Nausea"
+      ]
+    }
   },
   {
     "id": "trivia:62573f159da29df7b05f7387",
@@ -1102,7 +1858,16 @@
       "A woman works with a hardened boxing trainer to become a professional.",
       "The story of a mobster, covering his relationship with his wife and his mob partners."
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Waar gaat de film Goodfellas over?",
+      "choices": [
+        "Een secretaresse checkt in bij een afgelegen motel van een jongeman die onder de plak zit bij zijn moeder.",
+        "In de Tweede Wereldoorlog gaat een groep soldaten achter de vijandelijke linies om een parachutist te redden.",
+        "Een vrouw werkt met een doorgewinterde bokstrainer om prof te worden.",
+        "Het verhaal van een gangster en zijn relatie met zijn vrouw en zijn maffiapartners."
+      ]
+    }
   },
   {
     "id": "trivia:625698b49da29df7b05f7298",
@@ -1115,7 +1880,16 @@
       "Jeremy Renner",
       "Paul Rudd"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welke acteur speelt Drax the Destroyer in het Marvel Cinematic Universe?",
+      "choices": [
+        "Paul Bettany",
+        "Dave Bautista",
+        "Jeremy Renner",
+        "Paul Rudd"
+      ]
+    }
   },
   {
     "id": "trivia:625698a89da29df7b05f7295",
@@ -1128,7 +1902,16 @@
       "Wanda Maximoff",
       "Valkyrie"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welk personage speelt Elizabeth Olsen in het Marvel Cinematic Universe?",
+      "choices": [
+        "The Ancient One",
+        "Carol Danvers",
+        "Wanda Maximoff",
+        "Valkyrie"
+      ]
+    }
   },
   {
     "id": "trivia:647a121e55463d5ce2994fbb",
@@ -1141,7 +1924,16 @@
       "The Grudge",
       "The Sixth Sense"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "In welke film uit 1999 ontmoet Bruce Willis een jongen die dode mensen kan zien?",
+      "choices": [
+        "The Others",
+        "The Ring",
+        "The Grudge",
+        "The Sixth Sense"
+      ]
+    }
   },
   {
     "id": "trivia:6257408d9da29df7b05f73e6",
@@ -1154,7 +1946,16 @@
       "The Wolf of Wall Street",
       "Snatch"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke film hoort bij deze samenvatting: 'Volgt de opkomst en ondergang van een effectenmakelaar die een luxeleven leidt.'",
+      "choices": [
+        "Up",
+        "Django Unchained",
+        "The Wolf of Wall Street",
+        "Snatch"
+      ]
+    }
   },
   {
     "id": "trivia:624db9dade6018633d31f6a6",
@@ -1167,7 +1968,16 @@
       "Pierce Brosnan",
       "Roger Moore"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Wie speelde James Bond in The Man with the Golden Gun?",
+      "choices": [
+        "George Lazenby",
+        "Timothy Dalton",
+        "Pierce Brosnan",
+        "Roger Moore"
+      ]
+    }
   },
   {
     "id": "trivia:62573f899da29df7b05f73a1",
@@ -1180,7 +1990,16 @@
       "After two male musicians witness a murder, they flee in an all-female band disguised as women.",
       "A young man joins forces with an old man, a cocky pilot, a beast and two robots to save the galaxy."
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Waar gaat de film Star Wars over?",
+      "choices": [
+        "De zoon van het brein achter een stad wordt verliefd op een profeet uit de arbeidersklasse.",
+        "Geweld en chaos volgen nadat een man op meer dan twee miljoen dollar stuit.",
+        "Nadat twee muzikanten getuige zijn van een moord, vluchten ze vermomd als vrouwen met een damesorkest.",
+        "Een jongeman gaat samen met een oude man, een brutale piloot, een beest en twee robots het sterrenstelsel redden."
+      ]
+    }
   },
   {
     "id": "trivia:646140774d46e537ca8cd9b1",
@@ -1193,7 +2012,16 @@
       "Left 4 Dead",
       "Dead Space"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "In welke horrorgame moet je overleven in gebieden vol zombies, en werd later verfilmd met Milla Jovovich in de hoofdrol?",
+      "choices": [
+        "The Last of Us",
+        "Resident Evil",
+        "Left 4 Dead",
+        "Dead Space"
+      ]
+    }
   },
   {
     "id": "trivia:625698689da29df7b05f7285",
@@ -1206,7 +2034,16 @@
       "Spiderman",
       "The Collector"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welk personage speelt Chris Evans in het Marvel Cinematic Universe?",
+      "choices": [
+        "Thor",
+        "Captain America",
+        "Spiderman",
+        "The Collector"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c347cc59eab6f94f8ed",
@@ -1219,7 +2056,16 @@
       "Samuel L. Jackson",
       "Michael Douglas"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke acteur speelde Jules Winnfield in Pulp Fiction?",
+      "choices": [
+        "Johnny Depp",
+        "John Travolta",
+        "Samuel L. Jackson",
+        "Michael Douglas"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c347cc59eab6f94fbe5",
@@ -1232,7 +2078,16 @@
       "\"Hello, gorgeous.\"",
       "\"Soylent Green is people!\""
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Welk van deze citaten komt uit de film 'Inglourious Basterds'?",
+      "choices": [
+        "\"Dat is een bingo!\"",
+        "\"Een Assepoesterverhaal. Uit het niets. Een voormalig greenkeeper staat nu op het punt om de Masters te winnen. Het lijkt een won... Hij zit erin! Hij zit erin! Hij zit erin!\"",
+        "\"Hallo, schoonheid.\"",
+        "\"Soylent Green is mensen!\""
+      ]
+    }
   },
   {
     "id": "trivia:622a1c347cc59eab6f94f8f3",
@@ -1245,7 +2100,16 @@
       "Arnold Schwarzenegger",
       "Macaulay Culkin"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Welke acteur speelde Tony Montana in Scarface?",
+      "choices": [
+        "Al Pacino",
+        "Robert Shaw",
+        "Arnold Schwarzenegger",
+        "Macaulay Culkin"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c377cc59eab6f9506c7",
@@ -1258,7 +2122,16 @@
       "Kevin Spacey",
       "John Turturro"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke acteur speelde in House of Cards en American Beauty?",
+      "choices": [
+        "Jean-Claude Van Damme",
+        "Russell Crowe",
+        "Kevin Spacey",
+        "John Turturro"
+      ]
+    }
   },
   {
     "id": "trivia:625740bc9da29df7b05f73f4",
@@ -1271,7 +2144,16 @@
       "Warrior",
       "Lawrence of Arabia"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke film hoort bij deze samenvatting: 'De zoon van een oud-bokser wordt door zijn vader getraind voor een MMA-toernooi.'",
+      "choices": [
+        "No Country for Old Men",
+        "The Terminator",
+        "Warrior",
+        "Lawrence of Arabia"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c377cc59eab6f95070e",
@@ -1284,7 +2166,16 @@
       "Emma Thompson",
       "Sandra Bæ Hovedr"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Welke actrice speelde grote rollen in films als Mad Max: Fury Road en Prometheus?",
+      "choices": [
+        "Charlize Theron",
+        "Kirsten Dunst",
+        "Emma Thompson",
+        "Sandra Bullock"
+      ]
+    }
   },
   {
     "id": "trivia:6463398e01d576cfac3aa389",
@@ -1297,7 +2188,16 @@
       "Terminator 2: Judgment Day",
       "Blade Runner"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Voor welke futuristische film uit 1999 sloeg Will Smith de hoofdrol af, waarna hij later het spel van Keanu Reeves prees?",
+      "choices": [
+        "Star Trek: First Contact",
+        "The Matrix",
+        "Terminator 2: Judgment Day",
+        "Blade Runner"
+      ]
+    }
   },
   {
     "id": "trivia:627164361ba117625baac94f",
@@ -1310,7 +2210,16 @@
       "Sombai",
       "Guinness"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welke van deze is een populaire drank in Mexico?",
+      "choices": [
+        "Sang Som-rum",
+        "Tequila",
+        "Sombai",
+        "Guinness"
+      ]
+    }
   },
   {
     "id": "trivia:624c60b550d1a5e051325a6e",
@@ -1323,7 +2232,16 @@
       "Italy",
       "France"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Waar ter wereld zou je het eerst verwachten dat je polenta geserveerd krijgt?",
+      "choices": [
+        "Ghana",
+        "Ivoorkust",
+        "Italië",
+        "Frankrijk"
+      ]
+    }
   },
   {
     "id": "trivia:646261c8ab138b829b81e995",
@@ -1336,7 +2254,16 @@
       "New Zealand",
       "Ireland"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Vegemite is een merknaam voor een broodbeleg van plantaardig extract. Uit welk land komt het?",
+      "choices": [
+        "Canada",
+        "Australië",
+        "Nieuw-Zeeland",
+        "Ierland"
+      ]
+    }
   },
   {
     "id": "trivia:648ef5e14fe93387161138b9",
@@ -1349,7 +2276,16 @@
       "Pineapple",
       "Grapes"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Wat is het belangrijkste fruit in een waldorfsalade?",
+      "choices": [
+        "Appels",
+        "Sinaasappels",
+        "Ananas",
+        "Druiven"
+      ]
+    }
   },
   {
     "id": "trivia:647f9d783a4302a7192715bc",
@@ -1362,7 +2298,16 @@
       "Goulash",
       "Borscht"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Hoe heet de Hongaarse stoofpot met vlees en groenten, op smaak gebracht met paprikapoeder?",
+      "choices": [
+        "Zuurkool",
+        "Stroganoff",
+        "Goulash",
+        "Borsjt"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f95024c",
@@ -1375,7 +2320,16 @@
       "Vanilla",
       "Almond"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke smaakstof wordt aan brandewijn en eidooiers toegevoegd om advocaat te maken?",
+      "choices": [
+        "Kaneel",
+        "Cacao",
+        "Vanille",
+        "Amandel"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f95029b",
@@ -1388,7 +2342,16 @@
       "Gorgonzola",
       "Mozzarella"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welke Italiaanse kaas wordt traditioneel van buffelmelk gemaakt?",
+      "choices": [
+        "Pecorino",
+        "Parmezaan",
+        "Gorgonzola",
+        "Mozzarella"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f950222",
@@ -1401,7 +2364,16 @@
       "Carrot",
       "Leek"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welke groente is ook een symbool van Wales?",
+      "choices": [
+        "Ui",
+        "Aardappel",
+        "Wortel",
+        "Prei"
+      ]
+    }
   },
   {
     "id": "trivia:63f3951b989356ef48370c18",
@@ -1414,7 +2386,16 @@
       "Pineapple",
       "Peach"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welke van deze vruchten is een steenvrucht?",
+      "choices": [
+        "Kiwi",
+        "Banaan",
+        "Ananas",
+        "Perzik"
+      ]
+    }
   },
   {
     "id": "trivia:624c60d850d1a5e051325a77",
@@ -1427,7 +2408,16 @@
       "Peru",
       "India"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Met welk deel van de wereld wordt het gerecht dal bhaath het meest geassocieerd?",
+      "choices": [
+        "Georgië",
+        "Barbados",
+        "Peru",
+        "India"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f950227",
@@ -1440,7 +2430,16 @@
       "Long-grain",
       "Arborio"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welke soort rijst gebruik je om risotto te maken?",
+      "choices": [
+        "Basmati",
+        "Jasmijn",
+        "Langkorrelig",
+        "Arborio"
+      ]
+    }
   },
   {
     "id": "trivia:624c60aa50d1a5e051325a6b",
@@ -1453,7 +2452,16 @@
       "Falafel",
       "Ema Datshi"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welk van deze gerechten wordt het meest geassocieerd met het Midden-Oosten?",
+      "choices": [
+        "Dholl Puri",
+        "Succotash",
+        "Falafel",
+        "Ema Datshi"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c3b7cc59eab6f95161c",
@@ -1466,7 +2474,16 @@
       "Clam",
       "Oyster"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welk stukje vlees uit de rug van gevogelte lijkt naar verluidt op een zeedier en is volgens sommigen het lekkerste?",
+      "choices": [
+        "Garnaal",
+        "Kreeft",
+        "Mossel",
+        "Oester"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f9502c9",
@@ -1479,7 +2496,16 @@
       "Little water",
       "Clear spirit"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Wat betekent het Russische woord 'wodka' letterlijk?",
+      "choices": [
+        "Sterk water",
+        "Levenswater",
+        "Watertje",
+        "Heldere sterkedrank"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c3b7cc59eab6f9515a9",
@@ -1492,7 +2518,16 @@
       "Very Well Done",
       "Boiled"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Hoe is een biefstuk gebakken als die 'bleu' is?",
+      "choices": [
+        "Medium",
+        "Bijna rauw",
+        "Zeer doorbakken",
+        "Gekookt"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f950280",
@@ -1505,7 +2540,16 @@
       "Burger King",
       "Wendy's"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Van welke fastfoodketen begon Ray Kroc in 1954 franchises te verkopen, om die later volledig van de oprichters over te nemen?",
+      "choices": [
+        "KFC",
+        "McDonald's",
+        "Burger King",
+        "Wendy's"
+      ]
+    }
   },
   {
     "id": "trivia:624c60d550d1a5e051325a76",
@@ -1518,7 +2562,16 @@
       "Belgium",
       "Ghana"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Met welk deel van de wereld wordt het gerecht tajine het meest geassocieerd?",
+      "choices": [
+        "Noord-Afrika",
+        "Zuid-Amerika",
+        "België",
+        "Ghana"
+      ]
+    }
   },
   {
     "id": "trivia:6488dead50a27f7378a91dca",
@@ -1531,7 +2584,16 @@
       "Tequila",
       "Gin"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Wat is het belangrijkste alcoholische ingrediënt van een screwdriver?",
+      "choices": [
+        "Rum",
+        "Wodka",
+        "Tequila",
+        "Gin"
+      ]
+    }
   },
   {
     "id": "trivia:624c608d50d1a5e051325a63",
@@ -1544,7 +2606,16 @@
       "Pho",
       "Sauerbraten"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welk van deze gerechten wordt het meest geassocieerd met Duitsland?",
+      "choices": [
+        "Khachapuri",
+        "Kuli Kuli",
+        "Pho",
+        "Sauerbraten"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f9502a7",
@@ -1557,7 +2628,16 @@
       "Sultanas",
       "Cardamon"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Hoe noem je de onrijpe, gemalen of hele bessen van Piper nigrum?",
+      "choices": [
+        "Jeneverbes",
+        "Zwarte peper",
+        "Rozijnen",
+        "Kardemom"
+      ]
+    }
   },
   {
     "id": "trivia:6b0e67e0ea2a98719673dc70",
@@ -1570,7 +2650,16 @@
       "Nigiri",
       "Temari"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Hoe heten sushirolletjes die in zeewier zijn gewikkeld?",
+      "choices": [
+        "Maki",
+        "Sashimi",
+        "Nigiri",
+        "Temari"
+      ]
+    }
   },
   {
     "id": "trivia:6b1259c5ea2a98719673de84",
@@ -1583,7 +2672,16 @@
       "Mozzarella",
       "Parmigiano Reggiano"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welke Italiaanse harde kaas, gerijpt in grote wielen, heeft als bijnaam de koning der kazen?",
+      "choices": [
+        "Pecorino Romano",
+        "Gorgonzola",
+        "Mozzarella",
+        "Parmigiano Reggiano"
+      ]
+    }
   },
   {
     "id": "trivia:625006e30d86c8f685d80f04",
@@ -1596,7 +2694,16 @@
       "Orecchiette",
       "Fusilli"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "De naam van welke pasta betekent 'pennen'?",
+      "choices": [
+        "Ravioli",
+        "Penne",
+        "Orecchiette",
+        "Fusilli"
+      ]
+    }
   },
   {
     "id": "trivia:64e6fda00b79e5bedd55c8ca",
@@ -1609,7 +2716,16 @@
       "Barley",
       "Quinoa"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welk eiwitrijk graan, verwant aan spinazie, stond bekend als het \"goud van de Inca's\"?",
+      "choices": [
+        "Boekweit",
+        "Amarant",
+        "Gerst",
+        "Quinoa"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f950279",
@@ -1622,7 +2738,16 @@
       "France",
       "Netherlands"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Uit welk land komt stiltonkaas?",
+      "choices": [
+        "Engeland",
+        "België",
+        "Frankrijk",
+        "Nederland"
+      ]
+    }
   },
   {
     "id": "trivia:6398984d5c9a75021f310476",
@@ -1635,7 +2760,16 @@
       "Rosé",
       "Red"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Wat voor soort wijn is Beaujolais Nouveau?",
+      "choices": [
+        "Wit",
+        "Mousserend",
+        "Rosé",
+        "Rood"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c3b7cc59eab6f9515cb",
@@ -1648,7 +2782,16 @@
       "Mexico",
       "China"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Uit welk land komt de drank tequila?",
+      "choices": [
+        "Australië",
+        "Frankrijk",
+        "Mexico",
+        "China"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f950246",
@@ -1661,7 +2804,16 @@
       "Tomato",
       "Cucumber"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Wat is het hoofdingrediënt van guacamole?",
+      "choices": [
+        "Avocado",
+        "Mango",
+        "Tomaat",
+        "Komkommer"
+      ]
+    }
   },
   {
     "id": "trivia:63bc3f990e893d6e5a6a0fc1",
@@ -1674,7 +2826,16 @@
       "Bomboloni",
       "Torti"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Hoe heet het Italiaanse gebakje van gefrituurd deeg in de vorm van een buisje, gevuld met custard of room?",
+      "choices": [
+        "Cannoli",
+        "Kringle",
+        "Bomboloni",
+        "Torti"
+      ]
+    }
   },
   {
     "id": "trivia:624c60e750d1a5e051325a7b",
@@ -1687,7 +2848,16 @@
       "Japan",
       "Cambodia"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Waar ter wereld zou je het eerst verwachten dat je ceviche geserveerd krijgt?",
+      "choices": [
+        "Peru",
+        "België",
+        "Japan",
+        "Cambodja"
+      ]
+    }
   },
   {
     "id": "trivia:65056e6e7a97013de78b52e0",
@@ -1700,7 +2870,16 @@
       "Turnip",
       "Cauliflower"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Van welk voedingsmiddel gaan je ogen tranen als je het snijdt?",
+      "choices": [
+        "Uien",
+        "Broccoli",
+        "Raap",
+        "Bloemkool"
+      ]
+    }
   },
   {
     "id": "trivia:63bc3f8d0e893d6e5a6a0fb2",
@@ -1713,7 +2892,16 @@
       "Strudel",
       "Croissant"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke van deze is een gelaagd gebak dat traditioneel een rijke, zoete vulling heeft?",
+      "choices": [
+        "Taart",
+        "Custardtaart",
+        "Strudel",
+        "Croissant"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f950297",
@@ -1726,7 +2914,16 @@
       "Cheese",
       "Bread"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Van welk voedingsmiddel is een 'bloomer' een soort in de Britse bakkerij?",
+      "choices": [
+        "Paddenstoel",
+        "Vis",
+        "Kaas",
+        "Brood"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f95028d",
@@ -1739,7 +2936,16 @@
       "Coconut milk",
       "Goat milk"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke soort melk is een basisingrediënt van de Thaise keuken?",
+      "choices": [
+        "Schapenmelk",
+        "Amandelmelk",
+        "Kokosmelk",
+        "Geitenmelk"
+      ]
+    }
   },
   {
     "id": "trivia:6477ba9d550bc819ad646ae3",
@@ -1752,7 +2958,16 @@
       "Falukorv",
       "Smorgasbord"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Hoe heet de Zweedse specialiteit van rauwe zalm die is gepekeld in een mengsel van zout, suiker en dille?",
+      "choices": [
+        "Kroppkakor",
+        "Gravlax",
+        "Falukorv",
+        "Smorgasbord"
+      ]
+    }
   },
   {
     "id": "trivia:65056e927a97013de78b5313",
@@ -1765,7 +2980,16 @@
       "Smoking",
       "Pickling"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Hoe noem je het weken en bewaren van voedsel in pekel of azijn?",
+      "choices": [
+        "Koelen",
+        "Inblikken",
+        "Roken",
+        "Inmaken"
+      ]
+    }
   },
   {
     "id": "trivia:65056e427a97013de78b52a2",
@@ -1778,7 +3002,16 @@
       "Pizza",
       "Lasagne"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welk van deze gerechten is niet Italiaans?",
+      "choices": [
+        "Risotto",
+        "Sashimi",
+        "Pizza",
+        "Lasagne"
+      ]
+    }
   },
   {
     "id": "trivia:64fb150b717513cb7919038d",
@@ -1791,7 +3024,16 @@
       "Serrano",
       "Cayenne"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Wat is de gangbare naam van de lange, dunne rode chilipeper die vaak tot poeder wordt gemalen en in de cajunkeuken wordt gebruikt?",
+      "choices": [
+        "Habanero",
+        "Jalapeño",
+        "Serrano",
+        "Cayenne"
+      ]
+    }
   },
   {
     "id": "trivia:65056e537a97013de78b52ba",
@@ -1804,7 +3046,16 @@
       "Charnaud",
       "Sommelier"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Hoe noem je een opgeleide wijnkenner?",
+      "choices": [
+        "Caranee",
+        "Chimbaud",
+        "Charnaud",
+        "Sommelier"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c3b7cc59eab6f95162a",
@@ -1817,7 +3068,16 @@
       "Amaretto",
       "Grappa"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke amandellikeur dankt zijn naam aan het Italiaanse woord voor 'bitter'?",
+      "choices": [
+        "Limoncello",
+        "Schnapps",
+        "Amaretto",
+        "Grappa"
+      ]
+    }
   },
   {
     "id": "trivia:645c9f8742ea81e2554c5f3d",
@@ -1830,7 +3090,16 @@
       "Bourbon",
       "Scotch"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Wat voor soort whiskey is Old Rip Van Winkle, een merk uit Kentucky?",
+      "choices": [
+        "Ierse whiskey",
+        "Rye",
+        "Bourbon",
+        "Scotch"
+      ]
+    }
   },
   {
     "id": "trivia:624ab0b4348a461bfc670691",
@@ -1843,7 +3112,16 @@
       "South America",
       "Africa"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Waar ter wereld komen olijven oorspronkelijk vandaan?",
+      "choices": [
+        "Het Midden-Oosten",
+        "Europa",
+        "Zuid-Amerika",
+        "Afrika"
+      ]
+    }
   },
   {
     "id": "trivia:645f9565541c4d4fc8cf2ed8",
@@ -1856,7 +3134,16 @@
       "Casava",
       "Durian"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Hoe heten de zetmeelrijke 'kookbananen' die je kunt bakken en als bijgerecht kunt serveren?",
+      "choices": [
+        "Guave",
+        "Plantain",
+        "Cassave",
+        "Doerian"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f9502d0",
@@ -1869,7 +3156,16 @@
       "Eggplant",
       "Rutabaga"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Hoe noemen Amerikanen een aubergine?",
+      "choices": [
+        "Squash",
+        "Zucchini",
+        "Eggplant",
+        "Rutabaga"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f9502ce",
@@ -1882,7 +3178,16 @@
       "Ultra high temperature",
       "Ultra hygienic treatment"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Waar staat UHT voor op een pak melk?",
+      "choices": [
+        "Universal heat test",
+        "Unfiltered heat treatment",
+        "Ultra high temperature",
+        "Ultra hygienic treatment"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c3b7cc59eab6f9515fd",
@@ -1895,7 +3200,16 @@
       "Black Russian",
       "Stinger"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welke cocktail wordt gemaakt met brandy en crème de menthe?",
+      "choices": [
+        "Brave Bull",
+        "Godfather",
+        "Black Russian",
+        "Stinger"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f9502c3",
@@ -1908,7 +3222,16 @@
       "Clove",
       "Husk"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Hoe heet een partje knoflook?",
+      "choices": [
+        "Korrel",
+        "Stengel",
+        "Teentje",
+        "Kaf"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c367cc59eab6f950248",
@@ -1921,7 +3244,16 @@
       "Apple",
       "Banana"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welk fruit wordt op de kermis traditioneel bedekt met een laagje karamel?",
+      "choices": [
+        "Aardbei",
+        "Braam",
+        "Appel",
+        "Banaan"
+      ]
+    }
   },
   {
     "id": "trivia:6b02b7e1190100fae96273ee",
@@ -1934,7 +3266,16 @@
       "A crust dyed sea-blue",
       "Fish heads poking up through the crust"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Aan welk opvallend kenmerk dankt de stargazy pie ('sterrenkijkerstaart') uit Cornwall zijn naam?",
+      "choices": [
+        "Een holle vuurtoren van deeg in het midden",
+        "Sterren van deeg die bovenop zijn gebakken",
+        "Een zeeblauw gekleurde korst",
+        "Vissenkoppen die door de korst omhoog steken"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c3b7cc59eab6f951613",
@@ -1947,7 +3288,16 @@
       "Grumperfickel",
       "Mumperdickel"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Hoe heet een zwart Duits roggebrood?",
+      "choices": [
+        "Pumpernickel",
+        "Lumperpickel",
+        "Grumperfickel",
+        "Mumperdickel"
+      ]
+    }
   },
   {
     "id": "trivia:63d95307168979b94b2e4f7e",
@@ -1960,7 +3310,16 @@
       "String Theory",
       "Quantum Theory"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Hoe heet de wetenschappelijke theorie die stelt dat het heelal begon met een singulariteit?",
+      "choices": [
+        "Oerknaltheorie",
+        "Algemene relativiteitstheorie",
+        "Snaartheorie",
+        "Kwantumtheorie"
+      ]
+    }
   },
   {
     "id": "trivia:647f9ded3a4302a71927167f",
@@ -1973,7 +3332,16 @@
       "OFCs",
       "NFCs"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Welke chemische verbindingen, verantwoordelijk voor de afbraak van de ozonlaag, waren het onderwerp van een verdrag uit 1987?",
+      "choices": [
+        "Cfk's",
+        "Hfk's",
+        "Ofk's",
+        "Nfk's"
+      ]
+    }
   },
   {
     "id": "trivia:648889175dba6c873ef650de",
@@ -1986,7 +3354,16 @@
       "Exotic species",
       "Invasive species"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Hoe noem je dieren die het risico lopen uit te sterven?",
+      "choices": [
+        "Afnemende soorten",
+        "Bedreigde soorten",
+        "Exotische soorten",
+        "Invasieve soorten"
+      ]
+    }
   },
   {
     "id": "trivia:6476390cf05ea6d6f587a180",
@@ -1999,7 +3376,16 @@
       "Faux Satin",
       "Mother of Pearl"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Hoe heet het glanzende materiaal aan de binnenkant van de schelp van een zeeoor?",
+      "choices": [
+        "Diamant",
+        "Klatergoud",
+        "Nepsatijn",
+        "Parelmoer"
+      ]
+    }
   },
   {
     "id": "trivia:63f39512989356ef48370c03",
@@ -2012,7 +3398,16 @@
       "Venus",
       "Neptune"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke planeet in het zonnestelsel komt het dichtst bij de aarde?",
+      "choices": [
+        "Mars",
+        "Jupiter",
+        "Venus",
+        "Neptunus"
+      ]
+    }
   },
   {
     "id": "trivia:646140b74d46e537ca8cda0a",
@@ -2025,7 +3420,16 @@
       "Saturn",
       "Uranus"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Hoe heet de op een na grootste planeet in ons zonnestelsel?",
+      "choices": [
+        "Jupiter",
+        "Mars",
+        "Saturnus",
+        "Uranus"
+      ]
+    }
   },
   {
     "id": "trivia:65056ef67a97013de78b539e",
@@ -2038,7 +3442,16 @@
       "Cheetah",
       "Ostrich"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Welk dier komt van nature NIET in Afrika voor?",
+      "choices": [
+        "Tijger",
+        "Giraffe",
+        "Jachtluipaard",
+        "Struisvogel"
+      ]
+    }
   },
   {
     "id": "trivia:65056f687a97013de78b543e",
@@ -2051,7 +3464,16 @@
       "Pig",
       "Horse"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welk dier behoort tot dezelfde familie als luipaarden en poema's?",
+      "choices": [
+        "Hond",
+        "Kat",
+        "Varken",
+        "Paard"
+      ]
+    }
   },
   {
     "id": "trivia:65056e0f7a97013de78b525b",
@@ -2064,7 +3486,16 @@
       "Lithosphere",
       "Outer core"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Wat ligt er tussen de aardkorst en de aardkern?",
+      "choices": [
+        "Binnenkern",
+        "Mantel",
+        "Lithosfeer",
+        "Buitenkern"
+      ]
+    }
   },
   {
     "id": "trivia:65056f0d7a97013de78b53be",
@@ -2077,7 +3508,16 @@
       "Canidae",
       "Lemuridae"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Tot welke familie behoort de wolf?",
+      "choices": [
+        "Felidae",
+        "Equidae",
+        "Canidae",
+        "Lemuridae"
+      ]
+    }
   },
   {
     "id": "trivia:647f9deb3a4302a719271659",
@@ -2090,7 +3530,16 @@
       "Minigravity",
       "Microgravity"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welke term verwijst naar een toestand met een zeer kleine zwaartekracht?",
+      "choices": [
+        "Hyperzwaartekracht",
+        "Nulzwaartekracht",
+        "Minizwaartekracht",
+        "Microzwaartekracht"
+      ]
+    }
   },
   {
     "id": "trivia:65056fa67a97013de78b5492",
@@ -2103,7 +3552,16 @@
       "Dachshund",
       "Husky"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welk hondenras wordt vaak gebruikt als sledehond in arctische en subarctische gebieden?",
+      "choices": [
+        "Boxer",
+        "Dalmatiër",
+        "Teckel",
+        "Husky"
+      ]
+    }
   },
   {
     "id": "trivia:6505701f7a97013de78b5539",
@@ -2116,7 +3574,16 @@
       "Huntington's disease",
       "Pericarditis"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke van deze is een neurodegeneratieve ziekte?",
+      "choices": [
+        "Leververvetting",
+        "Dyspepsie",
+        "Ziekte van Huntington",
+        "Pericarditis"
+      ]
+    }
   },
   {
     "id": "trivia:6461407e4d46e537ca8cd9e5",
@@ -2129,7 +3596,16 @@
       "Sound Multiple",
       "Speed Ratio Number"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Hoe heet het getal dat aangeeft hoe snel iets beweegt ten opzichte van de geluidssnelheid?",
+      "choices": [
+        "Kettinggetal",
+        "Machgetal",
+        "Geluidsveelvoud",
+        "Snelheidsratio"
+      ]
+    }
   },
   {
     "id": "trivia:65056f577a97013de78b5426",
@@ -2142,7 +3618,16 @@
       "1000",
       "10000"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Hoeveel centimeter zit er in één meter?",
+      "choices": [
+        "100",
+        "10",
+        "1000",
+        "10000"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c3a7cc59eab6f95104f",
@@ -2155,7 +3640,16 @@
       "Pressure",
       "Distance"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Wat meet je in micron?",
+      "choices": [
+        "Tijd",
+        "Magnetisme",
+        "Druk",
+        "Afstand"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c3a7cc59eab6f950fd3",
@@ -2168,7 +3662,16 @@
       "Sol",
       "Epsilon Eridani"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke ster staat het dichtst bij de aarde?",
+      "choices": [
+        "Proxima Centauri",
+        "Kleine Beer",
+        "Sol",
+        "Epsilon Eridani"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c3a7cc59eab6f951021",
@@ -2181,7 +3684,16 @@
       "Carnivorous",
       "Pitcher"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Hoe heet de groep planten die insecten vangt en verteert?",
+      "choices": [
+        "Stolpplanten",
+        "Valplanten",
+        "Vleesetende planten",
+        "Bekerplanten"
+      ]
+    }
   },
   {
     "id": "trivia:624437b1746187c5e7be936c",
@@ -2194,7 +3706,16 @@
       "It is used for surface purification, bleaching, odour removal and water disinfection.",
       "It is used as oscillators in radios, watches."
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Waar wordt de chemische stof isopropylalcohol vaak voor gebruikt?",
+      "choices": [
+        "Het wordt gebruikt in desinfecterende en antiseptische middelen.",
+        "Het wordt gebruikt in kernreactoren, als neutronenmoderator.",
+        "Het wordt gebruikt voor oppervlaktereiniging, bleken, geurverwijdering en waterdesinfectie.",
+        "Het wordt gebruikt als oscillator in radio's en horloges."
+      ]
+    }
   },
   {
     "id": "trivia:65056fd97a97013de78b54d7",
@@ -2207,7 +3728,16 @@
       "1930",
       "2006"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "In welk jaar werd Pluto gedegradeerd tot dwergplaneet?",
+      "choices": [
+        "1995",
+        "1973",
+        "1930",
+        "2006"
+      ]
+    }
   },
   {
     "id": "trivia:65056e3d7a97013de78b529c",
@@ -2220,7 +3750,16 @@
       "Pelican",
       "Nightjar"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Welke van deze vogels kan niet vliegen?",
+      "choices": [
+        "Emoe",
+        "Duif",
+        "Pelikaan",
+        "Nachtzwaluw"
+      ]
+    }
   },
   {
     "id": "trivia:65056e817a97013de78b52fa",
@@ -2233,7 +3772,16 @@
       "Anaconda",
       "Mamba"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke van deze slangen is NIET giftig?",
+      "choices": [
+        "Adder",
+        "Ratelslang",
+        "Anaconda",
+        "Mamba"
+      ]
+    }
   },
   {
     "id": "trivia:623388230161109f922aac6a",
@@ -2246,7 +3794,16 @@
       "Hygrometer",
       "Anemometer"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Welk instrument meet de luchtdruk?",
+      "choices": [
+        "Barometer",
+        "Thermometer",
+        "Hygrometer",
+        "Anemometer"
+      ]
+    }
   },
   {
     "id": "trivia:65056fa87a97013de78b5494",
@@ -2259,7 +3816,16 @@
       "Ultra-high Speed Bus",
       "Universal Serial Bus"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Waar staat USB voor?",
+      "choices": [
+        "Unified Speed Bus",
+        "Uniform Serial Bus",
+        "Ultra-high Speed Bus",
+        "Universal Serial Bus"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c3f7cc59eab6f952399",
@@ -2272,7 +3838,16 @@
       "Graduated cylinder",
       "Bunson burner"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Hoe heet een ondiep schaaltje met deksel dat wordt gebruikt voor wetenschappelijke monsters?",
+      "choices": [
+        "Petrischaal",
+        "Erlenmeyer",
+        "Maatcilinder",
+        "Bunsenbrander"
+      ]
+    }
   },
   {
     "id": "trivia:65056fb07a97013de78b549f",
@@ -2285,7 +3860,16 @@
       "Osmosis",
       "Viscosity"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Hoe heet het als een vloeistof tegen de zwaartekracht in omhoogkomt in een smal buisje?",
+      "choices": [
+        "Drijfvermogen",
+        "Capillaire werking",
+        "Osmose",
+        "Viscositeit"
+      ]
+    }
   },
   {
     "id": "trivia:65056eb67a97013de78b5345",
@@ -2298,7 +3882,16 @@
       "Soviet Union",
       "Mexico"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welk land stuurde de eerste mens naar de ruimte?",
+      "choices": [
+        "China",
+        "VS",
+        "Sovjet-Unie",
+        "Mexico"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c3a7cc59eab6f95100f",
@@ -2311,7 +3904,16 @@
       "Bubonic",
       "Pneumonic"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke vorm van de pest heeft vermoedelijk de Zwarte Dood veroorzaakt?",
+      "choices": [
+        "Bloedvergiftigingspest",
+        "Keelpest",
+        "Builenpest",
+        "Longpest"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c377cc59eab6f950552",
@@ -2324,7 +3926,16 @@
       "Dust in the atmosphere and its effects",
       "The skull"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Wat bestudeert de etymologie?",
+      "choices": [
+        "De leeftijd van bomen",
+        "De herkomst van woorden",
+        "Stof in de atmosfeer en de effecten daarvan",
+        "De schedel"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c3a7cc59eab6f951076",
@@ -2337,7 +3948,16 @@
       "Glucose",
       "Calcium"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Hypoglykemie is de medische term voor een abnormaal laag gehalte van welke stof in het bloed?",
+      "choices": [
+        "IJzer",
+        "Cholesterol",
+        "Glucose",
+        "Calcium"
+      ]
+    }
   },
   {
     "id": "trivia:6476390bf05ea6d6f587a17a",
@@ -2350,7 +3970,16 @@
       "Terabyte",
       "Kilobyte"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welke eenheid van computergeheugen is gelijk aan 1024 bytes?",
+      "choices": [
+        "Gigabyte",
+        "Megabyte",
+        "Terabyte",
+        "Kilobyte"
+      ]
+    }
   },
   {
     "id": "trivia:64e652ff0b79e5bedd5494db",
@@ -2363,7 +3992,16 @@
       "Archaeology",
       "Geology"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welk vakgebied houdt zich bezig met fossielen, en is in het Engels een anagram van 'LOOPY TANGELO'?",
+      "choices": [
+        "Antropologie",
+        "Paleontologie",
+        "Archeologie",
+        "Geologie"
+      ]
+    }
   },
   {
     "id": "trivia:65056f717a97013de78b544a",
@@ -2376,7 +4014,16 @@
       "inert",
       "malleable"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Hoe noem je materie die GEEN chemische reacties aangaat?",
+      "choices": [
+        "vluchtig",
+        "oplosbaar",
+        "inert",
+        "kneedbaar"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c3a7cc59eab6f951070",
@@ -2389,7 +4036,16 @@
       "Fish",
       "Reptile"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Wat is een salamander?",
+      "choices": [
+        "Amfibie",
+        "Weekdier",
+        "Vis",
+        "Reptiel"
+      ]
+    }
   },
   {
     "id": "trivia:646089e4de964ebc39016ca0",
@@ -2402,7 +4058,16 @@
       "Luminescence",
       "Temperature"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Wat neemt volgens de wet van Boyle toe als een gas tot de helft van zijn volume wordt samengeperst?",
+      "choices": [
+        "Volume",
+        "Druk",
+        "Luminescentie",
+        "Temperatuur"
+      ]
+    }
   },
   {
     "id": "trivia:63e13a10106de6ffa7d4a788",
@@ -2415,7 +4080,16 @@
       "Humerus",
       "Femur"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Wat is de medische naam voor het sleutelbeen?",
+      "choices": [
+        "Ulna",
+        "Clavicula",
+        "Humerus",
+        "Femur"
+      ]
+    }
   },
   {
     "id": "trivia:62443772746187c5e7be9353",
@@ -2428,7 +4102,16 @@
       "KNO3",
       "N2O"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Wat is de chemische formule van deuteriumoxide?",
+      "choices": [
+        "D2O",
+        "Fe2O3",
+        "KNO3",
+        "N2O"
+      ]
+    }
   },
   {
     "id": "trivia:65056fdc7a97013de78b54db",
@@ -2441,7 +4124,16 @@
       "Get colder",
       "Contract"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Wat doet metaal als het wordt verhit?",
+      "choices": [
+        "Stijf worden",
+        "Uitzetten",
+        "Kouder worden",
+        "Krimpen"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c377cc59eab6f95055a",
@@ -2454,7 +4146,16 @@
       "Music in society",
       "Volcanoes"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Wat bestudeert de ecogeomorfologie?",
+      "choices": [
+        "De zon",
+        "Interacties tussen organismen en geomorfologische processen",
+        "Muziek in de samenleving",
+        "Vulkanen"
+      ]
+    }
   },
   {
     "id": "trivia:63e13a2d106de6ffa7d4a7ac",
@@ -2467,7 +4168,16 @@
       "Endocrine glands",
       "Mammary glands"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Hoe heten de klieren in het menselijk lichaam die hormonen produceren?",
+      "choices": [
+        "Speekselklieren",
+        "Eccriene klieren",
+        "Endocriene klieren",
+        "Melkklieren"
+      ]
+    }
   },
   {
     "id": "trivia:650570027a97013de78b5510",
@@ -2480,7 +4190,16 @@
       "1",
       "2"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Hoeveel milten heeft een mens?",
+      "choices": [
+        "6",
+        "4",
+        "1",
+        "2"
+      ]
+    }
   },
   {
     "id": "trivia:64e6fce50b79e5bedd55c820",
@@ -2493,7 +4212,16 @@
       "Earthquakes",
       "Volcanic eruptions"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "De aardbeving bij Sendai in 2011 veroorzaakte een reeks van welke natuurrampen, die op hun beurt leidden tot het kernongeval in Fukushima?",
+      "choices": [
+        "Tornado's",
+        "Tsunami's",
+        "Aardbevingen",
+        "Vulkaanuitbarstingen"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c3a7cc59eab6f951075",
@@ -2506,7 +4234,16 @@
       "Lactic acid buildup",
       "Microscopic damage to muscle fibers"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Wat is de belangrijkste oorzaak van spierpijn een dag of twee na ongewone inspanning?",
+      "choices": [
+        "Uitdroging",
+        "Te weinig zuurstof in het bloed",
+        "Ophoping van melkzuur",
+        "Microscopische schade aan spiervezels"
+      ]
+    }
   },
   {
     "id": "trivia:696572d743ab5a14e1b7d46b",
@@ -2519,7 +4256,16 @@
       "Dow Chemical",
       "Monsanto"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Welk Amerikaans chemiebedrijf ontwikkelde nylon, dat in 1938 voor het eerst aan het publiek werd aangekondigd?",
+      "choices": [
+        "DuPont",
+        "Union Carbide",
+        "Dow Chemical",
+        "Monsanto"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c377cc59eab6f9504e4",
@@ -2532,7 +4278,16 @@
       "Church architecture and decoration, or separately the Christian Church",
       "the study and interpretation of symbols, or a set of symbols"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Wat bestudeert de neurofysiologie?",
+      "choices": [
+        "geneesmiddelen",
+        "de functies van het zenuwstelsel",
+        "kerkarchitectuur en -decoratie, of afzonderlijk de christelijke kerk",
+        "de studie en interpretatie van symbolen, of een reeks symbolen"
+      ]
+    }
   },
   {
     "id": "trivia:65056e407a97013de78b52a0",
@@ -2545,7 +4300,16 @@
       "Opium",
       "Caffeine"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welke van deze stoffen zit in tabak?",
+      "choices": [
+        "Schimmel",
+        "Nicotine",
+        "Opium",
+        "Cafeïne"
+      ]
+    }
   },
   {
     "id": "trivia:648888d35dba6c873ef65088",
@@ -2558,7 +4322,16 @@
       "Pony",
       "Stallion"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Welke term wordt gebruikt voor een vrouwelijk paard van vier jaar of jonger?",
+      "choices": [
+        "Merrieveulen",
+        "Merrie",
+        "Pony",
+        "Hengst"
+      ]
+    }
   },
   {
     "id": "trivia:6477bb12550bc819ad646b60",
@@ -2571,7 +4344,16 @@
       "Absolute zero",
       "The point of no return"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke wetenschappelijke term verwijst naar een temperatuur van -273 graden Celsius?",
+      "choices": [
+        "Kookpunt",
+        "Vriespunt",
+        "Absoluut nulpunt",
+        "Het punt waarop er geen weg terug is"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c3a7cc59eab6f950fce",
@@ -2584,7 +4366,16 @@
       "Alexander Graham Bell",
       "Thomas Edison"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Wie vond de telefoon uit?",
+      "choices": [
+        "Claude Decibel",
+        "Guglielmo Marconi",
+        "Alexander Graham Bell",
+        "Thomas Edison"
+      ]
+    }
   },
   {
     "id": "trivia:6939529fe9ac2e4bbba3b19a",
@@ -2597,7 +4388,16 @@
       "A coral reef",
       "A true jellyfish"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Wat voor soort kolonievormend organisme is het Portugees oorlogsschip?",
+      "choices": [
+        "Een zeespons",
+        "Een sifonofoor",
+        "Een koraalrif",
+        "Een echte kwal"
+      ]
+    }
   },
   {
     "id": "trivia:64730798cf09068746f6377b",
@@ -2610,7 +4410,16 @@
       "The Statue of Liberty",
       "The Colosseum"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welk iconisch bouwwerk werd oorspronkelijk gebouwd voor de Wereldtentoonstelling van 1889?",
+      "choices": [
+        "De Big Ben",
+        "De Eiffeltoren",
+        "Het Vrijheidsbeeld",
+        "Het Colosseum"
+      ]
+    }
   },
   {
     "id": "trivia:645bc75b4638d58091b1b9ea",
@@ -2623,7 +4432,16 @@
       "Hamburg",
       "Stuttgart"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welke Duitse stad is vernoemd naar een stoeterij die vroeger op die plek stond?",
+      "choices": [
+        "Berlijn",
+        "München",
+        "Hamburg",
+        "Stuttgart"
+      ]
+    }
   },
   {
     "id": "trivia:625e9ec9796f721e95543f6c",
@@ -2636,7 +4454,16 @@
       "Yellow",
       "Maroon"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Welke van deze kleuren vind je op de vlag van IJsland?",
+      "choices": [
+        "Blauw",
+        "Goud",
+        "Geel",
+        "Kastanjebruin"
+      ]
+    }
   },
   {
     "id": "trivia:623b5824fd6c701a9211839e",
@@ -2649,7 +4476,16 @@
       "Jordan",
       "Turkey"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "In welk land vind je het UNESCO-werelderfgoed Delphi?",
+      "choices": [
+        "Griekenland",
+        "België",
+        "Jordanië",
+        "Turkije"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c357cc59eab6f94fe28",
@@ -2662,7 +4498,16 @@
       "Texas",
       "Kansas"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "De naam van welke Amerikaanse staat is Spaans voor \"bebloemd\" of \"bloemenland\"?",
+      "choices": [
+        "Florida",
+        "Californië",
+        "Texas",
+        "Kansas"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c357cc59eab6f94fd58",
@@ -2675,7 +4520,16 @@
       "Australia",
       "The USA"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welk land heeft de meeste tijdzones op het vasteland?",
+      "choices": [
+        "China",
+        "Rusland",
+        "Australië",
+        "De VS"
+      ]
+    }
   },
   {
     "id": "trivia:625e9e47796f721e95543f4c",
@@ -2688,7 +4542,16 @@
       "Blue",
       "Maroon"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welke van deze kleuren staat op de vlag van Ivoorkust?",
+      "choices": [
+        "Goud",
+        "Oranje",
+        "Blauw",
+        "Kastanjebruin"
+      ]
+    }
   },
   {
     "id": "trivia:64746b6f5a4c31088dd9d058",
@@ -2701,7 +4564,16 @@
       "Colombia",
       "Greece"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Welk van deze landen begint in het Engels met dezelfde letter als zijn hoofdstad?",
+      "choices": [
+        "Zweden (Sweden)",
+        "Peru",
+        "Colombia",
+        "Griekenland (Greece)"
+      ]
+    }
   },
   {
     "id": "trivia:65056ec87a97013de78b535d",
@@ -2714,7 +4586,16 @@
       "Alaska",
       "Wyoming"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welke is GEEN staat van de VS?",
+      "choices": [
+        "Montana",
+        "Alberta",
+        "Alaska",
+        "Wyoming"
+      ]
+    }
   },
   {
     "id": "trivia:639c9da2929b90846f2fc977",
@@ -2727,7 +4608,16 @@
       "Palau Guell",
       "Basilica de la Merce"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Hoe heet het iconische gebouw van Gaudí in Barcelona?",
+      "choices": [
+        "Palau de la Música Catalana",
+        "Sagrada Família",
+        "Palau Güell",
+        "Basílica de la Mercè"
+      ]
+    }
   },
   {
     "id": "trivia:62602fe34b176d54800e3d01",
@@ -2740,7 +4630,16 @@
       "Saudi Arabia",
       "Qatar"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "In welk land ligt de stad Alexandrië?",
+      "choices": [
+        "Egypte",
+        "Libanon",
+        "Saoedi-Arabië",
+        "Qatar"
+      ]
+    }
   },
   {
     "id": "trivia:6233845a62eaad73716a8c02",
@@ -2753,7 +4652,16 @@
       "Lufthansa",
       "Turkish Airlines"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welke luchtvaartmaatschappij is de nationale maatschappij van Rusland?",
+      "choices": [
+        "TAP Air Portugal",
+        "Aeroflot",
+        "Lufthansa",
+        "Turkish Airlines"
+      ]
+    }
   },
   {
     "id": "trivia:6233861c62eaad73716a8cb3",
@@ -2766,7 +4674,16 @@
       "Asia",
       "South America"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Aan het uiterste puntje van welk continent ligt Kaap Hoorn?",
+      "choices": [
+        "Australië",
+        "Afrika",
+        "Azië",
+        "Zuid-Amerika"
+      ]
+    }
   },
   {
     "id": "trivia:6461407e4d46e537ca8cd9e0",
@@ -2779,7 +4696,16 @@
       "The Great Wall of China",
       "The Golden Gate Bridge"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welk van deze bouwwerken strekt zich uit over ruim 6.400 kilometer en wordt vaak het grootste bouwproject ooit genoemd?",
+      "choices": [
+        "De Hooverdam",
+        "Het Panamakanaal",
+        "De Chinese Muur",
+        "De Golden Gate Bridge"
+      ]
+    }
   },
   {
     "id": "trivia:65056f107a97013de78b53c2",
@@ -2792,7 +4718,16 @@
       "Quito",
       "San Jose"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Wat is de hoofdstad van Colombia?",
+      "choices": [
+        "Bogotá",
+        "Caracas",
+        "Quito",
+        "San José"
+      ]
+    }
   },
   {
     "id": "trivia:623385ea62eaad73716a8c9f",
@@ -2805,7 +4740,16 @@
       "North Africa",
       "South America"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "In welk deel van de wereld ligt het Atlasgebergte?",
+      "choices": [
+        "Noord-Europa",
+        "Centraal-Azië",
+        "Noord-Afrika",
+        "Zuid-Amerika"
+      ]
+    }
   },
   {
     "id": "trivia:6b1259d4ea2a98719673de88",
@@ -2818,7 +4762,16 @@
       "Arabian Sea",
       "Baltic Sea"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welke zee is brak, met een veel lager zoutgehalte dan de meeste zeeën, doordat er veel rivieren in uitmonden en er weinig oceaanwater binnenkomt?",
+      "choices": [
+        "Rode Zee",
+        "Middellandse Zee",
+        "Arabische Zee",
+        "Oostzee"
+      ]
+    }
   },
   {
     "id": "trivia:623740e2cb85f7ce9e949d2c",
@@ -2831,7 +4784,16 @@
       "Gaborone",
       "Kingston"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Wat is de hoofdstad van Jamaica?",
+      "choices": [
+        "Bridgetown",
+        "Mogadishu",
+        "Gaborone",
+        "Kingston"
+      ]
+    }
   },
   {
     "id": "trivia:6ac2416c7457498440f6ee66",
@@ -2844,7 +4806,16 @@
       "Gdansk",
       "Wroclaw"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welke stad was vóór Warschau de hoofdstad van Polen?",
+      "choices": [
+        "Poznań",
+        "Krakau",
+        "Gdańsk",
+        "Wrocław"
+      ]
+    }
   },
   {
     "id": "trivia:623385e562eaad73716a8c9d",
@@ -2857,7 +4828,16 @@
       "Leyton",
       "The Orrious"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Wat is het tegenovergestelde van de oriënt?",
+      "choices": [
+        "De occident",
+        "De noriënt",
+        "Leyton",
+        "De orrius"
+      ]
+    }
   },
   {
     "id": "trivia:62602d284b176d54800e3c83",
@@ -2870,7 +4850,16 @@
       "Valencia",
       "Munich"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welke van deze steden ligt in Duitsland?",
+      "choices": [
+        "Boedapest",
+        "Milaan",
+        "Valencia",
+        "München"
+      ]
+    }
   },
   {
     "id": "trivia:62602d524b176d54800e3c8f",
@@ -2883,7 +4872,16 @@
       "Manama",
       "Istanbul"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welke van deze steden ligt in Turkije?",
+      "choices": [
+        "Dubai",
+        "Teheran",
+        "Manama",
+        "Istanbul"
+      ]
+    }
   },
   {
     "id": "trivia:64f3a941601ffca0b7615dd6",
@@ -2896,7 +4894,16 @@
       "Petra",
       "Machu Picchu"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welke verloren stad zie je als je de Incatrail vanaf Cuzco loopt?",
+      "choices": [
+        "Chichén Itzá",
+        "Angkor Wat",
+        "Petra",
+        "Machu Picchu"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c357cc59eab6f94fe40",
@@ -2909,7 +4916,16 @@
       "Mount Rushmore",
       "Mount Washington"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "In welke berg zijn de gezichten van vier presidenten uitgehouwen?",
+      "choices": [
+        "Mount Rainier",
+        "Mount Whitney",
+        "Mount Rushmore",
+        "Mount Washington"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c357cc59eab6f94ff7d",
@@ -2922,7 +4938,16 @@
       "Dominican Republic",
       "Haiti"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Wat is het grootste eiland in het Caribisch gebied?",
+      "choices": [
+        "Cuba",
+        "Jamaica",
+        "Dominicaanse Republiek",
+        "Haïti"
+      ]
+    }
   },
   {
     "id": "trivia:625e9e4b796f721e95543f4d",
@@ -2935,7 +4960,16 @@
       "White with a blue cross extending to the edges.",
       "Maroon with a broad white serrated band on the left side."
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Hoe ziet de vlag van Cuba eruit?",
+      "choices": [
+        "Groen met in het midden een gele ruit met een blauwe hemelbol.",
+        "Vijf even brede horizontale banen, afwisselend blauw en wit, met links een rode driehoek met een witte ster erin.",
+        "Wit met een blauw kruis dat tot de randen doorloopt.",
+        "Kastanjebruin met links een brede witte gekartelde baan."
+      ]
+    }
   },
   {
     "id": "trivia:623b57fcfd6c701a9211838f",
@@ -2948,7 +4982,16 @@
       "China",
       "Cambodia"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "In welk land vind je het UNESCO-werelderfgoed Wulingyuan?",
+      "choices": [
+        "Peru",
+        "Italië",
+        "China",
+        "Cambodja"
+      ]
+    }
   },
   {
     "id": "trivia:63b0586b4799123c67712f23",
@@ -2961,7 +5004,16 @@
       "Krishna",
       "Godavari"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Wat is de langste rivier binnen de grenzen van India?",
+      "choices": [
+        "Ganges",
+        "Yamuna",
+        "Krishna",
+        "Godavari"
+      ]
+    }
   },
   {
     "id": "trivia:62602d104b176d54800e3c7c",
@@ -2974,7 +5026,16 @@
       "Germany",
       "Switzerland"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "In welk land ligt de stad Berlijn?",
+      "choices": [
+        "Albanië",
+        "Kroatië",
+        "Duitsland",
+        "Zwitserland"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c357cc59eab6f94ff97",
@@ -2987,7 +5048,16 @@
       "Los Angeles",
       "Washington, D.C."
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Met welke stad wordt Alcatraz geassocieerd?",
+      "choices": [
+        "San Francisco",
+        "New York",
+        "Los Angeles",
+        "Washington D.C."
+      ]
+    }
   },
   {
     "id": "trivia:6ae6d72371a88a244c24a312",
@@ -3000,7 +5070,16 @@
       "Jodhpur",
       "Jaisalmer"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Welke Indiase stad heeft als bijnaam de 'Roze Stad'?",
+      "choices": [
+        "Udaipur",
+        "Jaipur",
+        "Jodhpur",
+        "Jaisalmer"
+      ]
+    }
   },
   {
     "id": "trivia:623387770161109f922aac27",
@@ -3013,7 +5092,16 @@
       "Indonesia",
       "Canada"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welk land heeft de langste kustlijn ter wereld?",
+      "choices": [
+        "Australië",
+        "Rusland",
+        "Indonesië",
+        "Canada"
+      ]
+    }
   },
   {
     "id": "trivia:64f6d9bd660c3a8d960101f5",
@@ -3026,7 +5114,16 @@
       "The Angel Falls",
       "The Victoria Falls"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Welke waterval ligt in de Zambezi, op de grens tussen Zambia en Zimbabwe?",
+      "choices": [
+        "De Iguaçuwatervallen",
+        "De Niagarawatervallen",
+        "De Angelwaterval",
+        "De Victoriawatervallen"
+      ]
+    }
   },
   {
     "id": "trivia:623389330161109f922aacd3",
@@ -3039,7 +5136,16 @@
       "Alice Springs",
       "Perth"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke Australische stad ligt dicht bij het geografische midden van het land?",
+      "choices": [
+        "Darwin",
+        "Canberra",
+        "Alice Springs",
+        "Perth"
+      ]
+    }
   },
   {
     "id": "trivia:6233852f62eaad73716a8c55",
@@ -3052,7 +5158,16 @@
       "The Tyne",
       "The Thames"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Aan welke rivier ligt Liverpool?",
+      "choices": [
+        "De Rijn",
+        "De Mersey",
+        "De Tyne",
+        "De Theems"
+      ]
+    }
   },
   {
     "id": "trivia:6477bada550bc819ad646b49",
@@ -3065,7 +5180,16 @@
       "California",
       "Florida"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "In welke Amerikaanse staat ligt Muir Woods, een nationaal monument met reusachtige sequoia's?",
+      "choices": [
+        "Washington",
+        "Maine",
+        "Californië",
+        "Florida"
+      ]
+    }
   },
   {
     "id": "trivia:6abb55d6350de7c80d60c58c",
@@ -3078,7 +5202,16 @@
       "Victoria Falls",
       "Niagara Falls"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke beroemde waterval staat lokaal bekend als 'de rook die dondert'?",
+      "choices": [
+        "Iguaçuwatervallen",
+        "Angelwaterval",
+        "Victoriawatervallen",
+        "Niagarawatervallen"
+      ]
+    }
   },
   {
     "id": "trivia:62373594cfe13103f55eb547",
@@ -3091,7 +5224,16 @@
       "Greenland",
       "Nepal"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Welk gebied ter wereld gebruikt '.nl' aan het einde van zijn webadressen?",
+      "choices": [
+        "Nederland",
+        "Finland",
+        "Groenland",
+        "Nepal"
+      ]
+    }
   },
   {
     "id": "trivia:62602d174b176d54800e3c7e",
@@ -3104,7 +5246,16 @@
       "Canada",
       "Ireland"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "In welk land ligt de stad Sydney?",
+      "choices": [
+        "Nieuw-Zeeland",
+        "Australië",
+        "Canada",
+        "Ierland"
+      ]
+    }
   },
   {
     "id": "trivia:62374278cb85f7ce9e949dd0",
@@ -3117,7 +5268,16 @@
       "Helsinki",
       "Stockholm"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "Wat is de hoofdstad van Zweden?",
+      "choices": [
+        "Monrovia",
+        "Oslo",
+        "Helsinki",
+        "Stockholm"
+      ]
+    }
   },
   {
     "id": "trivia:625ea012796f721e95543fcc",
@@ -3130,7 +5290,16 @@
       "13 horizontal stripes of red and white, with a blue rectangle in the top left containing 50 white stars.",
       "Two equal horizontal bands of blue and yellow."
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Hoe ziet de vlag van de Verenigde Staten eruit?",
+      "choices": [
+        "Groen met in het midden een gele ruit met een blauwe hemelbol.",
+        "Rood met een wit kruis dat tot de randen doorloopt.",
+        "13 horizontale rode en witte strepen, met linksboven een blauwe rechthoek met 50 witte sterren.",
+        "Twee even brede horizontale banen in blauw en geel."
+      ]
+    }
   },
   {
     "id": "trivia:647c981ff89e0968cfbc1a19",
@@ -3143,7 +5312,16 @@
       "Mount Vesuvius",
       "Mount Kilimanjaro"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Door de uitbarsting van welke vulkaan in 1980 werd de stad Spokane door de as in duisternis gehuld?",
+      "choices": [
+        "Mount St. Helens",
+        "Fuji",
+        "Vesuvius",
+        "Kilimanjaro"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c387cc59eab6f950860",
@@ -3156,7 +5334,16 @@
       "Italy",
       "Slovenia"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welk van deze landen grenst aan San Marino?",
+      "choices": [
+        "Liechtenstein",
+        "Kroatië",
+        "Italië",
+        "Slovenië"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c357cc59eab6f94ffa4",
@@ -3169,7 +5356,16 @@
       "Haiti",
       "Cuba"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "In welk land ligt de Varkensbaai?",
+      "choices": [
+        "Jamaica",
+        "Dominicaanse Republiek",
+        "Haïti",
+        "Cuba"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c387cc59eab6f95080e",
@@ -3182,7 +5378,16 @@
       "Europe",
       "Oceania"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "nl": {
+      "text": "Op welk continent ligt Koeweit?",
+      "choices": [
+        "Zuid-Amerika",
+        "Azië",
+        "Europa",
+        "Oceanië"
+      ]
+    }
   },
   {
     "id": "trivia:62602dee4b176d54800e3cb5",
@@ -3195,7 +5400,16 @@
       "Denmark",
       "Switzerland"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "nl": {
+      "text": "In welk land ligt de stad Bazel?",
+      "choices": [
+        "Portugal",
+        "Finland",
+        "Denemarken",
+        "Zwitserland"
+      ]
+    }
   },
   {
     "id": "trivia:623384be62eaad73716a8c2a",
@@ -3208,7 +5422,16 @@
       "Victoria Falls",
       "Olympus Falls"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Wat is de hoogste waterval ter wereld?",
+      "choices": [
+        "Angelwaterval",
+        "Niagarawatervallen",
+        "Victoriawatervallen",
+        "Olympuswatervallen"
+      ]
+    }
   },
   {
     "id": "trivia:646140b54d46e537ca8cda08",
@@ -3221,7 +5444,16 @@
       "The Riviera",
       "The Mediterranean"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "nl": {
+      "text": "Welke naam, die 'kust' betekent, verwijst tegenwoordig naar de zuidoostelijke kustlijn van Frankrijk?",
+      "choices": [
+        "De Kustlijn",
+        "De Promenade",
+        "De Rivièra",
+        "De Middellandse Zee"
+      ]
+    }
   },
   {
     "id": "trivia:622a1c357cc59eab6f94fe0d",
@@ -3234,7 +5466,16 @@
       "North America",
       "Africa"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Wat is het grootste continent op aarde?",
+      "choices": [
+        "Azië",
+        "Europa",
+        "Noord-Amerika",
+        "Afrika"
+      ]
+    }
   },
   {
     "id": "trivia:625e9eb5796f721e95543f67",
@@ -3247,6 +5488,15 @@
       "Gold",
       "Black"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "nl": {
+      "text": "Welke van deze kleuren staat op de vlag van India?",
+      "choices": [
+        "Oranje",
+        "Geel",
+        "Goud",
+        "Zwart"
+      ]
+    }
   }
 ]

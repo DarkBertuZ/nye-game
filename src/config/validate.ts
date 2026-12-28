@@ -21,9 +21,14 @@ export function validateConfig(config: GameConfig): string[] {
     if (from === to) errors.push(`snake/ladder ${from} points to itself`)
   }
 
-  for (const wheel of ['positiveWheel', 'negativeWheel'] as const) {
+  for (const wheel of ['positiveWheel', 'negativeWheel', 'megaWheel'] as const) {
+    const unsupported =
+      wheel === 'megaWheel' ? ['steal-player', 'lose-player'] : ['wheel-upgrade', 'verdubbelinda']
     for (const key of Object.keys(weights[wheel])) {
       if (!(key in wheelSegments)) errors.push(`${wheel} weight "${key}" has no wheelSegment`)
+      else if (unsupported.includes(wheelSegments[key].type)) {
+        errors.push(`${wheel} does not support "${key}"`)
+      }
     }
   }
 
@@ -32,11 +37,16 @@ export function validateConfig(config: GameConfig): string[] {
     ...Object.values(weights.chanceCards),
     ...Object.values(weights.positiveWheel),
     ...Object.values(weights.negativeWheel),
+    ...Object.values(weights.megaWheel),
   ]
   if (
     allWeights.some((weight) => weight !== undefined && (weight < 0 || !Number.isFinite(weight)))
   ) {
     errors.push('weights must be finite and >= 0')
+  }
+
+  if (Object.values(config.jackpot).some((amount) => !Number.isFinite(amount) || amount < 0)) {
+    errors.push('jackpot base and increase must be finite and >= 0')
   }
 
   if (!(config.backgroundMusicVolume >= 0 && config.backgroundMusicVolume <= 1)) {

@@ -45,6 +45,9 @@ export function TurnControls({
       {turn.step === 'preRoll' && team.backwardNextTurn && (
         <p className={styles.message}>{t('turn.backward')}</p>
       )}
+      {turn.step === 'preRoll' && team.doubleNextRoll && (
+        <p className={styles.message}>{t('turn.verdubbelinda')}</p>
+      )}
       {turn.step === 'preRoll' && doubleRollTurns > 0 && (
         <p className={styles.message} role="status">
           {turn.firstRoll === undefined
@@ -57,6 +60,11 @@ export function TurnControls({
           {turn.firstRoll} + {turn.roll} = {turn.firstRoll + turn.roll}
         </p>
       )}
+      {turn.step === 'moving' && turn.doubled && turn.roll !== undefined && (
+        <p className={styles.message} role="status">
+          {(turn.firstRoll ?? 0) + turn.roll} × 2 = {((turn.firstRoll ?? 0) + turn.roll) * 2}
+        </p>
+      )}
       {turn.step === 'question' && <p className={styles.message}>{t('turn.question')}</p>}
       {turn.step === 'postTile' && (
         <>
@@ -67,7 +75,7 @@ export function TurnControls({
                 team: turn.swappedWith ?? '',
                 position: team.position,
                 amount: `${currencySymbol}${moneyTileReward}`,
-                result: def ? label(def) : '',
+                result: def ? label(def, turn.jackpotWon) : '',
               })}
             </p>
           )}

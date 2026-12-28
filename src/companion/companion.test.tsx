@@ -54,6 +54,15 @@ describe('runCommand', () => {
     expect(handlers.onGift).toHaveBeenCalledExactlyOnceWith('team-1')
   })
 
+  it('shows Verdubbelinda without changing the game', () => {
+    startGame()
+    const before = store()
+    const onVerdubbelinda = vi.fn()
+    runCommand({ type: 'verdubbelinda' }, { ...handlers, onVerdubbelinda }, () => 0.99)
+    expect(onVerdubbelinda).toHaveBeenCalledExactlyOnceWith(6)
+    expect(store()).toBe(before)
+  })
+
   it('waits for Santa and blocks stale companion commands until the gift is delivered', () => {
     startGame()
     const length = store().board.length
@@ -146,7 +155,7 @@ describe('CompanionApp', () => {
     store().startSanta()
     receive({ tvConnected: true, snapshot: toSnapshot(store()) })
     expect(screen.getByRole('button', { name: 'Santa: bord +10' })).toBeDisabled()
-    expect(screen.getByRole('button', { name: 'VIKING' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Tornado' })).toBeDisabled()
     expect(screen.getByRole('button', { name: '−ƒ1000 van Blauw' })).toBeDisabled()
   })
 })

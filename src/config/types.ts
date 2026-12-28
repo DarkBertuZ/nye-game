@@ -72,6 +72,12 @@ export type WheelSegmentDef =
   | { type: 'steal-player' }
   | { type: 'lose-player' }
   | { type: 'tornado' }
+  // Pays out the shared progressive jackpot (see `jackpot` in the config).
+  | { type: 'jackpot' }
+  // Mega wheel only: spin again with every move and money segment doubled.
+  | { type: 'wheel-upgrade' }
+  // Mega wheel only: the team's next die roll counts double.
+  | { type: 'verdubbelinda' }
 
 export interface SnakeOrLadder {
   from: number
@@ -104,6 +110,8 @@ export interface GameConfig<S extends string = string> {
   }
   die: { min: number; max: number }
   economy: { currencySymbol: string; startMoney: number; moneyTileReward: number }
+  // One pot for all wheels: starts at `base`, grows by `increase` per spin that misses it.
+  jackpot: { base: number; increase: number }
   chanceCards: ChanceCardDef[]
   // Volume of the looping background songs, from 0 (off) to 1.
   backgroundMusicVolume: number
@@ -113,6 +121,7 @@ export interface GameConfig<S extends string = string> {
     chanceCards: Partial<Record<ChanceCardDef['type'], number>>
     positiveWheel: Partial<Record<NoInfer<S>, number>>
     negativeWheel: Partial<Record<NoInfer<S>, number>>
+    megaWheel: Partial<Record<NoInfer<S>, number>>
   }
   wheelSegments: Record<S, WheelSegmentDef>
   shop: { cosmetics: CosmeticDef[]; items: ItemDef[] }
@@ -138,6 +147,8 @@ export interface GameConfig<S extends string = string> {
     drawSettleMs: number
     // Snake trap: the moved garland crawls into place before the pawn slides.
     snakeTrapMs: number
+    // Verdubbelinda doubles the roll before the pawn starts walking.
+    verdubbelindaMs: number
   }
 }
 

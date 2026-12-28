@@ -14,7 +14,9 @@ export function QuestionCard({ question, teamName, onAnswered, onReplace }: Ques
   const t = useT()
   const [picked, setPicked] = useState<number | null>(null)
   const [imageFailed, setImageFailed] = useState(false)
-  const { image } = question
+  const [dutch, setDutch] = useState(false)
+  const { image, nl } = question
+  const { text, choices } = dutch && nl ? nl : question
   const answered = picked !== null
 
   const choiceClass = (i: number) => {
@@ -26,9 +28,20 @@ export function QuestionCard({ question, teamName, onAnswered, onReplace }: Ques
   return (
     <div className={styles.overlay}>
       <div className={styles.card} data-image={image?.kind}>
+        {nl && (
+          <button
+            className={styles.translate}
+            aria-label={t('question.translate')}
+            aria-pressed={dutch}
+            title={t('question.translate')}
+            onClick={() => setDutch(!dutch)}
+          >
+            <img src="/img/geography/flag-nl.svg" alt="" />
+          </button>
+        )}
         <p className="muted">{t('question.forTeam', { name: teamName })}</p>
         <p className={styles.category}>{t(`tile.trivia-${question.category}`)}</p>
-        <h2 className={styles.text}>{question.text}</h2>
+        <h2 className={styles.text}>{text}</h2>
         {image && !imageFailed && (
           <img
             className={styles.image}
@@ -46,9 +59,9 @@ export function QuestionCard({ question, teamName, onAnswered, onReplace }: Ques
           </>
         ) : (
           <div className={styles.choices}>
-            {question.choices.map((choice, i) => (
+            {choices.map((choice, i) => (
               <button
-                key={choice}
+                key={i}
                 className={choiceClass(i)}
                 disabled={answered}
                 onClick={() => setPicked(i)}

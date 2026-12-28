@@ -78,6 +78,8 @@ export interface CompanionHandlers {
   onViking?: () => void
   onThief?: (teamId: string) => void
   onMegaWheelDemo?: () => void
+  // Show the Verdubbelinda animation for this roll without doubling anything.
+  onVerdubbelinda?: (value: number) => void
 }
 
 export function runCommand(
@@ -155,6 +157,10 @@ export function runCommand(
     case 'megaWheelDemo':
       if (state.duel) return
       handlers.onMegaWheelDemo?.()
+      return
+    case 'verdubbelinda':
+      if (state.duel) return
+      handlers.onVerdubbelinda?.(1 + Math.floor(rng() * 6))
       return
     case 'joinDuelTeam':
       return state.joinDuelTeam(command.clientId, command.teamId)

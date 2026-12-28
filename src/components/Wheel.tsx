@@ -15,11 +15,15 @@ import styles from './Wheel.module.css'
 
 const COLORS = ['#e63946', '#f4a261', '#2a9d8f', '#457b9d', '#8338ec', '#ff006e']
 const SPIN_SECONDS = 4
+// In wheel units (radius 100): fills a wedge from the hub to the rim.
+const IMAGE_SIZE = 66
 
 export interface WheelSegment {
   id: string
   label: string
   color?: string
+  // Shown on the wedge instead of the label.
+  image?: string
   weight: number
 }
 
@@ -210,6 +214,20 @@ export function Wheel({
               {segments.map((segment, i) => {
                 const mid = (arcs[i].start + arcs[i].end) / 2
                 const left = mid > 180
+                if (segment.image) {
+                  return (
+                    <g key={segment.id} transform={`rotate(${mid})`}>
+                      <title>{segment.label}</title>
+                      <image
+                        href={segment.image}
+                        x={-IMAGE_SIZE / 2}
+                        y={-90}
+                        width={IMAGE_SIZE}
+                        height={IMAGE_SIZE}
+                      />
+                    </g>
+                  )
+                }
                 return (
                   <g key={segment.id}>
                     <title>{segment.label}</title>

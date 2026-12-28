@@ -2,11 +2,11 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { gameConfig } from '../config/game.config'
 import type { CosmeticId, EquippedCosmetics, ItemId, PawnId, Tile } from '../config/types'
+import thirtyWords from '../data/30seconds.json'
 import { lastTile } from '../data/board'
 import { challengePool, getChallenge } from '../data/challenges'
 import { drawingWords } from '../data/draw'
-import thirtyWords from '../data/30seconds.json'
-import { closestDuelWinners, duelQuestions, duelWheelSegments } from '../data/duel'
+import { closestDuelWinners, duelQuestions } from '../data/duel'
 import type { MessageKey } from '../i18n'
 import { extendBoard, generateBoard } from '../lib/board'
 import { buyCosmetic, toggleCosmetic } from '../lib/shop'
@@ -14,9 +14,11 @@ import { moveSnakeUnder } from '../lib/snakeTrap'
 import { transferPlayer, type Transfer } from '../lib/teams'
 import {
   applyWheelEffect,
+  megaWheelEntries,
   pickQuestion,
   resolveLanding,
   rollDie,
+  spinJackpot,
   walkPath,
   wheelEntries,
   type WheelKind,
@@ -31,6 +33,8 @@ export interface Team {
   position: number
   doubleRollTurns?: number
   backwardNextTurn?: boolean
+  // Verdubbelinda: the next die roll counts double.
+  doubleNextRoll?: boolean
   money: number
   inventory: Partial<Record<ItemId, number>>
   cosmetics: CosmeticId[]
@@ -51,6 +55,8 @@ export type TurnStep =
   | 'positiveWheel'
   | 'negativeWheel'
   | 'swapWheel'
+  // A tornado won in a duel; scatterTeams continues the turn.
+  | 'tornado'
   | 'postTile'
 
 export function canShop(phase: Phase, step: TurnStep): boolean {
@@ -67,10 +73,22 @@ export interface Move {
   path: number[]
   style: 'walk' | 'slide' | 'climb'
   // `landing`: the destination tile does its thing; `effects`: only money and snake/ladder
-  // apply (after a jump or wheel move, no question); `postTile`: the turn just continues.
-  then: 'landing' | 'effects' | 'postTile'
+  // apply (after a jump or wheel move, no question); `postTile`: the turn just continues;
+  // `duelReward`: like `effects` for a team that is not on turn, then the next duel reward.
+  then: 'landing' | 'effects' | 'postTile' | 'duelReward'
+  // Moves this team instead of the current one.
+  teamId?: string
   // Wait before moving (the snake trap first shows the garland crawling in).
   delayMs?: number
+}
+
+export type DuelReward = { type: 'tornado' } | { type: 'move'; teamId: string; steps: number }
+
+// Mega wheel results that play on the board once the duel is over, and the turn it interrupted.
+interface DuelRewards {
+  queue: DuelReward[]
+  tileIndex: number
+  pending: DuelState['pending']
 }
 
 export interface Turn {
@@ -90,6 +108,7 @@ export interface Turn {
   message?: MessageKey
   // Wheel segment that was hit, for the `turn.wheelResult` message.
   segmentId?: string
+  jackpotWon?: number
   chanceCardId?: string
   chanceRevealed?: boolean
   chanceMessage?: MessageKey
@@ -100,6 +119,9 @@ export interface Turn {
   transferPending?: boolean
   // While `moving`: the board animates it and then calls completeMove.
   move?: Move
+  // While `moving`: Verdubbelinda doubled this roll.
+  doubled?: boolean
+  duelRewards?: DuelRewards
 }
 
 export type DuelStage =
@@ -127,6 +149,10 @@ export interface DuelState {
   winnerTeamIds: string[]
   wheelIndex: number
   wheelResult?: string
+  jackpotWon?: number
+  // The current winner spins the doubled wheel.
+  wheelUpgraded?: boolean
+  rewards?: DuelReward[]
   pending: { questions: boolean; roll?: number; message?: MessageKey; segmentId?: string }
 }
 
@@ -262,6 +288,46 @@ function resolveTile(
   }
 }
 
+// Starts the next queued duel reward; with none left the interrupted turn resumes.
+function playDuelRewards(
+  state: TileState,
+  { queue, tileIndex, pending }: DuelRewards,
+  rng: () => number,
+): ReturnType<typeof resolveTile> {
+  const { teams, currentTeamIndex, board } = state
+  const { questions, ...resumed } = pending
+  const [reward, ...rest] = queue
+  if (!reward) {
+    const turn: Turn = { step: 'postTile', ...resumed }
+    // A team that was blown off the duel tile no longer plays it.
+    if (teams[currentTeamIndex].position !== tileIndex) return { turn }
+    const next = resolveTile(state, turn, rng, questions)
+    if (next.turn?.move) next.turn.move.delayMs = gameConfig.animation.snakeTrapMs
+    return next
+  }
+  const duelRewards = { queue: rest, tileIndex, pending }
+  if (reward.type === 'tornado') {
+    return { turn: { step: 'tornado', roll: pending.roll, duelRewards } }
+  }
+  const team = teams.find(({ id }) => id === reward.teamId)
+  if (!team) return playDuelRewards(state, duelRewards, rng)
+  const path = walkPath(team.position, reward.steps, lastTile(board))
+  // The current team moves last, as an ordinary wheel move.
+  if (team.id === teams[currentTeamIndex].id) {
+    return {
+      turn: { step: 'moving', roll: pending.roll, move: { path, style: 'walk', then: 'effects' } },
+    }
+  }
+  return {
+    turn: {
+      step: 'moving',
+      roll: pending.roll,
+      move: { path, style: 'walk', then: 'duelReward', teamId: team.id },
+      duelRewards,
+    },
+  }
+}
+
 export type SantaSceneState = { stage: 'intro' | 'expanding' | 'outro' }
 
 interface GameState {
@@ -273,6 +339,8 @@ interface GameState {
   usedQuestionIds: string[]
   usedDrawingWords: string[]
   jailedTeamIds: string[]
+  // Current value of the progressive jackpot, shared by all wheels.
+  jackpot: number
   // Companion app: the next die roll moves the closest snake under the team.
   snakeTrapArmed: boolean
   guaranteedLadder: boolean
@@ -332,6 +400,7 @@ const initialState = {
   usedQuestionIds: [] as string[],
   usedDrawingWords: [] as string[],
   jailedTeamIds: [] as string[],
+  jackpot: gameConfig.jackpot.base,
   snakeTrapArmed: false,
   guaranteedLadder: false,
   bigPawnTurns: {} as Record<string, number>,
@@ -369,14 +438,16 @@ export const useGameStore = create<GameState>()(
         if (phase !== 'playing' || get().santa || turn.step !== 'preRoll') return
         let value = rollDie(gameConfig.die, rng)
         if (guaranteedLadder) {
-          const position = teams[currentTeamIndex].position
+          const { position, doubleNextRoll } = teams[currentTeamIndex]
+          const factor = doubleNextRoll ? 2 : 1
           const ladder = board.find(
             (tile) =>
               tile.type === 'ladder' &&
               tile.index > position &&
-              tile.index - position <= gameConfig.die.max,
+              (tile.index - position) % factor === 0 &&
+              (tile.index - position) / factor <= gameConfig.die.max,
           )
-          if (ladder) value = ladder.index - position
+          if (ladder) value = (ladder.index - position) / factor
           set({ guaranteedLadder: false })
         }
         set({ turn: { ...turn, step: 'rolling', roll: value } })
@@ -496,7 +567,8 @@ export const useGameStore = create<GameState>()(
           set({ turn: { step: 'preRoll', firstRoll: turn.roll } })
           return
         }
-        const steps = (turn.firstRoll ?? 0) + turn.roll
+        const doubled = Boolean(team.doubleNextRoll)
+        const steps = ((turn.firstRoll ?? 0) + turn.roll) * (doubled ? 2 : 1)
         const path = walkPath(
           team.position,
           team.backwardNextTurn ? -steps : steps,
@@ -504,13 +576,24 @@ export const useGameStore = create<GameState>()(
         )
         set({
           teams:
-            team.doubleRollTurns || team.backwardNextTurn
+            team.doubleRollTurns || team.backwardNextTurn || doubled
               ? patchTeam(teams, currentTeamIndex, {
                   doubleRollTurns: team.doubleRollTurns ? team.doubleRollTurns - 1 : 0,
                   backwardNextTurn: false,
+                  doubleNextRoll: false,
                 })
               : teams,
-          turn: { ...turn, step: 'moving', move: { path, style: 'walk', then: 'landing' } },
+          turn: {
+            ...turn,
+            step: 'moving',
+            ...(doubled ? { doubled } : {}),
+            move: {
+              path,
+              style: 'walk',
+              then: 'landing',
+              ...(doubled ? { delayMs: gameConfig.animation.verdubbelindaMs } : {}),
+            },
+          },
         })
       },
 
@@ -519,6 +602,30 @@ export const useGameStore = create<GameState>()(
         const { phase, turn, currentTeamIndex } = state
         if (phase !== 'playing' || state.duel || turn.step !== 'moving' || !turn.move) return
         const position = turn.move.path[turn.move.path.length - 1]
+        if (turn.move.then === 'duelReward' && turn.duelRewards) {
+          const { move, duelRewards } = turn
+          const tile = state.board[position]
+          const landing = resolveLanding(tile, gameConfig)
+          const earned = landing.kind === 'money' ? landing.amount : 0
+          const moved = state.teams.map((team) =>
+            team.id === move.teamId ? { ...team, position, money: team.money + earned } : team,
+          )
+          if (landing.kind === 'finish') {
+            set({ phase: 'finished', teams: moved, turn: { step: 'postTile', roll: turn.roll } })
+          } else if (landing.kind === 'jump') {
+            const style = tile.type === 'ladder' ? 'climb' : 'slide'
+            set({
+              teams: moved,
+              turn: { ...turn, move: { ...move, path: [position, landing.to], style } },
+            })
+          } else {
+            set({
+              teams: moved,
+              ...playDuelRewards({ ...state, teams: moved }, duelRewards, rng),
+            })
+          }
+          return
+        }
         const teams = patchTeam(state.teams, currentTeamIndex, { position })
         if (turn.move.then !== 'postTile') {
           let { board, snakeTrapArmed } = state
@@ -679,21 +786,47 @@ export const useGameStore = create<GameState>()(
       },
 
       spinDuelWheel: (segmentId) => {
-        const duel = get().duel
+        const { duel, board } = get()
         if (!duel || duel.stage !== 'wheelSpin') return
-        const segment = duelWheelSegments.find((item) => item.id === segmentId)
+        const entries = megaWheelEntries(gameConfig, duel.wheelUpgraded)
+        const entry = entries.find((item) => item.id === segmentId)
         const winnerId = duel.winnerTeamIds[duel.wheelIndex]
-        if (!segment || !winnerId) return
-        const teams = get().teams.map((team) =>
-          team.id === winnerId ? { ...team, money: team.money + segment.money } : team,
-        )
-        set({ teams, duel: { ...duel, stage: 'wheelResult', wheelResult: segmentId } })
+        if (!entry || !winnerId) return
+        const { def } = entry
+        const { jackpot, jackpotWon } = spinJackpot(entries, entry, get().jackpot, gameConfig)
+        const rewards = [...(duel.rewards ?? [])]
+        let { teams } = get()
+        if (def.type === 'tornado') rewards.push({ type: 'tornado' })
+        else if (def.type === 'move') {
+          rewards.push({ type: 'move', teamId: winnerId, steps: def.steps })
+        } else {
+          teams = teams.map((team) => {
+            if (team.id !== winnerId) return team
+            if (def.type === 'verdubbelinda') return { ...team, doubleNextRoll: true }
+            if (jackpotWon !== undefined) return { ...team, money: team.money + jackpotWon }
+            return { ...team, ...applyWheelEffect(def, team, lastTile(board)) }
+          })
+        }
+        set({
+          teams,
+          jackpot,
+          duel: { ...duel, stage: 'wheelResult', wheelResult: segmentId, jackpotWon, rewards },
+        })
       },
 
       continueDuel: () => {
         const state = get()
         const duel = state.duel
         if (!duel || duel.stage !== 'wheelResult') return
+        const result = megaWheelEntries(gameConfig, duel.wheelUpgraded).find(
+          ({ id }) => id === duel.wheelResult,
+        )
+        if (result?.def.type === 'wheel-upgrade') {
+          set({
+            duel: { ...duel, stage: 'wheelSpin', wheelResult: undefined, wheelUpgraded: true },
+          })
+          return
+        }
         const nextWheelIndex = duel.wheelIndex + 1
         if (nextWheelIndex < duel.winnerTeamIds.length) {
           set({
@@ -702,19 +835,23 @@ export const useGameStore = create<GameState>()(
               stage: 'wheelSpin',
               wheelIndex: nextWheelIndex,
               wheelResult: undefined,
+              jackpotWon: undefined,
+              wheelUpgraded: false,
             },
           })
           return
         }
-        const resumedTurn: Turn = {
-          step: 'postTile',
-          roll: duel.pending.roll,
-          message: duel.pending.message,
-          segmentId: duel.pending.segmentId,
-        }
-        const next = resolveTile(state, resumedTurn, Math.random, duel.pending.questions)
-        if (next.turn?.move) next.turn.move.delayMs = gameConfig.animation.snakeTrapMs
-        set({ duel: undefined, ...next })
+        const { rewards = [], landingTeamId, tileIndex, pending } = duel
+        const movesLandingTeam = (reward: DuelReward) =>
+          reward.type === 'move' && reward.teamId === landingTeamId
+        const queue = [
+          ...rewards.filter((reward) => !movesLandingTeam(reward)),
+          ...rewards.filter(movesLandingTeam),
+        ]
+        set({
+          duel: undefined,
+          ...playDuelRewards(state, { queue, tileIndex, pending }, Math.random),
+        })
       },
 
       answer: (correct) => {
@@ -934,21 +1071,23 @@ export const useGameStore = create<GameState>()(
         }
         if (turn.step !== 'positiveWheel' && turn.step !== 'negativeWheel') return
         const kind: WheelKind = turn.step === 'positiveWheel' ? 'positive' : 'negative'
-        const entry = wheelEntries(kind, gameConfig, { teams, teamIndex: currentTeamIndex }).find(
-          (candidate) => candidate.id === segmentId,
-        )
+        const entries = wheelEntries(kind, gameConfig, { teams, teamIndex: currentTeamIndex })
+        const entry = entries.find((candidate) => candidate.id === segmentId)
         if (!entry) return
         const team = teams[currentTeamIndex]
+        const { jackpot, jackpotWon } = spinJackpot(entries, entry, get().jackpot, gameConfig)
         const result: Turn = {
           step: 'postTile',
           roll: turn.roll,
           message: 'turn.wheelResult',
           segmentId,
+          jackpotWon,
         }
         if (entry.def.type === 'steal-player' || entry.def.type === 'lose-player') {
           const moved = transferPlayer(teams, currentTeamIndex, entry.def.type, rng)
           if (moved) {
             set({
+              jackpot,
               turn: {
                 ...result,
                 message: 'turn.playerMoved',
@@ -963,34 +1102,43 @@ export const useGameStore = create<GameState>()(
         if (entry.def.type === 'move') {
           const path = walkPath(team.position, entry.def.steps, lastTile(board))
           set({
+            jackpot,
             turn: { ...result, step: 'moving', move: { path, style: 'walk', then: 'effects' } },
           })
           return
         }
         set({
+          jackpot,
           teams: patchTeam(
             teams,
             currentTeamIndex,
-            applyWheelEffect(entry.def, team, lastTile(board)),
+            jackpotWon === undefined
+              ? applyWheelEffect(entry.def, team, lastTile(board))
+              : { money: team.money + jackpotWon },
           ),
           turn: result,
         })
       },
 
       scatterTeams: (positions) => {
-        const { phase, teams, board } = get()
+        const state = get()
+        const { phase, board, turn } = state
         if (
           phase !== 'playing' ||
-          get().duel ||
-          positions.length !== teams.length ||
+          state.duel ||
+          positions.length !== state.teams.length ||
           board.length === 0
         )
           return
+        const teams = state.teams.map((team, index) => ({
+          ...team,
+          position: Math.min(Math.max(0, Math.floor(positions[index])), lastTile(board)),
+        }))
         set({
-          teams: teams.map((team, index) => ({
-            ...team,
-            position: Math.min(Math.max(0, Math.floor(positions[index])), lastTile(board)),
-          })),
+          teams,
+          ...(turn.step === 'tornado' && turn.duelRewards
+            ? playDuelRewards({ ...state, teams }, turn.duelRewards, Math.random)
+            : {}),
         })
       },
 
