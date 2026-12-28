@@ -61,8 +61,8 @@ export type FaceId = Extract<CosmeticId, 'sunglasses' | 'mustache'>
 export type EquippedCosmetics = Partial<Record<CosmeticSlot, CosmeticId>>
 export type PawnId =
   'oliebol' | 'champagne' | 'rocket' | 'clock' | 'snowman' | 'bauble' | 'gingerbread' | 'stocking'
-// Candidate functional items (NICE, Phase 6).
-export type ItemId = string
+// Shop items that affect the game; each has an image public/img/<id>.png.
+export type ItemId = 'verdubbelinda' | 'shield'
 
 export type WheelSegmentDef =
   | { type: 'move'; steps: number }
@@ -149,6 +149,8 @@ export interface GameConfig<S extends string = string> {
     snakeTrapMs: number
     // Verdubbelinda doubles the roll before the pawn starts walking.
     verdubbelindaMs: number
+    // A shield stops a negative wheel result and breaks.
+    shieldMs: number
   }
 }
 

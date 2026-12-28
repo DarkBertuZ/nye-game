@@ -2,6 +2,7 @@ import { LayoutGroup, motion, useReducedMotion } from 'motion/react'
 import type { CSSProperties } from 'react'
 import { gameConfig } from '../config/game.config'
 import { useT } from '../i18n/useT'
+import { hasItem } from '../lib/shop'
 import type { Transfer } from '../lib/teams'
 import type { Team } from '../store/gameStore'
 import { MoneyAmount } from './MoneyAmount'
@@ -64,6 +65,14 @@ export function TeamPanel({
                 <span className={styles.nameText} title={team.name}>
                   {team.name}
                 </span>
+                {hasItem(team, 'shield') && (
+                  <img
+                    className={styles.shield}
+                    src={`${import.meta.env.BASE_URL}img/shield.png`}
+                    alt={t('team.shield')}
+                    title={t('team.shield')}
+                  />
+                )}
               </span>
               <span className={styles.stats}>
                 {' · '}

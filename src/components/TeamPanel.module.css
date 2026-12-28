@@ -201,6 +201,11 @@
   height: 2.8rem;
 }
 
+.shield {
+  flex-shrink: 0;
+  height: 1.2em;
+}
+
 .stats {
   display: flex;
   flex-shrink: 0;

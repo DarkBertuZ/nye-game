@@ -18,6 +18,7 @@ import { QuestionCard } from './components/QuestionCard'
 import { RevealQuestion } from './components/RevealQuestion'
 import { SantaScene } from './components/SantaScene'
 import { SetupScreen } from './components/SetupScreen'
+import { ShieldScene } from './components/ShieldScene'
 import { Shop } from './components/Shop'
 import { TeamPanel } from './components/TeamPanel'
 import { ThirtySecondsScene } from './components/ThirtySecondsScene'
@@ -26,6 +27,7 @@ import { TransferScene } from './components/TransferScene'
 import { TurnControls } from './components/TurnControls'
 import { TurnWheel } from './components/TurnWheel'
 import { useBackgroundMusic } from './components/useBackgroundMusic'
+import { useSegmentLabel } from './components/useSegmentLabel'
 import { VerdubbelindaScene } from './components/VerdubbelindaScene'
 import { Wheel } from './components/Wheel'
 import { gameConfig } from './config/game.config'
@@ -39,6 +41,7 @@ import { canShop, useGameStore, type Turn } from './store/gameStore'
 
 export default function App() {
   const t = useT()
+  const segmentLabel = useSegmentLabel()
   const {
     phase,
     board,
@@ -67,6 +70,7 @@ export default function App() {
     endTurn,
     buyCosmetic,
     toggleCosmetic,
+    buyItem,
     flattenPawn,
     resetGame,
   } = useGameStore()
@@ -87,6 +91,7 @@ export default function App() {
   const [pawnThief, setPawnThief] = useState<{ teamId: string; key: number; pickedUp: boolean }>()
   const [megaWheelDemoKey, setMegaWheelDemoKey] = useState(0)
   const [fakeVerdubbelinda, setFakeVerdubbelinda] = useState<{ value: number; key: number }>()
+  const [fakeShield, setFakeShield] = useState<{ teamName: string; key: number }>()
   const [jailScene, setJailScene] = useState<{
     teamId: string
     key: number
@@ -180,6 +185,7 @@ export default function App() {
       playerTransferReveal ||
       megaWheelDemoKey ||
       fakeVerdubbelinda ||
+      fakeShield ||
       thiefSoundActive ||
       turn.transferPending ||
       turn.message?.startsWith('draw.') ||
@@ -200,6 +206,7 @@ export default function App() {
     },
     onMegaWheelDemo: () => setMegaWheelDemoKey((key) => key + 1),
     onVerdubbelinda: (value) => setFakeVerdubbelinda({ value, key: Date.now() }),
+    onShield: (teamName) => setFakeShield({ teamName, key: Date.now() }),
   })
   const shopAvailable = canShop(phase, turn.step) && !duel
   const challenge = turn.step === 'question' ? getChallenge(turn.questionId) : undefined
@@ -238,6 +245,13 @@ export default function App() {
     from: teams.find((team) => team.id === turn.transfer?.fromTeamId)?.name ?? '',
     to: teams.find((team) => team.id === turn.transfer?.toTeamId)?.name ?? '',
   }
+  const blockedDef = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[
+    turn.shieldBlock?.segmentId ?? ''
+  ]
+  const shieldBlock = turn.shieldBlock && {
+    team: teams.find((team) => team.id === turn.shieldBlock?.teamId)?.name ?? '',
+    result: blockedDef ? segmentLabel(blockedDef) : t('wheel.swap'),
+  }
 
   const handleWheelResult = (segmentId: string) => {
     const def = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[segmentId]
@@ -245,11 +259,11 @@ export default function App() {
       setPlayerTransferReveal({ segmentId, key: Date.now() })
       return
     }
-    if (def?.type === 'bankrupt') {
+    applyWheelSegment(segmentId)
+    if (def?.type === 'bankrupt' && !useGameStore.getState().turn.shieldBlock) {
       setEaten(currentTeam.money)
       setShownMoney(currentTeam.money)
     }
-    applyWheelSegment(segmentId)
   }
 
   useEffect(() => {
@@ -442,6 +456,7 @@ export default function App() {
                 turn={turn}
                 team={currentTeam}
                 transferNames={transferNames}
+                shieldBlock={shieldBlock}
                 onRoll={() => {
                   if (!boardBusy) roll()
                 }}
@@ -461,6 +476,17 @@ export default function App() {
               value={fakeVerdubbelinda.value}
               onDone={() => setFakeVerdubbelinda(undefined)}
             />
+          )}
+          {fakeShield && (
+            <ShieldScene
+              key={fakeShield.key}
+              teamName={fakeShield.teamName}
+              attack={t('wheel.bankrupt')}
+              onDone={() => setFakeShield(undefined)}
+            />
+          )}
+          {turn.step === 'postTile' && shieldBlock && (
+            <ShieldScene teamName={shieldBlock.team} attack={shieldBlock.result} />
           )}
           {turn.step === 'postTile' && wheelDef?.type === 'bankrupt' && (
             <BankruptEater teamId={currentTeam.id} money={eaten} onMoney={setShownMoney} />
@@ -608,6 +634,7 @@ export default function App() {
               team={currentTeam}
               onBuy={buyCosmetic}
               onToggle={toggleCosmetic}
+              onBuyItem={buyItem}
               onClose={() => setShop(undefined)}
             />
           )}

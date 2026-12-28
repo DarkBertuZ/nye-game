@@ -167,6 +167,25 @@ describe('App', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
+  it('buys a shield, shows it on the team and announces what it blocks', () => {
+    render(<App />)
+    act(() => useGameStore.getState().startGame(teamSetup(2)))
+    act(() => useGameStore.getState().addMoney('team-1', 1000))
+    fireEvent.click(screen.getByRole('button', { name: 'Shop' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Koop ƒ750: Schild' }))
+    expect(screen.getByRole('button', { name: 'Actief: Schild' })).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Klaar' }))
+    expect(screen.getByRole('img', { name: 'Schild actief' })).toBeInTheDocument()
+    act(() => {
+      useGameStore.setState({ turn: { step: 'negativeWheel' } })
+      useGameStore.getState().applyWheelSegment('bankrupt')
+    })
+    expect(screen.getByText('Geblokkeerd!')).toBeInTheDocument()
+    expect(screen.getByText('Het schild van team Rood blokkeert: Bankcorrupt')).toBeInTheDocument()
+    expect(screen.queryByRole('img', { name: 'Schild actief' })).not.toBeInTheDocument()
+    expect(useGameStore.getState().teams[0].money).toBe(750)
+  })
+
   it('shows the actual amount lost to Bankcorrupt and no feedback for a zero change', () => {
     render(<App />)
     act(() => useGameStore.getState().startGame(teamSetup(2)))

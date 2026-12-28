@@ -10,6 +10,8 @@ interface TurnControlsProps {
   turn: Turn
   team: Team
   transferNames?: { player: string; from: string; to: string }
+  // The team whose shield stopped the wheel, and the result it stopped.
+  shieldBlock?: { team: string; result: string }
   onRoll: () => void
   onRollEnd: () => void
   onEndTurn: () => void
@@ -19,6 +21,7 @@ export function TurnControls({
   turn,
   team,
   transferNames,
+  shieldBlock,
   onRoll,
   onRollEnd,
   onEndTurn,
@@ -76,6 +79,7 @@ export function TurnControls({
                 position: team.position,
                 amount: `${currencySymbol}${moneyTileReward}`,
                 result: def ? label(def, turn.jackpotWon) : '',
+                ...shieldBlock,
               })}
             </p>
           )}

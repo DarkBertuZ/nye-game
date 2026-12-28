@@ -9,11 +9,12 @@ import { drawingWords } from '../data/draw'
 import { closestDuelWinners, duelQuestions } from '../data/duel'
 import type { MessageKey } from '../i18n'
 import { extendBoard, generateBoard } from '../lib/board'
-import { buyCosmetic, toggleCosmetic } from '../lib/shop'
+import { buyCosmetic, buyItem, hasItem, toggleCosmetic } from '../lib/shop'
 import { moveSnakeUnder } from '../lib/snakeTrap'
 import { transferPlayer, type Transfer } from '../lib/teams'
 import {
   applyWheelEffect,
+  isSetback,
   megaWheelEntries,
   pickQuestion,
   resolveLanding,
@@ -121,6 +122,8 @@ export interface Turn {
   move?: Move
   // While `moving`: Verdubbelinda doubled this roll.
   doubled?: boolean
+  // A shield stopped this wheel result; without a segment it was the swap wheel.
+  shieldBlock?: { teamId: string; segmentId?: string }
   duelRewards?: DuelRewards
 }
 
@@ -178,6 +181,27 @@ function swapPositions(teams: Team[], current: Team, target: Team): Team[] {
     if (team.id === target.id) return { ...team, position: current.position }
     return team
   })
+}
+
+// Uses up the team's shield to stop a wheel result; undefined if it has none.
+function blockWithShield(
+  teams: Team[],
+  teamId: string,
+  roll: number | undefined,
+  segmentId?: string,
+): Pick<GameState, 'teams' | 'turn'> | undefined {
+  if (!teams.some((team) => team.id === teamId && hasItem(team, 'shield'))) return
+  return {
+    teams: teams.map((team) =>
+      team.id === teamId ? { ...team, inventory: { ...team.inventory, shield: 0 } } : team,
+    ),
+    turn: {
+      step: 'postTile',
+      roll,
+      message: 'turn.shieldBlocked',
+      shieldBlock: { teamId, segmentId },
+    },
+  }
 }
 
 type TileState = Pick<
@@ -381,6 +405,7 @@ interface GameState {
   addMoney: (teamId: string, amount: number) => void
   buyCosmetic: (id: CosmeticId) => void
   toggleCosmetic: (id: CosmeticId) => void
+  buyItem: (id: ItemId) => void
   // Companion app: another question of the same category (for a broken one).
   rerollQuestion: (rng?: () => number) => void
   // Companion app: more tiles after the finish (see lib/board.ts).
@@ -1058,6 +1083,14 @@ export const useGameStore = create<GameState>()(
           const current = teams[currentTeamIndex]
           const target = teams.find((team) => team.id === segmentId && team.id !== current.id)
           if (!target) return
+          if (current.position !== target.position) {
+            const movedBack = current.position > target.position ? current : target
+            const blocked = blockWithShield(teams, movedBack.id, turn.roll)
+            if (blocked) {
+              set(blocked)
+              return
+            }
+          }
           set({
             teams: swapPositions(teams, current, target),
             turn: {
@@ -1086,17 +1119,27 @@ export const useGameStore = create<GameState>()(
         if (entry.def.type === 'steal-player' || entry.def.type === 'lose-player') {
           const moved = transferPlayer(teams, currentTeamIndex, entry.def.type, rng)
           if (moved) {
+            const { fromTeamId } = moved.transfer
             set({
               jackpot,
-              turn: {
-                ...result,
-                message: 'turn.playerMoved',
-                transfer: moved.transfer,
-                transferPending: true,
-              },
+              ...(blockWithShield(teams, fromTeamId, turn.roll, segmentId) ?? {
+                turn: {
+                  ...result,
+                  message: 'turn.playerMoved',
+                  transfer: moved.transfer,
+                  transferPending: true,
+                },
+              }),
             })
           }
           return
+        }
+        if (isSetback(entry.def, team)) {
+          const blocked = blockWithShield(teams, team.id, turn.roll, segmentId)
+          if (blocked) {
+            set({ jackpot, ...blocked })
+            return
+          }
         }
         // Wheel moves trigger money and snake/ladder on the destination, not questions.
         if (entry.def.type === 'move') {
@@ -1209,6 +1252,15 @@ export const useGameStore = create<GameState>()(
         if (!canShop(phase, turn.step) || get().duel || get().santa || !team || !def) return
         const equipped = toggleCosmetic(team, def)
         if (equipped) set({ teams: patchTeam(teams, currentTeamIndex, { equipped }) })
+      },
+
+      buyItem: (id) => {
+        const { phase, turn, teams, currentTeamIndex } = get()
+        const team = teams[currentTeamIndex]
+        const def = gameConfig.shop.items.find((item) => item.id === id)
+        if (!canShop(phase, turn.step) || get().duel || get().santa || !team || !def) return
+        const purchase = buyItem(team, def)
+        if (purchase) set({ teams: patchTeam(teams, currentTeamIndex, purchase) })
       },
 
       rerollQuestion: (rng = Math.random) => {
