@@ -1,10 +1,28 @@
 import { motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
+import { gameConfig } from '../config/game.config'
 import { useT } from '../i18n/useT'
 import { confettiBurst } from '../lib/confetti'
 import { sfx } from '../lib/sfx'
+import { rollDie } from '../lib/turn'
 import { useGameStore } from '../store/gameStore'
+import { Die } from './Die'
 import styles from './ThirtySecondsScene.module.css'
+
+// The die of a normal turn, rolled once.
+function ScoreDie({ value, onRolled }: { value?: number; onRolled: (die: number) => void }) {
+  const color = useGameStore((state) => state.teams[state.currentTeamIndex].color)
+  const [rolled, setRolled] = useState(value)
+  return (
+    <Die
+      value={rolled}
+      color={color}
+      rolling={rolled !== undefined && value === undefined}
+      onRollEnd={() => rolled !== undefined && onRolled(rolled)}
+      onClick={rolled === undefined ? () => setRolled(rollDie(gameConfig.die)) : undefined}
+    />
+  )
+}
 
 export function ThirtySecondsScene() {
   const t = useT()
@@ -124,21 +142,8 @@ export function ThirtySecondsScene() {
               </section>
               <section className={styles.choicePanel}>
                 <h2>{t('30s.die')}</h2>
-                <div
-                  className={`${styles.scores} ${styles.dieGrid}`}
-                  role="group"
-                  aria-label={t('30s.die')}
-                >
-                  {[1, 2, 3, 4, 5, 6].map((n) => (
-                    <button
-                      className={`btn large ${turn.thirtyDie === n ? styles.selected : ''}`}
-                      aria-pressed={turn.thirtyDie === n}
-                      key={n}
-                      onClick={() => setDie(n)}
-                    >
-                      {n}
-                    </button>
-                  ))}
+                <div className={styles.dieSpot}>
+                  <ScoreDie value={turn.thirtyDie} onRolled={setDie} />
                 </div>
               </section>
             </div>
