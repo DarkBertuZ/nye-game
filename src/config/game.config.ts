@@ -51,7 +51,7 @@ export const gameConfig = defineConfig({
       logo: 2,
       draw: 2,
       '30seconds': 2,
-      money: 1.5,
+      money: 1500,
     },
     chanceCards: {
       'all-money': 1,
@@ -109,6 +109,7 @@ export const gameConfig = defineConfig({
       'money+5000': 1,
       'wheel-upgrade': 1,
       verdubbelinda: 1,
+      beena: 1,
     },
   },
 
@@ -135,6 +136,7 @@ export const gameConfig = defineConfig({
     jackpot: { type: 'jackpot' },
     'wheel-upgrade': { type: 'wheel-upgrade' },
     verdubbelinda: { type: 'verdubbelinda' },
+    beena: { type: 'beena' },
   },
 
   shop: {
@@ -149,8 +151,11 @@ export const gameConfig = defineConfig({
     items: [
       { id: 'verdubbelinda', price: 1000 },
       { id: 'shield', price: 750 },
+      { id: 'beena', price: 1000 },
     ],
   },
+
+  sting: { turns: 2, dieMax: 2, slowdown: 3 },
 
   companion: {
     pin: 4567,

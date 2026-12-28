@@ -215,6 +215,9 @@ export function DuelScene({
             {wheelResult?.type === 'verdubbelinda' && (
               <p className={styles.progress}>{t('duel.verdubbelindaWon')}</p>
             )}
+            {wheelResult?.type === 'beena' && (
+              <p className={styles.progress}>{t('duel.beenaWon')}</p>
+            )}
             <button type="button" className={styles.continue} onClick={onContinue}>
               {t(wheelResult?.type === 'wheel-upgrade' ? 'duel.spinAgain' : 'duel.continue')}
             </button>

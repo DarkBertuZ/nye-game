@@ -23,6 +23,9 @@ export function useMegaWheelSegments(upgraded = false, jackpotWon?: number): Meg
         ...(def.type === 'verdubbelinda'
           ? { color: '#ffd166', image: `${import.meta.env.BASE_URL}img/verdubbelinda.png` }
           : {}),
+        ...(def.type === 'beena'
+          ? { color: '#90e0ef', image: `${import.meta.env.BASE_URL}img/beena.gif` }
+          : {}),
       })),
     [label, upgraded, jackpotWon],
   )

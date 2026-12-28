@@ -194,6 +194,8 @@ export function segmentLabelKey(
       return { key: 'wheel.upgrade' }
     case 'verdubbelinda':
       return { key: 'wheel.verdubbelinda' }
+    case 'beena':
+      return { key: 'wheel.beena' }
   }
 }
 

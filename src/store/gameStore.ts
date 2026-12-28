@@ -39,6 +39,8 @@ export interface Team {
   backwardNextTurn?: boolean
   // Verdubbelinda: the next die roll counts double.
   doubleNextRoll?: boolean
+  // Stung by Beena: turns left with a swollen, slow pawn and low rolls.
+  stungTurns?: number
   money: number
   inventory: Partial<Record<ItemId, number>>
   cosmetics: CosmeticId[]
@@ -61,6 +63,8 @@ export type TurnStep =
   | 'swapWheel'
   // A tornado won in a duel; scatterTeams continues the turn.
   | 'tornado'
+  // Beena won in a duel; finishBeena continues the turn.
+  | 'beena'
   | 'postTile'
 
 export function canShop(phase: Phase, step: TurnStep): boolean {
@@ -88,7 +92,10 @@ export interface Move {
   delayMs?: number
 }
 
-export type DuelReward = { type: 'tornado' } | { type: 'move'; teamId: string; steps: number }
+export type DuelReward =
+  | { type: 'tornado' }
+  | { type: 'beena'; teamId: string }
+  | { type: 'move'; teamId: string; steps: number }
 
 // What a duel interrupted: a tile that still has to do its thing, or a move that broke a ribbon
 // and still has to play the tile the pawn is on after the duel.
@@ -194,6 +201,22 @@ function swapPositions(teams: Team[], current: Team, target: Team): Team[] {
   })
 }
 
+// Beena never stings the team that sent her, and leaves the team on turn and jailed teams alone
+// unless nobody else is left.
+function sendBeena(
+  { teams, currentTeamIndex, jailedTeamIds }: TileState,
+  senderId: string,
+  rng: () => number,
+): GameState['beena'] {
+  const others = teams.filter(({ id }) => id !== senderId)
+  const preferred = others.filter(
+    ({ id }) => id !== teams[currentTeamIndex].id && !jailedTeamIds.includes(id),
+  )
+  const pool = preferred.length > 0 ? preferred : others
+  if (pool.length === 0) return
+  return { victimId: pool[Math.floor(rng() * pool.length)].id, key: Date.now() }
+}
+
 // Uses up the team's shield to stop a wheel result; undefined if it has none.
 function blockWithShield(
   teams: Team[],
@@ -241,7 +264,7 @@ function createDuel(
 
 type TileState = Pick<
   GameState,
-  'teams' | 'currentTeamIndex' | 'board' | 'usedQuestionIds' | 'usedDrawingWords'
+  'teams' | 'currentTeamIndex' | 'board' | 'usedQuestionIds' | 'usedDrawingWords' | 'jailedTeamIds'
 >
 
 // What the tile under the current team does after a move. `questions: false` skips question tiles.
@@ -352,7 +375,7 @@ function playDuelRewards(
   state: TileState,
   { queue, tileIndex, pending }: DuelRewards,
   rng: () => number,
-): ReturnType<typeof resolveTile> {
+): ReturnType<typeof resolveTile> & Pick<GameState, 'beena'> {
   const { teams, currentTeamIndex, board } = state
   const resume = 'resume' in pending ? pending.resume : undefined
   const resumeTeamId = resume?.move.teamId ?? teams[currentTeamIndex].id
@@ -375,6 +398,11 @@ function playDuelRewards(
   const { roll } = 'resume' in pending ? pending.resume : pending
   if (reward.type === 'tornado') {
     return { turn: { step: 'tornado', roll, duelRewards } }
+  }
+  if (reward.type === 'beena') {
+    const beena = sendBeena(state, reward.teamId, rng)
+    if (!beena) return playDuelRewards(state, duelRewards, rng)
+    return { beena, turn: { step: 'beena', roll, duelRewards } }
   }
   const team = teams.find(({ id }) => id === reward.teamId)
   if (!team) return playDuelRewards(state, duelRewards, rng)
@@ -417,6 +445,8 @@ interface GameState {
   bigPawnTurns: Record<string, number>
   bigPawnFreshTeamIds: string[]
   duel?: DuelState
+  // Beena is flying towards this team; the turn waits until she is gone.
+  beena?: { victimId: string; key: number }
   // Fixed at the start of the game, so it stays put when the board grows.
   ribbons: Ribbon[]
   santa?: SantaSceneState
@@ -453,12 +483,14 @@ interface GameState {
   // positiveWheel / negativeWheel -> postTile (or finished)
   applyWheelSegment: (segmentId: string, rng?: () => number) => void
   scatterTeams: (positions: number[]) => void
+  stingVictim: () => void
+  finishBeena: (rng?: () => number) => void
   // postTile -> next team's preRoll
   endTurn: () => void
   addMoney: (teamId: string, amount: number) => void
   buyCosmetic: (id: CosmeticId) => void
   toggleCosmetic: (id: CosmeticId) => void
-  buyItem: (id: ItemId) => void
+  buyItem: (id: ItemId, rng?: () => number) => void
   // Companion app: another question of the same category (for a broken one).
   rerollQuestion: (rng?: () => number) => void
   // Companion app: more tiles after the finish (see lib/board.ts).
@@ -484,6 +516,7 @@ const initialState = {
   bigPawnTurns: {} as Record<string, number>,
   bigPawnFreshTeamIds: [] as string[],
   duel: undefined,
+  beena: undefined,
   ribbons: [] as Ribbon[],
   santa: undefined,
 }
@@ -522,8 +555,11 @@ export const useGameStore = create<GameState>()(
 
       roll: (rng = Math.random) => {
         const { phase, turn, teams, currentTeamIndex, board, guaranteedLadder } = get()
-        if (phase !== 'playing' || get().santa || turn.step !== 'preRoll') return
-        let value = rollDie(gameConfig.die, rng)
+        if (phase !== 'playing' || get().santa || get().beena || turn.step !== 'preRoll') return
+        const die = teams[currentTeamIndex].stungTurns
+          ? { ...gameConfig.die, max: gameConfig.sting.dieMax }
+          : gameConfig.die
+        let value = rollDie(die, rng)
         if (guaranteedLadder) {
           const { position, doubleNextRoll } = teams[currentTeamIndex]
           const factor = doubleNextRoll ? 2 : 1
@@ -532,7 +568,7 @@ export const useGameStore = create<GameState>()(
               tile.type === 'ladder' &&
               tile.index > position &&
               (tile.index - position) % factor === 0 &&
-              (tile.index - position) / factor <= gameConfig.die.max,
+              (tile.index - position) / factor <= die.max,
           )
           if (ladder) value = (ladder.index - position) / factor
           set({ guaranteedLadder: false })
@@ -906,6 +942,7 @@ export const useGameStore = create<GameState>()(
         const rewards = [...(duel.rewards ?? [])]
         let { teams } = get()
         if (def.type === 'tornado') rewards.push({ type: 'tornado' })
+        else if (def.type === 'beena') rewards.push({ type: 'beena', teamId: winnerId })
         else if (def.type === 'move') {
           rewards.push({ type: 'move', teamId: winnerId, steps: def.steps })
         } else {
@@ -1269,6 +1306,32 @@ export const useGameStore = create<GameState>()(
         })
       },
 
+      stingVictim: () => {
+        const { beena, teams, currentTeamIndex } = get()
+        if (!beena) return
+        // The turn a team is stung in does not count, so it still gets its full slow turns.
+        const turns = gameConfig.sting.turns
+        set({
+          teams: teams.map((team, index) =>
+            team.id === beena.victimId
+              ? { ...team, stungTurns: index === currentTeamIndex ? turns + 1 : turns }
+              : team,
+          ),
+        })
+      },
+
+      finishBeena: (rng = Math.random) => {
+        const state = get()
+        const { beena, turn } = state
+        if (!beena) return
+        set({
+          beena: undefined,
+          ...(turn.step === 'beena' && turn.duelRewards
+            ? playDuelRewards(state, turn.duelRewards, rng)
+            : {}),
+        })
+      },
+
       endTurn: () => {
         const {
           phase,
@@ -1279,7 +1342,8 @@ export const useGameStore = create<GameState>()(
           bigPawnTurns,
           bigPawnFreshTeamIds,
         } = get()
-        if (phase !== 'playing' || get().duel || get().santa || turn.step !== 'postTile') return
+        if (phase !== 'playing' || turn.step !== 'postTile') return
+        if (get().duel || get().santa || get().beena) return
         let nextTeamIndex = turn.extraTurn
           ? currentTeamIndex
           : (currentTeamIndex + 1) % teams.length
@@ -1299,7 +1363,11 @@ export const useGameStore = create<GameState>()(
           remainingBigPawnTurns[currentTeamId] -= 1
           if (remainingBigPawnTurns[currentTeamId] <= 0) delete remainingBigPawnTurns[currentTeamId]
         }
+        const { stungTurns } = teams[currentTeamIndex]
         set({
+          ...(stungTurns
+            ? { teams: patchTeam(teams, currentTeamIndex, { stungTurns: stungTurns - 1 }) }
+            : {}),
           currentTeamIndex: nextTeamIndex,
           jailedTeamIds: [...remainingJailed],
           bigPawnTurns: remainingBigPawnTurns,
@@ -1338,13 +1406,17 @@ export const useGameStore = create<GameState>()(
         if (equipped) set({ teams: patchTeam(teams, currentTeamIndex, { equipped }) })
       },
 
-      buyItem: (id) => {
-        const { phase, turn, teams, currentTeamIndex } = get()
+      buyItem: (id, rng = Math.random) => {
+        const { phase, turn, teams, currentTeamIndex, duel, santa, beena } = get()
         const team = teams[currentTeamIndex]
         const def = gameConfig.shop.items.find((item) => item.id === id)
-        if (!canShop(phase, turn.step) || get().duel || get().santa || !team || !def) return
+        if (!canShop(phase, turn.step) || duel || santa || beena || !team || !def) return
         const purchase = buyItem(team, def)
-        if (purchase) set({ teams: patchTeam(teams, currentTeamIndex, purchase) })
+        if (!purchase) return
+        set({
+          teams: patchTeam(teams, currentTeamIndex, purchase),
+          ...(id === 'beena' ? { beena: sendBeena(get(), team.id, rng) } : {}),
+        })
       },
 
       rerollQuestion: (rng = Math.random) => {

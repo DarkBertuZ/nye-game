@@ -4,6 +4,7 @@ import styles from './App.module.css'
 import { useCompanion } from './companion/useCompanion'
 import { AudioClip } from './components/AudioClip'
 import { BankruptEater } from './components/BankruptEater'
+import { BeenaScene } from './components/BeenaScene'
 import { Board } from './components/Board'
 import { Celebration } from './components/Celebration'
 import { ChanceCard } from './components/ChanceCard'
@@ -48,6 +49,7 @@ export default function App() {
     teams,
     currentTeamIndex,
     duel,
+    beena,
     ribbons,
     santa,
     advanceSanta,
@@ -68,6 +70,8 @@ export default function App() {
     completeDeferredTransfer,
     applyWheelSegment,
     scatterTeams,
+    stingVictim,
+    finishBeena,
     endTurn,
     buyCosmetic,
     toggleCosmetic,
@@ -194,6 +198,7 @@ export default function App() {
   useCompanion({
     santaBlocked: Boolean(
       boardBusy ||
+      beena ||
       shop?.turn === turn ||
       pawnThief ||
       jailScene ||
@@ -228,7 +233,8 @@ export default function App() {
     // Also drops running scenes, sounds and timers, which live outside the store.
     onReset: () => window.location.reload(),
   })
-  const shopAvailable = canShop(phase, turn.step) && !duel
+  const shopAvailable = canShop(phase, turn.step) && !duel && !beena
+  const beenaVictim = teams.find((team) => team.id === beena?.victimId)
   const wheelDef = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[
     turn.segmentId ?? ''
   ]
@@ -390,7 +396,7 @@ export default function App() {
       {phase === 'setup' && <SetupScreen onStart={startGame} />}
 
       {phase === 'playing' && currentTeam && (
-        <main className={styles.game} inert={Boolean(santa)}>
+        <main className={styles.game} inert={Boolean(santa || beena)}>
           {title}
           <div className={styles.board} data-board>
             <Board
@@ -649,7 +655,10 @@ export default function App() {
               team={currentTeam}
               onBuy={buyCosmetic}
               onToggle={toggleCosmetic}
-              onBuyItem={buyItem}
+              onBuyItem={(id) => {
+                buyItem(id)
+                if (id === 'beena') setShop(undefined)
+              }}
               onClose={() => setShop(undefined)}
             />
           )}
@@ -722,6 +731,16 @@ export default function App() {
       )}
 
       {santa && <SantaScene scene={santa} finish={lastTile(board)} onAdvance={advanceSanta} />}
+
+      {phase === 'playing' && beena && beenaVictim && (
+        <BeenaScene
+          key={beena.key}
+          victim={beenaVictim}
+          jailed={jailedTeamIds.includes(beenaVictim.id)}
+          onSting={stingVictim}
+          onDone={() => finishBeena()}
+        />
+      )}
 
       {phase === 'playing' && duel && (
         <DuelScene

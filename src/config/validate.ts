@@ -43,7 +43,9 @@ export function validateConfig(config: GameConfig): string[] {
 
   for (const wheel of ['positiveWheel', 'negativeWheel', 'megaWheel'] as const) {
     const unsupported =
-      wheel === 'megaWheel' ? ['steal-player', 'lose-player'] : ['wheel-upgrade', 'verdubbelinda']
+      wheel === 'megaWheel'
+        ? ['steal-player', 'lose-player']
+        : ['wheel-upgrade', 'verdubbelinda', 'beena']
     for (const key of Object.keys(weights[wheel])) {
       if (!(key in wheelSegments)) errors.push(`${wheel} weight "${key}" has no wheelSegment`)
       else if (unsupported.includes(wheelSegments[key].type)) {
