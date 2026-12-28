@@ -72,6 +72,29 @@ describe('runCommand', () => {
     expect(store()).toBe(before)
   })
 
+  it('controls the music and keeps its settings when the game is reset, even during Santa', () => {
+    const onSkipSong = vi.fn()
+    const onReset = vi.fn()
+    const all = { ...handlers, onSkipSong, onReset }
+    useGameStore.setState({ musicVolume: undefined, musicMuted: false })
+    startGame()
+    store().startSanta()
+    runCommand({ type: 'skipSong', direction: 'previous' }, all)
+    expect(onSkipSong).toHaveBeenCalledExactlyOnceWith('previous')
+    runCommand({ type: 'changeMusicVolume', direction: 'up' }, all)
+    runCommand({ type: 'muteMusic', muted: true }, all)
+    runCommand({ type: 'resetGame' }, all)
+    expect(onReset).toHaveBeenCalledOnce()
+    expect(store()).toMatchObject({ phase: 'setup', teams: [], santa: undefined })
+    const { music } = toSnapshot(store())
+    expect(music?.muted).toBe(true)
+    expect(music?.volume).toBeCloseTo(gameConfig.backgroundMusicVolume * 1.25)
+
+    for (let i = 0; i < 40; i++) store().changeMusicVolume('up')
+    expect(store().musicVolume).toBe(1)
+    useGameStore.setState({ musicVolume: undefined, musicMuted: false })
+  })
+
   it('waits for Santa and blocks stale companion commands until the gift is delivered', () => {
     startGame()
     const length = store().board.length
@@ -137,6 +160,27 @@ describe('CompanionApp', () => {
     login()
     expect(screen.getByRole('status')).toHaveTextContent('Tv niet verbonden')
     expect(screen.getByRole('button', { name: 'Santa: bord +10' })).toBeDisabled()
+  })
+
+  it('only resets the game after a confirmation', () => {
+    const confirm = vi.fn(() => false)
+    vi.stubGlobal('confirm', confirm)
+    render(<CompanionApp />)
+    startGame()
+    receive({ tvConnected: true, snapshot: toSnapshot(store()) })
+    login()
+
+    const reset = screen.getByRole('button', { name: 'Spel resetten' })
+    fireEvent.click(reset)
+    expect(confirm).toHaveBeenCalledOnce()
+    expect(fetchMock).not.toHaveBeenCalled()
+
+    confirm.mockReturnValue(true)
+    fireEvent.click(reset)
+    expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
+      COMMAND_PATH,
+      expect.objectContaining({ body: JSON.stringify({ type: 'resetGame' }) }),
+    )
   })
 
   it('enables the buttons that fit the game and sends commands', () => {

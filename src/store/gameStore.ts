@@ -420,6 +420,11 @@ interface GameState {
   // Fixed at the start of the game, so it stays put when the board grows.
   ribbons: Ribbon[]
   santa?: SantaSceneState
+  // Kept across resets; without a volume the config default applies.
+  musicVolume?: number
+  musicMuted: boolean
+  changeMusicVolume: (direction: 'up' | 'down') => void
+  muteMusic: (muted: boolean) => void
   startSanta: () => void
   advanceSanta: (expected: SantaSceneState) => void
   startGame: (setup: GameSetup, rng?: () => number) => void
@@ -487,6 +492,13 @@ export const useGameStore = create<GameState>()(
   persist(
     (set, get) => ({
       ...initialState,
+      musicMuted: false,
+
+      changeMusicVolume: (direction) =>
+        set(({ musicVolume = gameConfig.backgroundMusicVolume }) => ({
+          musicVolume: Math.min(1, Math.max(0.01, musicVolume * (direction === 'up' ? 1.25 : 0.8))),
+        })),
+      muteMusic: (muted) => set({ musicMuted: muted }),
 
       startGame: (setup, rng = Math.random) =>
         set({

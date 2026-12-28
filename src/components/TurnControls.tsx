@@ -39,6 +39,7 @@ export function TurnControls({
       {!turn.transfer && (
         <Die
           value={turn.roll ?? turn.firstRoll}
+          color={team.color}
           rolling={turn.step === 'rolling'}
           onRollEnd={onRollEnd}
           onClick={turn.step === 'preRoll' ? onRoll : undefined}
