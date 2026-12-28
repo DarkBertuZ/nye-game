@@ -8,6 +8,7 @@ export interface CompanionSnapshot {
   teams: { id: string; name: string; color: string; money: number }[]
   tileCount: number
   snakeTrapArmed: boolean
+  music?: { volume: number; muted: boolean }
   santaActive?: boolean
   santaBlocked?: boolean
   drawingActive?: boolean

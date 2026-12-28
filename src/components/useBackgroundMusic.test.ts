@@ -1,11 +1,13 @@
-import { renderHook } from '@testing-library/react'
+import { act, renderHook } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const howl = vi.hoisted(() => ({
   play: vi.fn(),
   pause: vi.fn(),
+  stop: vi.fn(),
   fade: vi.fn(),
   volume: vi.fn(),
+  mute: vi.fn(),
   unload: vi.fn(),
   playing: vi.fn(() => true),
   instances: [] as { src: string[]; onend: () => void }[],
@@ -18,13 +20,16 @@ vi.mock('howler', () => ({
     }
     play = howl.play
     pause = howl.pause
+    stop = howl.stop
     fade = howl.fade
     volume = howl.volume
+    mute = howl.mute
     unload = howl.unload
     playing = howl.playing
   },
 }))
 
+import { useGameStore } from '../store/gameStore'
 import { useBackgroundMusic } from './useBackgroundMusic'
 
 describe('useBackgroundMusic', () => {
@@ -84,6 +89,53 @@ describe('useBackgroundMusic', () => {
     howl.playing.mockReturnValue(false)
     rerender({ santa: false })
     expect(howl.play).toHaveBeenCalledOnce()
+  })
+
+  it('skips to the next and previous song', () => {
+    const { result } = renderHook(() => useBackgroundMusic(true, false))
+    result.current('next')
+    result.current('previous')
+    result.current('previous')
+    const [first, second, third, fourth] = howl.instances.map(({ src }) => src[0])
+    expect(second).not.toBe(first)
+    expect(third).toBe(first)
+    expect(fourth).toBe(first)
+    expect(howl.unload).toHaveBeenCalledTimes(3)
+  })
+
+  it('does not start a skipped song while paused', () => {
+    const { result } = renderHook(() => useBackgroundMusic(true, true))
+    result.current('next')
+    expect(howl.instances).toHaveLength(2)
+    expect(howl.play).not.toHaveBeenCalled()
+  })
+
+  it('applies volume and mute to the current song', () => {
+    renderHook(() => useBackgroundMusic(true, false))
+    act(() => useGameStore.setState({ musicVolume: 0.5, musicMuted: true }))
+    expect(howl.volume).toHaveBeenLastCalledWith(0.5)
+    expect(howl.mute).toHaveBeenLastCalledWith(true)
+    act(() => useGameStore.setState({ musicVolume: undefined, musicMuted: false }))
+  })
+
+  it('keeps playlist skips silent and applies sound controls during the timed loop', () => {
+    const { result, rerender } = renderHook(
+      ({ specialTrack }) => useBackgroundMusic(true, false, false, specialTrack),
+      { initialProps: { specialTrack: true } },
+    )
+    expect(howl.instances[1].src[0]).toMatch(/audio\/soundeffects\/30s-bg\.mp3$/)
+    result.current('next')
+    expect(howl.play).toHaveBeenCalledOnce()
+
+    act(() => useGameStore.setState({ musicVolume: 0.4, musicMuted: true }))
+    expect(howl.volume).toHaveBeenLastCalledWith(0.8)
+    expect(howl.mute).toHaveBeenLastCalledWith(true)
+    act(() => useGameStore.setState({ musicVolume: undefined, musicMuted: false }))
+
+    howl.playing.mockReturnValue(false)
+    rerender({ specialTrack: false })
+    expect(howl.stop).toHaveBeenCalledOnce()
+    expect(howl.play).toHaveBeenCalledTimes(2)
   })
 
   it('pauses and resumes the current song', () => {

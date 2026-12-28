@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { useT } from '../i18n/useT'
 import { FACE_TRANSFORMS, faceRotation } from '../lib/die'
 import { sfx } from '../lib/sfx'
@@ -22,6 +22,8 @@ const PIPS: Record<number, number[]> = {
 interface DieProps {
   // Result of the roll; undefined before the first roll of a turn.
   value?: number
+  // Team color, shown as a light tint.
+  color: string
   rolling: boolean
   onRollEnd: () => void
   // Makes the die a button that starts the roll.
@@ -30,7 +32,7 @@ interface DieProps {
   compact?: boolean
 }
 
-export function Die({ value, rolling, onRollEnd, onClick, compact = false }: DieProps) {
+export function Die({ value, color, rolling, onRollEnd, onClick, compact = false }: DieProps) {
   const t = useT()
   const [rolls, setRolls] = useState(0)
   const [wasRolling, setWasRolling] = useState(rolling)
@@ -51,6 +53,7 @@ export function Die({ value, rolling, onRollEnd, onClick, compact = false }: Die
   return (
     <div
       className={`${styles.die} ${onClick ? 'beckon' : ''} ${compact ? styles.compact : ''}`}
+      style={{ '--team-color': color } as CSSProperties}
       // An img hides its children from assistive tech, so not while the roll button is inside.
       role={onClick ? undefined : 'img'}
       aria-label={onClick ? undefined : `${t('die.label')} ${rolling ? '' : (value ?? '')}`.trim()}

@@ -17,6 +17,16 @@ describe('parseCommand', () => {
       type: 'armSnakeTrap',
       armed: true,
     })
+    for (const command of [
+      { type: 'skipSong', direction: 'next' },
+      { type: 'skipSong', direction: 'previous' },
+      { type: 'changeMusicVolume', direction: 'up' },
+      { type: 'changeMusicVolume', direction: 'down' },
+      { type: 'muteMusic', muted: true },
+      { type: 'resetGame' },
+    ]) {
+      expect(parseCommand(command)).toEqual(command)
+    }
   })
 
   it('drops extra fields', () => {
@@ -36,6 +46,9 @@ describe('parseCommand', () => {
       { type: 'addMoney', teamId: '', amount: 100 },
       { type: 'addMoney', amount: 100 },
       { type: 'armSnakeTrap', armed: 'yes' },
+      { type: 'skipSong', direction: 'up' },
+      { type: 'changeMusicVolume', direction: 'next' },
+      { type: 'muteMusic' },
     ]) {
       expect(parseCommand(input)).toBeUndefined()
     }

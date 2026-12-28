@@ -25,6 +25,10 @@ export type CompanionCommand =
   | { type: 'megaWheelDemo' }
   | { type: 'verdubbelinda' }
   | { type: 'shield' }
+  | { type: 'skipSong'; direction: 'next' | 'previous' }
+  | { type: 'changeMusicVolume'; direction: 'up' | 'down' }
+  | { type: 'muteMusic'; muted: boolean }
+  | { type: 'resetGame' }
   | { type: 'joinDuelTeam'; clientId: string; teamId: string }
   | { type: 'submitDuelAnswer'; clientId: string; teamId: string; answer: number }
 
@@ -45,7 +49,20 @@ export function parseCommand(input: unknown): CompanionCommand | undefined {
     case 'verdubbelinda':
     case 'shield':
     case 'start30Seconds':
+    case 'resetGame':
       return { type: input.type }
+    case 'skipSong':
+      return input.direction === 'next' || input.direction === 'previous'
+        ? { type: 'skipSong', direction: input.direction }
+        : undefined
+    case 'changeMusicVolume':
+      return input.direction === 'up' || input.direction === 'down'
+        ? { type: 'changeMusicVolume', direction: input.direction }
+        : undefined
+    case 'muteMusic':
+      return typeof input.muted === 'boolean'
+        ? { type: 'muteMusic', muted: input.muted }
+        : undefined
     case 'joinDuelTeam':
       return typeof input.clientId === 'string' &&
         input.clientId.length > 0 &&
