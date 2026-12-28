@@ -61,6 +61,7 @@ export type TurnStep =
   | 'swapWheel'
   // A tornado won in a duel; scatterTeams continues the turn.
   | 'tornado'
+  | 'knockback'
   | 'postTile'
 
 export function canShop(phase: Phase, step: TurnStep): boolean {
@@ -88,7 +89,10 @@ export interface Move {
   delayMs?: number
 }
 
-export type DuelReward = { type: 'tornado' } | { type: 'move'; teamId: string; steps: number }
+export type DuelReward =
+  | { type: 'tornado' }
+  | { type: 'knockback'; teamId: string }
+  | { type: 'move'; teamId: string; steps: number }
 
 // What a duel interrupted: a tile that still has to do its thing, or a move that broke a ribbon
 // and still has to play the tile the pawn is on after the duel.
@@ -136,6 +140,7 @@ export interface Turn {
   // A shield stopped this wheel result; without a segment it was the swap wheel.
   shieldBlock?: { teamId: string; segmentId?: string }
   duelRewards?: DuelRewards
+  knockback?: { teamId: string; resume?: Turn }
 }
 
 export type DuelStage =
@@ -376,6 +381,9 @@ function playDuelRewards(
   if (reward.type === 'tornado') {
     return { turn: { step: 'tornado', roll, duelRewards } }
   }
+  if (reward.type === 'knockback') {
+    return { turn: { step: 'knockback', roll, duelRewards, knockback: { teamId: reward.teamId } } }
+  }
   const team = teams.find(({ id }) => id === reward.teamId)
   if (!team) return playDuelRewards(state, duelRewards, rng)
   const path = walkPath(team.position, reward.steps, lastTile(board))
@@ -453,6 +461,7 @@ interface GameState {
   // positiveWheel / negativeWheel -> postTile (or finished)
   applyWheelSegment: (segmentId: string, rng?: () => number) => void
   scatterTeams: (positions: number[]) => void
+  finishKnockback: (rng?: () => number) => void
   // postTile -> next team's preRoll
   endTurn: () => void
   addMoney: (teamId: string, amount: number) => void
@@ -906,6 +915,7 @@ export const useGameStore = create<GameState>()(
         const rewards = [...(duel.rewards ?? [])]
         let { teams } = get()
         if (def.type === 'tornado') rewards.push({ type: 'tornado' })
+        else if (def.type === 'knockback') rewards.push({ type: 'knockback', teamId: winnerId })
         else if (def.type === 'move') {
           rewards.push({ type: 'move', teamId: winnerId, steps: def.steps })
         } else {
@@ -1247,6 +1257,23 @@ export const useGameStore = create<GameState>()(
         })
       },
 
+      finishKnockback: (rng = Math.random) => {
+        const state = get()
+        const { step, knockback, duelRewards } = state.turn
+        if (state.phase !== 'playing' || step !== 'knockback' || !knockback) return
+        const teams = state.teams.map((team) => {
+          if (team.id === knockback.teamId) return team
+          const steps = 5 + Math.floor(rng() * 6)
+          return { ...team, position: Math.max(0, team.position - steps) }
+        })
+        set({
+          teams,
+          ...(duelRewards
+            ? playDuelRewards({ ...state, teams }, duelRewards, rng)
+            : { turn: knockback.resume ?? { step: 'postTile' } }),
+        })
+      },
+
       scatterTeams: (positions) => {
         const state = get()
         const { phase, board, turn } = state
@@ -1344,7 +1371,14 @@ export const useGameStore = create<GameState>()(
         const def = gameConfig.shop.items.find((item) => item.id === id)
         if (!canShop(phase, turn.step) || get().duel || get().santa || !team || !def) return
         const purchase = buyItem(team, def)
-        if (purchase) set({ teams: patchTeam(teams, currentTeamIndex, purchase) })
+        if (!purchase) return
+        set({
+          teams: patchTeam(teams, currentTeamIndex, purchase),
+          turn:
+            id === 'knockback'
+              ? { step: 'knockback', knockback: { teamId: team.id, resume: turn } }
+              : turn,
+        })
       },
 
       rerollQuestion: (rng = Math.random) => {

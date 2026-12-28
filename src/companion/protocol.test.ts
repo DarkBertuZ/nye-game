@@ -8,6 +8,7 @@ describe('parseCommand', () => {
     expect(parseCommand({ type: 'extendBoard' })).toEqual({ type: 'extendBoard' })
     expect(parseCommand({ type: 'verdubbelinda' })).toEqual({ type: 'verdubbelinda' })
     expect(parseCommand({ type: 'shield' })).toEqual({ type: 'shield' })
+    expect(parseCommand({ type: 'knockback' })).toEqual({ type: 'knockback' })
     expect(parseCommand({ type: 'addMoney', teamId: 'team-1', amount: -500 })).toEqual({
       type: 'addMoney',
       teamId: 'team-1',

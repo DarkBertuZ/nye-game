@@ -24,6 +24,7 @@ export interface WheelSegment {
   color?: string
   // Shown on the wedge instead of the label.
   image?: string
+  imageSize?: number
   weight: number
 }
 
@@ -215,15 +216,16 @@ export function Wheel({
                 const mid = (arcs[i].start + arcs[i].end) / 2
                 const left = mid > 180
                 if (segment.image) {
+                  const size = segment.imageSize ?? IMAGE_SIZE
                   return (
                     <g key={segment.id} transform={`rotate(${mid})`}>
                       <title>{segment.label}</title>
                       <image
                         href={segment.image}
-                        x={-IMAGE_SIZE / 2}
+                        x={-size / 2}
                         y={-90}
-                        width={IMAGE_SIZE}
-                        height={IMAGE_SIZE}
+                        width={size}
+                        height={size}
                       />
                     </g>
                   )

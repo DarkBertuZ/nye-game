@@ -109,6 +109,7 @@ export const gameConfig = defineConfig({
       'money+5000': 1,
       'wheel-upgrade': 1,
       verdubbelinda: 1,
+      knockback: 1,
     },
   },
 
@@ -135,6 +136,7 @@ export const gameConfig = defineConfig({
     jackpot: { type: 'jackpot' },
     'wheel-upgrade': { type: 'wheel-upgrade' },
     verdubbelinda: { type: 'verdubbelinda' },
+    knockback: { type: 'knockback' },
   },
 
   shop: {
@@ -149,6 +151,7 @@ export const gameConfig = defineConfig({
     items: [
       { id: 'verdubbelinda', price: 1000 },
       { id: 'shield', price: 750 },
+      { id: 'knockback', price: 1500 },
     ],
   },
 

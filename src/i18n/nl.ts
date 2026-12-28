@@ -68,6 +68,8 @@ export const nl = {
   'item.verdubbelinda.info': 'Je volgende worp telt dubbel',
   'item.shield': 'Schild',
   'item.shield.info': 'Blokkeert het volgende negatieve effect van een wiel',
+  'item.knockback': 'Quinne',
+  'item.knockback.info': 'Alle andere teams gaan 5 tot 10 vakjes terug',
   'shop.slot.head': 'Hoofd',
   'shop.slot.face': 'Gezicht',
   'shop.slot.skin': 'Skin',
