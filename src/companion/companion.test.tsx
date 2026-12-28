@@ -72,6 +72,15 @@ describe('runCommand', () => {
     expect(store()).toBe(before)
   })
 
+  it('previews the bat swing without moving any teams', () => {
+    startGame()
+    const before = store()
+    const onKnockback = vi.fn()
+    runCommand({ type: 'knockback' }, { ...handlers, onKnockback })
+    expect(onKnockback).toHaveBeenCalledOnce()
+    expect(store()).toBe(before)
+  })
+
   it('controls the music and keeps its settings when the game is reset, even during Santa', () => {
     const onSkipSong = vi.fn()
     const onReset = vi.fn()
@@ -192,6 +201,9 @@ describe('CompanionApp', () => {
 
     expect(screen.getByRole('status')).toHaveTextContent('Aan de beurt: Rood')
     expect(screen.getByRole('button', { name: 'Vraag opnieuw' })).toBeDisabled()
+    const preview = screen.getByRole('button', { name: 'Quinne' })
+    expect(preview).toHaveTextContent('Quinne')
+    fireEvent.click(preview)
     fireEvent.click(screen.getByRole('button', { name: 'Santa: bord +10' }))
     fireEvent.click(screen.getByRole('radio', { name: 'ƒ1000' }))
     fireEvent.click(screen.getByRole('button', { name: '−ƒ1000 van Blauw' }))
@@ -202,6 +214,7 @@ describe('CompanionApp', () => {
       return JSON.parse(init.body as string) as unknown
     })
     expect(bodies).toEqual([
+      { type: 'knockback' },
       { type: 'extendBoard' },
       { type: 'addMoney', teamId: 'team-2', amount: -1000 },
     ])

@@ -87,6 +87,7 @@ export interface CompanionHandlers {
   onVerdubbelinda?: (value: number) => void
   // Show the shield animation for this team without using up a shield.
   onShield?: (teamName: string) => void
+  onKnockback?: () => void
   onSkipSong?: (direction: 'next' | 'previous') => void
   onReset?: () => void
 }
@@ -186,6 +187,10 @@ export function runCommand(
     case 'shield':
       if (state.duel) return
       handlers.onShield?.(state.teams[state.currentTeamIndex].name)
+      return
+    case 'knockback':
+      if (state.duel || state.turn.step === 'knockback') return
+      handlers.onKnockback?.()
       return
     case 'joinDuelTeam':
       return state.joinDuelTeam(command.clientId, command.teamId)

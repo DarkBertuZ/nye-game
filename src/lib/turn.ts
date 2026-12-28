@@ -196,6 +196,8 @@ export function segmentLabelKey(
       return { key: 'wheel.verdubbelinda' }
     case 'beena':
       return { key: 'wheel.beena' }
+    case 'knockback':
+      return { key: 'item.knockback.info' }
   }
 }
 
@@ -204,6 +206,7 @@ export function segmentColor(def: WheelSegmentDef): string {
   if (def.type === 'money') return def.amount > 0 ? '#52b788' : '#d62828'
   if (def.type === 'bankrupt') return '#7b2cbf'
   if (def.type === 'tornado') return '#3867d6'
+  if (def.type === 'knockback') return '#c91e50'
   if (def.type === 'jackpot') return '#b8860b'
   return '#6c757d'
 }

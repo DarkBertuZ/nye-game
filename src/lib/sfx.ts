@@ -17,6 +17,7 @@ let jailClanks: Howl[] | undefined
 let policeSound: Howl | undefined
 let heavyStepSound: Howl | undefined
 let boomSound: Howl | undefined
+let wackSound: Howl | undefined
 let sparkleSound: Howl | undefined
 let swooshSound: Howl | undefined
 let popSound: Howl | undefined
@@ -182,6 +183,14 @@ export const sfx = {
       volume: 1,
     })
     boomSound.play()
+  },
+
+  preloadWack() {
+    wackSound ??= new Howl({
+      src: [`${import.meta.env.BASE_URL}audio/soundeffects/wack.mp3`],
+      sprite: { impact: [180, 1440] },
+    })
+    return wackSound
   },
 
   sparkle() {

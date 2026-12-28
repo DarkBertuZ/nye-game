@@ -366,6 +366,41 @@ describe('gameStore', () => {
       expect(store().turn.step).toBe('postTile')
     })
 
+    it('knocks back each opponent of the wheel winner independently after the scene', () => {
+      startWheel('team-2')
+      spin('knockback')
+      expect(store().turn.step).toBe('knockback')
+      expect(store().teams.map(({ position }) => position)).toEqual([10, 10, 30])
+      const rolls = [0.999, 0]
+      store().finishKnockback(() => rolls.shift()!)
+      expect(store().teams.map(({ position }) => position)).toEqual([0, 10, 25])
+      expect(store().turn.step).toBe('postTile')
+    })
+
+    it('plays consecutive knockbacks for their respective winners before resuming', () => {
+      startWheel('team-2', 'team-3')
+      spin('knockback')
+      spin('knockback')
+      expect(store().turn.knockback?.teamId).toBe('team-2')
+      store().finishKnockback(() => 0)
+      expect(store().turn.knockback?.teamId).toBe('team-3')
+      store().finishKnockback(() => 0)
+      expect(store().teams.map(({ position }) => position)).toEqual([0, 5, 25])
+      expect(store().turn.step).toBe('postTile')
+    })
+
+    it('charges for an immediate shop knockback and resumes the same turn', () => {
+      store().scatterTeams([10, 2, 30])
+      store().addMoney('team-1', 5000)
+      const { turn, teams } = store()
+      const price = gameConfig.shop.items.find(({ id }) => id === 'knockback')!.price
+      store().buyItem('knockback')
+      expect(store().teams[0].money).toBe(teams[0].money - price)
+      store().finishKnockback(() => 0.5)
+      expect(store().teams.map(({ position }) => position)).toEqual([10, 0, 22])
+      expect(store().turn).toEqual(turn)
+    })
+
     it('doubles exactly the next roll of the team that won Verdubbelinda', () => {
       startWheel('team-2')
       spin('verdubbelinda')

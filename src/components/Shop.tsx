@@ -89,7 +89,10 @@ export function Shop({ team, onBuy, onToggle, onBuyItem, onClose }: ShopProps) {
                     className="btn"
                     disabled={!canBuyItem(team, def)}
                     aria-label={`${action}: ${name}`}
-                    onClick={() => onBuyItem(def.id)}
+                    onClick={() => {
+                      onBuyItem(def.id)
+                      if (def.id === 'knockback') close()
+                    }}
                   >
                     {action}
                   </button>

@@ -62,7 +62,7 @@ export type EquippedCosmetics = Partial<Record<CosmeticSlot, CosmeticId>>
 export type PawnId =
   'oliebol' | 'champagne' | 'rocket' | 'clock' | 'snowman' | 'bauble' | 'gingerbread' | 'stocking'
 // Shop items that affect the game; each has an image public/img/<id>.png (Beena: .gif).
-export type ItemId = 'verdubbelinda' | 'shield' | 'beena'
+export type ItemId = 'verdubbelinda' | 'shield' | 'beena' | 'knockback'
 
 export type WheelSegmentDef =
   | { type: 'move'; steps: number }
@@ -80,6 +80,7 @@ export type WheelSegmentDef =
   | { type: 'verdubbelinda' }
   // Mega wheel only: Beena stings another team.
   | { type: 'beena' }
+  | { type: 'knockback' }
 
 export interface SnakeOrLadder {
   from: number

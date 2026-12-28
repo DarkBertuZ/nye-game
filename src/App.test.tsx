@@ -154,6 +154,7 @@ describe('App', () => {
     expect(screen.queryByText('+ƒ500')).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Shop' }))
     const shop = within(screen.getByRole('dialog', { name: 'Shop van team Rood' }))
+    expect(shop.getByText('Quinne')).toBeVisible()
     expect(shop.getByRole('button', { name: 'Koop ƒ2000: Gouden pion' })).toBeDisabled()
     fireEvent.click(shop.getByRole('button', { name: 'Koop ƒ300: Zonnebril' }))
     expect(shop.getByText('ƒ200')).toBeInTheDocument()

@@ -13,6 +13,7 @@ import { CompanionThief } from './components/CompanionThief'
 import { DuelScene } from './components/DuelScene'
 import { JailCell } from './components/JailCell'
 import { JailScene } from './components/JailScene'
+import { KnockbackScene } from './components/KnockbackScene'
 import { LogoImage } from './components/LogoImage'
 import { MegaWheelDemo } from './components/MegaWheelDemo'
 import { QuestionCard } from './components/QuestionCard'
@@ -69,6 +70,7 @@ export default function App() {
     dismissChanceCard,
     completeDeferredTransfer,
     applyWheelSegment,
+    finishKnockback,
     scatterTeams,
     stingVictim,
     finishBeena,
@@ -97,6 +99,7 @@ export default function App() {
   const [megaWheelDemoKey, setMegaWheelDemoKey] = useState(0)
   const [fakeVerdubbelinda, setFakeVerdubbelinda] = useState<{ value: number; key: number }>()
   const [fakeShield, setFakeShield] = useState<{ teamName: string; key: number }>()
+  const [fakeKnockback, setFakeKnockback] = useState(0)
   const [jailScene, setJailScene] = useState<{
     teamId: string
     key: number
@@ -208,6 +211,8 @@ export default function App() {
       megaWheelDemoKey ||
       fakeVerdubbelinda ||
       fakeShield ||
+      fakeKnockback ||
+      turn.knockback ||
       thiefSoundActive ||
       turn.transferPending ||
       turn.message?.startsWith('draw.') ||
@@ -229,6 +234,7 @@ export default function App() {
     onMegaWheelDemo: () => setMegaWheelDemoKey((key) => key + 1),
     onVerdubbelinda: (value) => setFakeVerdubbelinda({ value, key: Date.now() }),
     onShield: (teamName) => setFakeShield({ teamName, key: Date.now() }),
+    onKnockback: () => setFakeKnockback(Date.now()),
     onSkipSong: skipSong,
     // Also drops running scenes, sounds and timers, which live outside the store.
     onReset: () => window.location.reload(),
@@ -496,6 +502,15 @@ export default function App() {
               key={fakeVerdubbelinda.key}
               value={fakeVerdubbelinda.value}
               onDone={() => setFakeVerdubbelinda(undefined)}
+            />
+          )}
+          {(turn.knockback || fakeKnockback > 0) && (
+            <KnockbackScene
+              key={turn.knockback ? `reward-${turn.duelRewards?.queue.length}` : fakeKnockback}
+              opponents={teams.filter(
+                (team) => team.id !== (turn.knockback?.teamId ?? currentTeam.id),
+              )}
+              onDone={turn.knockback ? finishKnockback : () => setFakeKnockback(0)}
             />
           )}
           {fakeShield && (

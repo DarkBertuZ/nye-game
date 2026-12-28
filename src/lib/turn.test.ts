@@ -117,6 +117,7 @@ describe('wheelEntries', () => {
       'money+5000': { type: 'money', amount: 10000 },
       verdubbelinda: { type: 'verdubbelinda' },
       beena: { type: 'beena' },
+      knockback: { type: 'knockback' },
     })
   })
 

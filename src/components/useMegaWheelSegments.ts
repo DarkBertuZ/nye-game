@@ -20,8 +20,12 @@ export function useMegaWheelSegments(upgraded = false, jackpotWon?: number): Meg
         type: def.type,
         label: label(def, jackpotWon),
         ...(def.type === 'jackpot' ? { color: segmentColor(def) } : {}),
-        ...(def.type === 'verdubbelinda'
-          ? { color: '#ffd166', image: `${import.meta.env.BASE_URL}img/verdubbelinda.png` }
+        ...(def.type === 'verdubbelinda' || def.type === 'knockback'
+          ? {
+              color: def.type === 'verdubbelinda' ? '#ffd166' : segmentColor(def),
+              image: `${import.meta.env.BASE_URL}img/${def.type}.png`,
+              imageSize: def.type === 'knockback' ? 40 : undefined,
+            }
           : {}),
         ...(def.type === 'beena'
           ? { color: '#90e0ef', image: `${import.meta.env.BASE_URL}img/beena.gif` }
