@@ -650,6 +650,8 @@ interface BoardPawnProps {
   onPass: (from: number, to: number) => void
   hidden?: boolean
   big?: boolean
+  // Swollen by a bee sting: moves slowly and wobbles.
+  stung?: boolean
   flattenKey?: number
   fallen?: boolean
   onGiantStep?: (tileIndex: number) => void
@@ -667,12 +669,14 @@ function BoardPawn({
   onPass,
   hidden,
   big,
+  stung = false,
   flattenKey = 0,
   fallen = false,
   onGiantStep,
   onRecover,
 }: BoardPawnProps) {
   const [scope, animate] = useAnimate<SVGGElement>()
+  const wobbles = !useReducedMotion() && stung
   const body = useRef<SVGGElement>(null)
   const ring = useRef<SVGEllipseElement>(null)
   const placed = useRef(false)
@@ -721,14 +725,21 @@ function BoardPawn({
     const current = route()
     if (!current) return
     let cancelled = false
-    const { stepMs, slideMs, landingDelayMs } = gameConfig.animation
+    const { landingDelayMs } = gameConfig.animation
+    const slowdown = stung ? gameConfig.sting.slowdown : 1
+    const stepMs = gameConfig.animation.stepMs * slowdown
+    const slideMs = gameConfig.animation.slideMs * slowdown
     const { style, points, path, delayMs } = current
 
     const hop = (from: Point, to: Point, height: number, ms: number) =>
       animate(
         scope.current,
         { x: [from.x, to.x], y: [from.y, Math.min(from.y, to.y) - height, to.y] },
-        { duration: ms / 1000, x: { ease: 'linear' }, y: { ease: ['easeOut', 'easeIn'] } },
+        // Options per axis replace the shared ones, so each needs its own duration.
+        {
+          x: { duration: ms / 1000, ease: 'linear' },
+          y: { duration: ms / 1000, ease: ['easeOut', 'easeIn'] },
+        },
       )
 
     const land = () => {
@@ -786,12 +797,7 @@ function BoardPawn({
           if (!climbing) {
             void wait(stepMs / 2).then(() => !cancelled && pass(path[i - 1], path[i]))
           }
-          await hop(
-            points[i - 1],
-            points[i],
-            (climbing ? 8 : 30) * GROW,
-            climbing ? stepMs * 0.6 : stepMs,
-          )
+          await hop(points[i - 1], points[i], (climbing ? 8 : 30) * GROW, stepMs)
           sfx.step(climbing ? 1 + i * 0.08 : 1, Boolean(big && !climbing))
           if (fallen && i === 1) await recoverFromFall()
           if (big && style === 'walk') giantStep(path[i])
@@ -823,7 +829,26 @@ function BoardPawn({
       />
       {active && <ellipse className={styles.glow} rx={22 * GROW} ry={7 * GROW} fill={team.color} />}
       <g ref={body} transform={`scale(${PAWN_SCALE * (big ? 4 : 1)})`}>
-        <Pawn pawn={team.pawn} color={team.color} equipped={team.equipped} />
+        <motion.g
+          style={{ originY: 1 }}
+          initial={false}
+          animate={{
+            scaleX: stung ? 1.8 : 1,
+            scaleY: stung ? 1.4 : 1,
+            rotate: wobbles ? (moveKey ? [0, -13, 13, 0] : [0, -3, 3, 0]) : 0,
+          }}
+          transition={{
+            type: 'spring',
+            bounce: 0.6,
+            duration: 1,
+            rotate: wobbles
+              ? { duration: moveKey ? 1.7 : 2.4, repeat: Infinity, ease: 'easeInOut' }
+              : { duration: 0.3 },
+          }}
+        >
+          <Pawn pawn={team.pawn} color={team.color} equipped={team.equipped} />
+          {stung && <circle cx={5} cy={-36} r={4.5} fill="#ff4d5a" stroke="#a4161a" />}
+        </motion.g>
       </g>
     </g>
   )
@@ -1152,6 +1177,7 @@ export function Board({
             onPass={snapRibbons}
             hidden={team.id === hiddenPawnTeamId || hiddenPawnTeamIds?.includes(team.id)}
             big={bigPawnTeamIds.includes(team.id)}
+            stung={Boolean(team.stungTurns)}
             flattenKey={flattenKeys[team.id]}
             fallen={fallenTeamIds.includes(team.id)}
             onGiantStep={(tileIndex) => giantStep(team.id, tileIndex)}

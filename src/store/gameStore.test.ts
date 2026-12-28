@@ -423,6 +423,29 @@ describe('gameStore', () => {
       expect(store().turn.move?.path.at(-1)).toBe(14)
     })
 
+    it('sends Beena after the duel to a team that is not on turn, then resumes the turn', () => {
+      startWheel('team-2')
+      spin('beena')
+      expect(store()).toMatchObject({ turn: { step: 'beena' }, beena: { victimId: 'team-3' } })
+      store().stingVictim()
+      store().finishBeena()
+      expect(store().beena).toBeUndefined()
+      expect(store().teams.map(({ stungTurns }) => stungTurns)).toEqual([undefined, undefined, 2])
+      expect(store().turn.step).toBe('question')
+    })
+
+    it('gives the team on turn two full slow turns if only it can be stung', () => {
+      useGameStore.setState({ jailedTeamIds: ['team-3'], teams: store().teams.slice(0, 2) })
+      startWheel('team-2')
+      spin('beena')
+      expect(store().beena?.victimId).toBe('team-1')
+      store().stingVictim()
+      store().finishBeena()
+      setStep('postTile')
+      store().endTurn()
+      expect(store().teams[0].stungTurns).toBe(2)
+    })
+
     it('still reaches a guaranteed ladder with a doubled roll', () => {
       useGameStore.setState({
         board: store().board.map(({ index }) => ({ index, type: 'start' })),
@@ -1011,6 +1034,30 @@ describe('gameStore', () => {
       store().finishRoll()
       expect(store().turn).toMatchObject({ doubled: true })
       expect(store().turn.move?.path.at(-1)).toBe(18)
+    })
+
+    it('lets Beena sting another team, which rolls at most 2 for two turns', () => {
+      store().buyItem('beena')
+      expect(store().beena).toBeUndefined()
+      store().addMoney('team-1', 5000)
+      store().buyItem('beena')
+      store().buyItem('beena')
+      expect(store().teams[0].money).toBe(startMoney + 5000 - price('beena'))
+      expect(store().beena?.victimId).toBe('team-2')
+      store().roll(ROLL[6])
+      expect(store().turn.step).toBe('preRoll')
+      store().stingVictim()
+      store().finishBeena()
+
+      const rolls = Array.from({ length: 6 }, () => {
+        store().roll(ROLL[6])
+        const { roll } = store().turn
+        setStep('postTile')
+        store().endTurn()
+        return roll
+      })
+      expect(rolls).toEqual([6, 2, 6, 2, 6, 6])
+      expect(store().teams[1].stungTurns).toBe(0)
     })
 
     it.each(['move-2', 'money-1000', 'bankrupt'])('blocks %s exactly once', (segmentId) => {

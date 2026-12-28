@@ -61,8 +61,8 @@ export type FaceId = Extract<CosmeticId, 'sunglasses' | 'mustache'>
 export type EquippedCosmetics = Partial<Record<CosmeticSlot, CosmeticId>>
 export type PawnId =
   'oliebol' | 'champagne' | 'rocket' | 'clock' | 'snowman' | 'bauble' | 'gingerbread' | 'stocking'
-// Shop items that affect the game; each has an image public/img/<id>.png.
-export type ItemId = 'verdubbelinda' | 'shield' | 'knockback'
+// Shop items that affect the game; each has an image public/img/<id>.png (Beena: .gif).
+export type ItemId = 'verdubbelinda' | 'shield' | 'beena' | 'knockback'
 
 export type WheelSegmentDef =
   | { type: 'move'; steps: number }
@@ -78,7 +78,10 @@ export type WheelSegmentDef =
   | { type: 'wheel-upgrade' }
   // Mega wheel only: the team's next die roll counts double.
   | { type: 'verdubbelinda' }
+  // Mega wheel only: Beena stings another team.
+  | { type: 'beena' }
   | { type: 'knockback' }
+  | { type: 'shield' }
 
 export interface SnakeOrLadder {
   from: number
@@ -130,6 +133,9 @@ export interface GameConfig<S extends string = string> {
   }
   wheelSegments: Record<S, WheelSegmentDef>
   shop: { cosmetics: CosmeticDef[]; items: ItemDef[] }
+  // A team stung by Beena rolls at most `dieMax` for `turns` turns; its pawn moves `slowdown`
+  // times slower.
+  sting: { turns: number; dieMax: number; slowdown: number }
   // Hidden companion app (phone): extra tiles per "board +10", each with new snakes/ladders
   // of `minJump`..`maxJump` tiles long.
   companion: {

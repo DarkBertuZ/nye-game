@@ -50,5 +50,7 @@ export function buyItem(team: ItemHolder, def: ItemDef): Partial<ItemHolder> | u
   const money = team.money - def.price
   if (def.id === 'knockback') return { money }
   if (def.id === 'verdubbelinda') return { money, doubleNextRoll: true }
+  // Beena flies out right away, so there is nothing to keep.
+  if (def.id === 'beena') return { money }
   return { money, inventory: { ...team.inventory, [def.id]: 1 } }
 }

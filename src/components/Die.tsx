@@ -30,9 +30,19 @@ interface DieProps {
   onClick?: () => void
   // Smaller once the roll is done, to leave room in the sidebar.
   compact?: boolean
+  // Highest number on the die; the faces above it repeat the low ones.
+  max?: number
 }
 
-export function Die({ value, color, rolling, onRollEnd, onClick, compact = false }: DieProps) {
+export function Die({
+  value,
+  color,
+  rolling,
+  onRollEnd,
+  onClick,
+  compact = false,
+  max = 6,
+}: DieProps) {
   const t = useT()
   const [rolls, setRolls] = useState(0)
   const [wasRolling, setWasRolling] = useState(rolling)
@@ -84,7 +94,10 @@ export function Die({ value, color, rolling, onRollEnd, onClick, compact = false
               style={{ transform: `${FACE_TRANSFORMS[n]} translateZ(4rem)` }}
             >
               {Array.from({ length: 9 }, (_, cell) => (
-                <span key={cell} className={PIPS[n].includes(cell) ? styles.pip : undefined} />
+                <span
+                  key={cell}
+                  className={PIPS[((n - 1) % max) + 1].includes(cell) ? styles.pip : undefined}
+                />
               ))}
             </div>
           ))}

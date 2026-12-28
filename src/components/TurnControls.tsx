@@ -44,6 +44,7 @@ export function TurnControls({
           onRollEnd={onRollEnd}
           onClick={turn.step === 'preRoll' ? onRoll : undefined}
           compact={turn.step === 'question' || turn.step === 'postTile'}
+          max={team.stungTurns ? gameConfig.sting.dieMax : undefined}
         />
       )}
       {turn.step === 'preRoll' && team.backwardNextTurn && (

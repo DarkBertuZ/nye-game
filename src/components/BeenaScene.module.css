@@ -1,0 +1,40 @@
+.scene {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Centered on its x/y, so the scene can aim with plain screen coordinates. */
+.bee {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22rem;
+  margin: -7.33rem 0 0 -11rem;
+  filter: drop-shadow(0 0.5rem 0.75rem rgb(0 0 0 / 50%));
+}
+
+.message {
+  position: absolute;
+  top: 3vh;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  width: fit-content;
+  max-width: 80vw;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  border-radius: 1rem;
+  background: rgb(8 10 20 / 88%);
+  color: #ffd166;
+  font-size: 1.75rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.message p {
+  margin: 0;
+}

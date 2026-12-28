@@ -239,8 +239,9 @@ export const sfx = {
   rockIntro(onEnd?: () => void) {
     rockIntroSound ??= new Howl({
       src: [`${import.meta.env.BASE_URL}audio/soundeffects/rock.mp3`],
-      volume: 1,
+      volume: 0.5,
     })
+    rockIntroSound.volume(0.5)
     rockIntroSound.stop()
     let notified = false
     const finish = () => {
@@ -424,6 +425,42 @@ export const sfx = {
     noise(ctx, 0, 0.35, 900, 0.4)
     for (let i = 0; i < 6; i++) {
       noise(ctx, 0.1 + i * 0.08 + Math.random() * 0.04, 0.04, 2500 + Math.random() * 1500, 0.15)
+    }
+  },
+
+  // Buzzing bee; keeps going until the returned function is called.
+  bee() {
+    const ctx = audio()
+    if (!ctx) return () => {}
+    const start = ctx.currentTime
+    const gain = ctx.createGain()
+    gain.gain.setValueAtTime(0.0001, start)
+    gain.gain.exponentialRampToValueAtTime(0.12, start + 0.5)
+    const filter = ctx.createBiquadFilter()
+    filter.type = 'lowpass'
+    filter.frequency.value = 1800
+    filter.connect(gain).connect(ctx.destination)
+    const buzz = ctx.createOscillator()
+    buzz.type = 'sawtooth'
+    buzz.frequency.value = 210
+    buzz.connect(filter)
+    // Fast wing flutter on top of a slow drift in pitch.
+    const wobbles = [
+      { speed: 24, depth: 14 },
+      { speed: 0.8, depth: 35 },
+    ].map(({ speed, depth }) => {
+      const wobble = ctx.createOscillator()
+      const amount = ctx.createGain()
+      wobble.frequency.value = speed
+      amount.gain.value = depth
+      wobble.connect(amount).connect(buzz.frequency)
+      return wobble
+    })
+    const oscillators = [buzz, ...wobbles]
+    for (const osc of oscillators) osc.start(start)
+    return () => {
+      gain.gain.setTargetAtTime(0, ctx.currentTime, 0.08)
+      for (const osc of oscillators) osc.stop(ctx.currentTime + 0.5)
     }
   },
 

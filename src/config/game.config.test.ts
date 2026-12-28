@@ -53,7 +53,7 @@ describe('gameConfig', () => {
       },
       weights: {
         ...gameConfig.weights,
-        positiveWheel: { unknown: 1, nothing: -1, verdubbelinda: 1 },
+        positiveWheel: { unknown: 1, nothing: -1, verdubbelinda: 1, beena: 1 },
         megaWheel: { 'steal-player': 1 },
       },
       jackpot: { base: 1000, increase: -1 },
@@ -71,6 +71,7 @@ describe('gameConfig', () => {
         expect.stringContaining('outside'),
         expect.stringContaining('"unknown"'),
         expect.stringContaining('positiveWheel does not support "verdubbelinda"'),
+        expect.stringContaining('positiveWheel does not support "beena"'),
         expect.stringContaining('megaWheel does not support "steal-player"'),
         expect.stringContaining('weights must be'),
         expect.stringContaining('jackpot'),

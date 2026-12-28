@@ -78,7 +78,10 @@ export function Shop({ team, onBuy, onToggle, onBuyItem, onClose }: ShopProps) {
                 className={`${styles.powerup} ${active ? styles.powerupActive : ''}`}
                 key={def.id}
               >
-                <img src={`${import.meta.env.BASE_URL}img/${def.id}.png`} alt="" />
+                <img
+                  src={`${import.meta.env.BASE_URL}img/${def.id}.${def.id === 'beena' ? 'gif' : 'png'}`}
+                  alt=""
+                />
                 <div className={styles.itemDetails}>
                   <strong>{name}</strong>
                   <span>{t(`item.${def.id}.info`)}</span>

@@ -21,10 +21,12 @@ const IMAGE_SIZE = 66
 export interface WheelSegment {
   id: string
   label: string
+  labelLines?: string[]
   color?: string
   // Shown on the wedge instead of the label.
   image?: string
   imageSize?: number
+  imageY?: number
   weight: number
 }
 
@@ -58,7 +60,7 @@ export function Wheel({
   const segments = useMemo(() => allSegments.filter((s) => s.weight > 0), [allSegments])
   const weights = useMemo(() => segments.map((s) => s.weight), [segments])
   const arcs = useMemo(() => segmentArcs(weights), [weights])
-  const [labels, setLabels] = useState<{ text: string; size: number }[]>([])
+  const [labels, setLabels] = useState<{ text: string; size: number; lines?: string[] }[]>([])
 
   useLayoutEffect(() => {
     const element = area.current
@@ -83,9 +85,15 @@ export function Wheel({
         }
       }
       setLabels(
-        segments.map(({ label }, index) => {
+        segments.map(({ label, labelLines }, index) => {
           const arc = arcs[index]
-          const bounds = measure(label)
+          const lineBounds = labelLines?.map(measure)
+          const bounds = lineBounds
+            ? {
+                width: Math.max(...lineBounds.map(({ width }) => width)),
+                height: lineBounds.reduce((total, { height }) => total + height, 0),
+              }
+            : measure(label)
           const size = labelFontSize(
             arc,
             bounds.width,
@@ -95,7 +103,8 @@ export function Wheel({
           )
           const fits = (metrics: typeof bounds) =>
             radialLabelFits(arc, metrics.width * size, metrics.height * size)
-          if (fits(bounds)) return { text: label, size }
+          if (fits(bounds))
+            return { text: label, size, ...(labelLines ? { lines: labelLines } : {}) }
           const characters = Array.from(label)
           while (characters.length) {
             characters.pop()
@@ -215,6 +224,7 @@ export function Wheel({
               {segments.map((segment, i) => {
                 const mid = (arcs[i].start + arcs[i].end) / 2
                 const left = mid > 180
+                const labelLines = labels[i]?.lines
                 if (segment.image) {
                   const size = segment.imageSize ?? IMAGE_SIZE
                   return (
@@ -223,7 +233,7 @@ export function Wheel({
                       <image
                         href={segment.image}
                         x={-size / 2}
-                        y={-90}
+                        y={segment.imageY ?? -90}
                         width={size}
                         height={size}
                       />
@@ -235,12 +245,22 @@ export function Wheel({
                     <title>{segment.label}</title>
                     <text
                       className={styles.label}
-                      fontSize={labels[i]?.size ?? 22}
+                      fontSize={(labels[i]?.size ?? 22) * (labelLines ? 0.9 : 1)}
                       textAnchor={left ? 'start' : 'end'}
                       transform={`rotate(${left ? mid + 90 : mid - 90}) translate(${left ? -90 : 90} 0)`}
                       aria-hidden="true"
                     >
-                      {labels[i]?.text ?? segment.label}
+                      {labelLines
+                        ? labelLines.map((line, lineIndex) => (
+                            <tspan
+                              key={`${segment.id}-${lineIndex}`}
+                              x={0}
+                              dy={lineIndex === 0 ? '-0.5em' : '1em'}
+                            >
+                              {line}
+                            </tspan>
+                          ))
+                        : (labels[i]?.text ?? segment.label)}
                     </text>
                   </g>
                 )
