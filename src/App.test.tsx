@@ -232,6 +232,26 @@ describe('App', () => {
     confirm.mockRestore()
   })
 
+  it('rolls the die once for the 30 seconds result', async () => {
+    render(<App />)
+    act(() => {
+      useGameStore.getState().startGame(teamSetup(2))
+      useGameStore.setState({ turn: { step: '30seconds', thirtyStage: 'scoring' } })
+    })
+    fireEvent.click(screen.getByRole('button', { name: '4' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Dobbel!' }))
+    expect(screen.queryByRole('button', { name: 'Dobbel!' })).not.toBeInTheDocument()
+    expect(useGameStore.getState().turn.thirtyStage).toBe('scoring')
+
+    await waitFor(() => expect(useGameStore.getState().turn.thirtyStage).toBe('result'), {
+      timeout: 4000,
+    })
+    const { thirtyDie, thirtyResult } = useGameStore.getState().turn
+    expect(thirtyDie).toBeGreaterThanOrEqual(gameConfig.die.min)
+    expect(thirtyDie).toBeLessThanOrEqual(gameConfig.die.max)
+    expect(thirtyResult).toBe(4 - thirtyDie!)
+  })
+
   it('only lets the die be clicked before the roll', () => {
     render(<App />)
     act(() => useGameStore.getState().startGame(teamSetup(2)))

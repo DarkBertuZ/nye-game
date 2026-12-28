@@ -102,21 +102,8 @@
   height: 100%;
   aspect-ratio: auto;
 }
-.dieGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 5rem);
-  grid-auto-rows: 5rem;
-}
-.dieGrid button {
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 5rem;
-  height: 5rem;
-  min-width: 5rem;
-  min-height: 5rem;
-  padding: 0;
+.dieSpot {
+  margin: auto;
 }
 .selected {
   outline: 4px solid #ffd43b;
@@ -192,16 +179,6 @@
   }
   .correctGrid button {
     padding: 0;
-  }
-  .dieGrid {
-    grid-template-columns: repeat(2, 3rem);
-    grid-auto-rows: 3rem;
-  }
-  .dieGrid button {
-    width: 3rem;
-    height: 3rem;
-    min-width: 3rem;
-    min-height: 3rem;
   }
   .value {
     width: 5rem;
