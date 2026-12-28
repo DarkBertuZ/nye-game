@@ -103,7 +103,8 @@ export function Wheel({
           )
           const fits = (metrics: typeof bounds) =>
             radialLabelFits(arc, metrics.width * size, metrics.height * size)
-          if (fits(bounds)) return { text: label, size, ...(labelLines ? { lines: labelLines } : {}) }
+          if (fits(bounds))
+            return { text: label, size, ...(labelLines ? { lines: labelLines } : {}) }
           const characters = Array.from(label)
           while (characters.length) {
             characters.pop()
@@ -249,19 +250,17 @@ export function Wheel({
                       transform={`rotate(${left ? mid + 90 : mid - 90}) translate(${left ? -90 : 90} 0)`}
                       aria-hidden="true"
                     >
-                      {labelLines ? (
-                        labelLines.map((line, lineIndex) => (
-                          <tspan
-                            key={`${segment.id}-${lineIndex}`}
-                            x={0}
-                            dy={lineIndex === 0 ? '-0.5em' : '1em'}
-                          >
-                            {line}
-                          </tspan>
-                        ))
-                      ) : (
-                        labels[i]?.text ?? segment.label
-                      )}
+                      {labelLines
+                        ? labelLines.map((line, lineIndex) => (
+                            <tspan
+                              key={`${segment.id}-${lineIndex}`}
+                              x={0}
+                              dy={lineIndex === 0 ? '-0.5em' : '1em'}
+                            >
+                              {line}
+                            </tspan>
+                          ))
+                        : (labels[i]?.text ?? segment.label)}
                     </text>
                   </g>
                 )

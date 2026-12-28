@@ -2,14 +2,14 @@ import { defineConfig } from './types'
 
 // Board positions and the other tuning values live in one place.
 export const gameConfig = defineConfig({
-  testMode: true,
+  testMode: false,
   board: {
     tileCount: 70,
     columns: 14,
     rows: 5,
     snakesAndLadders: [],
     chanceTiles: [10, 22, 34, 46, 58, 65],
-    ribbonAfterTiles: [2, 'halfway'],
+    ribbonAfterTiles: ['halfway'],
   },
   die: { min: 1, max: 6 },
   economy: { currencySymbol: 'ƒ', startMoney: 500, moneyTileReward: 1000 },
@@ -42,12 +42,12 @@ export const gameConfig = defineConfig({
 
   weights: {
     tiles: {
-      'trivia-sport': 2,
-      'trivia-entertainment': 2,
-      'trivia-food': 2,
-      'trivia-world': 2,
-      'trivia-geography': 2,
-      music: 2,
+      'trivia-sport': 200,
+      'trivia-entertainment': 200,
+      'trivia-food': 200,
+      'trivia-world': 200,
+      'trivia-geography': 0,
+      music: 200,
       logo: 2,
       draw: 2,
       '30seconds': 2,

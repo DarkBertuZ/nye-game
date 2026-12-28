@@ -256,9 +256,7 @@ function createDuel(
     tileIndex: landingTeam.position,
     landingTeamId: landingTeam.id,
     opponentTeamIds,
-    teamIds: allTeams
-      ? teams.map((team) => team.id)
-      : [landingTeam.id, ...opponentTeamIds],
+    teamIds: allTeams ? teams.map((team) => team.id) : [landingTeam.id, ...opponentTeamIds],
     joinedTeamIds: [],
     clientTeams: {},
     answers: {},
@@ -960,7 +958,8 @@ export const useGameStore = create<GameState>()(
           teams = teams.map((team) => {
             if (team.id !== winnerId) return team
             if (def.type === 'verdubbelinda') return { ...team, doubleNextRoll: true }
-            if (def.type === 'shield') return { ...team, inventory: { ...team.inventory, shield: 1 } }
+            if (def.type === 'shield')
+              return { ...team, inventory: { ...team.inventory, shield: 1 } }
             if (jackpotWon !== undefined) return { ...team, money: team.money + jackpotWon }
             return { ...team, ...applyWheelEffect(def, team, lastTile(board)) }
           })

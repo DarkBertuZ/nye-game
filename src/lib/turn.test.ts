@@ -118,6 +118,7 @@ describe('wheelEntries', () => {
       verdubbelinda: { type: 'verdubbelinda' },
       beena: { type: 'beena' },
       knockback: { type: 'knockback' },
+      shield: { type: 'shield' },
     })
   })
 

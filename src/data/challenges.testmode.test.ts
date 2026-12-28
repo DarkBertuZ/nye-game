@@ -2,11 +2,14 @@ import { describe, expect, it, vi } from 'vitest'
 import { challengePool, getChallenge } from './challenges'
 import { testQuestions } from './testData'
 
-// Overrides the shared setup mock: here the real default config must apply.
-vi.mock('../config/game.config', async (importOriginal) => importOriginal())
+// Overrides the shared setup mock: exercise dummy content even when the game config is in live mode.
+vi.mock('../config/game.config', async (importOriginal) => {
+  const { gameConfig } = await importOriginal<typeof import('../config/game.config')>()
+  return { gameConfig: { ...gameConfig, testMode: true } }
+})
 
 describe('test mode', () => {
-  it('is on by default', async () => {
+  it('enables test mode for dummy content', async () => {
     const { gameConfig } = await import('../config/game.config')
     expect(gameConfig.testMode).toBe(true)
   })

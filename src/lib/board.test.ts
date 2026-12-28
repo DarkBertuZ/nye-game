@@ -23,7 +23,15 @@ const countTypes = (types: TileType[]) =>
 
 describe('tileCounts', () => {
   it('adds up to the slots and follows the weights', () => {
-    const weights = { ...gameConfig.weights.tiles, 'trivia-geography': 2 }
+    const weights = {
+      ...gameConfig.weights.tiles,
+      'trivia-sport': 2,
+      'trivia-entertainment': 2,
+      'trivia-food': 2,
+      'trivia-world': 2,
+      'trivia-geography': 2,
+      music: 2,
+    }
     const counts = Object.fromEntries(tileCounts(weights, 40))
     expect(Object.values(counts).reduce((a, b) => a + b, 0)).toBe(40)
     // The draw tile shares weight 2 with the question categories.
