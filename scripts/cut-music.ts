@@ -1,6 +1,7 @@
 // Usage: npm run cut-music
-// Cuts every MP3 in public/audio/copyright/fullsongs into 4 anonymous fragments (public/audio/copyright/fragments)
+// Cuts every MP3 in public/audio/copyright/fullsongs into 3 anonymous fragments (public/audio/copyright/fragments)
 // and writes the manifest src/data/generated/music.json. Both are gitignored (copyright).
+import ffprobe from 'ffprobe-static'
 import { execFileSync } from 'node:child_process'
 import {
   existsSync,
@@ -13,14 +14,13 @@ import {
 } from 'node:fs'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
-import ffprobe from 'ffprobe-static'
 import {
   ffmpegArgs,
+  FRAGMENT_SECONDS,
   fragmentDuration,
   segmentStart,
   songFromFilename,
   VARIANTS,
-  FRAGMENT_SECONDS,
 } from './music.ts'
 
 // ffmpeg-static's typings describe its ESM default export, but the runtime value is the binary path.

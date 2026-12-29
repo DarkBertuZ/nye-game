@@ -8,6 +8,8 @@ export const STATE_PATH = '/api/companion/state'
 export const COMMAND_PATH = '/api/companion/command'
 
 export const MAX_MONEY_CHANGE = 100_000
+// Room for 30 seconds of drawing on a 120 Hz phone; the relay's STATE_LIMIT must be larger.
+export const MAX_DRAWING_LENGTH = 60_000
 
 export type CompanionCommand =
   | { type: 'rerollQuestion' }

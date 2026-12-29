@@ -39,6 +39,8 @@ export interface Team {
   backwardNextTurn?: boolean
   // Verdubbelinda: the next die roll counts double.
   doubleNextRoll?: boolean
+  // The next roll lands on a ladder, if one is in reach.
+  guaranteedLadder?: boolean
   // Stung by Beena: turns left with a swollen, slow pawn and low rolls.
   stungTurns?: number
   money: number
@@ -462,7 +464,6 @@ interface GameState {
   jackpot: number
   // Companion app: the next die roll moves the closest snake under the team.
   snakeTrapArmed: boolean
-  guaranteedLadder: boolean
   bigPawnTurns: Record<string, number>
   bigPawnFreshTeamIds: string[]
   duel?: DuelState
@@ -535,7 +536,6 @@ const initialState = {
   jailedTeamIds: [] as string[],
   jackpot: gameConfig.jackpot.base,
   snakeTrapArmed: false,
-  guaranteedLadder: false,
   bigPawnTurns: {} as Record<string, number>,
   bigPawnFreshTeamIds: [] as string[],
   duel: undefined,
@@ -577,24 +577,25 @@ export const useGameStore = create<GameState>()(
         }),
 
       roll: (rng = Math.random) => {
-        const { phase, turn, teams, currentTeamIndex, board, guaranteedLadder } = get()
+        const { phase, turn, teams, currentTeamIndex, board } = get()
         if (phase !== 'playing' || get().santa || get().beena || turn.step !== 'preRoll') return
-        const die = teams[currentTeamIndex].stungTurns
+        const team = teams[currentTeamIndex]
+        const die = team.stungTurns
           ? { ...gameConfig.die, max: gameConfig.sting.dieMax }
           : gameConfig.die
         let value = rollDie(die, rng)
-        if (guaranteedLadder) {
-          const { position, doubleNextRoll } = teams[currentTeamIndex]
-          const factor = doubleNextRoll ? 2 : 1
-          const ladder = board.find(
-            (tile) =>
-              tile.type === 'ladder' &&
-              tile.index > position &&
-              (tile.index - position) % factor === 0 &&
-              (tile.index - position) / factor <= die.max,
-          )
-          if (ladder) value = (ladder.index - position) / factor
-          set({ guaranteedLadder: false })
+        // Of two rolls, only the second one decides where the team lands.
+        const lastRoll = !team.doubleRollTurns || turn.firstRoll !== undefined
+        if (team.guaranteedLadder && lastRoll) {
+          const direction = team.backwardNextTurn ? -1 : 1
+          const factor = team.doubleNextRoll ? 2 : 1
+          const values = board
+            .filter((tile) => tile.type === 'ladder')
+            .map(
+              (tile) => ((tile.index - team.position) * direction) / factor - (turn.firstRoll ?? 0),
+            )
+            .filter((roll) => Number.isInteger(roll) && roll >= die.min && roll <= die.max)
+          if (values.length > 0) value = Math.min(...values)
         }
         set({ turn: { ...turn, step: 'rolling', roll: value } })
       },
@@ -722,8 +723,9 @@ export const useGameStore = create<GameState>()(
         )
         set({
           teams:
-            team.doubleRollTurns || team.backwardNextTurn || doubled
+            team.doubleRollTurns || team.backwardNextTurn || doubled || team.guaranteedLadder
               ? patchTeam(teams, currentTeamIndex, {
+                  guaranteedLadder: false,
                   doubleRollTurns: team.doubleRollTurns ? team.doubleRollTurns - 1 : 0,
                   backwardNextTurn: false,
                   doubleNextRoll: false,
@@ -1096,7 +1098,8 @@ export const useGameStore = create<GameState>()(
               cosmetics: [],
               equipped: {},
             })
-          if (card.type === 'guaranteed-ladder') set({ guaranteedLadder: true })
+          if (card.type === 'guaranteed-ladder')
+            changed = patchTeam(teams, currentTeamIndex, { guaranteedLadder: true })
           if (card.type === 'big-pawn')
             set((state) => ({
               bigPawnTurns: { ...state.bigPawnTurns, [current.id]: 3 },
@@ -1208,6 +1211,7 @@ export const useGameStore = create<GameState>()(
             step: 'postTile',
             roll: turn.roll,
             message: turn.chanceMessage,
+            chanceCardId: turn.chanceCardId,
             transfer: turn.transfer,
             ...(card?.type === 'extra-turn' ? { extraTurn: true } : {}),
             ...(turn.transferPending ? { transferPending: true } : {}),
@@ -1567,7 +1571,8 @@ export const useGameStore = create<GameState>()(
           merged.duel.clientTeams ??= {}
         }
         merged.bigPawnFreshTeamIds ??= []
-        const saved = persisted as { bigPawnTurns?: unknown; bigPawnTeamId?: string }
+        // Without a saved game, `persisted` is undefined.
+        const saved = (persisted ?? {}) as { bigPawnTurns?: unknown; bigPawnTeamId?: string }
         if (typeof saved.bigPawnTurns === 'number') {
           merged.bigPawnTurns =
             saved.bigPawnTurns > 0 && saved.bigPawnTeamId

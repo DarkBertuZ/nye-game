@@ -26,6 +26,8 @@ export interface CompanionSnapshot {
       id: string
       name: string
       color: string
+      // The phone that plays for this team.
+      clientId?: string
       joined: boolean
       claimed: boolean
       claimable: boolean

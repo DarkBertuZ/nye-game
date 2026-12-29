@@ -17,7 +17,6 @@ export function CompanionApp() {
   const [unlocked, setUnlocked] = useState(false)
   const [showLogin, setShowLogin] = useState(false)
   const [pin, setPin] = useState('')
-  const [duelTeamId, setDuelTeamId] = useState('')
   const [duelClientId] = useState(() => {
     const key = 'nye-duel-client-id'
     const existing = localStorage.getItem(key)
@@ -63,20 +62,8 @@ export function CompanionApp() {
   const snapshot = status?.tvConnected ? status.snapshot : undefined
   const duel = snapshot?.duel
   const music = snapshot?.music
-  const selectedDuelTeam = duel?.teams.find((team) => team.id === duelTeamId)
-  const hasAuthoritativeSnapshot = Boolean(status?.tvConnected && status.snapshot)
-  useEffect(() => {
-    if (duel?.id) {
-      setDuelTeamId(localStorage.getItem(`nye-duel-team:${duel.id}`) ?? '')
-      setDuelGuess('')
-    } else if (hasAuthoritativeSnapshot) {
-      for (const key of Object.keys(localStorage)) {
-        if (key.startsWith('nye-duel-team:')) localStorage.removeItem(key)
-      }
-      setDuelTeamId('')
-      setDuelGuess('')
-    }
-  }, [duel?.id, hasAuthoritativeSnapshot])
+  // The TV decides who was first, so two phones that tap the same team do not both get it.
+  const selectedDuelTeam = duel?.teams.find((team) => team.clientId === duelClientId)
   const can = availability(snapshot)
   const currentTeam = snapshot?.teams.find((team) => team.id === snapshot.currentTeamId)
   const statusText = !online
@@ -287,25 +274,20 @@ export function CompanionApp() {
             {duel.teams.map((team) => (
               <li key={team.id} className={styles.duelTeam} style={{ borderColor: team.color }}>
                 <span className={styles.teamName}>{team.name}</span>
-                {team.id === duelTeamId && team.joined ? (
+                {team === selectedDuelTeam ? (
                   <strong>{t('duel.teamJoined', { name: team.name })}</strong>
                 ) : team.claimed && !team.claimable ? (
                   <span>{t('duel.teamUnavailable')}</span>
-                ) : duelTeamId ? (
+                ) : selectedDuelTeam ? (
                   <span>{t('duel.alreadySelected')}</span>
                 ) : (
                   <button
                     type="button"
                     className={styles.button}
                     style={{ backgroundColor: team.color }}
-                    onClick={() => {
-                      const lockKey = `nye-duel-team:${duel.id}`
-                      const lockedTeamId = localStorage.getItem(lockKey)
-                      if (lockedTeamId && lockedTeamId !== team.id) return
-                      setDuelTeamId(team.id)
-                      localStorage.setItem(lockKey, team.id)
+                    onClick={() =>
                       void send({ type: 'joinDuelTeam', clientId: duelClientId, teamId: team.id })
-                    }}
+                    }
                   >
                     {team.claimed ? t('duel.reclaimTeam', { name: team.name }) : team.name}
                   </button>
@@ -510,13 +492,18 @@ function Canvas({
   const path = useRef(strokes)
   const pending = useRef('')
   const flushTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const lastSend = useRef(Promise.resolve())
+  // One request at a time: parallel requests can arrive out of order and scramble the drawing.
+  const sendInOrder = (command: CompanionCommand) => {
+    lastSend.current = lastSend.current.then(() => send(command))
+  }
   const flush = () => {
     if (flushTimer.current) clearTimeout(flushTimer.current)
     flushTimer.current = undefined
     if (!pending.current) return
     const strokes = pending.current
     pending.current = ''
-    void send({ type: 'drawing', strokes })
+    sendInOrder({ type: 'drawing', strokes })
   }
   const queue = (segment: string) => {
     // Keep each relay command under the protocol's 40 character limit.
@@ -566,7 +553,7 @@ function Canvas({
           pending.current = ''
           path.current = ''
           ref.current?.getContext('2d')?.clearRect(0, 0, 600, 400)
-          void send({ type: 'clearDrawing' })
+          sendInOrder({ type: 'clearDrawing' })
         }}
       >
         Wissen

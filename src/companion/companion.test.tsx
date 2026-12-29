@@ -86,6 +86,17 @@ describe('runCommand', () => {
     expect(store()).toBe(before)
   })
 
+  it('keeps the start of a long drawing, so the path stays valid', () => {
+    startGame()
+    useGameStore.setState({ turn: { step: 'draw', message: 'draw.started' } })
+    runCommand({ type: 'drawing', strokes: ' M100,100' }, handlers)
+    for (let i = 0; i < 500; i++) {
+      runCommand({ type: 'drawing', strokes: ' L123,234 L124,235 L125,236' }, handlers)
+    }
+    expect(store().turn.segmentId).toMatch(/^ M100,100 L123,234/)
+    expect(store().turn.segmentId).toHaveLength(9 + 500 * 27)
+  })
+
   it('controls the music and keeps its settings when the game is reset, even during Santa', () => {
     const onSkipSong = vi.fn()
     const onReset = vi.fn()
@@ -174,6 +185,37 @@ describe('CompanionApp', () => {
     login()
     expect(screen.getByRole('status')).toHaveTextContent('Tv niet verbonden')
     expect(screen.getByRole('button', { name: 'Santa: bord +10' })).toBeDisabled()
+  })
+
+  it('lets a phone pick another team when someone else was first', () => {
+    render(<CompanionApp />)
+    store().resetGame()
+    startGame()
+    useGameStore.setState({
+      teams: store().teams.map((team, i) => (i === 1 ? { ...team, position: 3 } : team)),
+      turn: {
+        step: 'moving',
+        move: { path: [0, 1, 2, 3], style: 'walk', then: 'landing' },
+      },
+      ribbons: [],
+    })
+    store().completeMove()
+    store().advanceDuel()
+    const sync = () => receive({ tvConnected: true, snapshot: toSnapshot(store()) })
+    sync()
+    fireEvent.click(screen.getByRole('button', { name: 'Rood' }))
+    // The other phone's command reaches the tv first.
+    store().joinDuelTeam('other-phone', 'team-1')
+    store().joinDuelTeam(localStorage.getItem('nye-duel-client-id')!, 'team-1')
+    sync()
+    expect(screen.queryByText('Team Rood is ingelogd')).not.toBeInTheDocument()
+    expect(screen.getByText('Dit team is al ingelogd')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Blauw' }))
+    store().joinDuelTeam(localStorage.getItem('nye-duel-client-id')!, 'team-2')
+    sync()
+    expect(screen.getByText('Team Blauw is ingelogd')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Antwoord vastzetten' })).toBeInTheDocument()
   })
 
   it('only resets the game after a confirmation', () => {

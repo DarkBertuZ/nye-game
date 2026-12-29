@@ -30,8 +30,11 @@ npm run dev
 ## Playing on the TV
 
 1. Connect the laptop to the TV with **HDMI** (wifi casting adds audio lag).
-2. Run `npm run build && npm run preview` and open the URL in Chrome.
-3. Click **Fullscreen**.
+2. Set `testMode` to `false` in `src/config/game.config.ts`; otherwise the game asks dummy questions.
+3. Run `npm run dev` and open the URL in Chrome. Don't use the production build: duels, drawing and
+   30 seconds need the companion app, which only runs with the dev server.
+4. Press **F11** for fullscreen.
+5. Scan a QR code with every phone beforehand: in a duel each team needs its own phone on the same wifi.
 
 Game state is saved in the browser, so a page refresh does not lose team positions or scores.
 
@@ -76,21 +79,21 @@ To enable music questions:
 
 1. Put your MP3s in `public/audio/copyright/fullsongs/` (~30 recommended). Name them `Artist - Title.mp3`
    (a number prefix like `001 - ` is fine); that is used when a file has no ID3 artist/title tags.
-2. Run `npm run cut-music` (needs no ffmpeg install). It writes 4 fragments of 15 s per song
-   (`begin`, `middle`, `end`, `reversed`) to `public/audio/copyright/fragments/`, plus the manifest
+2. Run `npm run cut-music` (needs no ffmpeg install). It writes 3 fragments per song
+   (`begin` and `end` of 8 s, `reversed` of 15 s) to `public/audio/copyright/fragments/`, plus the manifest
    `src/data/generated/music.json`. Fragments carry no tags or titles, so the answer stays hidden.
 3. Start (or restart) `npm run dev`. Run `npm run build` only **after** step 2, otherwise the build has no music.
 
 Run `npm run cut-music` again whenever you add or remove songs; it recreates all fragments. Song ids follow the
 alphabetical filename order, so give new files a higher number prefix to keep existing ids stable.
-Optional: `public/audio/copyright/fullsongs/overrides.json` sets where the `middle` and `reversed` fragments start,
+Optional: `public/audio/copyright/fullsongs/overrides.json` sets where the `reversed` fragment starts,
 e.g. at the chorus: `{ "005 - Queen - Bohemian Rhapsody.mp3": { "middleStart": 62 } }` (seconds).
 
 ## Project layout
 
 ```
 src/
-  components/  Board, Wheel, TeamPanel, QuestionCard, AudioClip, FullscreenButton
+  components/  Board, Wheel, TeamPanel, QuestionCard, AudioClip
   data/        board layout, questions
   lib/         pure helpers (wheel math)
   store/       game state (Zustand)
