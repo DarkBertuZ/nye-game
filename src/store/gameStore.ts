@@ -247,29 +247,41 @@ function createDuel(
   teams: Team[],
   landingTeam: Team,
   opponentTeamIds: string[],
+  usedDuelQuestionIds: string[],
   rng: () => number,
   allTeams = false,
-): Omit<DuelState, 'pending'> {
-  const question = duelQuestions[Math.floor(rng() * duelQuestions.length)]
+): { duel: Omit<DuelState, 'pending'>; usedDuelQuestionIds: string[] } | undefined {
+  const unusedQuestions = duelQuestions.filter(({ id }) => !usedDuelQuestionIds.includes(id))
+  if (unusedQuestions.length === 0) return
+  const question = unusedQuestions[Math.floor(rng() * unusedQuestions.length)]
   return {
-    id: `${Date.now()}-${Math.floor(rng() * 1_000_000_000)}`,
-    stage: 'announcement',
-    tileIndex: landingTeam.position,
-    landingTeamId: landingTeam.id,
-    opponentTeamIds,
-    teamIds: allTeams ? teams.map((team) => team.id) : [landingTeam.id, ...opponentTeamIds],
-    joinedTeamIds: [],
-    clientTeams: {},
-    answers: {},
-    question,
-    winnerTeamIds: [],
-    wheelIndex: 0,
+    duel: {
+      id: `${Date.now()}-${Math.floor(rng() * 1_000_000_000)}`,
+      stage: 'announcement',
+      tileIndex: landingTeam.position,
+      landingTeamId: landingTeam.id,
+      opponentTeamIds,
+      teamIds: allTeams ? teams.map((team) => team.id) : [landingTeam.id, ...opponentTeamIds],
+      joinedTeamIds: [],
+      clientTeams: {},
+      answers: {},
+      question,
+      winnerTeamIds: [],
+      wheelIndex: 0,
+    },
+    usedDuelQuestionIds: [...usedDuelQuestionIds, question.id],
   }
 }
 
 type TileState = Pick<
   GameState,
-  'teams' | 'currentTeamIndex' | 'board' | 'usedQuestionIds' | 'usedDrawingWords' | 'jailedTeamIds'
+  | 'teams'
+  | 'currentTeamIndex'
+  | 'board'
+  | 'ribbons'
+  | 'usedQuestionIds'
+  | 'usedDrawingWords'
+  | 'jailedTeamIds'
 >
 
 // What the tile under the current team does after a move. `questions: false` skips question tiles.
@@ -443,6 +455,7 @@ interface GameState {
   currentTeamIndex: number
   turn: Turn
   usedQuestionIds: string[]
+  usedDuelQuestionIds: string[]
   usedDrawingWords: string[]
   jailedTeamIds: string[]
   // Current value of the progressive jackpot, shared by all wheels.
@@ -517,6 +530,7 @@ const initialState = {
   currentTeamIndex: 0,
   turn: { step: 'preRoll' } as Turn,
   usedQuestionIds: [] as string[],
+  usedDuelQuestionIds: [] as string[],
   usedDrawingWords: [] as string[],
   jailedTeamIds: [] as string[],
   jackpot: gameConfig.jackpot.base,
@@ -743,26 +757,34 @@ export const useGameStore = create<GameState>()(
           const teams = patchTeam(state.teams, teamIndex, { position })
           const team = teams[teamIndex]
           const others = teams.filter(({ id }) => id !== team.id).map(({ id }) => id)
+          const createdDuel = createDuel(teams, team, others, state.usedDuelQuestionIds, rng, true)
+          const ribbons = state.ribbons.map((ribbon) =>
+            crossed.includes(ribbon) ? { ...ribbon, broken: true } : ribbon,
+          )
+          const resume: Turn & { move: NonNullable<Turn['move']> } = {
+            ...turn,
+            move: {
+              ...turn.move!,
+              path: [position],
+              style: 'walk',
+              delayMs: undefined,
+              dueled: true,
+            },
+          }
+          if (!createdDuel) {
+            set({ teams, ribbons, turn: resume })
+            get().completeMove(rng)
+            return
+          }
           set({
             teams,
-            ribbons: state.ribbons.map((ribbon) =>
-              crossed.includes(ribbon) ? { ...ribbon, broken: true } : ribbon,
-            ),
+            ribbons,
             turn: { step: 'postTile', roll: turn.roll },
+            usedDuelQuestionIds: createdDuel.usedDuelQuestionIds,
             duel: {
-              ...createDuel(teams, team, others, rng, true),
+              ...createdDuel.duel,
               pending: {
-                resume: {
-                  ...turn,
-                  doubled: undefined,
-                  move: {
-                    ...turn.move,
-                    path: [position],
-                    style: 'walk',
-                    delayMs: undefined,
-                    dueled: true,
-                  },
-                },
+                resume: { ...resume, doubled: undefined },
               },
             },
           })
@@ -806,28 +828,38 @@ export const useGameStore = create<GameState>()(
             .filter((team, index) => index !== currentTeamIndex && team.position === position)
             .map((team) => team.id)
           if (!turn.move.dueled && position !== lastTile(board) && opponentTeamIds.length > 0) {
-            set({
-              phase: 'playing',
+            const createdDuel = createDuel(
               teams,
-              board,
-              snakeTrapArmed,
-              turn: {
-                step: 'postTile',
-                roll: turn.roll,
-                message: turn.message,
-                segmentId: turn.segmentId,
-              },
-              duel: {
-                ...createDuel(teams, teams[currentTeamIndex], opponentTeamIds, rng),
-                pending: {
-                  questions: turn.move.then === 'landing',
+              teams[currentTeamIndex],
+              opponentTeamIds,
+              state.usedDuelQuestionIds,
+              rng,
+            )
+            if (createdDuel) {
+              set({
+                phase: 'playing',
+                teams,
+                board,
+                snakeTrapArmed,
+                usedDuelQuestionIds: createdDuel.usedDuelQuestionIds,
+                turn: {
+                  step: 'postTile',
                   roll: turn.roll,
                   message: turn.message,
                   segmentId: turn.segmentId,
                 },
-              },
-            })
-            return
+                duel: {
+                  ...createdDuel.duel,
+                  pending: {
+                    questions: turn.move.then === 'landing',
+                    roll: turn.roll,
+                    message: turn.message,
+                    segmentId: turn.segmentId,
+                  },
+                },
+              })
+              return
+            }
           }
           const next = resolveTile(
             { ...state, teams, board },
