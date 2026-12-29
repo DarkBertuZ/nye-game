@@ -979,7 +979,11 @@ describe('gameStore', () => {
       store().buyCosmetic('party-hat')
       store().addMoney('team-1', 1500)
       store().buyCosmetic('party-hat')
-      expect(store().teams[0].money).toBe(1700)
+      expect(store().teams[0].money).toBe(
+        gameConfig.economy.startMoney +
+          1500 -
+          gameConfig.shop.cosmetics.find(({ id }) => id === 'party-hat')!.price,
+      )
       useGameStore.setState({ turn: { step: 'negativeWheel' } })
       store().buyCosmetic('top-hat')
       store().toggleCosmetic('party-hat')
@@ -990,7 +994,13 @@ describe('gameStore', () => {
 
     it('replaces only its slot and persists ownership separately from the equipped items', async () => {
       store().startGame(setupTeams(2))
-      store().addMoney('team-1', 1000)
+      const costs = ['party-hat', 'sunglasses', 'top-hat'].map(
+        (id) => gameConfig.shop.cosmetics.find((cosmetic) => cosmetic.id === id)!.price,
+      )
+      store().addMoney(
+        'team-1',
+        costs.reduce((total, cost) => total + cost, 0),
+      )
       store().buyCosmetic('party-hat')
       store().buyCosmetic('sunglasses')
       useGameStore.setState({ turn: { step: 'postTile' } })
@@ -999,7 +1009,7 @@ describe('gameStore', () => {
       store().toggleCosmetic('top-hat')
       await useGameStore.persist.rehydrate()
       expect(store().teams[0]).toMatchObject({
-        money: 400,
+        money: gameConfig.economy.startMoney,
         cosmetics: ['party-hat', 'sunglasses', 'top-hat'],
         equipped: { face: 'sunglasses' },
       })
@@ -1061,11 +1071,11 @@ describe('gameStore', () => {
     })
 
     it('immediately scatters every team when buying a tornado and resumes the turn', () => {
-      store().addMoney('team-1', 5000)
+      store().addMoney('team-1', price('tornado'))
       const resume = store().turn
       store().buyItem('tornado')
       expect(store().turn).toMatchObject({ step: 'tornado', tornado: { resume } })
-      expect(store().teams[0].money).toBe(startMoney + 5000 - price('tornado'))
+      expect(store().teams[0].money).toBe(startMoney)
 
       store().scatterTeams([12, 24])
       expect(store().teams.map(({ position }) => position)).toEqual([12, 24])
@@ -1093,10 +1103,9 @@ describe('gameStore', () => {
 
     it('keeps the shield when the result costs nothing', () => {
       giveShield(0)
-      store().addMoney('team-1', -startMoney)
       for (const segmentId of ['nothing', 'money+500', 'bankrupt']) {
+        store().addMoney('team-1', -store().teams[0].money)
         setStep('negativeWheel')
-        if (segmentId === 'bankrupt') store().addMoney('team-1', -startMoney)
         store().applyWheelSegment(segmentId)
         expect(store().turn.shieldBlock).toBeUndefined()
       }

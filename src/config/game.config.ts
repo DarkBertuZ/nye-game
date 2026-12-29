@@ -15,11 +15,11 @@ export const gameConfig = defineConfig({
       { from: 25, to: 34 },
       { from: 16, to: 22 },
     ],
-    chanceTiles: [9, 15, 27, 36, 44],
+    chanceTiles: [7, 15, 29, 34, 44],
     ribbonAfterTiles: [19, 39],
   },
   die: { min: 1, max: 6 },
-  economy: { currencySymbol: 'ƒ', startMoney: 500, moneyTileReward: 1000 },
+  economy: { currencySymbol: 'ƒ', startMoney: 0, moneyTileReward: 1000 },
   jackpot: { base: 2500, increase: 500 },
   chanceCards: [
     { id: 'start-with-5000', type: 'start-money', amount: 5000 },
@@ -153,19 +153,19 @@ export const gameConfig = defineConfig({
 
   shop: {
     cosmetics: [
-      { id: 'party-hat', slot: 'head', price: 300 },
+      { id: 'party-hat', slot: 'head', price: 500 },
       { id: 'top-hat', slot: 'head', price: 500 },
-      { id: 'crown', slot: 'head', price: 1000 },
-      { id: 'sunglasses', slot: 'face', price: 300 },
-      { id: 'mustache', slot: 'face', price: 300 },
+      { id: 'crown', slot: 'head', price: 500 },
+      { id: 'sunglasses', slot: 'face', price: 500 },
+      { id: 'mustache', slot: 'face', price: 500 },
       { id: 'golden-pawn', slot: 'skin', price: 2000 },
     ],
     items: [
       { id: 'verdubbelinda', price: 1000 },
-      { id: 'shield', price: 750 },
-      { id: 'beena', price: 1000 },
-      { id: 'knockback', price: 1500 },
-      { id: 'tornado', price: 5000 },
+      { id: 'shield', price: 1000 },
+      { id: 'beena', price: 1500 },
+      { id: 'knockback', price: 2500 },
+      { id: 'tornado', price: 10000 },
     ],
   },
 

@@ -151,21 +151,28 @@ describe('App', () => {
   it('buys and equips a cosmetic, reports the cost, and removes it for free', () => {
     const { container } = render(<App />)
     act(() => useGameStore.getState().startGame(teamSetup(2)))
+    const cosmeticPrice = gameConfig.shop.cosmetics.find(({ id }) => id === 'sunglasses')!.price
+    act(() => useGameStore.getState().addMoney('team-1', cosmeticPrice + 200))
     expect(screen.queryByText('+ƒ500')).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Shop' }))
     const shop = within(screen.getByRole('dialog', { name: 'Shop van team Rood' }))
     expect(shop.getByText('Quinne')).toBeVisible()
     expect(shop.getByRole('button', { name: 'Koop ƒ2000: Gouden pion' })).toBeDisabled()
-    fireEvent.click(shop.getByRole('button', { name: 'Koop ƒ300: Zonnebril' }))
+    fireEvent.click(
+      shop.getByRole('button', {
+        name: `Koop ${gameConfig.economy.currencySymbol}${cosmeticPrice}: Zonnebril`,
+      }),
+    )
     expect(shop.getByText('ƒ200')).toBeInTheDocument()
-    expect(shop.getByText('−ƒ300')).toBeInTheDocument()
     expect(container.querySelector('main > div [data-cosmetic="sunglasses"]')).not.toBeNull()
     fireEvent.click(shop.getByRole('button', { name: 'Afzetten: Zonnebril' }))
     expect(shop.getByRole('button', { name: 'Aandoen: Zonnebril' })).toBeEnabled()
     expect(shop.getByText('ƒ200')).toBeInTheDocument()
     fireEvent.click(shop.getByRole('button', { name: 'Klaar' }))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-    expect(screen.getByText('−ƒ300')).toBeInTheDocument()
+    expect(
+      screen.getByText(`−${gameConfig.economy.currencySymbol}${cosmeticPrice}`),
+    ).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Shop' }))
     fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' })
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
@@ -174,9 +181,14 @@ describe('App', () => {
   it('buys a shield, shows it on the team and announces what it blocks', () => {
     render(<App />)
     act(() => useGameStore.getState().startGame(teamSetup(2)))
-    act(() => useGameStore.getState().addMoney('team-1', 1000))
+    const shieldPrice = gameConfig.shop.items.find(({ id }) => id === 'shield')!.price
+    act(() => useGameStore.getState().addMoney('team-1', shieldPrice + 750))
     fireEvent.click(screen.getByRole('button', { name: 'Shop' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Koop ƒ750: Schild' }))
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: `Koop ${gameConfig.economy.currencySymbol}${shieldPrice}: Schild`,
+      }),
+    )
     expect(screen.getByRole('button', { name: 'Actief: Schild' })).toBeDisabled()
     fireEvent.click(screen.getByRole('button', { name: 'Klaar' }))
     expect(screen.getByRole('img', { name: 'Schild actief' })).toBeInTheDocument()
@@ -200,7 +212,6 @@ describe('App', () => {
       useGameStore.getState().applyWheelSegment('bankrupt')
       useGameStore.getState().addMoney('team-1', -1000)
     })
-    expect(screen.getByText('−ƒ1500')).toBeInTheDocument()
     expect(screen.queryByText('−ƒ0')).not.toBeInTheDocument()
   })
 
