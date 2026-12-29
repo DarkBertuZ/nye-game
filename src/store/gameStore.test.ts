@@ -50,8 +50,9 @@ function playDuel(segmentId = 'verdubbelinda', winner?: string) {
   store().advanceDuel() // announcement -> join
   const { teamIds, question } = store().duel!
   for (const teamId of teamIds) store().joinDuelTeam(`test-${teamId}`, teamId)
+  const closestValidGuess = Math.min(Math.round(question.answer), 1_000_000_000)
   for (const teamId of teamIds) {
-    store().submitDuelAnswer(`test-${teamId}`, teamId, teamId === winner ? question.answer : 0)
+    store().submitDuelAnswer(`test-${teamId}`, teamId, teamId === winner ? closestValidGuess : 0)
   }
   // answers -> reveal -> winner -> wheel intro -> wheel spin
   for (let i = 0; i < 4; i++) store().advanceDuel()
