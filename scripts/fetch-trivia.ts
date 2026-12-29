@@ -1,4 +1,4 @@
-// Usage: node scripts/fetch-trivia.ts [--preview] [--difficulties=easy,medium] [--per-category=50]
+// Usage: node scripts/fetch-trivia.ts [--preview] [--append] [--categories=science,geography] [--difficulties=easy,medium] [--per-category=50]
 // Fetches trivia once at prep time; the result is committed so the game works offline.
 // Needs DEEPL_API_KEY for the Dutch translations (not for --preview).
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
@@ -19,7 +19,10 @@ const args = Object.fromEntries(
 )
 const difficulties = (args.difficulties ?? 'easy,medium').split(',')
 const perCategory = Number(args['per-category'] ?? 50)
+const only = args.categories?.split(',')
+const apiCategories = API_CATEGORIES.filter(([, name]) => !only || only.includes(name))
 const preview = args.preview === 'true'
+const append = args.append === 'true'
 const deeplKey = process.env.DEEPL_API_KEY ?? ''
 
 if (!preview && !deeplKey) {
@@ -77,7 +80,7 @@ async function translate(question: TriviaQuestion) {
 }
 
 if (preview) {
-  for (const [category, apiCategory] of API_CATEGORIES) {
+  for (const [category, apiCategory] of apiCategories) {
     for (const difficulty of difficulties) {
       console.log(`\n## ${category} / ${apiCategory} / ${difficulty}`)
       for (const api of await fetchBatch(apiCategory, difficulty, 5)) {
@@ -90,8 +93,11 @@ if (preview) {
     }
   }
 } else {
-  const questions = new Map<string, TriviaQuestion>()
-  for (const [category, apiCategory] of API_CATEGORIES) {
+  const previous: TriviaQuestion[] = existsSync(OUTPUT)
+    ? JSON.parse(readFileSync(OUTPUT, 'utf8'))
+    : []
+  const questions = new Map<string, TriviaQuestion>(append ? previous.map((q) => [q.id, q]) : [])
+  for (const [category, apiCategory] of apiCategories) {
     let count = 0
     for (let attempt = 0; attempt < MAX_ATTEMPTS && count < perCategory; attempt++) {
       for (const api of await fetchBatch(apiCategory, difficulties.join(','), 50)) {
@@ -104,9 +110,6 @@ if (preview) {
     }
     console.log(`${apiCategory}: ${count}`)
   }
-  const previous: TriviaQuestion[] = existsSync(OUTPUT)
-    ? JSON.parse(readFileSync(OUTPUT, 'utf8'))
-    : []
   const translated = new Map(previous.filter((q) => q.nl).map((q) => [q.id, q]))
   const output: TriviaQuestion[] = []
   for (const question of questions.values()) {

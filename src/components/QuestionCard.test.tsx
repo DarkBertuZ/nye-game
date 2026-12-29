@@ -23,20 +23,20 @@ it.each(samples)('shows $image.kind and grades the selected choice on continue',
   expect(answer).toHaveBeenCalledWith(correct)
 })
 
-it('starts in English and toggles to Dutch and back with the flag, keeping the picked answer', () => {
+it('starts in Dutch and toggles to English and back with the flag, keeping the picked answer', () => {
   const question = testQuestions[0]
   const nl = question.nl!
   const answer = vi.fn()
   render(
     <QuestionCard question={question} teamName="Team" onAnswered={answer} onReplace={vi.fn()} />,
   )
-  expect(screen.getByRole('heading')).toHaveTextContent(question.text)
-  const flag = screen.getByRole('button', { name: 'Vertaal naar het Nederlands' })
-  fireEvent.click(flag)
   expect(screen.getByRole('heading')).toHaveTextContent(nl.text)
-  fireEvent.click(screen.getByText(nl.choices[question.answerIndex]))
+  const flag = screen.getByRole('button', { name: 'Toon de originele Engelse vraag' })
   fireEvent.click(flag)
-  expect(screen.getByText(question.choices[question.answerIndex])).toBeDisabled()
+  expect(screen.getByRole('heading')).toHaveTextContent(question.text)
+  fireEvent.click(screen.getByText(question.choices[question.answerIndex]))
+  fireEvent.click(flag)
+  expect(screen.getByText(nl.choices[question.answerIndex])).toBeDisabled()
   fireEvent.click(screen.getByText('Verder'))
   expect(answer).toHaveBeenCalledWith(true)
 })
@@ -45,7 +45,7 @@ it('shows no flag on questions that are already Dutch', () => {
   render(
     <QuestionCard question={samples[0]} teamName="Team" onAnswered={vi.fn()} onReplace={vi.fn()} />,
   )
-  expect(screen.queryByRole('button', { name: 'Vertaal naar het Nederlands' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Toon de originele Engelse vraag' })).toBeNull()
 })
 
 it('offers a replacement without grading a missing image', () => {

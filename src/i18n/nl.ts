@@ -41,7 +41,7 @@ export const nl = {
   'pawn.stocking': 'Kerstsok',
   'question.forTeam': 'Vraag voor team {name}',
   'question.continue': 'Verder',
-  'question.translate': 'Vertaal naar het Nederlands',
+  'question.showEnglish': 'Toon de originele Engelse vraag',
   'question.imageError': 'De afbeelding kon niet worden geladen.',
   'question.another': 'Andere vraag',
   'question.showAnswer': 'Toon antwoord',
@@ -144,7 +144,7 @@ export const nl = {
   'chance.backward': 'Achteruit! Ga bij je volgende beurt het gegooide aantal vakjes achteruit.',
   'chance.extra-turn': 'Nog een beurt!',
   'chance.next-snake':
-    'Ga naar de eerstvolgende slang en glijd omlaag. Geen slang meer? Blijf dan staan.',
+    'Ga naar de eerstvolgende slang en glij omlaag. Geen slang meer? Blijf dan staan.',
   'chance.noSnake': 'Geen slang meer voor je. Je blijft staan!',
   'chance.swap-wheel':
     'Wissel van plek! Draai aan het wiel om te bepalen met welk team je wisselt.',
@@ -238,7 +238,7 @@ export const nl = {
   'duel.spinFor': 'Draai voor {name}',
   'duel.gets': '{name} krijgt',
   'duel.spinUpgraded': 'Alles telt dubbel! Draai voor {name}',
-  'duel.upgradeWon': 'Lopen en geld tellen nu dubbel. Draai nog een keer!',
+  'duel.upgradeWon': 'Alles telt dubbel! Draai nog een keer',
   'duel.verdubbelindaWon': 'De volgende worp telt dubbel!',
   'duel.beenaWon': 'Beena gaat een ander team steken!',
   'duel.spinAgain': 'Draai opnieuw',
