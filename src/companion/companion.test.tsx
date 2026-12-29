@@ -36,9 +36,10 @@ describe('runCommand', () => {
 
   it('shows a fake bankruptcy for a random team without taking money', () => {
     startGame()
+    const startingMoney = gameConfig.economy.startMoney
     runCommand({ type: 'fakeBankrupt' }, handlers, () => 0.99)
-    expect(handlers.onFakeBankrupt).toHaveBeenCalledWith('team-2', 500)
-    expect(store().teams.map((team) => team.money)).toEqual([500, 500])
+    expect(handlers.onFakeBankrupt).toHaveBeenCalledWith('team-2', startingMoney)
+    expect(store().teams.map((team) => team.money)).toEqual([startingMoney, startingMoney])
 
     useGameStore.setState({ turn: { step: 'question' } })
     runCommand({ type: 'fakeBankrupt' }, handlers)
@@ -47,10 +48,14 @@ describe('runCommand', () => {
 
   it('gives and takes money, with coins only for a gift', () => {
     startGame()
+    const startingMoney = gameConfig.economy.startMoney
     runCommand({ type: 'addMoney', teamId: 'team-1', amount: 1000 }, handlers)
     runCommand({ type: 'addMoney', teamId: 'team-2', amount: -200 }, handlers)
     runCommand({ type: 'addMoney', teamId: 'team-9', amount: 1000 }, handlers)
-    expect(store().teams.map((team) => team.money)).toEqual([1500, 300])
+    expect(store().teams.map((team) => team.money)).toEqual([
+      startingMoney + 1000,
+      Math.max(0, startingMoney - 200),
+    ])
     expect(handlers.onGift).toHaveBeenCalledExactlyOnceWith('team-1')
   })
 
