@@ -373,7 +373,7 @@ describe('gameStore', () => {
       expect(store().teams.map(({ position }) => position)).toEqual([10, 10, 30])
       const rolls = [0.999, 0]
       store().finishKnockback(() => rolls.shift()!)
-      expect(store().teams.map(({ position }) => position)).toEqual([0, 10, 25])
+      expect(store().teams.map(({ position }) => position)).toEqual([5, 10, 27])
       expect(store().turn.step).toBe('postTile')
     })
 
@@ -385,7 +385,7 @@ describe('gameStore', () => {
       store().finishKnockback(() => 0)
       expect(store().turn.knockback?.teamId).toBe('team-3')
       store().finishKnockback(() => 0)
-      expect(store().teams.map(({ position }) => position)).toEqual([0, 5, 25])
+      expect(store().teams.map(({ position }) => position)).toEqual([4, 7, 27])
       expect(store().turn.step).toBe('postTile')
     })
 
@@ -397,7 +397,7 @@ describe('gameStore', () => {
       store().buyItem('knockback')
       expect(store().teams[0].money).toBe(teams[0].money - price)
       store().finishKnockback(() => 0.5)
-      expect(store().teams.map(({ position }) => position)).toEqual([10, 0, 22])
+      expect(store().teams.map(({ position }) => position)).toEqual([10, 0, 26])
       expect(store().turn).toEqual(turn)
     })
 

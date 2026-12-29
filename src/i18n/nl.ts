@@ -74,7 +74,7 @@ export const nl = {
   'item.shield': 'Schild',
   'item.shield.info': 'Blokkeert het volgende negatieve effect van een wiel',
   'item.knockback': 'Quinne',
-  'item.knockback.info': 'Alle andere teams gaan 5 tot 10 vakjes terug',
+  'item.knockback.info': 'Alle andere teams gaan 3 tot 5 vakjes terug',
   'item.tornado': 'Tornado',
   'item.tornado.info': 'Blaast alle teams naar willekeurige vakjes',
   'shop.slot.head': 'Hoofd',

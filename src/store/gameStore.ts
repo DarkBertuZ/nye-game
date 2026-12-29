@@ -1302,7 +1302,7 @@ export const useGameStore = create<GameState>()(
         if (state.phase !== 'playing' || step !== 'knockback' || !knockback) return
         const teams = state.teams.map((team) => {
           if (team.id === knockback.teamId) return team
-          const steps = 5 + Math.floor(rng() * 6)
+          const steps = 3 + Math.floor(rng() * 3)
           return { ...team, position: Math.max(0, team.position - steps) }
         })
         set({
