@@ -1,7 +1,7 @@
 .shop {
   width: min(76rem, 96vw);
   max-height: 96dvh;
-  padding: 0.75rem 1.25rem;
+  padding: 0 1.25rem 1.25rem;
   overflow: auto;
   border: 1px solid var(--muted);
   border-radius: var(--radius);
@@ -14,255 +14,246 @@
 }
 
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.2);
+  background: var(--panel);
 }
 
 .header > button {
-  margin-inline-start: auto;
+  flex: none;
+  padding-block: 0.5rem;
   border: 1px solid var(--muted);
 }
 
 .header h2,
 .header p,
-.section h3,
-.section h4 {
+.section h3 {
   margin: 0;
   overflow-wrap: anywhere;
 }
 
 .header h2 {
+  flex: 1;
+  min-width: 0;
   color: var(--accent);
-}
-
-.preview,
-.itemPreview {
-  flex: none;
-  width: 2.25rem;
-  height: 4rem;
+  font-size: 1.75rem;
 }
 
 .preview {
+  flex: none;
   width: 2.5rem;
-  height: 4rem;
+  height: 3.5rem;
+}
+
+.balance {
+  flex: none;
+  font-size: 1.5rem;
+  font-weight: 700;
 }
 
 .section {
-  margin-top: 0.5rem;
-  padding-top: 0.5rem;
-  border-top: 1px solid rgb(255 255 255 / 0.2);
+  margin-top: 0.75rem;
 }
 
-.section h4 {
-  color: var(--muted);
-  font-size: 0.9em;
+.section h3 {
+  font-size: 1.25rem;
+}
+
+.powerups,
+.cosmetics {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .powerups {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.6rem;
-  margin: 0.35rem 0 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
-.powerup {
+.cosmetics {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.card {
   display: flex;
-  align-items: stretch;
-  gap: 0.6rem;
+  flex-direction: column;
+  gap: 0.5rem;
   min-width: 0;
-  padding: 0.55rem;
+  padding: 0.75rem;
   border: 2px solid transparent;
-  border-radius: 8px;
+  border-radius: 0.75rem;
   background: var(--bg);
+  text-align: center;
 }
 
-.powerupActive {
+.active {
   border-color: var(--accent);
 }
 
-.powerup > img {
-  flex: none;
-  width: 5rem;
-  height: 5rem;
+.card > img {
+  width: 100%;
+  height: 6rem;
   object-fit: contain;
 }
 
-.powerup strong {
-  font-size: 1.25em;
-}
-
-.powerup button {
-  padding-inline: 0.85rem;
-}
-
-.items {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin: 0.35rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.item {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.35rem;
-  min-width: 0;
-  padding: 0.4rem;
-  border-radius: 8px;
-  background: var(--bg);
+.card > button {
+  margin-top: auto;
+  padding: 0.5rem;
 }
 
 .cosmeticPreviews {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  min-height: 3.25rem;
+  gap: 0.75rem;
 }
 
 .cosmeticIcon {
   flex: none;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
 }
 
 .itemPreview {
   flex: none;
-  width: 2.25rem;
-  height: 3.25rem;
-}
-
-.itemDetails > .category {
-  font-size: 0.72em;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  width: 4rem;
+  height: 5rem;
 }
 
 .itemDetails {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  align-items: stretch;
-  gap: 0.25rem;
+  gap: 0.2rem;
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
+.itemDetails > strong {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
 .itemDetails > span {
   color: var(--muted);
-  font-size: 0.85em;
-}
-
-.itemDetails > button {
-  max-width: 100%;
-  align-self: flex-end;
-  margin-top: auto;
-}
-
-.powerup button {
-  align-self: flex-end;
-  margin-top: auto;
-}
-
-@media (max-height: 760px) and (min-width: 861px) {
-  .shop {
-    padding-block: 0.5rem;
-  }
-
-  .section {
-    margin-top: 0.35rem;
-    padding-top: 0.35rem;
-  }
-
-  .powerup > img {
-    width: 4rem;
-    height: 4rem;
-  }
-
-  .itemPreview {
-    height: 3rem;
-  }
+  font-size: 0.95rem;
+  line-height: 1.3;
 }
 
 @media (max-width: 860px) {
-  .powerups {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .powerup:nth-child(n) {
-    grid-column: auto;
-  }
-
-  .items {
+  .powerups,
+  .cosmetics {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
+/* rem is tiny on portrait phones, so sizes are in px here. */
 @media (max-width: 640px) and (orientation: portrait) {
   .shop {
-    width: min(96vw, 560px);
-    padding: 12px;
+    padding: 0 12px 12px;
     border-radius: 8px;
     font-size: 15px;
   }
 
   .shop button {
     padding: 8px 10px;
-    border-radius: 4px;
+    border-radius: 6px;
     font-size: 14px;
   }
 
   .header {
     gap: 10px;
+    padding-block: 8px;
   }
 
   .header h2 {
-    font-size: 18px;
+    font-size: 17px;
   }
 
-  .preview,
-  .itemPreview {
-    width: 30px;
-    height: 48px;
+  .balance {
+    font-size: 15px;
   }
 
-  .section {
-    margin-top: 8px;
-    padding-top: 6px;
-  }
-
-  .powerups {
-    gap: 6px;
-  }
-
-  .powerup > img {
-    width: 56px;
-    height: 56px;
-  }
-
-  .item {
-    gap: 6px;
-    padding: 5px;
-  }
-
-  .itemPreview {
-    width: 26px;
+  .preview {
+    width: 28px;
     height: 40px;
   }
 
+  .section {
+    margin-top: 12px;
+  }
+
+  .section h3 {
+    font-size: 16px;
+  }
+
+  .powerups,
+  .cosmetics {
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .powerups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cosmetics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    gap: 8px;
+    padding: 8px;
+    border-radius: 8px;
+  }
+
+  .powerups > .card {
+    flex-direction: row;
+    align-items: center;
+    text-align: start;
+  }
+
+  .powerups .itemDetails {
+    flex: 1;
+  }
+
+  .card > img {
+    flex: none;
+    width: 52px;
+    height: 52px;
+  }
+
+  .powerups > .card > button {
+    flex: none;
+    margin-top: 0;
+  }
+
   .cosmeticPreviews {
-    gap: 4px;
-    min-height: 40px;
+    gap: 10px;
   }
 
   .cosmeticIcon {
-    width: 26px;
-    height: 26px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .itemPreview {
+    width: 40px;
+    height: 58px;
+  }
+
+  .itemDetails > strong {
+    font-size: 16px;
+  }
+
+  .itemDetails > span {
+    font-size: 13px;
   }
 }

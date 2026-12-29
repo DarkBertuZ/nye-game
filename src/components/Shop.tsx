@@ -52,12 +52,10 @@ export function Shop({ team, onBuy, onToggle, onBuyItem, onClose }: ShopProps) {
     >
       <header className={styles.header}>
         <PawnIcon pawn={pawn} color={color} equipped={equipped} className={styles.preview} />
-        <div>
-          <h2 id={title}>{t('shop.title', { name: team.name })}</h2>
-          <p>
-            {t('shop.balance')} <MoneyAmount amount={team.money} />
-          </p>
-        </div>
+        <h2 id={title}>{t('shop.title', { name: team.name })}</h2>
+        <p className={styles.balance}>
+          {t('shop.balance')} <MoneyAmount amount={team.money} />
+        </p>
         <button className="btn secondary" onClick={close}>
           {t('shop.close')}
         </button>
@@ -72,10 +70,7 @@ export function Shop({ team, onBuy, onToggle, onBuyItem, onClose }: ShopProps) {
               ? t('shop.itemActive')
               : t('shop.buy', { price: `${currency}${def.price}` })
             return (
-              <li
-                className={`${styles.powerup} ${active ? styles.powerupActive : ''}`}
-                key={def.id}
-              >
+              <li className={`${styles.card} ${active ? styles.active : ''}`} key={def.id}>
                 <img
                   src={`${import.meta.env.BASE_URL}img/${def.id === 'tornado' ? 'viking' : def.id}.${def.id === 'beena' ? 'gif' : 'png'}`}
                   alt=""
@@ -83,18 +78,18 @@ export function Shop({ team, onBuy, onToggle, onBuyItem, onClose }: ShopProps) {
                 <div className={styles.itemDetails}>
                   <strong>{name}</strong>
                   <span>{t(`item.${def.id}.info`)}</span>
-                  <button
-                    className="btn"
-                    disabled={!canBuyItem(team, def)}
-                    aria-label={`${action}: ${name}`}
-                    onClick={() => {
-                      onBuyItem(def.id)
-                      if (def.id === 'knockback' || def.id === 'tornado') close()
-                    }}
-                  >
-                    {action}
-                  </button>
                 </div>
+                <button
+                  className="btn"
+                  disabled={!canBuyItem(team, def)}
+                  aria-label={`${action}: ${name}`}
+                  onClick={() => {
+                    onBuyItem(def.id)
+                    if (def.id === 'knockback' || def.id === 'tornado') close()
+                  }}
+                >
+                  {action}
+                </button>
               </li>
             )
           })}
@@ -102,7 +97,7 @@ export function Shop({ team, onBuy, onToggle, onBuyItem, onClose }: ShopProps) {
       </section>
       <section className={styles.section}>
         <h3>{t('shop.looks')}</h3>
-        <ul className={styles.items}>
+        <ul className={styles.cosmetics}>
           {gameConfig.shop.cosmetics.map((def) => {
             const owned = team.cosmetics.includes(def.id)
             const active = equipped[def.slot] === def.id
@@ -112,7 +107,7 @@ export function Shop({ team, onBuy, onToggle, onBuyItem, onClose }: ShopProps) {
               ? t(active ? 'shop.unequip' : 'shop.equip')
               : t('shop.buy', { price })
             return (
-              <li className={styles.item} key={def.id}>
+              <li className={`${styles.card} ${active ? styles.active : ''}`} key={def.id}>
                 <div className={styles.cosmeticPreviews}>
                   <CosmeticIcon cosmetic={def.id} className={styles.cosmeticIcon} />
                   <PawnIcon
@@ -123,18 +118,20 @@ export function Shop({ team, onBuy, onToggle, onBuyItem, onClose }: ShopProps) {
                   />
                 </div>
                 <div className={styles.itemDetails}>
-                  <span className={styles.category}>{t(`shop.slot.${def.slot}`)}</span>
                   <strong>{name}</strong>
-                  {owned && <span>{t(active ? 'shop.active' : 'shop.owned')}</span>}
-                  <button
-                    className={`btn ${owned ? 'secondary' : ''}`}
-                    disabled={!owned && !canBuy(team, def)}
-                    aria-label={`${action}: ${name}`}
-                    onClick={() => (owned ? onToggle(def.id) : onBuy(def.id))}
-                  >
-                    {action}
-                  </button>
+                  <span>
+                    {t(`shop.slot.${def.slot}`)}
+                    {owned && ` · ${t(active ? 'shop.active' : 'shop.owned')}`}
+                  </span>
                 </div>
+                <button
+                  className={`btn ${owned ? 'secondary' : ''}`}
+                  disabled={!owned && !canBuy(team, def)}
+                  aria-label={`${action}: ${name}`}
+                  onClick={() => (owned ? onToggle(def.id) : onBuy(def.id))}
+                >
+                  {action}
+                </button>
               </li>
             )
           })}
