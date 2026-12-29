@@ -602,8 +602,7 @@ export const duelQuestions: DuelQuestion[] = [
     answer: 99,
     unit: 'procent',
   },
-];
-
+]
 
 export function closestDuelWinners(answers: Record<string, number>, answer: number): string[] {
   const entries = Object.entries(answers)
