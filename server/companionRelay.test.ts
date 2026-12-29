@@ -94,6 +94,8 @@ describe('companion relay', () => {
     expect((await post(game + STATE_PATH, { phase: 'playing' })).status).toBe(204)
     expect(await phoneMessage()).toEqual({ tvConnected: true, snapshot: { phase: 'playing' } })
     expect((await post(game + STATE_PATH, [1, 2])).status).toBe(400)
+    const drawing = { drawingStrokes: ' L123,234'.repeat(3600) }
+    expect((await post(game + STATE_PATH, drawing)).status).toBe(204)
   })
 
   it('keeps the routes on their own port', async () => {

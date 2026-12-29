@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { gameConfig } from '../config/game.config'
 import type { TileType } from '../config/types'
-import { PAWN_IDS } from '../data/pawns'
 import { duelQuestions } from '../data/duel'
+import { PAWN_IDS } from '../data/pawns'
 import { questions } from '../data/questions'
 import { useGameStore } from './gameStore'
 
@@ -180,6 +180,44 @@ describe('gameStore', () => {
       store().endTurn()
       roll(2)
       expect(store().turn.move?.path).toEqual([0, 1, 2])
+    })
+
+    it('saves the guaranteed ladder for the next roll of the team that drew it', () => {
+      store().scatterTeams([10, 10])
+      useGameStore.setState({ board: store().board.map(({ index }) => ({ index, type: 'start' })) })
+      setTiles({ 15: { type: 'ladder', target: 25 } })
+      playCard('guaranteed-ladder')
+      store().endTurn()
+      roll(1)
+      expect(store().turn.move?.path.at(-1)).toBe(11)
+      setStep('postTile')
+      store().endTurn()
+      roll(1)
+      expect(store().turn.move?.path.at(-1)).toBe(15)
+    })
+
+    it('reaches the guaranteed ladder with the second of two rolls, or backwards', () => {
+      useGameStore.setState({ board: store().board.map(({ index }) => ({ index, type: 'start' })) })
+      setTiles({ 5: { type: 'ladder', target: 25 }, 15: { type: 'ladder', target: 35 } })
+      const prepare = (patch: object) =>
+        useGameStore.setState({
+          teams: store().teams.map((team) => ({
+            ...team,
+            position: 10,
+            guaranteedLadder: true,
+            ...patch,
+          })),
+          turn: { step: 'preRoll' },
+        })
+      prepare({ doubleRollTurns: 1 })
+      roll(2)
+      expect(store().turn.firstRoll).toBe(2)
+      roll(1)
+      expect(store().turn.move?.path.at(-1)).toBe(15)
+
+      prepare({ backwardNextTurn: true })
+      roll(1)
+      expect(store().turn.move?.path.at(-1)).toBe(5)
     })
 
     it('grants exactly one extra turn before passing to the next team', () => {
@@ -452,8 +490,11 @@ describe('gameStore', () => {
     it('still reaches a guaranteed ladder with a doubled roll', () => {
       useGameStore.setState({
         board: store().board.map(({ index }) => ({ index, type: 'start' })),
-        guaranteedLadder: true,
-        teams: store().teams.map((team) => ({ ...team, doubleNextRoll: true })),
+        teams: store().teams.map((team) => ({
+          ...team,
+          doubleNextRoll: true,
+          guaranteedLadder: true,
+        })),
         turn: { step: 'preRoll' },
       })
       setTiles({ 13: { type: 'ladder', target: 25 }, 18: { type: 'ladder', target: 28 } })
@@ -1183,6 +1224,12 @@ describe('gameStore', () => {
   })
 
   describe('persistence', () => {
+    it('hydrates a browser without a saved game', async () => {
+      localStorage.clear()
+      await useGameStore.persist.rehydrate()
+      expect(useGameStore.persist.hasHydrated()).toBe(true)
+    })
+
     it('falls back from rolling to preRoll on rehydrate and keeps other steps', async () => {
       store().startGame(setupTeams(2))
       useGameStore.setState({ turn: { step: 'rolling', roll: 5 } })

@@ -331,7 +331,15 @@ export default function App() {
   )
 
   const handleNewGame = () => {
-    if (window.confirm(t('app.newGameConfirm'))) resetGame()
+    if (!window.confirm(t('app.newGameConfirm'))) return
+    setShownMoney(undefined)
+    resetGame()
+  }
+
+  // The bankruptcy scene may still be running; its amount must not stick to the next team.
+  const handleEndTurn = () => {
+    setShownMoney(undefined)
+    endTurn()
   }
 
   const handleDismissChanceCard = () => {
@@ -488,7 +496,7 @@ export default function App() {
                   if (!boardBusy) roll()
                 }}
                 onRollEnd={() => finishRoll()}
-                onEndTurn={endTurn}
+                onEndTurn={handleEndTurn}
               />
             )}
           </aside>

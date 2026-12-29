@@ -1,7 +1,13 @@
 import { useEffect, useEffectEvent } from 'react'
 import { gameConfig } from '../config/game.config'
 import { isIdle, useGameStore } from '../store/gameStore'
-import { EVENTS_PATH, parseCommand, STATE_PATH, type CompanionCommand } from './protocol'
+import {
+  EVENTS_PATH,
+  MAX_DRAWING_LENGTH,
+  parseCommand,
+  STATE_PATH,
+  type CompanionCommand,
+} from './protocol'
 import type { CompanionSnapshot } from './snapshot'
 
 type GameState = ReturnType<typeof useGameStore.getState>
@@ -61,6 +67,7 @@ export function toSnapshot(state: GameState, santaBlocked = false): CompanionSna
                   id,
                   name: team.name,
                   color: team.color,
+                  clientId: teamOwner,
                   joined: state.duel!.joinedTeamIds.includes(id),
                   claimed: Boolean(teamOwner),
                   claimable: !teamOwner || (ownerHasMultipleTeams && !answered),
@@ -140,15 +147,14 @@ export function runCommand(
       if (state.turn.step === 'draw')
         useGameStore.setState({ turn: { ...state.turn, message: 'draw.started' } })
       return
-    case 'drawing':
-      if (state.turn.step === 'draw' && state.turn.message)
-        useGameStore.setState({
-          turn: {
-            ...state.turn,
-            segmentId: `${state.turn.segmentId ?? ''}${command.strokes}`.slice(-9000),
-          },
-        })
+    case 'drawing': {
+      if (state.turn.step !== 'draw' || !state.turn.message) return
+      const strokes = `${state.turn.segmentId ?? ''}${command.strokes}`
+      // Cutting off the start would leave a path without its first M, which draws nothing.
+      if (strokes.length > MAX_DRAWING_LENGTH) return
+      useGameStore.setState({ turn: { ...state.turn, segmentId: strokes } })
       return
+    }
     case 'clearDrawing':
       if (state.turn.step === 'draw' && state.turn.message)
         useGameStore.setState({ turn: { ...state.turn, segmentId: '' } })

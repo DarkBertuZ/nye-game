@@ -30,6 +30,8 @@ export function TurnControls({
   const label = useSegmentLabel()
   const doubleRollTurns = team.doubleRollTurns ?? 0
   const { currencySymbol, moneyTileReward } = gameConfig.economy
+  const card = gameConfig.chanceCards.find(({ id }) => id === turn.chanceCardId)
+  const amount = card && 'amount' in card ? card.amount : moneyTileReward
   const def = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[
     turn.segmentId ?? ''
   ]
@@ -79,7 +81,7 @@ export function TurnControls({
                 ...transferNames,
                 team: turn.swappedWith ?? '',
                 position: team.position,
-                amount: `${currencySymbol}${moneyTileReward}`,
+                amount: `${currencySymbol}${amount}`,
                 result: def ? label(def, turn.jackpotWon) : '',
                 ...shieldBlock,
               })}

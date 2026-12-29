@@ -4,7 +4,7 @@ import { COMMAND_PATH, EVENTS_PATH, parseCommand, STATE_PATH } from '../src/comp
 export type Handler = (req: IncomingMessage, res: ServerResponse, next: () => void) => void
 
 const COMMAND_LIMIT = 1024
-const STATE_LIMIT = 16 * 1024
+const STATE_LIMIT = 128 * 1024
 
 class HttpError extends Error {
   status: number

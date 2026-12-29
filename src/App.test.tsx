@@ -215,6 +215,37 @@ describe('App', () => {
     expect(screen.queryByText('−ƒ0')).not.toBeInTheDocument()
   })
 
+  it('shows the next team its own money when the bankruptcy scene is cut short', async () => {
+    render(<App />)
+    act(() => {
+      useGameStore.getState().startGame(teamSetup(2))
+      useGameStore.getState().addMoney('team-1', 4000)
+      useGameStore.getState().addMoney('team-2', 300)
+      useGameStore.setState({ turn: { step: 'chance', chanceCardId: 'chance-bankrupt' } })
+    })
+    const next = await screen.findByRole('button', { name: 'Verder' })
+    await waitFor(() => expect(next).toBeEnabled())
+    fireEvent.click(next)
+    fireEvent.click(screen.getByRole('button', { name: 'Beëindig beurt' }))
+    const current = screen.getByRole('listitem', { current: true })
+    expect(current).toHaveTextContent('Blauw')
+    expect(current).toHaveTextContent('ƒ300')
+    expect(current).not.toHaveTextContent('ƒ4000')
+  })
+
+  it.each([
+    ['everyone-gets-500', 'Iedereen krijgt ƒ500'],
+    ['start-with-5000', 'Terug naar start en ontvang ƒ5000'],
+  ])('reports the amount of the %s card after closing it', (chanceCardId, message) => {
+    const store = useGameStore.getState()
+    store.startGame(teamSetup(2))
+    useGameStore.setState({ turn: { step: 'chance', chanceCardId } })
+    store.revealChanceCard()
+    store.dismissChanceCard()
+    render(<App />)
+    expect(screen.getByText(message)).toBeInTheDocument()
+  })
+
   it('shows the winner when a team reaches the finish', () => {
     render(<App />)
     act(() => useGameStore.getState().startGame(teamSetup(2)))
