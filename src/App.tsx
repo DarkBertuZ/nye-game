@@ -573,6 +573,7 @@ export default function App() {
               onComplete={() =>
                 setPawnThief((current) => (current?.key === pawnThief.key ? undefined : current))
               }
+              onThiefSoundChange={setThiefSoundActive}
             />
           )}
           {jailScene?.stage === 'escort' && teams.find((team) => team.id === jailScene.teamId) && (

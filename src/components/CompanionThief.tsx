@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { sfx } from '../lib/sfx'
 import type { Team } from '../store/gameStore'
 import { PawnIcon } from './Pawn'
 import styles from './CompanionThief.module.css'
@@ -11,9 +12,15 @@ interface CompanionThiefProps {
   team: Team
   onPickup: () => void
   onComplete: () => void
+  onThiefSoundChange: (active: boolean) => void
 }
 
-export function CompanionThief({ team, onPickup, onComplete }: CompanionThiefProps) {
+export function CompanionThief({
+  team,
+  onPickup,
+  onComplete,
+  onThiefSoundChange,
+}: CompanionThiefProps) {
   const sceneRef = useRef<HTMLDivElement>(null)
   const [point, setPoint] = useState<{ x: number; y: number }>()
   const [pickedUp, setPickedUp] = useState(false)
@@ -23,6 +30,12 @@ export function CompanionThief({ team, onPickup, onComplete }: CompanionThiefPro
   const thiefRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
   const pickup = useEffectEvent(onPickup)
+
+  useEffect(() => {
+    sfx.thief()
+    onThiefSoundChange(true)
+    return () => sfx.stopThief(() => onThiefSoundChange(false))
+  }, [onThiefSoundChange])
 
   useEffect(() => {
     let frame = 0
