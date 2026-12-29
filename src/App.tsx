@@ -573,6 +573,7 @@ export default function App() {
               onComplete={() =>
                 setPawnThief((current) => (current?.key === pawnThief.key ? undefined : current))
               }
+              onThiefSoundChange={setThiefSoundActive}
             />
           )}
           {jailScene?.stage === 'escort' && teams.find((team) => team.id === jailScene.teamId) && (
@@ -700,6 +701,13 @@ export default function App() {
             <RevealQuestion
               key={challenge.clip.id}
               prompt={t('question.whichSong')}
+              detail={
+                challenge.clip.variant === 'intro'
+                  ? t('music.fragment.intro')
+                  : challenge.clip.variant === 'outro'
+                    ? t('music.fragment.outro')
+                    : t('music.fragment.reversed')
+              }
               media={
                 <AudioClip
                   file={challenge.clip.file}

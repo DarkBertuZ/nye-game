@@ -1060,6 +1060,18 @@ describe('gameStore', () => {
       expect(store().teams[1].stungTurns).toBe(0)
     })
 
+    it('immediately scatters every team when buying a tornado and resumes the turn', () => {
+      store().addMoney('team-1', 5000)
+      const resume = store().turn
+      store().buyItem('tornado')
+      expect(store().turn).toMatchObject({ step: 'tornado', tornado: { resume } })
+      expect(store().teams[0].money).toBe(startMoney + 5000 - price('tornado'))
+
+      store().scatterTeams([12, 24])
+      expect(store().teams.map(({ position }) => position)).toEqual([12, 24])
+      expect(store().turn).toEqual(resume)
+    })
+
     it.each(['move-2', 'money-1000', 'bankrupt'])('blocks %s exactly once', (segmentId) => {
       store().addMoney('team-1', 5000)
       store().buyItem('shield')

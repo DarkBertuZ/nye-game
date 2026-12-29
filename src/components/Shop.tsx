@@ -1,14 +1,12 @@
 import { useId, useLayoutEffect, useRef } from 'react'
 import { gameConfig } from '../config/game.config'
-import type { CosmeticId, CosmeticSlot, ItemId } from '../config/types'
+import type { CosmeticId, ItemId } from '../config/types'
 import { useT } from '../i18n/useT'
 import { canBuy, canBuyItem, hasItem } from '../lib/shop'
 import type { Team } from '../store/gameStore'
 import { MoneyAmount } from './MoneyAmount'
-import { PawnIcon } from './Pawn'
+import { CosmeticIcon, PawnIcon } from './Pawn'
 import styles from './Shop.module.css'
-
-const slots: CosmeticSlot[] = ['head', 'face', 'skin']
 
 interface ShopProps {
   team: Team
@@ -79,7 +77,7 @@ export function Shop({ team, onBuy, onToggle, onBuyItem, onClose }: ShopProps) {
                 key={def.id}
               >
                 <img
-                  src={`${import.meta.env.BASE_URL}img/${def.id}.${def.id === 'beena' ? 'gif' : 'png'}`}
+                  src={`${import.meta.env.BASE_URL}img/${def.id === 'tornado' ? 'viking' : def.id}.${def.id === 'beena' ? 'gif' : 'png'}`}
                   alt=""
                 />
                 <div className={styles.itemDetails}>
@@ -91,7 +89,7 @@ export function Shop({ team, onBuy, onToggle, onBuyItem, onClose }: ShopProps) {
                     aria-label={`${action}: ${name}`}
                     onClick={() => {
                       onBuyItem(def.id)
-                      if (def.id === 'knockback') close()
+                      if (def.id === 'knockback' || def.id === 'tornado') close()
                     }}
                   >
                     {action}
@@ -104,48 +102,43 @@ export function Shop({ team, onBuy, onToggle, onBuyItem, onClose }: ShopProps) {
       </section>
       <section className={styles.section}>
         <h3>{t('shop.looks')}</h3>
-        <div className={styles.looks}>
-          {slots.map((slot) => (
-            <div className={styles[slot]} key={slot}>
-              <h4>{t(`shop.slot.${slot}`)}</h4>
-              <ul className={styles.items}>
-                {gameConfig.shop.cosmetics
-                  .filter((def) => def.slot === slot)
-                  .map((def) => {
-                    const owned = team.cosmetics.includes(def.id)
-                    const active = equipped[slot] === def.id
-                    const name = t(`cosmetic.${def.id}`)
-                    const price = `${currency}${def.price}`
-                    const action = owned
-                      ? t(active ? 'shop.unequip' : 'shop.equip')
-                      : t('shop.buy', { price })
-                    return (
-                      <li className={styles.item} key={def.id}>
-                        <PawnIcon
-                          pawn={pawn}
-                          color={color}
-                          equipped={{ ...equipped, [slot]: def.id }}
-                          className={styles.itemPreview}
-                        />
-                        <div className={styles.itemDetails}>
-                          <strong>{name}</strong>
-                          {owned && <span>{t(active ? 'shop.active' : 'shop.owned')}</span>}
-                          <button
-                            className={`btn ${owned ? 'secondary' : ''}`}
-                            disabled={!owned && !canBuy(team, def)}
-                            aria-label={`${action}: ${name}`}
-                            onClick={() => (owned ? onToggle(def.id) : onBuy(def.id))}
-                          >
-                            {action}
-                          </button>
-                        </div>
-                      </li>
-                    )
-                  })}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <ul className={styles.items}>
+          {gameConfig.shop.cosmetics.map((def) => {
+            const owned = team.cosmetics.includes(def.id)
+            const active = equipped[def.slot] === def.id
+            const name = t(`cosmetic.${def.id}`)
+            const price = `${currency}${def.price}`
+            const action = owned
+              ? t(active ? 'shop.unequip' : 'shop.equip')
+              : t('shop.buy', { price })
+            return (
+              <li className={styles.item} key={def.id}>
+                <div className={styles.cosmeticPreviews}>
+                  <CosmeticIcon cosmetic={def.id} className={styles.cosmeticIcon} />
+                  <PawnIcon
+                    pawn={pawn}
+                    color={color}
+                    equipped={{ ...equipped, [def.slot]: def.id }}
+                    className={styles.itemPreview}
+                  />
+                </div>
+                <div className={styles.itemDetails}>
+                  <span className={styles.category}>{t(`shop.slot.${def.slot}`)}</span>
+                  <strong>{name}</strong>
+                  {owned && <span>{t(active ? 'shop.active' : 'shop.owned')}</span>}
+                  <button
+                    className={`btn ${owned ? 'secondary' : ''}`}
+                    disabled={!owned && !canBuy(team, def)}
+                    aria-label={`${action}: ${name}`}
+                    onClick={() => (owned ? onToggle(def.id) : onBuy(def.id))}
+                  >
+                    {action}
+                  </button>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
       </section>
     </dialog>
   )

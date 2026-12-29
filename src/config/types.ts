@@ -58,11 +58,12 @@ export type CosmeticId =
   'party-hat' | 'top-hat' | 'crown' | 'sunglasses' | 'mustache' | 'golden-pawn'
 export type HatId = Extract<CosmeticId, 'party-hat' | 'top-hat' | 'crown'>
 export type FaceId = Extract<CosmeticId, 'sunglasses' | 'mustache'>
+export type MusicVariant = 'intro' | 'outro' | 'reversed'
 export type EquippedCosmetics = Partial<Record<CosmeticSlot, CosmeticId>>
 export type PawnId =
   'oliebol' | 'champagne' | 'rocket' | 'clock' | 'snowman' | 'bauble' | 'gingerbread' | 'stocking'
 // Shop items that affect the game; each has an image public/img/<id>.png (Beena: .gif).
-export type ItemId = 'verdubbelinda' | 'shield' | 'beena' | 'knockback'
+export type ItemId = 'verdubbelinda' | 'shield' | 'beena' | 'knockback' | 'tornado'
 
 export type WheelSegmentDef =
   | { type: 'move'; steps: number }
@@ -130,6 +131,7 @@ export interface GameConfig<S extends string = string> {
     positiveWheel: Partial<Record<NoInfer<S>, number>>
     negativeWheel: Partial<Record<NoInfer<S>, number>>
     megaWheel: Partial<Record<NoInfer<S>, number>>
+    musicVariants: Record<MusicVariant, number>
   }
   wheelSegments: Record<S, WheelSegmentDef>
   shop: { cosmetics: CosmeticDef[]; items: ItemDef[] }

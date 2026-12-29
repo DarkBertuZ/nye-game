@@ -4,6 +4,7 @@ import styles from './QuestionCard.module.css'
 
 interface RevealQuestionProps {
   prompt: string
+  detail?: string
   media: ReactNode
   answer: string
   teamName: string
@@ -13,6 +14,7 @@ interface RevealQuestionProps {
 // The host reads the answer out of the media; "Show answer" then reveals it and the host judges it.
 export function RevealQuestion({
   prompt,
+  detail,
   media,
   answer,
   teamName,
@@ -26,6 +28,7 @@ export function RevealQuestion({
       <div className={styles.card}>
         <p className="muted">{t('question.forTeam', { name: teamName })}</p>
         <h2 className={styles.text}>{prompt}</h2>
+        {detail && <p className="muted">{detail}</p>}
         {media}
         {revealed ? (
           <>

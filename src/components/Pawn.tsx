@@ -81,3 +81,32 @@ export function PawnIcon({ className, label, ...pawn }: PawnIconProps) {
     </svg>
   )
 }
+
+interface CosmeticIconProps {
+  cosmetic: CosmeticId
+  className?: string
+}
+
+export function CosmeticIcon({ cosmetic, className }: CosmeticIconProps) {
+  if (cosmetic === 'golden-pawn') {
+    return (
+      <PawnIcon
+        pawn="oliebol"
+        color="#ffd60a"
+        equipped={{ skin: cosmetic }}
+        className={className}
+      />
+    )
+  }
+
+  const isFaceCosmetic = isFace(cosmetic)
+  return (
+    <svg
+      className={className}
+      viewBox={isFaceCosmetic ? '-15 -10 30 26' : '-16 -28 32 34'}
+      aria-hidden="true"
+    >
+      {isFaceCosmetic ? FACES[cosmetic]() : HATS[cosmetic as HatId]()}
+    </svg>
+  )
+}

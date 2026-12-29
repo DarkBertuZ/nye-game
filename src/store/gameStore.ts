@@ -146,6 +146,7 @@ export interface Turn {
   shieldBlock?: { teamId: string; segmentId?: string }
   duelRewards?: DuelRewards
   knockback?: { teamId: string; resume?: Turn }
+  tornado?: { resume: Turn }
 }
 
 export type DuelStage =
@@ -1330,7 +1331,9 @@ export const useGameStore = create<GameState>()(
           teams,
           ...(turn.step === 'tornado' && turn.duelRewards
             ? playDuelRewards({ ...state, teams }, turn.duelRewards, Math.random)
-            : {}),
+            : turn.step === 'tornado'
+              ? { turn: turn.tornado?.resume ?? { step: 'postTile' } }
+              : {}),
         })
       },
 
@@ -1447,7 +1450,9 @@ export const useGameStore = create<GameState>()(
           turn:
             id === 'knockback'
               ? { step: 'knockback', knockback: { teamId: team.id, resume: turn } }
-              : turn,
+              : id === 'tornado'
+                ? { step: 'tornado', tornado: { resume: turn } }
+                : turn,
         })
       },
 

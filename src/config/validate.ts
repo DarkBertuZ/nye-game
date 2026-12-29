@@ -60,11 +60,15 @@ export function validateConfig(config: GameConfig): string[] {
     ...Object.values(weights.positiveWheel),
     ...Object.values(weights.negativeWheel),
     ...Object.values(weights.megaWheel),
+    ...Object.values(weights.musicVariants),
   ]
   if (
     allWeights.some((weight) => weight !== undefined && (weight < 0 || !Number.isFinite(weight)))
   ) {
     errors.push('weights must be finite and >= 0')
+  }
+  if (Object.values(weights.musicVariants).every((weight) => weight === 0)) {
+    errors.push('music variant weights must have a positive total')
   }
 
   if (Object.values(config.jackpot).some((amount) => !Number.isFinite(amount) || amount < 0)) {
