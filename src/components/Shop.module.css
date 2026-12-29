@@ -109,12 +109,33 @@
 
 .item {
   display: flex;
+  flex-direction: column;
   align-items: stretch;
   gap: 0.35rem;
   min-width: 0;
   padding: 0.4rem;
   border-radius: 8px;
   background: var(--bg);
+}
+
+.cosmeticPreviews {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 3.25rem;
+}
+
+.cosmeticIcon {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.itemPreview {
+  flex: none;
+  width: 2.25rem;
+  height: 3.25rem;
 }
 
 .itemDetails > .category {
@@ -233,5 +254,15 @@
   .itemPreview {
     width: 26px;
     height: 40px;
+  }
+
+  .cosmeticPreviews {
+    gap: 4px;
+    min-height: 40px;
+  }
+
+  .cosmeticIcon {
+    width: 26px;
+    height: 26px;
   }
 }

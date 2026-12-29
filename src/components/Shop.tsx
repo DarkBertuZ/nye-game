@@ -5,7 +5,7 @@ import { useT } from '../i18n/useT'
 import { canBuy, canBuyItem, hasItem } from '../lib/shop'
 import type { Team } from '../store/gameStore'
 import { MoneyAmount } from './MoneyAmount'
-import { PawnIcon } from './Pawn'
+import { CosmeticIcon, PawnIcon } from './Pawn'
 import styles from './Shop.module.css'
 
 interface ShopProps {
@@ -113,12 +113,15 @@ export function Shop({ team, onBuy, onToggle, onBuyItem, onClose }: ShopProps) {
               : t('shop.buy', { price })
             return (
               <li className={styles.item} key={def.id}>
-                <PawnIcon
-                  pawn={pawn}
-                  color={color}
-                  equipped={{ ...equipped, [def.slot]: def.id }}
-                  className={styles.itemPreview}
-                />
+                <div className={styles.cosmeticPreviews}>
+                  <CosmeticIcon cosmetic={def.id} className={styles.cosmeticIcon} />
+                  <PawnIcon
+                    pawn={pawn}
+                    color={color}
+                    equipped={{ ...equipped, [def.slot]: def.id }}
+                    className={styles.itemPreview}
+                  />
+                </div>
                 <div className={styles.itemDetails}>
                   <span className={styles.category}>{t(`shop.slot.${def.slot}`)}</span>
                   <strong>{name}</strong>
