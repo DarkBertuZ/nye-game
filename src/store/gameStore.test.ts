@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { gameConfig } from '../config/game.config'
 import type { TileType } from '../config/types'
 import { PAWN_IDS } from '../data/pawns'
+import { duelQuestions } from '../data/duel'
 import { questions } from '../data/questions'
 import { useGameStore } from './gameStore'
 
@@ -49,8 +50,9 @@ function playDuel(segmentId = 'verdubbelinda', winner?: string) {
   store().advanceDuel() // announcement -> join
   const { teamIds, question } = store().duel!
   for (const teamId of teamIds) store().joinDuelTeam(`test-${teamId}`, teamId)
+  const closestValidGuess = Math.min(Math.round(question.answer), 1_000_000_000)
   for (const teamId of teamIds) {
-    store().submitDuelAnswer(`test-${teamId}`, teamId, teamId === winner ? question.answer : 0)
+    store().submitDuelAnswer(`test-${teamId}`, teamId, teamId === winner ? closestValidGuess : 0)
   }
   // answers -> reveal -> winner -> wheel intro -> wheel spin
   for (let i = 0; i < 4; i++) store().advanceDuel()
@@ -79,6 +81,7 @@ describe('gameStore', () => {
       expect(store().currentTeamIndex).toBe(0)
       expect(store().turn).toEqual({ step: 'preRoll' })
       expect(store().usedQuestionIds).toEqual([])
+      expect(store().usedDuelQuestionIds).toEqual([])
     })
 
     it('gives teams their name, color, players and the new model fields', () => {
@@ -837,6 +840,47 @@ describe('gameStore', () => {
       expect(store().duel).toBeUndefined()
       expect(store().teams[0]).toMatchObject({ position: HALF + 3, money: reward })
       expect(store().turn).toMatchObject({ step: 'postTile', roll: 4, message: 'turn.money' })
+    })
+
+    it('does not repeat duel questions during a game and resets them for a new game', () => {
+      rollFrom(HALF - 1, 4)
+      const firstQuestionId = store().duel!.question.id
+      expect(store().usedDuelQuestionIds).toEqual([firstQuestionId])
+      playDuel()
+      settle()
+
+      useGameStore.setState({
+        ribbons: [{ after: HALF + 4, broken: false }],
+        turn: {
+          step: 'moving',
+          roll: 2,
+          move: {
+            path: [HALF + 3, HALF + 4, HALF + 5],
+            style: 'walk',
+            then: 'landing',
+          },
+        },
+      })
+      store().completeMove(() => 0)
+      const secondQuestionId = store().duel!.question.id
+      expect(secondQuestionId).not.toBe(firstQuestionId)
+      expect(store().usedDuelQuestionIds).toEqual([firstQuestionId, secondQuestionId])
+
+      store().startGame(setupTeams(4))
+      expect(store().usedDuelQuestionIds).toEqual([])
+    })
+
+    it('skips a duel when all questions were used and still resolves the landing tile', () => {
+      setTiles({ [HALF + 3]: { type: 'money' } })
+      useGameStore.setState({ usedDuelQuestionIds: duelQuestions.map(({ id }) => id) })
+
+      rollFrom(HALF - 1, 4)
+
+      expect(store().duel).toBeUndefined()
+      expect(store().turn).toMatchObject({ step: 'postTile', message: 'turn.money' })
+      expect(store().teams[0].money).toBe(
+        gameConfig.economy.startMoney + gameConfig.economy.moneyTileReward,
+      )
     })
 
     it.each([
