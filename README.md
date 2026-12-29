@@ -50,7 +50,7 @@ board +10, snake trap). It only runs with `npm run dev`: the terminal prints its
 
 ## Trivia questions
 
-The trivia is English, with a Dutch translation behind the flag button on the question card. Both are
+The trivia is shown in Dutch, with the original English behind the flag button on the question card. Both are
 committed in `src/data/generated/trivia.json`, so the game needs no key or internet.
 
 To fetch a new set, put a [DeepL API](https://www.deepl.com/pro-api) key (the free plan is enough) in
@@ -61,6 +61,9 @@ node --env-file=.env.local scripts/fetch-trivia.ts
 ```
 
 This replaces the current set; questions that were already translated keep their translation.
+Add `--append` to keep the current set and only add new questions, with `--difficulties=medium,hard` and
+`--per-category=40` to choose what is added (`world` counts as two categories: science and geography).
+Limit it to some API categories with e.g. `--categories=food_and_drink,science`.
 Add `--preview` to print a sample without translating or writing anything.
 
 ## Music questions

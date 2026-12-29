@@ -90,7 +90,7 @@ describe('App', () => {
 
     const question = questions.find((q) => q.id === useGameStore.getState().turn.questionId)
     expect(question).toBeDefined()
-    fireEvent.click(screen.getByRole('button', { name: question!.choices[0] }))
+    fireEvent.click(screen.getByRole('button', { name: question!.nl!.choices[0] }))
     fireEvent.click(screen.getByRole('button', { name: 'Verder' }))
     expect(['positiveWheel', 'negativeWheel']).toContain(useGameStore.getState().turn.step)
     expect(screen.getByRole('button', { name: 'Draai!' })).toBeInTheDocument()

@@ -14,9 +14,9 @@ export function QuestionCard({ question, teamName, onAnswered, onReplace }: Ques
   const t = useT()
   const [picked, setPicked] = useState<number | null>(null)
   const [imageFailed, setImageFailed] = useState(false)
-  const [dutch, setDutch] = useState(false)
+  const [english, setEnglish] = useState(false)
   const { image, nl } = question
-  const { text, choices } = dutch && nl ? nl : question
+  const { text, choices } = nl && !english ? nl : question
   const answered = picked !== null
 
   const choiceClass = (i: number) => {
@@ -31,12 +31,12 @@ export function QuestionCard({ question, teamName, onAnswered, onReplace }: Ques
         {nl && (
           <button
             className={styles.translate}
-            aria-label={t('question.translate')}
-            aria-pressed={dutch}
-            title={t('question.translate')}
-            onClick={() => setDutch(!dutch)}
+            aria-label={t('question.showEnglish')}
+            aria-pressed={english}
+            title={t('question.showEnglish')}
+            onClick={() => setEnglish(!english)}
           >
-            <img src="/img/geography/flag-nl.svg" alt="" />
+            <img src="/img/geography/flag-gb.svg" alt="" />
           </button>
         )}
         <p className="muted">{t('question.forTeam', { name: teamName })}</p>
