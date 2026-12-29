@@ -76,7 +76,7 @@ export const nl = {
   'item.knockback': 'Quinne',
   'item.knockback.info': 'Alle andere teams gaan 3 tot 5 vakjes terug',
   'item.tornado': 'Tornado',
-  'item.tornado.info': 'Blaast alle teams naar willekeurige vakjes',
+  'item.tornado.info': 'Husselt teams',
   'shop.slot.head': 'Hoofd',
   'shop.slot.face': 'Gezicht',
   'shop.slot.skin': 'Skin',
