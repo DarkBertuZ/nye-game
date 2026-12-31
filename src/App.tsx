@@ -11,6 +11,7 @@ import { ChanceCard } from './components/ChanceCard'
 import { CoinFlight } from './components/CoinFlight'
 import { CompanionThief } from './components/CompanionThief'
 import { DuelScene } from './components/DuelScene'
+import { IntroScene } from './components/IntroScene'
 import { JailCell } from './components/JailCell'
 import { JailScene } from './components/JailScene'
 import { KnockbackScene } from './components/KnockbackScene'
@@ -136,6 +137,7 @@ export default function App() {
     pickedUp: boolean
   }>()
   const [thiefSoundActive, setThiefSoundActive] = useState(false)
+  const [intro, setIntro] = useState(false)
   const [playerTransferReveal, setPlayerTransferReveal] = useState<{
     segmentId: string
     key: number
@@ -219,13 +221,14 @@ export default function App() {
     duel.stage !== 'wheelResult',
   )
   const skipSong = useBackgroundMusic(
-    phase === 'playing',
+    phase === 'playing' && !intro,
     challenge?.kind === 'music' || thiefSoundActive || vikingVisible || Boolean(duel),
     Boolean(santa),
     thirtySecondsActive || duelBeforeWheel,
   )
   useCompanion({
     santaBlocked: Boolean(
+      intro ||
       boardBusy ||
       beena ||
       shop?.turn === turn ||
@@ -441,10 +444,18 @@ export default function App() {
     <div className={styles.app}>
       {phase !== 'playing' && <header className={styles.topbar}>{title}</header>}
 
-      {phase === 'setup' && <SetupScreen onStart={startGame} />}
+      {phase === 'setup' && (
+        <SetupScreen
+          onStart={(setup) => {
+            startGame(setup)
+            setIntro(true)
+          }}
+        />
+      )}
+      {intro && <IntroScene onDone={() => setIntro(false)} />}
 
       {phase === 'playing' && currentTeam && (
-        <main className={styles.game} inert={Boolean(santa || beena)}>
+        <main className={styles.game} inert={Boolean(intro || santa || beena)}>
           {title}
           <div className={styles.board} data-board>
             <BoardFireworks />

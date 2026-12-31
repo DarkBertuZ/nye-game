@@ -1,0 +1,84 @@
+.scene {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  overflow: hidden;
+  text-align: center;
+  background: radial-gradient(circle, #14503c, #03100c);
+}
+
+.row {
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+}
+
+.word {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 7rem;
+  font-weight: 900;
+  line-height: 1.1;
+  text-shadow: 0 0.5rem 1.5rem #000;
+  animation: fall 450ms ease-in both;
+}
+
+.logo {
+  width: 26rem;
+  filter: drop-shadow(0 1rem 2rem rgb(0 0 0 / 60%));
+}
+
+.go {
+  margin: 0;
+  color: #fff8f0;
+  font-size: 7rem;
+  font-weight: 900;
+  text-shadow:
+    0 0 2rem var(--accent),
+    0 0.5rem 1.5rem #000;
+  animation: slam 600ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+@keyframes fall {
+  0% {
+    opacity: 0;
+    translate: 0 -100vh;
+    scale: 1.6;
+  }
+  1% {
+    opacity: 1;
+  }
+  70% {
+    translate: 0;
+    scale: 1.35 0.7;
+    filter: brightness(2.5);
+  }
+  85% {
+    scale: 0.92 1.1;
+  }
+}
+
+@keyframes slam {
+  from {
+    opacity: 0;
+    scale: 4;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  .go {
+    animation-name: appear;
+  }
+}
