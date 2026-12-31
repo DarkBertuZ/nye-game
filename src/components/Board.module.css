@@ -26,6 +26,27 @@
   pointer-events: none;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .board:has(.impact) {
+    animation: recoil 0.32s ease-out;
+  }
+}
+
+@keyframes recoil {
+  12% {
+    transform: translate(-0.38rem, 0.58rem);
+  }
+  32% {
+    transform: translate(0.3rem, -0.34rem);
+  }
+  53% {
+    transform: translate(-0.21rem, 0.18rem);
+  }
+  75% {
+    transform: translate(0.1rem, -0.08rem);
+  }
+}
+
 .glow {
   opacity: 0.5;
   animation: glow 1.2s ease-in-out infinite alternate;

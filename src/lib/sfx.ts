@@ -24,6 +24,17 @@ let popSound: Howl | undefined
 let buzzerSound: Howl | undefined
 let shieldBreakSound: Howl | undefined
 let rockIntroSound: Howl | undefined
+let santaSound: Howl | undefined
+const santaCues = {
+  laugh: [0, 1250],
+  fly: [1400, 700],
+  land: [2200, 500],
+  fuse: [2800, 1400],
+  tap1: [4300, 200],
+  tap2: [4600, 200],
+  tap3: [4900, 200],
+  burst: [5200, 1400],
+} satisfies Record<string, [number, number]>
 const THIEF_FADE_MS = 2500
 
 function audio(): AudioContext | null {
@@ -156,25 +167,21 @@ export const sfx = {
     buzzerSound.stop()
     buzzerSound.play()
   },
-  santaBells(outro: boolean) {
-    const stopSleigh = sleighBells(outro)
-    if (outro) return stopSleigh
-    const ctx = audio()
-    if (!ctx) return stopSleigh
-    const notes: OscillatorNode[] = []
-    const bell = (pitch: number, at: number, duration: number, volume: number) => {
-      for (const overtone of [1, 2.03, 3.47]) {
-        notes.push(tone(ctx, pitch * overtone, { at, duration, volume: volume / overtone }))
-      }
-    }
-    ;[48, 45, 41].forEach((note, index) => bell(midi(note), 5 + index * 0.3, 0.65, 0.25))
-    ;[84, 88, 91, 96, 100, 103].forEach((note, index) =>
-      bell(midi(note), 6.15 + index * 0.18, 0.42, 0.055),
-    )
+  santaBells: sleighBells,
+
+  prepareSanta() {
+    santaSound = new Howl({
+      src: [`${import.meta.env.BASE_URL}audio/soundeffects/santa.mp3`],
+      sprite: santaCues,
+    })
     return () => {
-      stopSleigh()
-      notes.forEach((note) => note.disconnect())
+      santaSound?.unload()
+      santaSound = undefined
     }
+  },
+
+  santaCue(cue: keyof typeof santaCues) {
+    if (santaSound?.state() === 'loaded') santaSound.play(cue)
   },
 
   boom() {
@@ -223,16 +230,6 @@ export const sfx = {
       volume: 1,
     })
     shieldBreakSound.play()
-  },
-
-  // "Ta-ta-ta-taaa" after the teams are drawn.
-  teamsFanfare() {
-    const ctx = audio()
-    if (!ctx) return
-    ;[0, 0.16, 0.32].forEach((at) => brass(ctx, 67, at, 0.13))
-    chord(ctx, [60, 64, 67, 72], 0.5, 1.1)
-    noise(ctx, 0.5, 0.4, 200, 0.3)
-    sparkle(ctx, 0.6)
   },
 
   // Rockstars' entrance track. Returns cleanup for stage changes/unmounts.

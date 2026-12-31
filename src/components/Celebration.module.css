@@ -1,0 +1,343 @@
+.scene {
+  --gold: #ffda66;
+  --spring: cubic-bezier(0.18, 1.45, 0.38, 1);
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  overflow: auto;
+  text-align: center;
+  padding: 0.6em;
+  gap: 1.45em;
+}
+
+.scene > * {
+  flex-shrink: 0;
+}
+
+.sky {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(#011c21bb, #00162038 45%, #001c1cf0);
+  pointer-events: none;
+  animation: lights-up 1.5s ease-out;
+}
+
+.sky::before,
+.sky::after {
+  content: '';
+  position: absolute;
+  left: 5%;
+  top: -5%;
+  width: 38%;
+  height: 110%;
+  transform-origin: 0 0;
+  background: conic-gradient(from 144deg at 0 0, transparent, #fff3a945 12deg, transparent 24deg);
+  mask-image: linear-gradient(black, transparent 85%);
+  animation: sweep 4s ease-in-out infinite alternate;
+}
+
+.sky::after {
+  left: 95%;
+  scale: -1 1;
+}
+
+.rays {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  width: 78em;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: repeating-conic-gradient(#ffdd712e 0deg, transparent 8deg 15deg);
+  mask-image: radial-gradient(black 10%, transparent 69%);
+  animation: radiate 65s linear infinite;
+}
+
+.rays::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(closest-side, var(--gold), transparent 75%);
+  opacity: 0;
+  animation:
+    glow 1.3s var(--reveal) ease-out,
+    glow 1.6s var(--finale) ease-out;
+}
+
+.fireworks {
+  --delay: var(--reveal);
+  color: var(--gold);
+  position: absolute;
+  inset: 30% 18% auto;
+  filter: drop-shadow(0 0 0.25em currentColor);
+}
+
+.fireworks:nth-of-type(3) {
+  --delay: 2.8s;
+  inset: 48% 6% auto;
+  color: var(--winner);
+  font-size: 0.74em;
+}
+
+.fireworks:nth-of-type(4) {
+  --delay: 4.4s;
+  inset: 14% 30% auto;
+  color: #ff877b;
+  font-size: 0.61em;
+}
+
+.fireworks::before,
+.fireworks::after {
+  content: '';
+  position: absolute;
+  width: min(22em, 36vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, transparent 10%, currentColor 65%, #fff8e0 90%);
+  mask: url('/img/firework.svg') center / contain;
+  opacity: 0;
+  animation: burst calc(var(--finale) - var(--reveal)) var(--delay) ease-out infinite;
+}
+
+.fireworks::before {
+  left: 0;
+}
+
+.fireworks::after {
+  left: 100%;
+  rotate: 18deg;
+  animation-delay: calc(var(--delay) + 0.18s);
+}
+
+.sky canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.prize {
+  position: relative;
+  width: 30em;
+  aspect-ratio: 3 / 2;
+  margin-bottom: -1.1em;
+  filter: drop-shadow(0 0.35em 0.2em #001c20b0) drop-shadow(0 0 1em #ffc74666);
+  animation:
+    arrive var(--reveal) ease-out both,
+    salute 0.6s var(--finale) ease-out;
+}
+
+.prize::before,
+.prize::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 32%;
+  left: 28%;
+  width: 3em;
+  aspect-ratio: 1;
+  background: #fff;
+  clip-path: polygon(50% 0, 57% 40%, 100% 50%, 57% 58%, 50% 100%, 43% 58%, 0 50%, 43% 40%);
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.prize::after {
+  top: 62%;
+  left: 60%;
+  width: 2em;
+  animation-delay: -1.2s;
+}
+
+.pawn {
+  position: absolute;
+  height: 53%;
+  bottom: 52%;
+  left: 50%;
+  translate: -50%;
+  filter: drop-shadow(0 0 0.45em var(--winner));
+  transform-origin: bottom;
+  animation:
+    jump 0.72s calc(var(--reveal) - 0.15s) backwards,
+    salute 0.7s var(--finale) ease-out;
+}
+
+.cup {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+.headline {
+  margin: 0;
+  padding: 0 0.12em 0.08em;
+  font-size: 5.1em;
+  font-weight: 1000;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  color: var(--gold);
+  background: linear-gradient(#fff 8%, #fff4bd 37%, #ffdf69 52%, #ffaf24 82%, #fff1a2);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0.045em #ae510a) drop-shadow(0 0.04em #572e0c)
+    drop-shadow(0 0.06em 0.07em #001812);
+  animation: announce 0.65s var(--spring) var(--reveal) backwards;
+}
+
+.headline[data-long] {
+  font-size: 3.25em;
+}
+
+.scene .again {
+  padding: 0.52em 1.7em;
+  border: 0.1em solid #fff5b4;
+  border-radius: 2em;
+  background: linear-gradient(#fff09b, #ffd15a 50%, #ffb830);
+  box-shadow:
+    0 0.18em #be610c,
+    0 0.4em 0.6em #001712a8;
+  color: #11382e;
+  font-weight: 1000;
+  font-size: 1.55em;
+  animation: replay 0.4s ease-out calc(var(--reveal) + 1.35s) backwards;
+}
+
+@keyframes lights-up {
+  from {
+    background-color: #001410;
+  }
+}
+
+@keyframes sweep {
+  from {
+    rotate: -27deg;
+  }
+  to {
+    rotate: 10deg;
+  }
+}
+
+@keyframes radiate {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes burst {
+  0% {
+    transform: scale(0.04);
+    opacity: 1;
+  }
+  12% {
+    transform: scale(0.9);
+    opacity: 1;
+  }
+  24% {
+    opacity: 0.82;
+  }
+  38%,
+  100% {
+    transform: translateY(10%) scale(1.08);
+    opacity: 0;
+  }
+}
+
+@keyframes glow {
+  from {
+    opacity: 0.8;
+  }
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(28%) rotate(-14deg) scale(0.3);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(10%) rotate(5deg) scale(0.9);
+    opacity: 1;
+  }
+  85% {
+    transform: translateY(13%) scale(0.85);
+  }
+}
+
+@keyframes salute {
+  30% {
+    transform: scale(1.09);
+  }
+}
+
+@keyframes jump {
+  from {
+    transform: translateY(18%) scale(0.05);
+    opacity: 0;
+  }
+  35% {
+    transform: translateY(-12%) rotate(-8deg) scale(1.13);
+    opacity: 1;
+  }
+  65% {
+    transform: translateY(4%) rotate(6deg) scale(0.94);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  55%,
+  100% {
+    transform: scale(0) rotate(-60deg);
+  }
+  75% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes announce {
+  from {
+    opacity: 0;
+    transform: translateY(-35%) scale(0.5);
+  }
+}
+
+@keyframes replay {
+  from {
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 0.6em;
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .scene {
+    font-size: 1.5rem;
+  }
+
+  .headline {
+    font-size: 3.6em;
+  }
+}
+
+@media (max-aspect-ratio: 2/3) {
+  .scene {
+    font-size: 2.15rem;
+  }
+
+  .headline[data-long] {
+    font-size: 2.5em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene .again,
+  .scene *,
+  .scene *::after,
+  .scene *::before {
+    animation: none;
+  }
+}

@@ -32,13 +32,16 @@ const FEET_OFFSET = 28
 // ladders crawl in.
 const ZOOM_S = 0.8
 const SHAKE_S = 0.6
+const FUSE_S = ZOOM_S + SHAKE_S
 const STAGGER_S = 0.12
 const DROP_S = 0.5
 const CRAWL_S = 1
+const TILE_TAPS = ['tap1', 'tap2', 'tap3'] as const
 
 interface Arrivals {
   id: number
   grown: boolean
+  gift: boolean
   before: Tile[]
   // Old finish that explodes when the board grew.
   finish?: Tile
@@ -51,11 +54,11 @@ interface Arrivals {
   end: number
 }
 
-function arrivals(id: number, before: Tile[], after: Tile[]): Arrivals {
+function arrivals(id: number, before: Tile[], after: Tile[], gift: boolean): Arrivals {
   const grown = after.length > before.length
   // The old finish is replaced by a new tile that drops in after the explosion.
   const firstNew = grown ? before.length - 1 : before.length
-  const dropStart = ZOOM_S + SHAKE_S + 0.3
+  const dropStart = FUSE_S + 0.3
   const crawl = grown ? dropStart + (after.length - firstNew - 1) * STAGGER_S + DROP_S : 0
   const tiles = new Map<number, number>()
   for (const tile of after) {
@@ -74,7 +77,7 @@ function arrivals(id: number, before: Tile[], after: Tile[]): Arrivals {
   }
   const end = crawl + (jumps.size > 0 ? CRAWL_S : 0)
   const finish = grown ? before[before.length - 1] : undefined
-  return { id, grown, before, finish, tiles, firstNew, jumps, end }
+  return { id, grown, gift, before, finish, tiles, firstNew, jumps, end }
 }
 
 // Stable pseudo-random value in [-1, 1] per tile and seed.
@@ -442,10 +445,54 @@ function Present({
   )
 }
 
-export function SantaGift() {
+export function SantaStriker({ lit = false }: { lit?: boolean }) {
   return (
-    <g transform="translate(-15 -15) scale(1.3)">
-      <Present color="#cf132e" ribbon="#ffdc60" type="finish" index={0} />
+    <g transform="rotate(36 50 50)" strokeLinejoin="round">
+      <motion.path
+        d="M50 10 Q50 -12 72 -12"
+        stroke="#301b13"
+        strokeWidth={6}
+        strokeLinecap="round"
+        fill="none"
+        initial={{ pathLength: 1 }}
+        animate={{ pathLength: lit ? 0 : 1 }}
+        transition={{ duration: FUSE_S, ease: 'linear' }}
+      />
+      <path
+        d="M28 12a22 7 0 0 1 44 0v86a22 7 0 0 1-44 0Z"
+        fill="#073626"
+        stroke="#1a1617"
+        strokeWidth={4}
+      />
+      <path d="M29 15h42v82q-21 12-42 0Z" fill="#119755" />
+      <path d="M61 15h10v82l-10 4Z" fill="#075532" />
+      <path d="M33 16h6v85l-6-2Z" fill="#6fe78d" />
+      <path d="M29 12h42v12q-21 12-42 0Z" fill="#dd2c22" />
+      <ellipse cx={50} cy={12} rx={21} ry={6} fill="#ff6040" stroke="#711a16" strokeWidth={2} />
+      <ellipse cx={50} cy={10} rx={5} ry={2.5} fill="#301b13" />
+      <path d="M29 28q21 12 42 0M29 87q21 12 42 0" stroke="#ffe55c" strokeWidth={6} fill="none" />
+      <path
+        d="M52 40 34 66h13l-4 20 23-30H53l8-16Z"
+        fill="#fff5b1"
+        stroke="#133527"
+        strokeWidth={2.5}
+      />
+      {lit && (
+        <motion.g
+          initial={{ x: 72, y: -12 }}
+          animate={{ x: [72, 63, 55.5, 51, 50], y: [-12, -11, -6.5, 1, 10] }}
+          transition={{ duration: FUSE_S, ease: 'linear' }}
+        >
+          <circle r={17} fill="#ff6500" opacity={0.5} />
+          <motion.path
+            d="M0-24 4-6 16-15 7-2 24 2 6 5 11 17 0 8-7 23-6 6-23 10-9 0-20-12-4-6Z"
+            fill="#ffe440"
+            animate={{ scale: [0.65, 1.15, 0.65], rotate: [0, 90, 180] }}
+            transition={{ duration: FUSE_S / 10, repeat: 9, ease: 'linear' }}
+          />
+          <circle r={6} fill="white" />
+        </motion.g>
+      )}
     </g>
   )
 }
@@ -933,22 +980,136 @@ function TileArt({ tile }: { tile: Tile }) {
   )
 }
 
+function StrikerExplosion({ tile }: { tile: Tile }) {
+  const [burst, setBurst] = useState(false)
+  useEffect(() => {
+    let bang: number | undefined
+    const fuse = window.setTimeout(() => {
+      sfx.santaCue('fuse')
+      bang = window.setTimeout(() => {
+        setBurst(true)
+        sfx.santaCue('burst')
+      }, FUSE_S * 1000)
+    }, 0)
+    return () => {
+      window.clearTimeout(fuse)
+      window.clearTimeout(bang)
+    }
+  }, [])
+
+  if (!burst) {
+    return (
+      <g transform={tileTransform(tile.index)} className={styles.overlay}>
+        <TileArt tile={tile} />
+        <SantaStriker lit />
+      </g>
+    )
+  }
+  return (
+    <g transform={tileTransform(tile.index)} className={styles.overlay}>
+      <g transform="translate(50 50)" className={styles.impact}>
+        <defs>
+          <radialGradient id="striker-flash">
+            <stop offset="0.12" stopColor="#fff" />
+            <stop offset="0.35" stopColor="#fffabe" />
+            <stop offset="0.56" stopColor="#ffbb23" stopOpacity={0.95} />
+            <stop offset="0.76" stopColor="#ff5100" stopOpacity={0.65} />
+            <stop offset="1" stopColor="#ff3600" stopOpacity={0} />
+          </radialGradient>
+          <radialGradient id="striker-smoke">
+            <stop offset="0.25" stopColor="#e5e1d4" />
+            <stop offset="0.8" stopColor="#98908b" stopOpacity={0.75} />
+            <stop offset="1" stopColor="#6c6966" stopOpacity={0} />
+          </radialGradient>
+        </defs>
+        <motion.circle
+          r={295}
+          fill="none"
+          stroke="#fff5c7"
+          initial={{ scale: 0.12, opacity: 1, strokeWidth: 70 }}
+          animate={{ scale: 1, opacity: 0, strokeWidth: 2 }}
+          transition={{ duration: 0.44, ease: 'easeOut' }}
+        />
+        {Array.from({ length: 9 }, (_, index) => {
+          const angle = (index / 9) * Math.PI * 2
+          const radius = 82 + rand(index, 65) * 38
+          return (
+            <motion.circle
+              key={index}
+              r={62 + rand(index, 64) * 22}
+              fill="url(#striker-smoke)"
+              initial={{ opacity: 0, scale: 0 }}
+              animate={{
+                x: [0, Math.cos(angle) * radius, Math.cos(angle) * radius * 1.5 + 18],
+                y: [0, Math.sin(angle) * radius, Math.sin(angle) * radius - 105],
+                scale: [0, 0.9, 1.5],
+                opacity: [0, 0.68, 0],
+              }}
+              transition={{ ease: 'easeOut', duration: 1.1, times: [0, 0.27, 1] }}
+            />
+          )
+        })}
+        {Array.from({ length: 26 }, (_, index) => {
+          const distance = 275 + rand(index, 61) * 95
+          return (
+            <g key={index} transform={`rotate(${(index * 360) / 26 + rand(index, 60) * 6})`}>
+              <motion.line
+                stroke={index % 3 ? '#ffb42a' : '#fff8c5'}
+                strokeLinecap="round"
+                initial={{ opacity: 1 }}
+                animate={{
+                  x1: [0, distance * 0.24, distance * 0.92, distance],
+                  x2: [0, distance * 0.72, distance * 0.96, distance],
+                  strokeWidth: [12, 7, 4, 1],
+                  opacity: [1, 1, 0.85, 0],
+                }}
+                transition={{
+                  ease: 'easeOut',
+                  duration: 0.65 + rand(index, 62) * 0.19,
+                  times: [0, 0.24, 0.66, 1],
+                }}
+              />
+            </g>
+          )
+        })}
+        <motion.circle
+          r={220}
+          fill="url(#striker-flash)"
+          initial={{ scale: 0.3 }}
+          animate={{ scale: [0.3, 1, 1.16], opacity: [1, 1, 0] }}
+          transition={{ ease: 'easeOut', duration: 0.55, times: [0, 0.24, 1] }}
+        />
+        <motion.path
+          d="M0-178 21-74 92-142 62-48 185-72 77-9 140 44 57 39 98 151 12 66 -41 172 -42 56 -159 92 -77 13 -185-23 -66-42 -115-153 -25-72Z"
+          fill="#fffbea"
+          initial={{ scale: 0.5 }}
+          animate={{ scale: [0.5, 1.15, 0.8], opacity: [1, 1, 0] }}
+          transition={{ ease: 'easeOut', duration: 0.26, times: [0, 0.28, 1] }}
+        />
+      </g>
+    </g>
+  )
+}
+
 const SHARD_COLORS = ['#e0a800', '#c1121f', '#f4d35e', '#8a6500']
 
 // The old finish shakes after `delay` seconds, then bursts into shards with a flash.
-function Explosion({ tile, delay, gift }: { tile: Tile; delay: number; gift: boolean }) {
+function Explosion({ tile, delay }: { tile: Tile; delay: number }) {
   const blast = { delay: delay + SHAKE_S }
   return (
     <g transform={tileTransform(tile.index)} className={styles.overlay}>
       <motion.g
-        animate={{ x: [0, -4, 5, -6, 7, -8, 9, 0], rotate: [0, -3, 3, -4, 4, -6, 6, 0] }}
+        animate={{
+          x: [0, -4, 5, -6, 7, -8, 9, 0],
+          rotate: [0, -3, 3, -4, 4, -6, 6, 0],
+        }}
         transition={{ delay, duration: SHAKE_S }}
       >
         <motion.g
           animate={{ scale: [1, 1.35], opacity: [1, 0] }}
           transition={{ ...blast, duration: 0.15 }}
         >
-          {gift ? <SantaGift /> : <TileArt tile={tile} />}
+          <TileArt tile={tile} />
         </motion.g>
       </motion.g>
       {[
@@ -1061,7 +1222,7 @@ export function Board({
   const arrived = reducedMotion && change?.grown ? undefined : change
   if (board !== known) {
     setKnown(board)
-    setChange(arrivals((change?.id ?? 0) + 1, known, board))
+    setChange(arrivals((change?.id ?? 0) + 1, known, board, santaGift))
   }
 
   const rows = boardRows(board.length)
@@ -1085,15 +1246,22 @@ export function Board({
     if (!arrived) {
       at(0.25, () => busy(false))
     } else if (arrived.grown) {
-      at(ZOOM_S + SHAKE_S, () => sfx.explosion())
+      if (!arrived.gift) at(ZOOM_S + SHAKE_S, () => sfx.explosion())
       const drops = [...arrived.tiles].filter(([index]) => index >= arrived.firstNew)
-      drops.forEach(([, delay], i) => at(delay + DROP_S, () => sfx.step(1 + i * 0.06)))
       const [finish, delay] = drops[drops.length - 1]
+      drops.forEach(([tile, drop], index) => {
+        at(drop + DROP_S, () => {
+          if (!arrived.gift) return sfx.step(1 + index * 0.06)
+          sfx.santaCue(tile === finish ? 'land' : TILE_TAPS[index % TILE_TAPS.length])
+        })
+      })
       at(delay + DROP_S, () => confettiBurst(screenOrigin(finish), 60))
       at(arrived.end, () => busy(false))
     }
     if (arrived && arrived.jumps.size > 0) {
-      at(Math.max(...arrived.jumps.values()), () => sfx.whoosh())
+      at(Math.max(...arrived.jumps.values()), () =>
+        arrived.gift ? sfx.santaCue('fly') : sfx.whoosh(),
+      )
     }
     return () => {
       timers.forEach(clearTimeout)
@@ -1150,9 +1318,12 @@ export function Board({
             </g>
           )
         })}
-        {arrived?.finish && (
-          <Explosion key={arrived.id} tile={arrived.finish} delay={ZOOM_S} gift={santaGift} />
-        )}
+        {arrived?.finish &&
+          (arrived.gift ? (
+            <StrikerExplosion key={arrived.id} tile={arrived.finish} />
+          ) : (
+            <Explosion key={arrived.id} tile={arrived.finish} delay={ZOOM_S} />
+          ))}
         {board.map((tile) => {
           if (tile.target === undefined) return null
           const key = `${tile.index}-${tile.target}`
