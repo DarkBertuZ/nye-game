@@ -25,6 +25,8 @@ let buzzerSound: Howl | undefined
 let shieldBreakSound: Howl | undefined
 let rockIntroSound: Howl | undefined
 let santaSound: Howl | undefined
+let startSound: Howl | undefined
+let impactSound: Howl | undefined
 const santaCues = {
   laugh: [0, 1250],
   fly: [1400, 700],
@@ -168,6 +170,17 @@ export const sfx = {
     buzzerSound.play()
   },
   santaBells: sleighBells,
+
+  // Loaded up front so the first bang of the intro is on time.
+  preloadImpact() {
+    impactSound ??= new Howl({ src: [`${import.meta.env.BASE_URL}audio/soundeffects/impact.mp3`] })
+    return impactSound
+  },
+
+  start() {
+    startSound ??= new Howl({ src: [`${import.meta.env.BASE_URL}audio/soundeffects/start.mp3`] })
+    startSound.play()
+  },
 
   prepareSanta() {
     santaSound = new Howl({
