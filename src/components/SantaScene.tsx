@@ -1,13 +1,27 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { motion, type TargetAndTransition, type Transition, useReducedMotion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { gameConfig } from '../config/game.config'
 import { useT } from '../i18n/useT'
 import { sfx } from '../lib/sfx'
 import type { SantaSceneState } from '../store/gameStore'
-import { SantaGift } from './Board'
+import { SantaStriker } from './Board'
 import styles from './SantaScene.module.css'
 
 const image = `${import.meta.env.BASE_URL}img/eriksanta`
+const laughAt = 5
+const flightAt = 6.1
+const flightDuration = 1.5
+const release = 0.6
+const impact = 1.2
+
+function flightTransition(delay = 0): Transition {
+  const timing = { delay, duration: flightDuration, times: [0, release / flightDuration, 1] }
+  return {
+    ...timing,
+    ease: ['easeOut', 'easeInOut'],
+    x: { ...timing, ease: ['easeInOut', 'easeOut'] },
+  }
+}
 
 function finishTarget(index: number) {
   const tile = document.querySelector<SVGGElement>(`[data-tile="${index}"]`)
@@ -43,9 +57,14 @@ export function SantaScene({ scene, finish, onAdvance }: SantaSceneProps) {
   const side = width / 2 - Math.min(width / 80, height / 45) * 12
 
   useEffect(() => {
+    if (!reduced) return sfx.prepareSanta()
+  }, [reduced])
+
+  useEffect(() => {
     if (scene.stage === 'expanding') return
     const timers: number[] = []
-    const at = (ms: number, action: () => void) => timers.push(window.setTimeout(action, ms))
+    const at = (seconds: number, action: () => void) =>
+      timers.push(window.setTimeout(action, seconds * 1000))
     const stop = !reduced && sfx.santaBells(outro)
     let url: string | undefined
     const controller = new AbortController()
@@ -56,11 +75,20 @@ export function SantaScene({ scene, finish, onAdvance }: SantaSceneProps) {
           if (!controller.signal.aborted) url = URL.createObjectURL(blob)
         })
         .catch(() => {})
-      at(3000, () => setGlance(url))
-      at(5000, () => setGlance(undefined))
-      at(6000, () => setTarget(finishTarget(finish)))
+      at(3, () => setGlance(url))
+      at(laughAt, () => {
+        setGlance(undefined)
+        sfx.santaCue('laugh')
+      })
+      at(flightAt, () => {
+        const destination = finishTarget(finish)
+        if (!destination) return
+        setTarget(destination)
+        sfx.santaCue('fly')
+        at(impact, () => sfx.santaCue('tap1'))
+      })
     }
-    at(reduced ? 1250 : intro ? 7600 : 2000, () => onAdvance(scene))
+    at(reduced ? 1.25 : intro ? flightAt + flightDuration : 2, () => onAdvance(scene))
     return () => {
       timers.forEach(window.clearTimeout)
       controller.abort()
@@ -69,40 +97,59 @@ export function SantaScene({ scene, finish, onAdvance }: SantaSceneProps) {
     }
   }, [scene, finish, intro, outro, onAdvance, reduced])
 
-  const flight = target && {
-    x: [0, target.x, side],
-    y: [0, Math.max(-height * 0.4, target.y - height * 0.15), height * 0.42],
+  const direction = target && target.x < 0 ? -1 : 1
+  const perch = height * 0.42
+  const flight = intro &&
+    target && {
+      x: [0, target.x - direction * target.size, side],
+      y: [0, Math.max(-height * 0.37, target.y - target.size * 1.2), perch],
+    }
+  let face: TargetAndTransition
+  if (reduced) {
+    face = { x: side, y: height * 0.25, scale: 0.36, transition: { duration: 0 } }
+  } else if (outro) {
+    const hidden = height / 2 + faceHeight * 0.2
+    face = {
+      x: side,
+      y: [perch, perch * 0.93, hidden, perch, perch * 1.06, hidden],
+      rotate: [0, -4, 3, -9, -5, 0],
+      scale: 0.36,
+      transition: { duration: 2, times: [0, 0.08, 0.36, 0.61, 0.8, 1], ease: 'easeInOut' },
+    }
+  } else if (flight) {
+    face = {
+      ...flight,
+      scale: [1, 0.21, 0.36],
+      rotate: [0, direction * -14, 0],
+      transition: flightTransition(),
+    }
+  } else if (intro) {
+    const beats = [0, 2, 3, laughAt, 5.14, 5.25, 5.38, 5.49, 5.65, flightAt]
+    face = {
+      y: [below, below, peek, peek, 0, height * 0.03, 0, height * 0.03, 0, 0],
+      scale: [1, 1, 1, 1, 1.04, 0.99, 1.03, 0.99, 1.04, 1],
+      transition: {
+        duration: flightAt,
+        times: beats.map((beat) => beat / flightAt),
+        ease: 'easeInOut',
+      },
+    }
+  } else {
+    face = { x: side, y: perch, scale: 0.36, rotate: 0 }
   }
-  const face = reduced
-    ? { x: side, y: height * 0.25, scale: 0.36 }
-    : outro
-      ? { x: side, y: [height * 0.42, below, height * 0.48, height * 0.48, below], scale: 0.36 }
-      : flight
-        ? { ...flight, scale: [1, 0.21, 0.36] }
-        : intro
-          ? { y: [below, below, peek, peek, 0, 0], scale: [1, 1, 1, 1, 1.06, 1] }
-          : { x: side, y: height * 0.42, scale: 0.36 }
-  const transition = reduced
-    ? { duration: 0 }
-    : outro
-      ? { duration: 2, times: [0, 0.35, 0.6, 0.8, 1] }
-      : flight
-        ? { duration: 1.6, times: [0, 0.45, 1] }
-        : { duration: 6, times: [0, 2 / 6, 3 / 6, 5 / 6, 0.88, 1] }
 
   return (
     <div className={`${styles.scene} ${intro ? styles.intro : ''}`}>
       {!reduced && <div className={styles.snow} />}
       {flight &&
-        intro &&
         Array.from({ length: 12 }, (_, index) => (
           <motion.span
             key={index}
             className={styles.spark}
             initial={{ opacity: 0 }}
-            animate={{ ...flight, opacity: [0, 1, 0], rotate: 360 }}
-            transition={{ duration: 1.6, delay: index * 0.036, times: [0, 0.45, 1] }}
-            style={{ marginTop: `${(index % 3) * 0.65}rem`, scale: 1 - index * 0.05 }}
+            animate={{ ...flight, opacity: [0, 1, 0], rotate: [0, 135, 360] }}
+            transition={flightTransition(index * 0.026)}
+            style={{ marginTop: `${((index % 5) - 2) * 1.2}rem`, scale: 1 - index * 0.055 }}
           />
         ))}
       <motion.div
@@ -111,7 +158,6 @@ export function SantaScene({ scene, finish, onAdvance }: SantaSceneProps) {
         style={{ height: faceHeight }}
         initial={reduced ? false : { x: 0, y: below, scale: 1 }}
         animate={face}
-        transition={{ ...transition, ease: 'easeInOut' }}
       >
         <img src={`${image}.png`} alt="" />
         {glance && <img src={glance} alt="" />}
@@ -119,17 +165,38 @@ export function SantaScene({ scene, finish, onAdvance }: SantaSceneProps) {
       {intro && (reduced || target) && (
         <motion.svg
           aria-hidden="true"
-          className={styles.gift}
+          className={styles.striker}
           viewBox="-15 -15 130 130"
           width={target?.size ?? '7rem'}
           height={target?.size ?? '7rem'}
-          initial={
-            target ? { x: target.x, y: target.y - height * 0.14, scale: 0, rotate: -25 } : false
+          initial={flight ? { x: flight.x[1], y: flight.y[1], scale: 0 } : false}
+          animate={
+            flight && target
+              ? {
+                  x: target.x,
+                  y: [
+                    flight.y[1],
+                    Math.max(-height / 2 + target.size * 0.8, flight.y[1] - target.size * 0.35),
+                    target.y,
+                    target.y + target.size * 0.08,
+                    target.y - target.size * 0.14,
+                    target.y,
+                  ],
+                  scale: [0, 1.45, 1, 1, 1, 1],
+                  rotate: [-350 * direction, -160 * direction, target.angle],
+                }
+              : { x: side }
           }
-          animate={target ? { y: target.y, scale: [0, 1.6, 1], rotate: target.angle } : { x: side }}
-          transition={{ delay: 0.72, duration: 0.88, ease: 'easeIn' }}
+          transition={{
+            delay: release,
+            duration: flightDuration - release,
+            times: [0, 0.24, (impact - release) / (flightDuration - release), 0.73, 0.86, 1],
+            ease: ['easeOut', 'easeIn', 'easeOut', 'easeOut', 'easeIn'],
+            x: { delay: release, duration: impact - release, ease: 'easeOut' },
+            rotate: { delay: release, duration: impact - release, ease: 'easeInOut' },
+          }}
         >
-          <SantaGift />
+          <SantaStriker />
         </motion.svg>
       )}
       {outro && (

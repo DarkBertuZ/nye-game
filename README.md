@@ -80,7 +80,7 @@ To enable music questions:
 1. Put your MP3s in `public/audio/copyright/fullsongs/` (~30 recommended). Name them `Artist - Title.mp3`
    (a number prefix like `001 - ` is fine); that is used when a file has no ID3 artist/title tags.
 2. Run `npm run cut-music` (needs no ffmpeg install). It writes 3 fragments per song
-   (`begin` and `end` of 8 s, `reversed` of 15 s) to `public/audio/copyright/fragments/`, plus the manifest
+   (`begin` of 8 s, `end` of 20 s, `reversed` of 15 s) to `public/audio/copyright/fragments/`, plus the manifest
    `src/data/generated/music.json`. Fragments carry no tags or titles, so the answer stays hidden.
 3. Start (or restart) `npm run dev`. Run `npm run build` only **after** step 2, otherwise the build has no music.
 

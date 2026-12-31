@@ -39,19 +39,9 @@
   gap: 1rem;
 }
 
-.center {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 2rem;
-  text-align: center;
-}
-
-.headline {
-  margin: 0;
-  font-size: 3rem;
+.topbar:has(.logoButton) {
+  position: absolute;
+  z-index: 1;
 }
 
 .game {
@@ -67,7 +57,51 @@
 
 .board {
   grid-area: board;
+  position: relative;
   min-height: 0;
+}
+
+.fireworks {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.fireworks span {
+  position: absolute;
+  width: min(18rem, 45%);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, transparent 10%, currentColor 65%, #fff8e0 90%);
+  mask: url('/img/firework.svg') center / contain no-repeat;
+  opacity: 0;
+  animation: board-burst 7.5s ease-out infinite;
+}
+
+@keyframes board-burst {
+  0% {
+    scale: 0.08;
+  }
+  4% {
+    opacity: 0.85;
+  }
+  14% {
+    opacity: 0.55;
+    scale: 0.88;
+  }
+  28%,
+  100% {
+    opacity: 0;
+    scale: 1;
+    translate: -50% -40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fireworks {
+    display: none;
+  }
 }
 
 .sidebar {

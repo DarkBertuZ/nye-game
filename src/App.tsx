@@ -42,6 +42,34 @@ import { sfx } from './lib/sfx'
 import { canTransfer } from './lib/teams'
 import { canShop, useGameStore, type Turn } from './store/gameStore'
 
+function BoardFireworks() {
+  const [today, setToday] = useState(() => new Date())
+
+  useEffect(() => {
+    const midnight = new Date(today).setHours(24, 0, 0, 0)
+    const timer = window.setTimeout(() => setToday(new Date()), midnight - Date.now())
+    return () => window.clearTimeout(timer)
+  }, [today])
+
+  if (today.getMonth() !== 0 || today.getDate() !== 1) return null
+
+  const bursts = [
+    { left: '8%', top: '25%', color: '#ffda66' },
+    { left: '89%', top: '56%', color: '#72ffdc' },
+    { left: '56%', top: '4%', color: '#ff877b' },
+    { left: '12%', top: '74%', color: '#72ffdc' },
+    { left: '92%', top: '12%', color: '#ffda66' },
+    { left: '36%', top: '38%', color: '#ff877b' },
+  ]
+  return (
+    <div className={styles.fireworks} data-fireworks aria-hidden="true">
+      {bursts.map((burst, index) => (
+        <span key={burst.left} style={{ ...burst, animationDelay: `${index * 1.25}s` }} />
+      ))}
+    </div>
+  )
+}
+
 export default function App() {
   const t = useT()
   const segmentLabel = useSegmentLabel()
@@ -151,11 +179,8 @@ export default function App() {
       .catch(() => {})
   }, [])
   useEffect(() => {
-    if (phase === 'finished') {
-      sfx.boom()
-      return
-    }
     if (
+      phase === 'playing' &&
       turn.step === 'postTile' &&
       turn.message?.startsWith('draw.') &&
       turn.message !== 'draw.result'
@@ -422,6 +447,7 @@ export default function App() {
         <main className={styles.game} inert={Boolean(santa || beena)}>
           {title}
           <div className={styles.board} data-board>
+            <BoardFireworks />
             <Board
               board={board}
               teams={teams}
@@ -788,18 +814,7 @@ export default function App() {
       )}
 
       {phase === 'finished' && (
-        <main className={styles.center}>
-          <Celebration />
-          <h2 className={styles.headline}>
-            {t('app.wins', {
-              name: teams.find((team) => team.position === lastTile(board))?.name ?? '',
-            })}
-          </h2>
-          <TeamPanel teams={teams} />
-          <button className="btn large" onClick={resetGame}>
-            {t('app.playAgain')}
-          </button>
-        </main>
+        <Celebration teams={teams} finish={lastTile(board)} onPlayAgain={resetGame} />
       )}
       {phase === 'playing' && (turn.step === 'draw' || turn.message?.startsWith('draw.')) && (
         <div

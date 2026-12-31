@@ -32,19 +32,36 @@
   position: absolute;
   inset: -12rem;
   place-self: stretch;
+  opacity: 0.72;
+}
+
+.snow::before,
+.snow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  animation: fall 4.6s linear infinite;
+}
+
+.snow::before {
   background-image:
     radial-gradient(circle at 12% 28%, #fff 0.09rem, transparent 0.13rem),
-    radial-gradient(circle at 73% 14%, #e2f8ff 0.05rem, transparent 0.1rem),
-    radial-gradient(circle at 52% 76%, #fff 0.12rem, transparent 0.16rem);
+    radial-gradient(circle at 73% 14%, #e2f8ff 0.05rem, transparent 0.1rem);
   background-size:
     8rem 12rem,
-    5rem 6rem,
-    13rem 12rem;
-  opacity: 0.72;
-  animation: fall 2.8s linear infinite;
+    5rem 6rem;
+}
+
+.snow::after {
+  background: radial-gradient(circle at 52% 76%, #fff 0.12rem, transparent 0.16rem) 0 0 / 13rem
+    12rem;
+  animation-duration: 2.8s;
 }
 
 @keyframes fall {
+  50% {
+    transform: translate(1.4rem, 6rem);
+  }
   to {
     transform: translateY(12rem);
   }
@@ -70,9 +87,9 @@
   clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
 }
 
-.gift {
+.striker {
   overflow: visible;
-  filter: drop-shadow(0 0 0.5rem #ffdb5e);
+  filter: drop-shadow(0 0.3rem 0.2rem #26040b80) drop-shadow(0 0 0.5rem #ffdb5e);
 }
 
 .banner {
@@ -89,6 +106,24 @@
   font-size: 1.3rem;
   font-weight: 700;
   text-shadow: 0 0.1rem 0.15rem #620a19;
+  animation: unfurl 2s ease-in-out both;
+}
+
+@keyframes unfurl {
+  0%,
+  100% {
+    transform: translateY(-0.8rem) scaleY(0);
+    opacity: 0;
+  }
+  12% {
+    transform: translateY(0.15rem) scaleY(1.06);
+    opacity: 1;
+  }
+  18%,
+  91% {
+    transform: none;
+    opacity: 1;
+  }
 }
 
 .banner strong {
@@ -102,7 +137,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro {
+  .intro,
+  .banner {
     animation: none;
   }
 }

@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { ffmpegArgs, fragmentDuration, segmentStart, songFromFilename } from './music.ts'
 
 describe('segmentStart', () => {
-  it('cuts short begin/end clips and a full reversed middle clip from a normal song', () => {
+  it('cuts a short begin, a long end and a reversed middle clip from a normal song', () => {
     expect(segmentStart('begin', 200)).toBe(0)
     expect(segmentStart('reversed', 200)).toBe(92.5)
-    expect(segmentStart('end', 200)).toBe(192)
+    expect(segmentStart('end', 200)).toBe(180)
     expect(fragmentDuration('begin')).toBe(8)
-    expect(fragmentDuration('end')).toBe(8)
+    expect(fragmentDuration('end')).toBe(20)
     expect(fragmentDuration('reversed')).toBe(15)
   })
 

@@ -6,7 +6,11 @@ import { afterEach, vi } from 'vitest'
 MotionGlobalConfig.skipAnimations = true
 
 // jsdom has no canvas.
-vi.mock('canvas-confetti', () => ({ default: vi.fn() }))
+vi.mock('canvas-confetti', () => ({
+  default: Object.assign(vi.fn(), {
+    create: () => Object.assign(vi.fn(), { reset: vi.fn() }),
+  }),
+}))
 
 // jsdom has no media playback; Howler falls back to HTML5 audio there.
 if (typeof HTMLMediaElement !== 'undefined') {

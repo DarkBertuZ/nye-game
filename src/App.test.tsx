@@ -34,26 +34,53 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: 'Dobbel!' })).toBeEnabled()
   })
 
+  it.each([
+    { day: new Date(2026, 11, 31, 23, 59, 59), visible: false },
+    { day: new Date(2027, 0, 1, 23, 59, 59), visible: true },
+  ])('updates board fireworks at local midnight after $day', ({ day, visible }) => {
+    vi.useFakeTimers({ now: day })
+    try {
+      useGameStore.getState().startGame(teamSetup(2))
+      const { container } = render(<App />)
+      const hasFireworks = () => Boolean(container.querySelector('[data-board] [data-fireworks]'))
+      expect(hasFireworks()).toBe(visible)
+      act(() => vi.advanceTimersByTime(1000))
+      expect(hasFireworks()).toBe(!visible)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('waits for Santa to land, then for the board and banner before unlocking the turn', () => {
     vi.useFakeTimers()
-    const explosion = vi.spyOn(sfx, 'explosion')
+    const cue = vi.spyOn(sfx, 'santaCue')
     try {
       const store = useGameStore.getState
       store().startGame(teamSetup(2))
       const { turn, board } = store()
       render(<App />)
       for (let count = 1; count <= 2; count++) {
+        cue.mockClear()
         act(() => store().startSanta())
         expect(screen.getByRole('main')).toHaveAttribute('inert')
         const length = board.length + (count - 1) * gameConfig.companion.extend.tiles
         act(() => vi.advanceTimersByTime(7599))
         expect(store().board).toHaveLength(length)
+        expect(cue).toHaveBeenCalledWith('laugh')
+        cue.mockClear()
         act(() => vi.advanceTimersByTime(1))
         expect(store().board).toHaveLength(length + gameConfig.companion.extend.tiles)
         expect(store().santa?.stage).toBe('expanding')
         expect(screen.queryByText('Vrolijk kerstfeest!')).not.toBeInTheDocument()
-        act(() => vi.advanceTimersByTime(5000))
-        expect(explosion).toHaveBeenCalledTimes(count)
+        act(() => vi.advanceTimersByTime(1399))
+        expect(cue).toHaveBeenCalledExactlyOnceWith('fuse')
+        act(() => vi.advanceTimersByTime(1))
+        expect(cue.mock.calls).toEqual([['fuse'], ['burst']])
+        act(() => vi.advanceTimersByTime(3600))
+        expect(cue.mock.calls.filter(([name]) => name.startsWith('tap'))).toHaveLength(
+          gameConfig.companion.extend.tiles,
+        )
+        expect(cue).toHaveBeenCalledWith('land')
         expect(screen.getByText('Vrolijk kerstfeest!')).toBeInTheDocument()
         act(() => vi.advanceTimersByTime(2000))
         expect(screen.getByRole('main')).not.toHaveAttribute('inert')
@@ -61,7 +88,7 @@ describe('App', () => {
         expect(store().santa).toBeUndefined()
       }
     } finally {
-      explosion.mockRestore()
+      cue.mockRestore()
       vi.useRealTimers()
     }
   })
@@ -246,18 +273,29 @@ describe('App', () => {
     expect(screen.getByText(message)).toBeInTheDocument()
   })
 
-  it('shows the winner when a team reaches the finish', () => {
+  it('celebrates the team at the finish and lets everyone play again', () => {
     render(<App />)
     act(() => useGameStore.getState().startGame(teamSetup(2)))
     act(() => {
       const { teams, board } = useGameStore.getState()
       useGameStore.setState({
         phase: 'finished',
-        teams: teams.map((team, i) => (i === 1 ? { ...team, position: board.length - 1 } : team)),
+        teams: [
+          { ...teams[0], money: 5000 },
+          { ...teams[1], position: board.length - 1 },
+        ],
       })
     })
 
-    expect(screen.getByText('Team Blauw wint!')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Team Blauw wint!' })).toBeInTheDocument()
+    const [red, blue] = screen.getAllByRole('listitem')
+    expect(red).not.toHaveAttribute('data-winner')
+    expect(red).toHaveTextContent('ƒ5000')
+    expect(blue).toHaveAttribute('data-winner', 'true')
+    expect(blue).toHaveTextContent('Speler 2')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Nog een keer' }))
+    expect(useGameStore.getState().phase).toBe('setup')
   })
 
   it('starts a new game by clicking the logo, after confirming', () => {
