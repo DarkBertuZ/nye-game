@@ -39,6 +39,7 @@ import { getChallenge } from './data/challenges'
 import type { MessageKey } from './i18n'
 import { useT } from './i18n/useT'
 import { sfx } from './lib/sfx'
+import { canTransfer } from './lib/teams'
 import { canShop, useGameStore, type Turn } from './store/gameStore'
 
 export default function App() {
@@ -266,10 +267,12 @@ export default function App() {
       : undefined
   const swapWheel = turn.step === 'swapWheel'
   const wheelVisible = swapWheel || Boolean(wheelKind)
-  const transferNames = turn.transfer && {
-    player: turn.transfer.player,
-    from: teams.find((team) => team.id === turn.transfer?.fromTeamId)?.name ?? '',
-    to: teams.find((team) => team.id === turn.transfer?.toTeamId)?.name ?? '',
+  const namedTransfer = turn.transfer ?? turn.transferred
+  const transferNames = namedTransfer && {
+    player: namedTransfer.player,
+    returnPlayer: namedTransfer.returnPlayer ?? '',
+    from: teams.find((team) => team.id === namedTransfer.fromTeamId)?.name ?? '',
+    to: teams.find((team) => team.id === namedTransfer.toTeamId)?.name ?? '',
   }
   const blockedDef = (gameConfig.wheelSegments as Record<string, WheelSegmentDef | undefined>)[
     turn.shieldBlock?.segmentId ?? ''
@@ -277,6 +280,12 @@ export default function App() {
   const shieldBlock = turn.shieldBlock && {
     team: teams.find((team) => team.id === turn.shieldBlock?.teamId)?.name ?? '',
     result: blockedDef ? segmentLabel(blockedDef) : t('wheel.swap'),
+  }
+
+  const revealKey = (segmentId: string): MessageKey => {
+    if (segmentId !== 'steal-player' && segmentId !== 'lose-player') return 'wheel.tornadoReveal'
+    if (!canTransfer(teams, currentTeamIndex, segmentId)) return 'wheel.swapPlayerReveal'
+    return segmentId === 'steal-player' ? 'wheel.stealPlayerReveal' : 'wheel.losePlayerReveal'
   }
 
   const handleWheelResult = (segmentId: string) => {
@@ -464,7 +473,6 @@ export default function App() {
               <TurnWheel
                 key={wheelKind}
                 kind={wheelKind}
-                context={{ teams, teamIndex: currentTeamIndex }}
                 resolved={!awaitingWheel}
                 onResult={handleWheelResult}
               />
@@ -540,22 +548,13 @@ export default function App() {
               key={`${turn.transfer.player}-${turn.transfer.fromTeamId}-${turn.transfer.toTeamId}`}
               teams={teams}
               transfer={turn.transfer}
-              deferred={Boolean(turn.transferPending)}
-              onComplete={turn.transferPending ? completeDeferredTransfer : undefined}
+              onComplete={completeDeferredTransfer}
               onThiefSoundChange={setThiefSoundActive}
             />
           )}
           {playerTransferReveal && (
             <div key={playerTransferReveal.key} className={styles.transferReveal} role="status">
-              <h2>
-                {t(
-                  playerTransferReveal.segmentId === 'steal-player'
-                    ? 'wheel.stealPlayerReveal'
-                    : playerTransferReveal.segmentId === 'lose-player'
-                      ? 'wheel.losePlayerReveal'
-                      : 'wheel.tornadoReveal',
-                )}
-              </h2>
+              <h2>{t(revealKey(playerTransferReveal.segmentId))}</h2>
             </div>
           )}
           {tornadoWheel && <TornadoWheelScene teams={teams} onComplete={handleTornadoComplete} />}

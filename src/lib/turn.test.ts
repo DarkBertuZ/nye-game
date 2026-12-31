@@ -3,6 +3,7 @@ import { gameConfig } from '../config/game.config'
 import type { Tile, WheelSegmentDef } from '../config/types'
 import type { TriviaCategory } from '../data/questions'
 import { translate } from '../i18n'
+import { canTransfer } from './teams'
 import {
   applyWheelEffect,
   crossedRibbons,
@@ -89,13 +90,13 @@ describe('resolveLanding', () => {
 })
 
 describe('wheelEntries', () => {
-  it('only offers implemented segments with a weight', () => {
+  it('always offers the weighted segments, including the player transfers', () => {
     const positive = wheelEntries('positive', gameConfig).map((entry) => entry.id)
     expect(positive).toContain('move+10')
-    expect(positive).not.toContain('steal-player')
+    expect(positive).toContain('steal-player')
     const negative = wheelEntries('negative', gameConfig).map((entry) => entry.id)
     expect(negative).toContain('bankrupt')
-    expect(negative).not.toContain('lose-player')
+    expect(negative).toContain('lose-player')
   })
 
   it('builds the mega wheel from its own weights', () => {
@@ -122,26 +123,24 @@ describe('wheelEntries', () => {
     })
   })
 
+  it('only allows a one-way transfer when the team sizes allow it', () => {
+    const teams = [
+      { id: 'red', players: ['Ada', 'Bo'] },
+      { id: 'blue', players: ['Cam', 'Dee'] },
+      { id: 'green', players: ['Eve', 'Finn', 'Gus'] },
+    ]
+    expect(canTransfer(teams, 0, 'steal-player')).toBe(true)
+    expect(canTransfer(teams, 0, 'lose-player')).toBe(false)
+    expect(canTransfer(teams, 2, 'steal-player')).toBe(false)
+    expect(canTransfer(teams, 2, 'lose-player')).toBe(true)
+  })
+
   it('drops segments with weight 0', () => {
     const config = {
       ...gameConfig,
       weights: { ...gameConfig.weights, positiveWheel: { 'move+1': 0, nothing: 1 } },
     }
     expect(wheelEntries('positive', config).map((entry) => entry.id)).toEqual(['nothing'])
-  })
-
-  it('only shows transfer segments to eligible teams', () => {
-    const teams = [
-      { id: 'red', players: ['Ada', 'Bo'] },
-      { id: 'blue', players: ['Cam', 'Dee'] },
-      { id: 'green', players: ['Eve', 'Finn', 'Gus'] },
-    ]
-    const show = (kind: 'positive' | 'negative', teamIndex: number) =>
-      wheelEntries(kind, gameConfig, { teams, teamIndex }).map((entry) => entry.id)
-    expect(show('positive', 0)).toContain('steal-player')
-    expect(show('negative', 0)).not.toContain('lose-player')
-    expect(show('positive', 2)).not.toContain('steal-player')
-    expect(show('negative', 2)).toContain('lose-player')
   })
 })
 

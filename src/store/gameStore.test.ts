@@ -635,7 +635,6 @@ describe('gameStore', () => {
       store().applyWheelSegment('move+1')
       expect(store().turn).toEqual({ step: 'preRoll' })
       setStep('positiveWheel')
-      store().applyWheelSegment('steal-player')
       store().applyWheelSegment('does-not-exist')
       store().applyWheelSegment('money-1000') // negative wheel only
       expect(store().turn.step).toBe('positiveWheel')
@@ -684,6 +683,61 @@ describe('gameStore', () => {
         ['Bo', 'Cam'],
         ['Eve', 'Gus', 'Dee'],
       ])
+    })
+
+    it.each([
+      [
+        'equal teams',
+        [
+          ['Ada', 'Bo'],
+          ['Cam', 'Dee'],
+        ],
+        'steal-player',
+      ],
+      [
+        'equal teams',
+        [
+          ['Ada', 'Bo'],
+          ['Cam', 'Dee'],
+        ],
+        'lose-player',
+      ],
+      ['the largest team stealing', [['Ada', 'Bo'], ['Cam']], 'steal-player'],
+    ])('swaps a player of the team on turn with another team: %s', (_, players, segmentId) => {
+      useGameStore.setState({
+        teams: store().teams.map((team, index) => ({ ...team, players: players[index] })),
+      })
+      setStep(segmentId === 'steal-player' ? 'positiveWheel' : 'negativeWheel')
+      store().applyWheelSegment(segmentId, () => 0)
+      const transfer = {
+        player: 'Ada',
+        fromTeamId: 'team-1',
+        toTeamId: 'team-2',
+        returnPlayer: 'Cam',
+      }
+      expect(store().turn).toMatchObject({ message: 'turn.playersSwapped', transfer })
+      store().completeDeferredTransfer()
+      expect(store().teams.map((team) => team.players)).toEqual([
+        ['Bo', 'Cam'],
+        [...players[1].slice(1), 'Ada'],
+      ])
+      expect(store().turn.transfer).toBeUndefined()
+      expect(store().turn.transferred).toEqual(transfer)
+    })
+
+    it.each([
+      ['steal-player', 1],
+      ['lose-player', 0],
+    ])('lets the right shield block a swap: %s', (segmentId, shielded) => {
+      useGameStore.setState({
+        teams: store().teams.map((team, index) =>
+          index === shielded ? { ...team, inventory: { shield: 1 } } : team,
+        ),
+      })
+      setStep(segmentId === 'steal-player' ? 'positiveWheel' : 'negativeWheel')
+      store().applyWheelSegment(segmentId, () => 0)
+      expect(store().turn.shieldBlock?.teamId).toBe(`team-${shielded + 1}`)
+      expect(store().turn.transfer).toBeUndefined()
     })
 
     it('only ends the turn from postTile', () => {
