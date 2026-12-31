@@ -64,18 +64,22 @@ export function Die({
     <div
       className={`${styles.die} ${onClick ? 'beckon' : ''} ${compact ? styles.compact : ''}`}
       style={{ '--team-color': color } as CSSProperties}
-      // An img hides its children from assistive tech, so not while the roll button is inside.
       role={onClick ? undefined : 'img'}
       aria-label={onClick ? undefined : `${t('die.label')} ${rolling ? '' : (value ?? '')}`.trim()}
     >
       <div className={styles.shadow} />
-      <motion.div
+      <motion.button
+        type="button"
         className={styles.scene}
+        disabled={!onClick}
+        aria-hidden={!onClick}
+        aria-label={onClick ? t('turn.roll') : undefined}
+        onClick={onClick}
         initial={false}
         animate={rolling ? { y: [0, -60, 0, -18, 0] } : { y: 0 }}
         transition={{ duration: ROLL_SECONDS, ease: 'easeOut' }}
       >
-        <motion.div
+        <motion.span
           className={styles.cube}
           initial={false}
           animate={{
@@ -88,7 +92,7 @@ export function Die({
           }}
         >
           {[1, 2, 3, 4, 5, 6].map((n) => (
-            <div
+            <span
               key={n}
               className={styles.face}
               style={{ transform: `${FACE_TRANSFORMS[n]} translateZ(4rem)` }}
@@ -99,18 +103,10 @@ export function Die({
                   className={PIPS[((n - 1) % max) + 1].includes(cell) ? styles.pip : undefined}
                 />
               ))}
-            </div>
+            </span>
           ))}
-        </motion.div>
-      </motion.div>
-      {onClick && (
-        <button
-          type="button"
-          className={styles.hit}
-          aria-label={t('turn.roll')}
-          onClick={onClick}
-        />
-      )}
+        </motion.span>
+      </motion.button>
     </div>
   )
 }

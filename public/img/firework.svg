@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-120 -120 240 240" fill="white">
+  <defs>
+    <g id="spray">
+      <path d="M0-20Q-2-81 0-96Q2-81 0-20M3-18Q10-69 14-78Q14-68 3-18M10-24Q28-85 36-94Q34-80 10-24M13-22Q34-65 37-65Q37-60 13-22M12-13Q48-61 58-65Q55-55 12-13"/>
+      <circle cy="-101" r="1.8"/><circle cy="-108" r="1"/>
+      <circle cx="15" cy="-84" r="1.4"/><circle cx="19" cy="-98" r="1"/>
+      <circle cx="38" cy="-99" r="2"/><circle cx="42" cy="-109" r="1.1"/>
+      <circle cx="40" cy="-71" r="1.2"/><circle cx="66" cy="-75" r="1.6"/>
+      <path d="M52-93L53-87L58-86L53-85L52-79L51-85L46-86L51-87Z"/>
+    </g>
+    <g id="half">
+      <use xlink:href="#spray"/>
+      <use xlink:href="#spray" transform="rotate(45) scale(.9)"/>
+      <use xlink:href="#spray" transform="rotate(90)"/>
+      <use xlink:href="#spray" transform="rotate(135) scale(.94)"/>
+    </g>
+  </defs>
+  <use xlink:href="#half"/>
+  <use xlink:href="#half" transform="rotate(180)"/>
+</svg>

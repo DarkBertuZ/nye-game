@@ -181,7 +181,7 @@ export const gameConfig = defineConfig({
     slideMs: 1400,
     landingDelayMs: 900,
     drawHopMs: 110,
-    drawRounds: 3,
+    drawRounds: 4,
     drawSettleMs: 550,
     snakeTrapMs: 1200,
     verdubbelindaMs: 3600,

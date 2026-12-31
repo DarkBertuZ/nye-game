@@ -12,6 +12,7 @@ import styles from './TeamPanel.module.css'
 interface TeamPanelProps {
   teams: Team[]
   currentTeamId?: string
+  winnerId?: string
   compact?: boolean
   transfer?: Transfer
   // Shown instead of the team's real money while an animation counts it down.
@@ -28,6 +29,7 @@ interface TeamPanelProps {
 export function TeamPanel({
   teams,
   currentTeamId,
+  winnerId,
   compact,
   transfer,
   shownMoney,
@@ -43,18 +45,19 @@ export function TeamPanel({
   return (
     <LayoutGroup>
       <ul
-        className={`${styles.list} ${compact ? styles.compact : ''} ${spotlight ? styles.spotlight : ''}`}
+        className={`${styles.list} ${compact ? styles.compact : ''} ${spotlight ? styles.spotlight : ''} ${winnerId ? styles.results : ''}`}
       >
         {teams.map((team) => (
           <li
             key={team.id}
             data-team-id={team.id}
+            data-winner={team.id === winnerId || undefined}
             className={team.id === currentTeamId ? `${styles.team} ${styles.active}` : styles.team}
             aria-current={team.id === currentTeamId ? 'true' : undefined}
             style={{ '--team-color': team.color } as CSSProperties}
           >
             <div className={styles.header}>
-              <span className={styles.name}>
+              <span className={styles.name} data-long={team.name.length > 12 || undefined}>
                 <PawnIcon
                   className={styles.pawn}
                   pawn={team.pawn}
@@ -75,7 +78,7 @@ export function TeamPanel({
                 )}
               </span>
               <span className={styles.stats}>
-                {' · '}
+                {!winnerId && ' · '}
                 {/* Keyed so switching back to the real amount pops no +/- delta. */}
                 {shownMoney?.teamId === team.id ? (
                   <MoneyAmount key="shown" amount={shownMoney.amount} quiet />

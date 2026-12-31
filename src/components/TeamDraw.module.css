@@ -1,0 +1,390 @@
+.show {
+  width: 100%;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%, rgb(24 12 44 / 0.6), rgb(0 0 0 / 0.92));
+  pointer-events: none;
+  animation: fade-in 0.8s ease-out;
+}
+
+.rays {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120vmax;
+  height: 120vmax;
+  margin: -60vmax;
+  background: repeating-conic-gradient(rgb(255 209 102 / 0.22) 0 9deg, transparent 9deg 18deg);
+  mask-image: radial-gradient(circle, #000 10%, transparent 65%);
+  opacity: 0;
+  transition: opacity 0.8s;
+  animation: turn 50s linear infinite;
+}
+
+.beam {
+  position: absolute;
+  top: -4rem;
+  width: 24rem;
+  height: 64rem;
+  margin-left: -12rem;
+  background: linear-gradient(var(--team-color), transparent 90%);
+  clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
+  opacity: 0.2;
+  transform-origin: 50% 0;
+  transition: opacity 0.4s;
+  animation: sweep 4.5s ease-in-out infinite alternate;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 65%, var(--lit), transparent 75%);
+  opacity: 0;
+}
+
+.show[data-mood='tense'] .beam {
+  opacity: 0.06;
+}
+
+.show[data-mood='complete'] .beam {
+  opacity: 0.4;
+}
+
+.show[data-mood='complete'] .rays {
+  opacity: 1;
+}
+
+.show[data-mood='impact'] .flash {
+  animation: flash 0.5s ease-out;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.show[data-mood='impact'] .content {
+  animation: shake 0.45s linear;
+}
+
+.gold {
+  margin: 0;
+  background: linear-gradient(100deg, #ffd166 20%, #fff8e0 40%, #ffb703 60%, #ffd166 80%);
+  background-size: 200% 100%;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0.15rem 0.7rem rgb(255 183 3 / 0.55));
+  font-weight: 900;
+  animation: shimmer 4s linear infinite;
+}
+
+.headline {
+  font-size: 3.4rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.deck {
+  display: flex;
+  justify-content: center;
+  height: 2.6rem;
+}
+
+.back {
+  width: 1.9rem;
+  height: 2.6rem;
+  margin-inline: -0.3rem;
+  border: 0.12rem solid #fff;
+  border-radius: 0.3rem;
+  background: repeating-linear-gradient(45deg, #9d1b2b 0 0.3rem, #c1283b 0.3rem 0.6rem);
+  box-shadow: 0 0.2rem 0.5rem rgb(0 0 0 / 0.5);
+}
+
+/* Above the light cones of the teams. */
+.stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 6rem;
+}
+
+.current {
+  padding: 0.5rem 2.5rem;
+  border: 0.25rem solid var(--lit);
+  border-radius: 1rem;
+  background: linear-gradient(#fff, #ffe7ad);
+  box-shadow: 0 0 2.5rem var(--lit);
+  color: #1b1b2f;
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.show[data-mood='tense'] .tremble {
+  animation: tremble 0.12s linear infinite;
+}
+
+.banner {
+  font-size: 4rem;
+  line-height: 1.2;
+}
+
+.teams {
+  display: grid;
+  grid-template-columns: repeat(var(--teams), min(34rem, (76rem - 5rem) / var(--teams)));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 12.5rem;
+  padding: 0.8rem;
+  border: 0.2rem solid var(--team-color);
+  border-radius: var(--radius);
+  background: linear-gradient(
+    color-mix(in srgb, var(--team-color) 30%, #0a1512),
+    color-mix(in srgb, var(--team-color) 6%, #0a1512)
+  );
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--team-color) 40%, transparent);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s,
+    filter 0.2s;
+}
+
+/* Light cone from the ceiling. */
+.team::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -15%;
+  z-index: -1;
+  width: 130%;
+  height: 45rem;
+  background: linear-gradient(transparent, var(--team-color));
+  clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.1s;
+}
+
+/* Shockwave. */
+.team::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 0.5rem solid var(--team-color);
+  border-radius: var(--radius);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.show[data-mood='tense'] .team:not(.lit) {
+  filter: brightness(0.5);
+}
+
+.lit {
+  box-shadow: 0 0 3rem 0.5rem var(--team-color);
+  transform: scale(1.06);
+}
+
+.lit::before {
+  opacity: 0.4;
+}
+
+.show[data-mood='impact'] .lit {
+  animation: slam 0.45s ease-out;
+}
+
+.show[data-mood='impact'] .lit::after {
+  animation: shockwave 0.5s ease-out;
+}
+
+.nameplate {
+  display: grid;
+  place-items: center;
+  height: 3.4rem;
+  perspective: 30rem;
+}
+
+.mystery {
+  color: var(--team-color);
+  font-size: 3.2rem;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 1.2rem var(--team-color);
+  animation: mystery 1.6s ease-in-out infinite alternate;
+}
+
+.name {
+  width: 100%;
+  min-width: 0;
+  padding: 0.4rem 0.6rem;
+  border: 0.15rem dashed var(--team-color);
+  border-radius: 0.6rem;
+  background: rgb(0 0 0 / 0.45);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-align: center;
+  user-select: text;
+}
+
+.name::placeholder {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.name:focus {
+  border-style: solid;
+  outline: none;
+  box-shadow: 0 0 1.2rem var(--team-color);
+}
+
+.members {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  max-width: 100%;
+  padding: 0.25rem 0.8rem;
+  border-radius: 0.5rem;
+  background: linear-gradient(#fff, #ffe7ad);
+  box-shadow: 0 0.2rem 0.5rem rgb(0 0 0 / 0.5);
+  color: #1b1b2f;
+  font-size: 1.4rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.crowded .card {
+  padding: 0.2rem 0.6rem;
+  font-size: 1.15rem;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: rotate(-22deg);
+  }
+  to {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes flash {
+  from {
+    opacity: 0.75;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes tremble {
+  25% {
+    transform: translate(0.12rem, -0.08rem) rotate(0.6deg);
+  }
+  75% {
+    transform: translate(-0.12rem, 0.08rem) rotate(-0.6deg);
+  }
+}
+
+@keyframes shake {
+  15% {
+    transform: translate(-0.7rem, 0.4rem);
+  }
+  30% {
+    transform: translate(0.6rem, -0.4rem);
+  }
+  50% {
+    transform: translate(-0.4rem, 0.2rem);
+  }
+  70% {
+    transform: translate(0.25rem, -0.1rem);
+  }
+}
+
+/* Starts at the scale of .lit, so the card that just landed does not jump. */
+@keyframes slam {
+  from {
+    transform: scale(1.06);
+  }
+  25% {
+    transform: scale(1.16, 1.02) translateY(0.6rem);
+  }
+  60% {
+    transform: scale(1.03, 1.1) translateY(-0.3rem);
+  }
+}
+
+@keyframes shockwave {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@keyframes mystery {
+  from {
+    transform: translateY(0.15rem) rotate(-6deg);
+  }
+  to {
+    transform: translateY(-0.15rem) rotate(6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .rays,
+  .beam,
+  .gold,
+  .mystery,
+  .show[data-mood] .flash,
+  .show[data-mood] .content,
+  .show[data-mood] .tremble,
+  .show[data-mood] .lit,
+  .show[data-mood] .lit::after {
+    animation: none;
+  }
+}
