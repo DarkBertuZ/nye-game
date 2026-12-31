@@ -56,25 +56,13 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   transform: translate(-50%, -50%);
-  opacity: 0;
-  animation: pickup-and-drop 6.8s ease both;
+  animation: pickup 0.2s ease both;
 }
 
-@keyframes pickup-and-drop {
-  0%,
-  27% {
+@keyframes pickup {
+  from {
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.6);
-  }
-  30%,
-  75% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  78%,
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.7);
   }
 }
 

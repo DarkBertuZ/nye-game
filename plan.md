@@ -165,9 +165,10 @@ Verwachte netto-verplaatsing per beurt ≈ 3,5 (dobbel) + ~0,4 (wheels bij 60% g
 
 Generieke regel (werkt ook bij andere teamgroottes dan 2/2/3):
 
-- **Verlies teamgenoot** (negatief): alleen beschikbaar als jouw team groter is dan het kleinste team. Een random speler van jouw team gaat naar een random team uit de kleinste teams.
-- **Steel teamgenoot** (positief): alleen beschikbaar als er een team groter is dan het jouwe. Je krijgt een random speler van een random grootste team.
-- Niet van toepassing → segment wordt niet op het wheel getoond.
+- **Verlies teamgenoot** (negatief): als jouw team groter is dan het kleinste team gaat een random speler van jouw team naar een random team uit de kleinste teams.
+- **Steel teamgenoot** (positief): als er een team groter is dan het jouwe krijg je een random speler van een random grootste team.
+- Kan dat niet door de teamgroottes (bv. allemaal even groot) → een random speler van jouw team ruilt met een random speler van een ander team. Het segment heet dan "Wissel speler". Het schild dat blokkeert: bij stelen dat van het andere team, bij verliezen dat van jouw team.
+- Beide segmenten staan altijd op het wheel; de kanskaart "Dief" volgt dezelfde regels (zonder schild).
 - Animatie/melding: "Anna wisselt van Blauw naar Rood".
 
 Bij 2/2/3: de 2-teams zien "Steel", het 3-team ziet "Verlies".

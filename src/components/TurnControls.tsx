@@ -9,7 +9,7 @@ import { useSegmentLabel } from './useSegmentLabel'
 interface TurnControlsProps {
   turn: Turn
   team: Team
-  transferNames?: { player: string; from: string; to: string }
+  transferNames?: { player: string; returnPlayer: string; from: string; to: string }
   // The team whose shield stopped the wheel, and the result it stopped.
   shieldBlock?: { team: string; result: string }
   onRoll: () => void

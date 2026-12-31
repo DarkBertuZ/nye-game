@@ -1,7 +1,6 @@
 import type { GameConfig, Tile, TileType, WheelSegmentDef } from '../config/types'
 import type { TriviaCategory } from '../data/questions'
 import type { MessageKey, Params } from '../i18n'
-import { canTransfer, type TransferContext } from './teams'
 
 type Rng = () => number
 
@@ -93,18 +92,11 @@ export interface WheelEntry {
   weight: number
 }
 
-export function wheelEntries(
-  kind: WheelKind,
-  config: GameConfig,
-  context?: TransferContext,
-): WheelEntry[] {
+export function wheelEntries(kind: WheelKind, config: GameConfig): WheelEntry[] {
   const weights: Partial<Record<string, number>> = config.weights[`${kind}Wheel`]
   return Object.entries(weights).flatMap(([id, weight = 0]) => {
     const def = (config.wheelSegments as Record<string, WheelSegmentDef | undefined>)[id]
     if (!def || weight <= 0) return []
-    if (def.type === 'steal-player' || def.type === 'lose-player') {
-      if (!context || !canTransfer(context, def.type)) return []
-    }
     return [{ id, def, weight }]
   })
 }

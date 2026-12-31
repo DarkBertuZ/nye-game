@@ -11,7 +11,7 @@ import type { MessageKey } from '../i18n'
 import { extendBoard, generateBoard } from '../lib/board'
 import { buyCosmetic, buyItem, hasItem, toggleCosmetic } from '../lib/shop'
 import { moveSnakeUnder } from '../lib/snakeTrap'
-import { transferPlayer, type Transfer } from '../lib/teams'
+import { movePlayer, pickTransfer, transferLegs, type Transfer } from '../lib/teams'
 import {
   applyWheelEffect,
   crossedRibbons,
@@ -140,6 +140,8 @@ export interface Turn {
   transfer?: Transfer
   // Chance-card transfers wait for the thief scene to finish before changing team membership.
   transferPending?: boolean
+  // The finished transfer, so the result message can still name the players.
+  transferred?: Transfer
   // While `moving`: the board animates it and then calls completeMove.
   move?: Move
   // While `moving`: Verdubbelinda doubled this roll.
@@ -358,9 +360,7 @@ function resolveTile(
       return { turn: { step: '30seconds', roll, thirtyStage: 'ready' } }
     case 'chance': {
       const cards = gameConfig.chanceCards.filter(
-        (card) =>
-          (card.type !== 'swap-wheel' || teams.length > 1) &&
-          (card.type !== 'thief' || new Set(teams.map((team) => team.players.length)).size > 1),
+        (card) => card.type !== 'swap-wheel' || teams.length > 1,
       )
       if (cards.length === 0) return { turn: postTile }
       const types = [...new Set(cards.map((card) => card.type))]
@@ -1106,31 +1106,21 @@ export const useGameStore = create<GameState>()(
               bigPawnFreshTeamIds: [...new Set([...state.bigPawnFreshTeamIds, current.id])],
             }))
           if (card.type === 'thief') {
-            const counts = teams.map((team) => team.players.length)
-            const high = Math.max(...counts),
-              low = Math.min(...counts)
-            if (high !== low) {
-              const moved = transferPlayer(
-                teams,
-                currentTeamIndex,
-                current.players.length === high ? 'lose-player' : 'steal-player',
-                Math.random,
-              )
-              if (moved) {
-                changed = moved.teams
-                playerTransfer = moved.transfer
-              }
-            }
+            const largest = Math.max(...teams.map((team) => team.players.length))
+            playerTransfer = pickTransfer(
+              teams,
+              currentTeamIndex,
+              current.players.length === largest ? 'lose-player' : 'steal-player',
+              Math.random,
+            )
           }
-          const transferPending = card.type === 'thief' && Boolean(playerTransfer)
           set({
-            teams: transferPending ? teams : changed,
+            teams: changed,
             turn: {
               ...turn,
               chanceRevealed: true,
               chanceMessage: message,
-              ...(playerTransfer ? { transfer: playerTransfer } : {}),
-              ...(transferPending ? { transferPending: true } : {}),
+              ...(playerTransfer ? { transfer: playerTransfer, transferPending: true } : {}),
             },
           })
           return
@@ -1229,17 +1219,11 @@ export const useGameStore = create<GameState>()(
           !turn.transfer
         )
           return
-        const { player, fromTeamId, toTeamId } = turn.transfer
-        const nextTeams = teams.map((team) => {
-          if (team.id === fromTeamId) {
-            return { ...team, players: team.players.filter((member) => member !== player) }
-          }
-          if (team.id === toTeamId && !team.players.includes(player)) {
-            return { ...team, players: [...team.players, player] }
-          }
-          return team
-        })
-        const nextTurn = { ...turn }
+        const nextTeams = transferLegs(turn.transfer).reduce(
+          (result, leg) => movePlayer(result, leg),
+          teams,
+        )
+        const nextTurn: Turn = { ...turn, transferred: turn.transfer }
         delete nextTurn.transfer
         delete nextTurn.transferPending
         set({ teams: nextTeams, turn: nextTurn })
@@ -1273,7 +1257,7 @@ export const useGameStore = create<GameState>()(
         }
         if (turn.step !== 'positiveWheel' && turn.step !== 'negativeWheel') return
         const kind: WheelKind = turn.step === 'positiveWheel' ? 'positive' : 'negative'
-        const entries = wheelEntries(kind, gameConfig, { teams, teamIndex: currentTeamIndex })
+        const entries = wheelEntries(kind, gameConfig)
         const entry = entries.find((candidate) => candidate.id === segmentId)
         if (!entry) return
         const team = teams[currentTeamIndex]
@@ -1286,16 +1270,21 @@ export const useGameStore = create<GameState>()(
           jackpotWon,
         }
         if (entry.def.type === 'steal-player' || entry.def.type === 'lose-player') {
-          const moved = transferPlayer(teams, currentTeamIndex, entry.def.type, rng)
-          if (moved) {
-            const { fromTeamId } = moved.transfer
+          const transfer = pickTransfer(teams, currentTeamIndex, entry.def.type, rng)
+          if (transfer) {
+            const { fromTeamId, toTeamId, returnPlayer } = transfer
+            // A swap starts at the team on turn, so a stealing swap is aimed at the other team.
+            const victimId =
+              returnPlayer !== undefined && entry.def.type === 'steal-player'
+                ? toTeamId
+                : fromTeamId
             set({
               jackpot,
-              ...(blockWithShield(teams, fromTeamId, turn.roll, segmentId) ?? {
+              ...(blockWithShield(teams, victimId, turn.roll, segmentId) ?? {
                 turn: {
                   ...result,
-                  message: 'turn.playerMoved',
-                  transfer: moved.transfer,
+                  message: returnPlayer === undefined ? 'turn.playerMoved' : 'turn.playersSwapped',
+                  transfer,
                   transferPending: true,
                 },
               }),
