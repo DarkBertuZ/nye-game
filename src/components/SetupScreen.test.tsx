@@ -64,14 +64,15 @@ describe('SetupScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: '3' }))
     fireEvent.click(screen.getByRole('button', { name: 'Volgende' }))
 
-    // The draw runs; it can be skipped.
-    expect(screen.getByRole('textbox', { name: 'Naam van team 1' })).toBeDisabled()
+    // The draw runs without team names; it can be skipped.
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+    expect(screen.queryByText('Rood')).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Volgende' })).toBeDisabled()
     fireEvent.click(screen.getByRole('button', { name: 'Overslaan' }))
 
-    // Team names are prefilled with the colour names and can be edited.
-    expect(screen.getByRole('textbox', { name: 'Naam van team 1' })).toHaveValue('Rood')
-    expect(screen.getByRole('textbox', { name: 'Naam van team 3' })).toHaveValue('Groen')
+    // Teams can be named now; a team without a name gets its colour name.
+    expect(screen.getByText('De teams zijn compleet!')).toBeInTheDocument()
+    expect(screen.getByRole('textbox', { name: 'Naam van team 1' })).toHaveValue('')
     fireEvent.change(screen.getByRole('textbox', { name: 'Naam van team 3' }), {
       target: { value: 'De Vrienden' },
     })
@@ -141,6 +142,7 @@ describe('SetupScreen', () => {
       const deal = screen.getByRole('button', { name: /^Deel .+ in$/ })
       fireEvent.click(deal)
       expect(deal).toBeDisabled()
+      expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
       act(() => vi.advanceTimersByTime(10_000))
     }
     expect(screen.queryByRole('button', { name: 'Overslaan' })).not.toBeInTheDocument()

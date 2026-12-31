@@ -4,7 +4,6 @@ import type { PawnId } from '../config/types'
 import { PAWN_IDS } from '../data/pawns'
 import { useT } from '../i18n/useT'
 import {
-  MAX_TEAM_NAME_LENGTH,
   MIN_PLAYERS,
   MIN_TEAMS,
   TEAM_PRESETS,
@@ -18,6 +17,7 @@ import {
 import type { GameSetup } from '../store/gameStore'
 import { PawnIcon } from './Pawn'
 import styles from './SetupScreen.module.css'
+import { TeamDraw } from './TeamDraw'
 import { useTeamDraw } from './useTeamDraw'
 import { Wheel } from './Wheel'
 
@@ -101,8 +101,6 @@ export function SetupScreen({ onStart }: SetupScreenProps) {
     onStart({ teams: rotateToStarter(teams, starter) })
   }
 
-  const dealtPlayers = order.slice(0, draw.dealt)
-  const current = draw.drawing ? order[draw.dealt] : undefined
   const picking = pawns.length < groups.length ? pawns.length : null
 
   return (
@@ -179,61 +177,17 @@ export function SetupScreen({ onStart }: SetupScreenProps) {
 
       {step === 'teams' && (
         <>
-          <h2 className={styles.headline}>{t('setup.teamsTitle')}</h2>
-          <div className={styles.deck}>
-            {order.slice(draw.dealt + 1).map(({ player }) => (
-              <motion.span key={player} layoutId={`card-${player}`} className={styles.card}>
-                {player}
-              </motion.span>
-            ))}
-          </div>
-          <div className={styles.stage}>
-            {current && (
-              <motion.button
-                key={current.player}
-                layoutId={`card-${current.player}`}
-                className={`${styles.card} ${styles.current} ${draw.spinning ? '' : 'beckon'}`}
-                disabled={draw.spinning}
-                aria-label={t('setup.drawPlayer', { name: current.player })}
-                onClick={draw.next}
-              >
-                {current.player}
-              </motion.button>
-            )}
-          </div>
-          <ul className={styles.teams}>
-            {groups.map((_, i) => (
-              <li
-                key={TEAM_PRESETS[i].color}
-                className={
-                  draw.highlight === i ? `${styles.team} ${styles.spotlight}` : styles.team
-                }
-                style={{ '--team-color': TEAM_PRESETS[i].color } as CSSProperties}
-              >
-                <input
-                  className={styles.input}
-                  value={nameOverrides[i] ?? teamNames[i]}
-                  maxLength={MAX_TEAM_NAME_LENGTH}
-                  aria-label={t('setup.teamName', { number: i + 1 })}
-                  disabled={draw.drawing}
-                  onChange={(event) => {
-                    const next = [...nameOverrides]
-                    next[i] = event.target.value
-                    setNameOverrides(next)
-                  }}
-                />
-                <ul className={styles.members}>
-                  {dealtPlayers
-                    .filter(({ team }) => team === i)
-                    .map(({ player }) => (
-                      <motion.li key={player} layoutId={`card-${player}`} className={styles.card}>
-                        {player}
-                      </motion.li>
-                    ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
+          <TeamDraw
+            order={order}
+            teamCount={groups.length}
+            draw={draw}
+            names={nameOverrides}
+            onRename={(team, name) => {
+              const next = [...nameOverrides]
+              next[team] = name
+              setNameOverrides(next)
+            }}
+          />
           <div className={styles.row}>
             <button
               className="btn secondary"
