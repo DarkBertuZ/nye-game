@@ -11,7 +11,7 @@ interface MusicSong {
   variants: Record<string, string>
 }
 
-const CLIP_SECONDS: Record<string, number> = { begin: 8, end: 8, reversed: 15 }
+const CLIP_SECONDS: Record<string, number> = { begin: 8, end: 20, reversed: 15 }
 
 export interface MusicClip {
   // Namespaced ("music:<songId>:<variant>"), so the chosen variant survives a refresh.

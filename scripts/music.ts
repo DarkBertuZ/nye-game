@@ -5,8 +5,14 @@ export const FADE_SECONDS = 0.05
 export const VARIANTS = ['begin', 'end', 'reversed'] as const
 export type Variant = (typeof VARIANTS)[number]
 
+const VARIANT_SECONDS: Record<Variant, number> = {
+  begin: SHORT_FRAGMENT_SECONDS,
+  end: 20,
+  reversed: FRAGMENT_SECONDS,
+}
+
 export function fragmentDuration(variant: Variant): number {
-  return variant === 'begin' || variant === 'end' ? SHORT_FRAGMENT_SECONDS : FRAGMENT_SECONDS
+  return VARIANT_SECONDS[variant]
 }
 
 // Start (seconds) of a variant's fragment, clamped so it always lies inside the song.
